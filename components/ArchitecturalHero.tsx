@@ -8,7 +8,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { getReducedMotion } from '@/lib/motion';
-import { InkButton, InkWipe } from '@/components/motion';
+import { InkButton } from '@/components/motion';
 import { Eyebrow } from '@/components/brand';
 import { setHeroProgress } from '@/components/three/heroProgress';
 
@@ -183,13 +183,6 @@ export function ArchitecturalHero() {
         </div>
       </div>
 
-      {/* Mint InkWipe (T1) boundary at the bottom of the hero */}
-      <InkWipe
-        from="light"
-        to="forest"
-        variant="a"
-        className="absolute bottom-0 left-0 right-0 w-full z-20 pointer-events-none"
-      />
     </section>
   );
 }
