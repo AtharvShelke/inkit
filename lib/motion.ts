@@ -1,0 +1,107 @@
+/**
+ * Ink IT Solutions — Unified Motion & Animation Architecture
+ * Single source of truth for all durations, easings, stagger, and reveal presets.
+ * Shared across GSAP, Motion (framer-motion), and WebGL/Shader timings.
+ */
+
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+// Register GSAP plugins safely on client side
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
+export const MOTION = {
+  durations: {
+    micro: 0.18,       // 180ms - Button taps, icon morphs, cursor dots
+    base: 0.35,        // 350ms - Card elevations, tab transitions, hover states
+    deliberate: 0.65,  // 650ms - Modal expansion, section reveals, drawer wipes
+    grand: 1.1,        // 1100ms - Hero entrance, architectural stage handoffs
+  },
+  easings: {
+    // 3 enterprise motion curves
+    smooth: [0.16, 1, 0.3, 1] as const,       // Precision mechanical settling (Apple/Linear feel)
+    expressive: [0.22, 1, 0.36, 1] as const,  // Organic liquid ink flow
+    sharp: [0.4, 0, 0.2, 1] as const,         // Data packet velocity snap
+  },
+  easingsCss: {
+    smooth: 'cubic-bezier(0.16, 1, 0.3, 1)',
+    expressive: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    sharp: 'cubic-bezier(0.4, 0, 0.2, 1)',
+  },
+  stagger: {
+    fast: 0.035,
+    base: 0.07,
+    slow: 0.12,
+  },
+} as const;
+
+export const GSAP_EASE = {
+  smooth: 'power3.out',
+  expressive: 'expo.out',
+  sharp: 'power2.inOut',
+  kinetic: 'cubic-bezier(0.16, 1, 0.3, 1)',
+} as const;
+
+// Motion (formerly framer-motion) reusable reveal variants
+export const REVEAL_VARIANTS = {
+  fadeIn: {
+    hidden: { opacity: 0 },
+    visible: (custom: number = 0) => ({
+      opacity: 1,
+      transition: {
+        duration: MOTION.durations.base,
+        ease: MOTION.easings.smooth,
+        delay: custom * MOTION.stagger.base,
+      },
+    }),
+  },
+  slideUp: {
+    hidden: { opacity: 0, y: 24 },
+    visible: (custom: number = 0) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: MOTION.durations.deliberate,
+        ease: MOTION.easings.smooth,
+        delay: custom * MOTION.stagger.base,
+      },
+    }),
+  },
+  scaleIn: {
+    hidden: { opacity: 0, scale: 0.94 },
+    visible: (custom: number = 0) => ({
+      opacity: 1,
+      scale: 1,
+      transition: {
+        duration: MOTION.durations.base,
+        ease: MOTION.easings.expressive,
+        delay: custom * MOTION.stagger.base,
+      },
+    }),
+  },
+  maskReveal: {
+    hidden: { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0 },
+    visible: (custom: number = 0) => ({
+      clipPath: 'inset(0% 0% 0% 0%)',
+      opacity: 1,
+      transition: {
+        duration: MOTION.durations.deliberate,
+        ease: MOTION.easings.smooth,
+        delay: custom * MOTION.stagger.base,
+      },
+    }),
+  },
+};
+
+export function getReducedMotion(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+export function registerGsapPlugins() {
+  if (typeof window !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+}

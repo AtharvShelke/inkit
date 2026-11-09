@@ -1,0 +1,263 @@
+'use client';
+
+import { useState, useRef } from 'react';
+import { 
+  CheckCircle2, 
+  Workflow,
+  ArrowRight
+} from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+import { MOTION, getReducedMotion } from '@/lib/motion';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
+interface ProcessStep {
+  number: string;
+  phase: string;
+  title: string;
+  tagline: string;
+  description: string;
+  deliverables: string[];
+  checkpoint: string;
+}
+
+const PROCESS_STEPS: ProcessStep[] = [
+  {
+    number: '01',
+    phase: 'Phase 1: Discovery & Readiness',
+    title: 'Clean Core Codebase & System Analysis',
+    tagline: 'Pinpointing technical debt, custom ABAP modifications, and decoupling vectors.',
+    description: 'We run deep telemetry scans using SAP Signavio Process Insights and the Custom Code Migration Worklist to categorize all legacy modifications. We identify what can be eliminated, what returns to standard SAP, and what migrates to BTP.',
+    deliverables: ['Custom Code Inventory & Debt Audit', 'Clean Core Readiness Matrix', 'TCO Reduction Roadmap'],
+    checkpoint: 'ISO 27001 Scoped & Signed Off',
+  },
+  {
+    number: '02',
+    phase: 'Phase 2: Decoupled Architecture',
+    title: 'Side-by-Side BTP Extension Blueprint',
+    tagline: 'Isolating custom business rules onto SAP Business Technology Platform.',
+    description: 'Our architects establish the BTP Kyma and Cloud Foundry runtime environments. All unique client differentiators are engineered as external microservices communicating via standard REST/OData APIs and Event Mesh.',
+    deliverables: ['Side-by-Side API Architecture', 'Event-Driven Mesh Topology', 'Zero Core Modification Guarantee'],
+    checkpoint: 'Vanilla ERP Core Locked',
+  },
+  {
+    number: '03',
+    phase: 'Phase 3: Transition & Rehearsal',
+    title: 'Selective Data Transition & Cutover Sprints',
+    tagline: 'Zero-loss historical data migration with strict dress rehearsal runs.',
+    description: 'We execute selective data extraction, transformation, and automated loading into SAP S/4HANA in-memory tables. Multiple mock cutover sprints test cutover windows down to the minute to eliminate business disruption.',
+    deliverables: ['Automated Reconciliation Ledgers', 'Downtime Cutover Playbook', 'Regression Test Automation Suite'],
+    checkpoint: 'Zero Financial Variance Verified',
+  },
+  {
+    number: '04',
+    phase: 'Phase 4: Cognitive Integration',
+    title: 'SAP Joule AI & Channel Orchestration',
+    tagline: 'Embedding process-aware generative copilots and 2-way communication channels.',
+    description: 'We ground SAP Joule across your business data models and configure autonomous agents for purchase reconciliation and service ticketing. We integrate ChatINK for frictionless 2-way SMS interactions directly into SuccessFactors and CX.',
+    deliverables: ['SAP Joule Copilot Guardrails', 'ChatINK SMS Gateway Activation', 'Autonomous Agent Approvals'],
+    checkpoint: 'Data Sovereignty Guardrails Passed',
+  },
+  {
+    number: '05',
+    phase: 'Phase 5: Continuous Modernization',
+    title: 'Semi-Annual Upgrades & AMS Telemetry',
+    tagline: 'Sustained zero-technical-debt operation with follow-the-sun support.',
+    description: 'Because your core ERP remains completely clean, future semi-annual SAP cloud updates happen with push-button ease. Our 10 follow-the-sun global delivery centers provide 24/7 application management and value realization.',
+    deliverables: ['Push-Button Upgrade Pipeline', '24/7 GDC Support SLA (<15m)', 'Quarterly Innovation Assessments'],
+    checkpoint: 'Clean Core Status Maintained',
+  },
+];
+
+export function ProcessTimeline() {
+  const [activeStep, setActiveStep] = useState<number>(0);
+  const containerRef = useRef<HTMLElement>(null);
+  const pathLineRef = useRef<SVGLineElement>(null);
+
+  useGSAP(() => {
+    if (getReducedMotion() || !pathLineRef.current) return;
+
+    // Scroll-driven path drawing along the timeline
+    gsap.fromTo(
+      pathLineRef.current,
+      { strokeDashoffset: 400 },
+      {
+        strokeDashoffset: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top 70%',
+          end: 'bottom 40%',
+          scrub: 0.5,
+          onUpdate: (self) => {
+            const step = Math.min(
+              PROCESS_STEPS.length - 1,
+              Math.floor(self.progress * PROCESS_STEPS.length)
+            );
+            setActiveStep(step);
+          },
+        },
+      }
+    );
+  }, { scope: containerRef });
+
+  return (
+    <section 
+      ref={containerRef}
+      id="how-we-work"
+      className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+      aria-label="Clean Core Transformation Methodology"
+    >
+      <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00a397]/10 border border-[#00a397]/20 text-[#00a397] text-xs font-mono font-semibold">
+          <Workflow className="w-3.5 h-3.5" />
+          <span>The De-Risked Enterprise Pipeline</span>
+        </div>
+        <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#18181b]">
+          How We Work: From Legacy Debt to Clean Core Velocity
+        </h2>
+        <p className="text-sm text-slate-600">
+          A disciplined, 5-phase engineering protocol engineered to guarantee zero data loss, zero unplanned downtime, and complete upgrade immunity.
+        </p>
+      </div>
+
+      {/* Interactive Process Pipeline */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Step Navigation Rail with Live Drawing Line */}
+        <div className="lg:col-span-5 relative space-y-3 pl-6">
+          {/* SVG Vertical Bus Line that draws on scroll */}
+          <div className="absolute left-2.5 top-6 bottom-6 w-1 pointer-events-none">
+            <svg className="w-full h-full overflow-visible" preserveAspectRatio="none">
+              <line x1="2" y1="0" x2="2" y2="100%" stroke="rgba(24, 24, 27, 0.08)" strokeWidth="2" />
+              <line
+                ref={pathLineRef}
+                x1="2"
+                y1="0"
+                x2="2"
+                y2="100%"
+                stroke="#00a397"
+                strokeWidth="2.5"
+                strokeDasharray="400"
+                strokeDashoffset="400"
+              />
+            </svg>
+          </div>
+
+          {PROCESS_STEPS.map((step, idx) => {
+            const isActive = activeStep === idx;
+            return (
+              <button
+                key={step.number}
+                onClick={() => setActiveStep(idx)}
+                className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer relative ${
+                  isActive
+                    ? 'bg-white border-[#00a397] shadow-[0_8px_24px_-6px_rgba(0,163,151,0.18)] ring-1 ring-[#00a397]/30'
+                    : 'bg-white/60 border-black/[0.06] hover:bg-white hover:border-black/15'
+                }`}
+              >
+                {/* Node Tick Circle */}
+                <div 
+                  className={`absolute -left-5 top-5 w-3 h-3 rounded-full border-2 transition-all ${
+                    isActive 
+                      ? 'bg-[#00a397] border-white ring-4 ring-[#00a397]/30 scale-125' 
+                      : idx < activeStep 
+                        ? 'bg-[#00a397] border-[#00a397]' 
+                        : 'bg-white border-slate-300'
+                  }`} 
+                />
+
+                <div className="flex items-center justify-between mb-1">
+                  <span className={`text-[10px] font-mono font-bold uppercase tracking-wider ${
+                    isActive ? 'text-[#00a397]' : 'text-slate-400'
+                  }`}>
+                    {step.phase}
+                  </span>
+                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-semibold ${
+                    isActive ? 'bg-[#00a397]/15 text-[#00a397]' : 'bg-black/[0.04] text-slate-500'
+                  }`}>
+                    Step {step.number}
+                  </span>
+                </div>
+
+                <h3 className={`text-sm sm:text-base font-bold transition-colors ${
+                  isActive ? 'text-slate-900' : 'text-slate-700'
+                }`}>
+                  {step.title}
+                </h3>
+
+                <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">
+                  {step.tagline}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Step Deep-Dive Card with Motion Presence */}
+        <div className="lg:col-span-7 lg:sticky lg:top-28">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeStep}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: MOTION.durations.base, ease: MOTION.easings.smooth }}
+              className="rounded-3xl bg-white border border-black/[0.08] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.06)] p-6 sm:p-8 space-y-6"
+            >
+              <div className="flex items-center justify-between pb-4 border-b border-black/[0.06]">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-[#00a397] text-white font-mono font-bold flex items-center justify-center text-xs shadow-xs">
+                    {PROCESS_STEPS[activeStep].number}
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-mono text-[#00a397] font-bold uppercase tracking-wider block">
+                      {PROCESS_STEPS[activeStep].phase}
+                    </span>
+                    <h3 className="text-lg font-bold text-slate-900">
+                      {PROCESS_STEPS[activeStep].title}
+                    </h3>
+                  </div>
+                </div>
+
+                <span className="text-[10px] font-mono font-bold text-emerald-800 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
+                  {PROCESS_STEPS[activeStep].checkpoint}
+                </span>
+              </div>
+
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                {PROCESS_STEPS[activeStep].description}
+              </p>
+
+              <div className="p-4 rounded-2xl bg-[#f8f7f4] border border-black/[0.06] space-y-3">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-700 block">
+                  Key Phase Deliverables &amp; Artifacts:
+                </span>
+                <div className="space-y-2">
+                  {PROCESS_STEPS[activeStep].deliverables.map((item, i) => (
+                    <div key={i} className="flex items-center gap-2.5 text-xs text-slate-700">
+                      <CheckCircle2 className="w-4 h-4 text-[#00a397] shrink-0" />
+                      <span className="font-medium">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-2 flex items-center justify-between text-xs text-slate-500 border-t border-black/[0.06]">
+                <span>Follows strict SAP Activate &amp; Clean Core governance</span>
+                <span className="font-mono text-[#00a397] font-bold flex items-center gap-1">
+                  100% Audit Traceable
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </section>
+  );
+}
