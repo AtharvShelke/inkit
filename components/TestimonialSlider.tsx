@@ -232,6 +232,7 @@ export function TestimonialSlider() {
                     height={24}
                     sizes="36px"
                     className="object-contain max-h-7 max-w-[80%]"
+                    style={{ width: 'auto', height: 'auto' }}
                   />
                 </div>
               )}

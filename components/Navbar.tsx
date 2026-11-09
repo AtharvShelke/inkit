@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 import gsap from 'gsap';
@@ -681,17 +680,6 @@ export function Navbar() {
                     <span>Get in touch</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
-
-                  <div className="flex items-center justify-center pt-2">
-                    <Image
-                      src="/brand/sap-gold-logo.png"
-                      alt="SAP Gold Partner"
-                      width={80}
-                      height={38}
-                      sizes="80px"
-                      className="h-8 w-auto object-contain opacity-80"
-                    />
-                  </div>
                 </div>
               </motion.div>
             )}

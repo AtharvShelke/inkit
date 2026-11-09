@@ -132,6 +132,7 @@ export function ClientLogoWall() {
           height={48}
           sizes="88px"
           className="object-contain max-h-11 sm:max-h-12 max-w-[80%] filter drop-shadow-2xs pointer-events-none"
+          style={{ width: 'auto', height: 'auto' }}
         />
       </div>
     );

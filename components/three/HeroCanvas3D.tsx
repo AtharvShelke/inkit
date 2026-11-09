@@ -40,6 +40,7 @@ export default function HeroCanvas3D({
         stencil: false,
         alpha: true,
         depth: true,
+        preserveDrawingBuffer: true,
       }}
       className="w-full h-full block"
     >

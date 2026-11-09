@@ -153,6 +153,7 @@ export function ArchitecturalHero() {
                   height={40}
                   sizes="68px"
                   className="h-10 w-auto object-contain"
+                  style={{ width: 'auto', height: 'auto' }}
                   priority
                 />
               </div>
@@ -165,6 +166,7 @@ export function ArchitecturalHero() {
                   height={40}
                   sizes="120px"
                   className="h-10 w-auto object-contain"
+                  style={{ width: 'auto', height: 'auto' }}
                   priority
                 />
               </div>
