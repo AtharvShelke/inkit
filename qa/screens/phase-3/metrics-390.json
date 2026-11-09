@@ -1,0 +1,55 @@
+{
+  "clsScore": 0,
+  "clsEntries": [],
+  "h1LineCount": 4,
+  "elements": {
+    "eyebrow": {
+      "top": 160,
+      "bottom": 179.5,
+      "height": 19.5,
+      "isAboveFold": true
+    },
+    "h1": {
+      "top": 195.5,
+      "bottom": 359.375,
+      "height": 163.875,
+      "isAboveFold": true
+    },
+    "subcopy": {
+      "top": 375.385498046875,
+      "bottom": 453.385498046875,
+      "height": 78,
+      "isAboveFold": true
+    },
+    "ctas": {
+      "top": 469.5143127441406,
+      "bottom": 585.5142822265625,
+      "height": 115.99996948242188,
+      "isAboveFold": true
+    },
+    "primaryBtn": {
+      "top": 473.5143127441406,
+      "bottom": 521.5142822265625,
+      "height": 47.999969482421875,
+      "isAboveFold": true
+    },
+    "secondaryBtn": {
+      "top": 535.5142822265625,
+      "bottom": 585.5142822265625,
+      "height": 50,
+      "isAboveFold": true
+    },
+    "trust": {
+      "top": 602.036376953125,
+      "bottom": 647.036376953125,
+      "height": 45,
+      "isAboveFold": true
+    },
+    "visual": {
+      "top": 680.8809814453125,
+      "bottom": 1033.8690185546875,
+      "height": 352.988037109375,
+      "isAboveFold": false
+    }
+  }
+}

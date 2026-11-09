@@ -1,8 +1,13 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import { motion, AnimatePresence } from 'motion/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { 
   ChevronDown, 
   Menu, 
@@ -13,352 +18,686 @@ import {
   Users, 
   ShieldCheck, 
   ArrowRight,
-  Search
+  Search,
+  Building2,
+  Globe2
 } from 'lucide-react';
+import { getReducedMotion } from '@/lib/motion';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
+interface Ripple {
+  id: number;
+  x: number;
+  y: number;
+}
+
+const SERVICES_ITEMS = [
+  {
+    title: 'SAP S/4HANA Cloud',
+    desc: 'Clean Core ERP migration, Greenfield & Brownfield delivery.',
+    href: '/services/sap-s-4-hana',
+    icon: Layers,
+    color: 'text-teal-600 bg-teal-500/10',
+  },
+  {
+    title: 'SAP Joule & Business AI',
+    desc: 'Enterprise generative AI copilot grounded in SAP data.',
+    href: '/services/sap-joule-service',
+    icon: Sparkles,
+    color: 'text-blue-600 bg-blue-500/10',
+  },
+  {
+    title: 'SAP CX & Commerce',
+    desc: 'Sales Cloud, Service Cloud, Emarsys MarTech & CDP.',
+    href: '/services/sap-sales-service-cloud',
+    icon: Users,
+    color: 'text-teal-600 bg-teal-500/10',
+  },
+  {
+    title: 'SAP BTP Innovation Hub',
+    desc: 'Side-by-side cloud extensions, API mesh & integrations.',
+    href: '/services/sap-btp-service',
+    icon: Cpu,
+    color: 'text-teal-600 bg-teal-500/10',
+  },
+  {
+    title: 'PeopleSoft & Payroll CoE',
+    desc: 'Campus Solutions, STP Phase 2 & Continuous Delivery.',
+    href: '/services/peoplesoft',
+    icon: ShieldCheck,
+    color: 'text-emerald-700 bg-emerald-500/10',
+  },
+];
+
+const emptySubscribe = () => () => {};
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [servicesDropdown, setServicesDropdown] = useState(false);
   const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
+  const hamburgerButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
+  const [isVisible, setIsVisible] = useState(true);
+  const [isCompacted, setIsCompacted] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const [magneticPos, setMagneticPos] = useState({ x: 0, y: 0 });
+  const [ripples, setRipples] = useState<Ripple[]>([]);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setMobileMenuOpen(false);
+    setServicesOpen(false);
+    setAboutOpen(false);
+  }
+
+  // GSAP + Lenis / ScrollTrigger hide on scroll down, show on scroll up, compact after 80px
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    if (typeof window === 'undefined') return;
+
+    let isMounted = true;
+    let st: ScrollTrigger | null = null;
+
+    const initScrollTrigger = () => {
+      st = ScrollTrigger.create({
+        start: 'top top',
+        end: 999999,
+        onUpdate: (self) => {
+          if (!isMounted) return;
+          const scrollY = self.scroll();
+
+          // Compact after 80px
+          setIsCompacted(scrollY > 80);
+
+          // Hide on scroll down, reveal on scroll up
+          if (scrollY > 100) {
+            if (self.direction === 1) {
+              setIsVisible(false);
+            } else if (self.direction === -1) {
+              setIsVisible(true);
+            }
+          } else {
+            setIsVisible(true);
+          }
+        },
+      });
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    initScrollTrigger();
+
+    return () => {
+      isMounted = false;
+      if (st) st.kill();
+    };
   }, []);
 
+  // GSAP translate animation for header
+  useEffect(() => {
+    if (!headerRef.current) return;
+    const isReduced = getReducedMotion();
+
+    gsap.to(headerRef.current, {
+      y: isVisible ? 0 : -96,
+      duration: isReduced ? 0.01 : 0.35,
+      ease: 'power3.out',
+      overwrite: 'auto',
+    });
+  }, [isVisible]);
+
+  // Mobile menu focus trap and ESC key listener
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        hamburgerButtonRef.current?.focus();
+        return;
+      }
+
+      if (e.key === 'Tab' && drawerRef.current) {
+        const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
+
+  // Command palette search trigger
+  const handleSearchClick = useCallback(() => {
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }));
+  }, []);
+
+  // Magnetic hover handler
+  const handleMagneticMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (getReducedMotion()) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
+    const y = (e.clientY - rect.top - rect.height / 2) * 0.25;
+    setMagneticPos({ x, y });
+  };
+
+  const handleMagneticLeave = () => {
+    setMagneticPos({ x: 0, y: 0 });
+  };
+
+  // Ink ripple on click
+  const handlePointerDown = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const newRipple = { id: Date.now(), x, y };
+    setRipples((prev) => [...prev.slice(-2), newRipple]);
+    setTimeout(() => {
+      setRipples((prev) => prev.filter((r) => r.id !== newRipple.id));
+    }, 600);
+  };
+
+  // Active state checkers
+  const isServicesActive = pathname?.startsWith('/services');
+  const isProductsActive = pathname?.startsWith('/products');
+  const isCasesActive = pathname?.startsWith('/case-study');
+  const isAboutActive = pathname?.startsWith('/about-us') || pathname?.startsWith('/gcc');
+  const isInsightsActive = pathname?.startsWith('/blog');
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 lg:px-8 pt-3 sm:pt-4 pointer-events-none">
+    <header
+      ref={headerRef}
+      className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none flex justify-center will-change-transform"
+    >
       <nav
-        aria-label="Primary Navigation"
-        className={`max-w-7xl mx-auto rounded-2xl transition-all duration-300 pointer-events-auto border ${
-          scrolled
-            ? 'bg-white/90 backdrop-blur-xl border-black/[0.08] shadow-[0_10px_35px_-5px_rgba(0,0,0,0.06)] py-3 px-5 sm:px-6'
-            : 'bg-white/70 backdrop-blur-md border-black/[0.06] shadow-sm py-3.5 px-5 sm:px-6'
-        } flex items-center justify-between`}
+        aria-label="Main Navigation"
+        className={`container-ink pointer-events-auto rounded-full bg-white/80 backdrop-blur-xl border border-black/[0.08] elevation-l3 flex items-center justify-between transition-all duration-300 ${
+          isCompacted ? 'h-14 shadow-md' : 'h-14 lg:h-16 shadow-lg'
+        }`}
       >
-        {/* Brand Logo */}
-        <Link 
-          href="/" 
-          className="group flex items-center gap-3 transition-opacity hover:opacity-95"
+        {/* Left: Logo mark + Wordmark only */}
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 py-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-full"
         >
-          <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-[#00a397] to-[#1976d2] p-[1.5px] shadow-sm">
-            <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center font-bold text-base tracking-tighter">
-              <span className="text-[#00a397]">IN</span><span className="text-[#18181b]">K</span>
+          <div
+            aria-hidden="true"
+            className="relative flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-[#00857b] to-[#1976d2] p-[1.5px] shadow-2xs group-hover:scale-105 transition-transform"
+          >
+            <div className="w-full h-full bg-[#18181b] rounded-[9.5px] flex items-center justify-center font-bold text-xs tracking-tighter text-white">
+              <span className="text-[#38d4c7]">IN</span>
+              <span className="text-white">K</span>
             </div>
           </div>
-          <div className="flex flex-col">
-            <div className="flex items-center gap-1.5">
-              <span className="text-sm font-bold tracking-wider text-slate-900 uppercase">
-                Ink IT Solutions
-              </span>
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#00a397] animate-pulse" />
-            </div>
-            <span className="text-[10px] font-mono tracking-tight text-slate-500 hidden sm:inline">
-              SAP Gold Partner · Enterprise Cloud
-            </span>
-          </div>
+          <span className="font-display font-bold text-base sm:text-lg tracking-tight text-[#18181b] whitespace-nowrap">
+            Ink IT Solutions
+          </span>
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <div className="hidden lg:flex items-center gap-1">
-          {/* Services Dropdown Trigger */}
-          <div 
+        {/* Centre: 5 Desktop Links in Sentence Case */}
+        <div className="hidden lg:flex items-center gap-1 xl:gap-2">
+          {/* 1. Services (Mega menu) */}
+          <div
             className="relative"
-            onMouseEnter={() => setServicesDropdown(true)}
-            onMouseLeave={() => setServicesDropdown(false)}
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
           >
             <button
-              onClick={() => setServicesDropdown(!servicesDropdown)}
-              className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors ${
-                pathname?.startsWith('/services')
-                  ? 'text-[#00a397] bg-[#00a397]/10'
-                  : 'text-slate-700 hover:text-slate-900 hover:bg-black/[0.03]'
+              onClick={() => setServicesOpen(!servicesOpen)}
+              onFocus={() => setServicesOpen(true)}
+              className={`relative flex items-center gap-1 px-3.5 py-2 text-[15px] font-sans font-medium whitespace-nowrap rounded-full transition-colors min-h-[44px] ${
+                isServicesActive ? 'text-teal-600' : 'text-slate-700 hover:text-[#18181b]'
               }`}
-              aria-expanded={servicesDropdown}
+              aria-expanded={servicesOpen}
+              aria-haspopup="true"
             >
-              Services
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${servicesDropdown ? 'rotate-180 text-[#00a397]' : ''}`} />
+              <span>Services</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  servicesOpen ? 'rotate-180 text-teal-600' : 'text-slate-400'
+                }`}
+              />
+              {isServicesActive && (
+                <motion.div
+                  layoutId="navbar-active-indicator"
+                  className="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-teal-500 rounded-full"
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                />
+              )}
             </button>
 
-            {/* Mega Dropdown */}
-            {servicesDropdown && (
-              <div 
-                className="absolute top-full left-0 mt-2 w-[580px] p-4 rounded-2xl bg-white border border-black/[0.08] shadow-[0_25px_60px_rgba(0,0,0,0.12)] backdrop-blur-2xl grid grid-cols-2 gap-2 animate-in fade-in slide-in-from-top-2 duration-150"
-              >
-                <Link
-                  href="/services/sap-s-4-hana"
-                  className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#f5f9f8] border border-transparent hover:border-[#00a397]/20 transition-all group"
+            {/* Services 2-Column Mega Menu */}
+            <AnimatePresence>
+              {servicesOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                  transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute top-full left-0 mt-2 w-[560px] max-w-[90vw] p-3 rounded-3xl bg-white border border-black/[0.08] shadow-[0_20px_48px_-12px_rgba(0,0,0,0.15)] backdrop-blur-2xl grid grid-cols-2 gap-2 z-50"
+                  role="menu"
+                  aria-label="Services Mega Menu"
                 >
-                  <div className="p-2 rounded-lg bg-[#00a397]/10 text-[#00a397] group-hover:bg-[#00a397]/20 transition-colors">
-                    <Layers className="w-4 h-4" />
+                  <div className="space-y-1.5">
+                    {SERVICES_ITEMS.slice(0, 3).map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        role="menuitem"
+                        className="flex items-start gap-3 p-2.5 rounded-2xl hover:bg-black/[0.03] transition-colors group"
+                      >
+                        <div className={`p-2 rounded-xl shrink-0 ${item.color}`}>
+                          <item.icon className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <div className="text-xs font-semibold text-[#18181b] group-hover:text-teal-600 transition-colors">
+                            {item.title}
+                          </div>
+                          <div className="text-xs text-slate-500 leading-tight mt-0.5">
+                            {item.desc}
+                          </div>
+                        </div>
+                      </Link>
+                    ))}
                   </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900 group-hover:text-[#00a397] transition-colors">
-                      SAP S/4HANA Cloud
-                    </h4>
-                    <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                      Clean Core ERP migration, Greenfield & Brownfield delivery.
-                    </p>
-                  </div>
-                </Link>
 
-                <Link
-                  href="/services/sap-joule-service"
-                  className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#f0f5fa] border border-transparent hover:border-blue-500/20 transition-all group"
-                >
-                  <div className="p-2 rounded-lg bg-blue-500/10 text-[#1976d2] group-hover:bg-blue-500/20 transition-colors">
-                    <Sparkles className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900 group-hover:text-[#1976d2] transition-colors">
-                      SAP Joule & Business AI
-                    </h4>
-                    <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                      Enterprise generative AI copilot grounded in SAP data.
-                    </p>
-                  </div>
-                </Link>
+                  <div className="space-y-1.5 flex flex-col justify-between">
+                    <div className="space-y-1.5">
+                      {SERVICES_ITEMS.slice(3).map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          role="menuitem"
+                          className="flex items-start gap-3 p-2.5 rounded-2xl hover:bg-black/[0.03] transition-colors group"
+                        >
+                          <div className={`p-2 rounded-xl shrink-0 ${item.color}`}>
+                            <item.icon className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <div className="text-xs font-semibold text-[#18181b] group-hover:text-teal-600 transition-colors">
+                              {item.title}
+                            </div>
+                            <div className="text-xs text-slate-500 leading-tight mt-0.5">
+                              {item.desc}
+                            </div>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
 
-                <Link
-                  href="/services/sap-sales-service-cloud"
-                  className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#f5f9f8] border border-transparent hover:border-[#00a397]/20 transition-all group"
-                >
-                  <div className="p-2 rounded-lg bg-teal-500/10 text-teal-600 group-hover:bg-teal-500/20 transition-colors">
-                    <Users className="w-4 h-4" />
+                    <Link
+                      href="/services"
+                      role="menuitem"
+                      className="flex items-center justify-between p-3 rounded-2xl bg-teal-50 hover:bg-teal-100/70 border border-teal-200/50 transition-colors group"
+                    >
+                      <div>
+                        <span className="text-xs font-bold text-teal-700 block">
+                          Explore all 45 capabilities
+                        </span>
+                        <span className="text-xs text-teal-700 block">
+                          Full enterprise cloud matrix
+                        </span>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-teal-600 group-hover:translate-x-1 transition-transform" />
+                    </Link>
                   </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900 group-hover:text-[#00a397] transition-colors">
-                      SAP CX & Commerce
-                    </h4>
-                    <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                      Sales Cloud, Service Cloud, Emarsys MarTech & CDP.
-                    </p>
-                  </div>
-                </Link>
-
-                <Link
-                  href="/services/sap-btp-service"
-                  className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#f5f9f8] border border-transparent hover:border-[#00a397]/20 transition-all group"
-                >
-                  <div className="p-2 rounded-lg bg-[#00a397]/10 text-[#00a397] group-hover:bg-[#00a397]/20 transition-colors">
-                    <Cpu className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900 group-hover:text-[#00a397] transition-colors">
-                      SAP BTP Innovation Hub
-                    </h4>
-                    <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                      Side-by-side cloud extensions, API mesh & integrations.
-                    </p>
-                  </div>
-                </Link>
-
-                <Link
-                  href="/services/peoplesoft"
-                  className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#f2f7f4] border border-transparent hover:border-[#41704c]/20 transition-all group"
-                >
-                  <div className="p-2 rounded-lg bg-[#41704c]/10 text-[#41704c] group-hover:bg-[#41704c]/20 transition-colors">
-                    <ShieldCheck className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900 group-hover:text-[#41704c] transition-colors">
-                      PeopleSoft & Payroll CoE
-                    </h4>
-                    <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                      Campus Solutions, STP Phase 2 & Continuous Delivery.
-                    </p>
-                  </div>
-                </Link>
-
-                <Link
-                  href="/services"
-                  className="flex items-center justify-between p-3 rounded-xl bg-[#00a397]/10 hover:bg-[#00a397]/20 border border-[#00a397]/20 transition-all group"
-                >
-                  <div>
-                    <span className="text-xs font-bold text-[#00a397]">
-                      Explore All 45 Capabilities →
-                    </span>
-                    <p className="text-[10px] text-slate-600">
-                      Full enterprise matrix & solutions
-                    </p>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-[#00a397] group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-            )}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
-          {/* Products */}
+          {/* 2. Products */}
           <Link
             href="/products"
-            className={`px-3.5 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors ${
-              pathname?.startsWith('/products')
-                ? 'text-[#00a397] bg-[#00a397]/10'
-                : 'text-slate-700 hover:text-slate-900 hover:bg-black/[0.03]'
+            className={`relative px-3.5 py-2 text-[15px] font-sans font-medium whitespace-nowrap rounded-full transition-colors min-h-[44px] flex items-center ${
+              isProductsActive ? 'text-teal-600' : 'text-slate-700 hover:text-[#18181b]'
             }`}
           >
-            Products
+            <span>Products</span>
+            {isProductsActive && (
+              <motion.div
+                layoutId="navbar-active-indicator"
+                className="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-teal-500 rounded-full"
+                transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+              />
+            )}
           </Link>
 
-          {/* Case Studies */}
+          {/* 3. Case studies */}
           <Link
             href="/case-study"
-            className={`px-3.5 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors ${
-              pathname?.startsWith('/case-study')
-                ? 'text-[#00a397] bg-[#00a397]/10'
-                : 'text-slate-700 hover:text-slate-900 hover:bg-black/[0.03]'
+            className={`relative px-3.5 py-2 text-[15px] font-sans font-medium whitespace-nowrap rounded-full transition-colors min-h-[44px] flex items-center ${
+              isCasesActive ? 'text-teal-600' : 'text-slate-700 hover:text-[#18181b]'
             }`}
           >
-            Case Studies
+            <span>Case studies</span>
+            {isCasesActive && (
+              <motion.div
+                layoutId="navbar-active-indicator"
+                className="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-teal-500 rounded-full"
+                transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+              />
+            )}
           </Link>
 
-          {/* Global Competency Centre */}
-          <Link
-            href="/gcc"
-            className={`px-3.5 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors ${
-              pathname?.startsWith('/gcc')
-                ? 'text-[#00a397] bg-[#00a397]/10'
-                : 'text-slate-700 hover:text-slate-900 hover:bg-black/[0.03]'
-            }`}
+          {/* 4. About (with GCC Hub under About) */}
+          <div
+            className="relative"
+            onMouseEnter={() => setAboutOpen(true)}
+            onMouseLeave={() => setAboutOpen(false)}
           >
-            GCC Hub
-          </Link>
+            <button
+              onClick={() => setAboutOpen(!aboutOpen)}
+              onFocus={() => setAboutOpen(true)}
+              className={`relative flex items-center gap-1 px-3.5 py-2 text-[15px] font-sans font-medium whitespace-nowrap rounded-full transition-colors min-h-[44px] ${
+                isAboutActive ? 'text-teal-600' : 'text-slate-700 hover:text-[#18181b]'
+              }`}
+              aria-expanded={aboutOpen}
+              aria-haspopup="true"
+            >
+              <span>About</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  aboutOpen ? 'rotate-180 text-teal-600' : 'text-slate-400'
+                }`}
+              />
+              {isAboutActive && (
+                <motion.div
+                  layoutId="navbar-active-indicator"
+                  className="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-teal-500 rounded-full"
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                />
+              )}
+            </button>
 
-          {/* About Us */}
-          <Link
-            href="/about-us"
-            className={`px-3.5 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors ${
-              pathname === '/about-us'
-                ? 'text-[#00a397] bg-[#00a397]/10'
-                : 'text-slate-700 hover:text-slate-900 hover:bg-black/[0.03]'
-            }`}
-          >
-            About
-          </Link>
+            {/* About Dropdown with GCC Hub */}
+            <AnimatePresence>
+              {aboutOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                  transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute top-full left-0 mt-2 w-64 p-2.5 rounded-3xl bg-white border border-black/[0.08] shadow-[0_20px_48px_-12px_rgba(0,0,0,0.15)] backdrop-blur-2xl space-y-1 z-50"
+                  role="menu"
+                  aria-label="About Menu"
+                >
+                  <Link
+                    href="/about-us"
+                    role="menuitem"
+                    className="flex items-center gap-2.5 p-2.5 rounded-2xl hover:bg-black/[0.03] transition-colors group"
+                  >
+                    <div className="p-2 rounded-xl bg-teal-500/10 text-teal-600">
+                      <Building2 className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-semibold text-[#18181b] group-hover:text-teal-600 transition-colors">
+                        About us
+                      </div>
+                      <div className="text-xs text-slate-500">
+                        Heritage &amp; leadership
+                      </div>
+                    </div>
+                  </Link>
 
-          {/* Blog */}
+                  <Link
+                    href="/gcc"
+                    role="menuitem"
+                    className="flex items-center gap-2.5 p-2.5 rounded-2xl hover:bg-black/[0.03] transition-colors group"
+                  >
+                    <div className="p-2 rounded-xl bg-forest-700/10 text-forest-700">
+                      <Globe2 className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-semibold text-[#18181b] group-hover:text-teal-600 transition-colors">
+                        GCC Hub
+                      </div>
+                      <div className="text-xs text-slate-500">
+                        Global delivery competency
+                      </div>
+                    </div>
+                  </Link>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* 5. Insights */}
           <Link
             href="/blog"
-            className={`px-3.5 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors ${
-              pathname?.startsWith('/blog')
-                ? 'text-[#00a397] bg-[#00a397]/10'
-                : 'text-slate-700 hover:text-slate-900 hover:bg-black/[0.03]'
+            className={`relative px-3.5 py-2 text-[15px] font-sans font-medium whitespace-nowrap rounded-full transition-colors min-h-[44px] flex items-center ${
+              isInsightsActive ? 'text-teal-600' : 'text-slate-700 hover:text-[#18181b]'
             }`}
           >
-            Insights
+            <span>Insights</span>
+            {isInsightsActive && (
+              <motion.div
+                layoutId="navbar-active-indicator"
+                className="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-teal-500 rounded-full"
+                transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+              />
+            )}
           </Link>
         </div>
 
-        {/* Right CTA Actions */}
-        <div className="flex items-center gap-2.5">
-          {/* Quick Search Shortcut */}
-          <button
-            onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))}
-            className="hidden md:inline-flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-mono text-slate-600 hover:text-slate-900 bg-black/[0.03] hover:bg-black/[0.06] border border-black/[0.06] transition-all"
-            title="Global Search (Ctrl+K / Cmd+K)"
-          >
-            <Search className="w-3.5 h-3.5 text-[#00a397]" />
-            <span className="text-[10px] hidden xl:inline">Search</span>
-            <kbd className="px-1.5 py-0.5 rounded bg-white text-[9px] text-slate-500 border border-black/10 shadow-xs">⌘K</kbd>
-          </button>
+        {/* Right: Search + Get in touch CTA + SAP Gold Partner Badge (≥1280px) */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* Search Button with Tooltip (⌘K) */}
+          <div className="relative group">
+            <button
+              onClick={handleSearchClick}
+              data-cursor="Open"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-slate-700 hover:text-[#18181b] hover:bg-black/[0.05] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+              aria-label="Search site (⌘K)"
+            >
+              <Search className="w-4 h-4" />
+            </button>
+            <div
+              role="tooltip"
+              className="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 bg-slate-900 text-white text-xs font-sans rounded-lg shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity whitespace-nowrap z-50 flex items-center gap-1.5"
+            >
+              <span>Search</span>
+              <kbd className="px-1.5 py-0.5 bg-white/20 rounded text-xs font-mono">⌘K</kbd>
+            </div>
+          </div>
 
-          <Link
-            href="/contact-us#consultation"
-            className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide text-slate-700 hover:text-slate-900 bg-black/[0.03] hover:bg-black/[0.06] border border-black/[0.06] transition-all"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#00a397]" />
-            <span>Consultation</span>
-          </Link>
-
+          {/* Primary CTA: "Get in touch" with magnetic hover & ink-fill ripple */}
           <Link
             href="/contact-us"
-            className="hidden sm:inline-flex relative group items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide text-white bg-gradient-to-r from-[#00a397] to-[#1976d2] hover:opacity-90 shadow-sm transition-all overflow-hidden"
+            onMouseMove={handleMagneticMove}
+            onMouseLeave={handleMagneticLeave}
+            onPointerDown={handlePointerDown}
+            style={{
+              transform: `translate3d(${magneticPos.x}px, ${magneticPos.y}px, 0)`,
+            }}
+            className="hidden sm:inline-flex relative overflow-hidden items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#007f74] hover:bg-[#006e64] text-white font-sans font-medium text-sm whitespace-nowrap shadow-xs transition-colors min-h-[44px] group will-change-transform"
           >
-            <span>Get in Touch</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+            {/* Ink ripple expansion from click point */}
+            {ripples.map((ripple) => (
+              <span
+                key={ripple.id}
+                className="absolute pointer-events-none rounded-full bg-forest-900/35 animate-ink-ripple"
+                style={{ left: ripple.x, top: ripple.y }}
+              />
+            ))}
+            <span className="relative z-10">Get in touch</span>
+            <ArrowRight className="w-4 h-4 relative z-10 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Hamburger Button (<1024px) */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-black/[0.05] transition-colors"
-            aria-label="Toggle navigation menu"
+            ref={hamburgerButtonRef}
+            onClick={() => setMobileMenuOpen(true)}
+            className="lg:hidden w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-slate-700 hover:text-[#18181b] hover:bg-black/[0.05] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+            aria-label="Open mobile navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            <Menu className="w-5 h-5" />
           </button>
         </div>
       </nav>
 
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden mt-3 max-w-7xl mx-auto rounded-2xl bg-white/95 border border-black/[0.08] shadow-2xl backdrop-blur-2xl p-5 pointer-events-auto animate-in fade-in duration-150">
-          <div className="flex flex-col gap-1.5">
-            <Link
-              href="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-black/[0.03]"
-            >
-              Home
-            </Link>
-            <Link
-              href="/services"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-black/[0.03] flex items-center justify-between"
-            >
-              <span>Services (45 Capabilities)</span>
-              <span className="text-[10px] font-mono text-[#00a397] bg-[#00a397]/10 px-2 py-0.5 rounded font-semibold">
-                SAP Suite
-              </span>
-            </Link>
-            <Link
-              href="/products"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-black/[0.03]"
-            >
-              Products (ChatINK & SAPBlox)
-            </Link>
-            <Link
-              href="/case-study"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-black/[0.03]"
-            >
-              Case Studies & Portfolio
-            </Link>
-            <Link
-              href="/gcc"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-black/[0.03]"
-            >
-              Global Competency Centre (GCC)
-            </Link>
-            <Link
-              href="/about-us"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-black/[0.03]"
-            >
-              About & Global Footprint
-            </Link>
-            <Link
-              href="/blog"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-black/[0.03]"
-            >
-              Insights & Awards
-            </Link>
-            <Link
-              href="/contact-us"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2.5 rounded-lg text-sm font-semibold text-[#00a397] hover:bg-[#00a397]/10 mt-2"
-            >
-              Contact Us & Offices →
-            </Link>
-          </div>
-        </div>
-      )}
+      {/* Mobile Full-Screen Sheet (<1024px) via Portal to body */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <motion.div
+                ref={drawerRef}
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                className="fixed inset-0 z-50 bg-[#fcfbf9] pointer-events-auto flex flex-col justify-between p-6 sm:p-8"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Mobile Navigation Menu"
+              >
+                {/* Sheet Header */}
+                <div className="flex items-center justify-between border-b border-black/10 pb-4">
+                  <Link
+                    href="/"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-2.5"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="relative flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-[#00857b] to-[#1976d2] p-[1.5px] shadow-2xs"
+                    >
+                      <div className="w-full h-full bg-[#18181b] rounded-[9.5px] flex items-center justify-center font-bold text-xs tracking-tighter text-white">
+                        <span className="text-[#38d4c7]">IN</span>
+                        <span className="text-white">K</span>
+                      </div>
+                    </div>
+                    <span className="font-display font-bold text-lg tracking-tight text-[#18181b]">
+                      Ink IT Solutions
+                    </span>
+                  </Link>
+
+                  <button
+                    ref={closeButtonRef}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-slate-700 hover:text-[#18181b] hover:bg-black/[0.05] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                    aria-label="Close navigation menu"
+                  >
+                    <X className="w-6 h-6" />
+                  </button>
+                </div>
+
+                {/* Staggered Navigation Links (0.05s) */}
+                <motion.nav
+                  variants={{
+                    hidden: { opacity: 0 },
+                    show: {
+                      opacity: 1,
+                      transition: {
+                        staggerChildren: getReducedMotion() ? 0 : 0.05,
+                      },
+                    },
+                  }}
+                  initial="hidden"
+                  animate="show"
+                  className="py-8 flex flex-col gap-2 overflow-y-auto"
+                >
+                  {[
+                    { label: 'Home', href: '/' },
+                    { label: 'Services', href: '/services' },
+                    { label: 'Products', href: '/products' },
+                    { label: 'Case studies', href: '/case-study' },
+                    { label: 'About us', href: '/about-us' },
+                    { label: 'GCC Hub', href: '/gcc' },
+                    { label: 'Insights', href: '/blog' },
+                  ].map((item) => (
+                    <motion.div
+                      key={item.href}
+                      variants={{
+                        hidden: { opacity: 0, x: -16 },
+                        show: { opacity: 1, x: 0 },
+                      }}
+                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      <Link
+                        href={item.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center justify-between py-3 px-4 rounded-2xl text-xl font-display font-bold text-[#18181b] hover:bg-teal-50 hover:text-teal-600 transition-colors min-h-[44px]"
+                      >
+                        <span>{item.label}</span>
+                        <ArrowRight className="w-5 h-5 text-slate-300" />
+                      </Link>
+                    </motion.div>
+                  ))}
+                </motion.nav>
+
+                {/* Sheet Footer with Search & Get in Touch CTA */}
+                <div className="border-t border-black/10 pt-6 space-y-4">
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      handleSearchClick();
+                    }}
+                    className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full border border-black/10 text-sm font-medium text-slate-700 hover:bg-black/[0.04] transition-colors min-h-[44px]"
+                  >
+                    <Search className="w-4 h-4 text-teal-600" />
+                    <span>Search (⌘K)</span>
+                  </button>
+
+                  <Link
+                    href="/contact-us"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#007f74] hover:bg-[#006e64] text-white font-medium text-base shadow-sm transition-colors min-h-[44px]"
+                  >
+                    <span>Get in touch</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+
+                  <div className="flex items-center justify-center pt-2">
+                    <Image
+                      src="/brand/sap-gold-logo.png"
+                      alt="SAP Gold Partner"
+                      width={80}
+                      height={38}
+                      sizes="80px"
+                      className="h-8 w-auto object-contain opacity-80"
+                    />
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </header>
   );
 }

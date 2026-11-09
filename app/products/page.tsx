@@ -20,7 +20,7 @@ export default function ProductsPage() {
     <div className="relative min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-20 bg-transparent text-[#18181b]">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00a397]/10 border border-[#00a397]/20 text-[#00a397] text-xs font-mono font-semibold">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#007f74]/10 border border-[#007f74]/30 text-[#005a52] text-xs font-mono font-semibold">
           <Cpu className="w-3.5 h-3.5" />
           <span>In-House Software Engineering Division</span>
         </div>
@@ -42,11 +42,11 @@ export default function ProductsPage() {
             <LiquidRippleCanvas color="#00a397" />
             <div className="space-y-6 relative z-10">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-[#00a397]/10 border border-[#00a397]/20 text-[#00a397]">
+                <span className="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-[#007f74]/10 border border-[#007f74]/30 text-[#005a52]">
                   {prod.badge}
                 </span>
                 {prod.sapStoreCertified && (
-                  <span className="text-[10px] font-mono font-semibold text-emerald-800 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded flex items-center gap-1">
+                  <span className="text-xs font-mono font-semibold text-emerald-800 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3 text-emerald-600" />
                     Official SAP Store App
                   </span>
@@ -54,10 +54,10 @@ export default function ProductsPage() {
               </div>
 
               <div>
-                <span className="text-xs font-mono text-slate-500 uppercase tracking-widest block font-medium">
+                <span className="text-xs font-mono text-slate-600 uppercase tracking-widest block font-medium">
                   {prod.tagline}
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 group-hover:text-[#00a397] transition-colors mt-1">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 group-hover:text-[#005a52] transition-colors mt-1">
                   {prod.name}
                 </h2>
               </div>
@@ -70,10 +70,10 @@ export default function ProductsPage() {
               <div className="grid grid-cols-2 gap-3 py-2">
                 {prod.heroMetrics.slice(0, 2).map((metric, i) => (
                   <div key={i} className="p-3.5 rounded-xl bg-[#f8f7f4] border border-black/[0.06]">
-                    <span className="text-xl font-bold font-mono text-[#00a397] block">
+                    <span className="text-xl font-bold font-mono text-[#005a52] block">
                       {metric.value}
                     </span>
-                    <span className="text-[11px] text-slate-600 mt-0.5 block font-medium">
+                    <span className="text-xs text-slate-600 mt-0.5 block font-medium">
                       {metric.label}
                     </span>
                   </div>
@@ -84,7 +84,7 @@ export default function ProductsPage() {
               <div className="space-y-2 pt-2 border-t border-black/[0.06]">
                 {prod.keyPillars.slice(0, 3).map((pillar, i) => (
                   <div key={i} className="flex items-start gap-2.5 text-xs text-slate-700">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#00a397] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#005a52] shrink-0 mt-0.5" />
                     <span><strong>{pillar.title}</strong>: {pillar.description}</span>
                   </div>
                 ))}
@@ -92,12 +92,12 @@ export default function ProductsPage() {
             </div>
 
             <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between relative z-10">
-              <span className="text-xs text-slate-500 font-mono">
+              <span className="text-xs text-slate-600 font-mono">
                 BTP Native Extension
               </span>
               <Link
                 href={prod.id === 'chatink' ? '/products/chatink' : '/products/sapblox'}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00a397] hover:bg-[#00857b] text-white text-xs font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#007f74] hover:bg-[#00635a] text-white text-xs font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
               >
                 <span>Explore Technical Specs</span>
                 <ArrowRight className="w-3.5 h-3.5" />

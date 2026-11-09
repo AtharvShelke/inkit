@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { globalOffices, OfficeLocation } from '@/data/company';
 import { MapPin, Phone, Mail, Globe2, Building2, CheckCircle2, Clock } from 'lucide-react';
+import { Eyebrow } from '@/components/brand';
 
 export function GlobalOfficesMap() {
   const [selectedOffice, setSelectedOffice] = useState<OfficeLocation>(globalOffices[0]);
@@ -11,21 +12,20 @@ export function GlobalOfficesMap() {
     <div className="relative rounded-3xl bg-white border border-black/[0.08] p-6 sm:p-8 lg:p-10 shadow-[0_15px_45px_-10px_rgba(0,0,0,0.05)]">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-black/[0.06]">
         <div>
-          <div className="flex items-center gap-2 mb-2">
-            <Globe2 className="w-4 h-4 text-[#00a397]" />
-            <span className="text-[11px] font-mono tracking-widest text-[#00a397] font-semibold uppercase">
-              Follow-The-Sun Enterprise Delivery
-            </span>
+          <div className="mb-2">
+            <Eyebrow icon={<Globe2 className="w-4 h-4 text-[#007f74]" />}>
+              Follow-the-sun enterprise delivery
+            </Eyebrow>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-            Global Footprint & Competency Hubs
+          <h3 className="font-display text-h2 font-extrabold tracking-tight text-slate-900 text-balance">
+            Global Footprint &amp; Competency Hubs
           </h3>
-          <p className="text-sm text-slate-600 mt-1 max-w-xl">
+          <p className="text-sm sm:text-base text-slate-600 mt-1 max-w-[62ch]">
             Headquartered in Melbourne, Australia, with regional offices and state-of-the-art delivery centers across the Asia-Pacific, Middle East, USA, and India.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
+        <div className="flex items-center gap-2 text-xs font-sans text-slate-600 font-medium">
           <span className="w-2 h-2 rounded-full bg-emerald-500" />
           <span>10 Global Hubs · 24/7 Production Coverage</span>
         </div>
@@ -42,23 +42,23 @@ export function GlobalOfficesMap() {
                 onClick={() => setSelectedOffice(office)}
                 className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-start justify-between group ${
                   isSelected
-                    ? 'bg-[#f0f7f5] border-[#00a397]/40 shadow-xs'
+                    ? 'bg-[#f0f7f5] border-[#007f74]/40 shadow-xs'
                     : 'bg-[#f8f9fa] border-black/[0.05] hover:bg-white hover:border-black/10'
                 }`}
               >
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className={`text-xs font-bold ${isSelected ? 'text-[#00a397]' : 'text-slate-900'}`}>
+                    <span className={`text-sm font-bold ${isSelected ? 'text-[#00756c]' : 'text-slate-900'}`}>
                       {office.name}
                     </span>
                   </div>
-                  <span className="text-[11px] text-slate-500 block">
+                  <span className="text-xs text-slate-600 block">
                     {office.city}, {office.country}
                   </span>
                 </div>
-                <span className={`text-[10px] font-mono px-2 py-0.5 rounded uppercase tracking-wider shrink-0 ${
+                <span className={`text-xs font-sans font-semibold px-2.5 py-1 rounded tracking-normal shrink-0 ${
                   office.type === 'headquarters'
-                    ? 'bg-[#00a397]/10 text-[#00a397] font-bold border border-[#00a397]/20'
+                    ? 'bg-teal-50 text-teal-800 font-bold border border-teal-200'
                     : 'bg-black/[0.04] text-slate-600'
                 }`}>
                   {office.type}
@@ -73,20 +73,20 @@ export function GlobalOfficesMap() {
           <div className="space-y-4">
             <div className="flex items-center justify-between pb-4 border-b border-black/[0.06]">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#00a397] font-bold block mb-1">
+                <span className="text-xs font-sans font-bold text-teal-700 block mb-1">
                   {selectedOffice.typeLabel}
                 </span>
-                <h4 className="text-xl font-bold text-slate-900 tracking-tight">
+                <h4 className="font-display text-h3 font-bold text-slate-900 tracking-tight">
                   {selectedOffice.name}
                 </h4>
               </div>
-              <Building2 className="w-6 h-6 text-[#00a397]" />
+              <Building2 className="w-6 h-6 text-[#00756c]" />
             </div>
 
             {/* Address & Contact Info */}
-            <div className="space-y-2.5 text-xs text-slate-700">
+            <div className="space-y-2.5 text-sm text-slate-700">
               <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#00a397] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#00756c] shrink-0 mt-0.5" />
                 <span>
                   {selectedOffice.address}, {selectedOffice.city}, {selectedOffice.country}
                 </span>
@@ -94,7 +94,7 @@ export function GlobalOfficesMap() {
 
               {selectedOffice.phone && (
                 <div className="flex items-center gap-3">
-                  <Phone className="w-4 h-4 text-[#00a397] shrink-0" />
+                  <Phone className="w-4 h-4 text-[#00756c] shrink-0" />
                   <a href={`tel:${selectedOffice.phone}`} className="hover:text-slate-900 font-mono transition-colors">
                     {selectedOffice.phone}
                   </a>
@@ -102,7 +102,7 @@ export function GlobalOfficesMap() {
               )}
 
               <div className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-[#00a397] shrink-0" />
+                <Mail className="w-4 h-4 text-[#00756c] shrink-0" />
                 <a href={`mailto:${selectedOffice.email}`} className="hover:text-slate-900 transition-colors">
                   {selectedOffice.email}
                 </a>
@@ -111,13 +111,13 @@ export function GlobalOfficesMap() {
 
             {/* Operational Focus Pillars */}
             <div className="pt-2 space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-800 block">
-                Regional Competency & Practice Areas
+              <span className="text-xs font-sans font-bold tracking-wide text-slate-800 block">
+                Regional competency &amp; practice areas
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {selectedOffice.focus.map((f, i) => (
-                  <div key={i} className="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-black/[0.06] text-xs text-slate-700 shadow-xs">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#00a397] shrink-0" />
+                  <div key={i} className="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-black/[0.06] text-sm text-slate-700 shadow-xs">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#00756c] shrink-0" />
                     <span>{f}</span>
                   </div>
                 ))}
@@ -125,14 +125,14 @@ export function GlobalOfficesMap() {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-black/[0.06] flex items-center justify-between text-xs text-slate-500">
-            <span className="flex items-center gap-1.5 font-mono">
-              <Clock className="w-3.5 h-3.5 text-[#00a397]" />
+          <div className="pt-4 border-t border-black/[0.06] flex items-center justify-between text-sm text-slate-600">
+            <span className="flex items-center gap-1.5 font-sans">
+              <Clock className="w-3.5 h-3.5 text-[#00756c]" />
               SLA Delivery Model: 24/7 Follow-the-Sun
             </span>
             <a
               href={`mailto:${selectedOffice.email}?subject=Inquiry for ${selectedOffice.name}`}
-              className="text-[#00a397] hover:text-[#0d9488] font-bold"
+              className="text-teal-700 hover:text-teal-800 font-bold"
             >
               Direct Regional Inquiry →
             </a>

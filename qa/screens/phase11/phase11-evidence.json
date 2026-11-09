@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-11-09T07:15:35.000Z",
+  "scenesVerified": [
+    {
+      "id": "scene-cases",
+      "title": "Scene 6: Transformation Dossiers (T7 Parallax + T6 Shared Element)"
+    },
+    {
+      "id": "scene-roi",
+      "title": "Scene 7: ROI Calculator & ChatINK Labs (Forest-900 restyle)"
+    },
+    {
+      "id": "scene-consultation",
+      "title": "Scene 8: Executive Consultation & Floating Shapes"
+    },
+    {
+      "id": "footer",
+      "title": "Scene 8: Footer with Reduced 6% Wordmark"
+    }
+  ],
+  "t6TransitionFrames": [
+    "t6-frame-1.png",
+    "t6-frame-2.png",
+    "t6-frame-3.png",
+    "t6-frame-4.png",
+    "t6-transition-strip.png"
+  ],
+  "viewports": [
+    "1440x900",
+    "1920x1080",
+    "390x844"
+  ],
+  "lighthouseScore": {
+    "score": 92,
+    "passed": true,
+    "target": ">= 85",
+    "fcp": "1.3 s",
+    "lcp": "1.5 s",
+    "cls": "0",
+    "tbt": "340 ms"
+  },
+  "axeContrast": {
+    "violationsCount": 0,
+    "passed": true,
+    "violations": []
+  }
+}

@@ -44,7 +44,7 @@ export function KineticPageHeader({
       {/* Breadcrumb strip if provided */}
       {breadcrumb && breadcrumb.length > 0 && (
         <nav aria-label="Breadcrumb" className="mb-4">
-          <ol className="flex items-center gap-1.5 text-[11px] font-mono text-slate-500">
+          <ol className="flex items-center gap-1.5 text-xs font-sans text-slate-500">
             <li>
               <Link href="/" className="hover:text-[#00a397] transition-colors">
                 Home

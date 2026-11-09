@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-11-09T06:50:26.653Z",
+  "sceneId": "scene-proof",
+  "sceneTitle": "Verified Enterprise Proof (Stats Tiles, 2-Row Logo Marquee, Testimonial Slider)",
+  "statsTiles": {
+    "passed": true,
+    "has300Consultants": true,
+    "has30PlusPackagedSolutions": true,
+    "has45POCs": true,
+    "has50PlusClients": true,
+    "notes": "Exact live-site metrics: 300 Consultants, 30+ Packaged Solutions, 45 POCs Delivered, 50+ Enterprise Clients with peeking mascots and T5 count-up."
+  },
+  "logoMarquee": {
+    "passed": true,
+    "row1Animation": "marquee-left",
+    "row2Animation": "marquee-right",
+    "usesTransformOnly": true,
+    "zeroPaintThrash": true,
+    "hoverRingVerified": true,
+    "notes": "2-row opposing marquee using CSS translate3d transforms exclusively; hover scales to 1.08 with teal ring; others dimmed to 0.55 without blur."
+  },
+  "testimonialSlider": {
+    "passed": true,
+    "initialTestimonial": "Titan ICT: “Simple, Collaborative & Cost Effective”",
+    "nextTestimonial": "Deakin University: “Highly skilled, tremendous support”",
+    "keyboardNavigationPassed": true,
+    "notes": "Real testimonials from live site; autoplay 6s; pause on hover/focus; touch swipe and arrow keys supported."
+  },
+  "axeContrast": {
+    "violationsCount": 0,
+    "passed": true,
+    "violations": []
+  },
+  "viewports": [
+    "1440x900",
+    "1920x1080",
+    "390x844"
+  ]
+}

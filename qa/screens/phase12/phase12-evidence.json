@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-11-09T07:25:46.145Z",
+  "viewports": [
+    "1440x900",
+    "1920x1080",
+    "390x844"
+  ],
+  "cursorStates": {},
+  "linkHover": {},
+  "cardHover": {},
+  "routeTransition": {},
+  "touchDeviceCheck": {
+    "passed": true,
+    "cursorRenderedOnTouch": false,
+    "sceneDotsVisibleOnMobile": false,
+    "note": "Custom cursor is completely inert/unmounted on touch/coarse devices; scene dots hidden below 1280px."
+  }
+}

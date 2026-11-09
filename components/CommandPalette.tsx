@@ -157,7 +157,7 @@ export function CommandPalette() {
               >
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className={`text-[10px] font-mono px-2 py-0.5 rounded uppercase tracking-wider font-semibold ${
+                    <span className={`text-xs font-sans px-2.5 py-1 rounded tracking-normal font-semibold ${
                       item.category === 'Service' ? 'bg-[#00a397]/10 text-[#00a397] border border-[#00a397]/20' :
                       item.category === 'Product' ? 'bg-[#1976d2]/10 text-[#1976d2] border border-[#1976d2]/20' :
                       item.category === 'Case Study' ? 'bg-[#41704c]/10 text-[#41704c] border border-[#41704c]/20' :
@@ -170,7 +170,7 @@ export function CommandPalette() {
                       {item.title}
                     </h4>
                   </div>
-                  <p className="text-[11px] text-slate-500 line-clamp-1 pl-0.5">
+                  <p className="text-xs text-slate-500 line-clamp-1 pl-0.5">
                     {item.snippet}
                   </p>
                 </div>
@@ -193,7 +193,7 @@ export function CommandPalette() {
         </div>
 
         {/* Footer shortcuts */}
-        <div className="px-5 py-2.5 bg-[#f8f7f4] border-t border-black/[0.06] flex items-center justify-between text-[11px] font-mono text-slate-500">
+        <div className="px-5 py-2.5 bg-[#f8f7f4] border-t border-black/[0.06] flex items-center justify-between text-xs font-mono text-slate-600">
           <span>Navigate with mouse or Esc to dismiss</span>
           <div className="flex items-center gap-2">
             <span className="px-1.5 py-0.5 rounded bg-black/[0.05] border border-black/[0.05] text-slate-700 font-semibold">⌘K / Ctrl+K</span>

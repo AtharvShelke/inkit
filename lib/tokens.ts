@@ -31,14 +31,37 @@ export const ELEVATION = {
 } as const;
 
 export const BRAND_COLORS = {
+  // Brand core (design.md §2)
+  forest900: '#1f3d2b',
+  forest700: '#3f7a55',
+  forest500: '#5b9a6f',
+  mint200: '#cfe6d3',
+  teal500: '#00a397',
+  teal600: '#00857b',
+  teal100: '#e6f6f4',
+
+  // Playful accents
+  coral500: '#ee6f6c',
+  amber400: '#f7bf6c',
+  periwinkle400: '#7f95d8',
+  plum700: '#4b3f8f',
+
+  // Neutrals & text
+  canvas: '#fcfbf9',
+  cream100: '#f5f4f0',
+  cream200: '#ebe8df',
+  ink950: '#111513',
+  textStrong: '#18181b',
+  textBody: '#3f4a44',
+  textMuted: '#6b7770',
+
+  // Backward compatibility aliases
   teal: '#00a397',
   tealLight: '#e6f6f4',
   tealDark: '#00857b',
-  forest: '#41704c',
+  forest: '#3f7a55',
   azure: '#1976d2',
   dark: '#18181b',
   slate: '#64748b',
   surface: '#f8f7f4',
-  canvas: '#fcfbf9',
 } as const;
-

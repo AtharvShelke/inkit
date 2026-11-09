@@ -1,125 +1,132 @@
-import Link from 'next/link';
-import { 
-  ArrowRight, 
-  Users
-} from 'lucide-react';
 import { ArchitecturalHero } from '@/components/ArchitecturalHero';
-import { ArchitecturalTicker } from '@/components/ArchitecturalTicker';
-import { ClientProofWall } from '@/components/ClientProofWall';
+import { WhatWeDoRail } from '@/components/WhatWeDoRail';
+import { WhyChooseUs } from '@/components/WhyChooseUs';
 import { KineticAboutOverview } from '@/components/KineticAboutOverview';
 import { ArchitectureExplorer } from '@/components/ArchitectureExplorer';
 import { ServicesExplorer } from '@/components/ServicesExplorer';
 import { ProcessTimeline } from '@/components/ProcessTimeline';
-import { IndustriesExplorer } from '@/components/IndustriesExplorer';
+import { StatsTiles } from '@/components/StatsTiles';
+import { ClientLogoWall } from '@/components/ClientLogoWall';
+import { TestimonialSlider } from '@/components/TestimonialSlider';
 import { CaseStudiesShowcase } from '@/components/CaseStudiesShowcase';
 import { ChatInkSimulator } from '@/components/ChatInkSimulator';
 import { RoiCalculator } from '@/components/RoiCalculator';
-import { GlobalOfficesMap } from '@/components/GlobalOfficesMap';
 import { ConsultationSection } from '@/components/ConsultationSection';
+import { 
+  Scene, 
+  InkWipe, 
+  BlobPortal 
+} from '@/components/motion';
 
 export default function HomePage() {
-  const marqueePillars = [
-    'SAP S/4HANA Clean Core Migration',
-    'SAP Joule Generative AI Workflows',
-    'ChatINK 2-Way Enterprise SMS',
-    'SAPBlox BTP Blockchain Connector',
-    'SAP Gold Partner 2025 Maturity Award',
-    'Oracle PeopleSoft HCM CoE',
-    'ISO/IEC 27001:2022 Certified',
-    '10 Global Delivery Centers (Follow-The-Sun)',
-    '12+ Years Enterprise Consulting Excellence'
-  ];
-
   return (
     <div className="relative bg-transparent text-[#18181b]">
-      {/* 1. ARCHITECTURAL HERO: CLEAN CORE PIPELINE VISUALIZER */}
-      <ArchitecturalHero />
+        {/* ============================================================
+            SCENE 1: ARCHITECTURAL HERO (Light Canvas)
+            ============================================================ */}
+        <Scene theme="light" id="scene-hero" title="Enterprise Core & Verification">
+          <ArchitecturalHero />
+        </Scene>
 
-      {/* 2. ARCHITECTURAL BUS TICKER */}
-      <ArchitecturalTicker items={marqueePillars} />
+        {/* T1: INK WAVE WIPE (Light Canvas -> Forest 900) */}
+        <InkWipe from="light" to="forest" variant="a" id="wipe-hero-whatwedo" />
 
-      {/* 3. VERIFIED CLIENT PROOF WALL WITH DEPTH-OF-FIELD DRIFT */}
-      <ClientProofWall />
+        {/* ============================================================
+            SCENE 2: DISCOVER WHAT WE DO (Forest Scene, Pinned Rail T3)
+            ============================================================ */}
+        <Scene theme="forest" id="scene-what-we-do" title="Discover What We Do">
+          <WhatWeDoRail />
+        </Scene>
 
-      {/* 4. BUSINESS APPROACH: SCROLL-SCRUBBED KINETIC OVERVIEW */}
-      <KineticAboutOverview />
+        {/* T1: INK WAVE WIPE (Forest 900 -> Light Canvas) */}
+        <InkWipe from="forest" to="light" variant="b" id="wipe-whatwedo-whyus" />
 
-      {/* 5. INTERACTIVE SYSTEM ARCHITECTURE EXPLORER */}
-      <section 
-        id="architecture"
-        className="relative py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
-      >
+        {/* ============================================================
+            SCENE 3: WHY CHOOSE US (Light Scene, Blob Tiles & Mascot)
+            ============================================================ */}
+        <Scene theme="light" id="scene-why-us" title="Why Choose Us">
+          <WhyChooseUs />
+        </Scene>
+
+        {/* T1: INK WAVE WIPE (Light Canvas -> Forest 900) */}
+        <InkWipe from="light" to="forest" variant="c" id="wipe-whyus-about" />
+
+        {/* ============================================================
+            SCENE 4: PHILOSOPHY & KINETIC OVERVIEW (Forest Scene via T2 BlobPortal)
+            ============================================================ */}
+        <BlobPortal origin="75% 50%" blobColor="#ee6f6c" id="portal-about">
+          <Scene theme="forest" id="scene-about" title="Philosophy & Approach">
+            <KineticAboutOverview />
+          </Scene>
+        </BlobPortal>
+
+        {/* T1: INK WAVE WIPE (Forest 900 -> Ink Dark 950) */}
+        <InkWipe from="forest" to="dark" variant="b" id="wipe-about-architecture" />
+
+        {/* ============================================================
+            SCENE 4 (FLAGSHIP): ARCHITECTURE EXPLORER (Dark 950 Scene)
+            ============================================================ */}
         <ArchitectureExplorer />
-      </section>
 
-      {/* 6. SIGNATURE SERVICES EXPLORER (PINNED SPLIT INSPECTOR) */}
-      <ServicesExplorer />
+        {/* ============================================================
+            CAPABILITIES & PROTOCOL (Dark Scene)
+            ============================================================ */}
+        <Scene theme="dark" id="scene-services" title="Capabilities & Protocol">
+          <ServicesExplorer />
+          <ProcessTimeline />
+        </Scene>
 
-      {/* 7. SIGNATURE PROCESS TIMELINE (HOW WE WORK) */}
-      <ProcessTimeline />
+        {/* T1: INK WAVE WIPE (Dark 950 -> Cream 200) */}
+        <InkWipe from="dark" to="cream" variant="c" id="wipe-services-proof" />
 
-      {/* 8. SIGNATURE INDUSTRIES FOCUS EXPLORER */}
-      <IndustriesExplorer />
+        {/* ============================================================
+            SCENE 5: VERIFIED ENTERPRISE PROOF (Cream Scene)
+            ============================================================ */}
+        <Scene theme="cream" id="scene-proof" title="Verified Enterprise Proof" className="bg-[#f7f5f0]">
+          <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 lg:space-y-20">
+            {/* 1. STATS TILES (Count-up T5 + Mascot Celebrate) */}
+            <StatsTiles />
 
-      {/* 9. PROPRIETARY PRODUCTS SHOWCASE: CHATINK LAB */}
-      <section className="relative py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <ChatInkSimulator />
-      </section>
+            {/* 2. CLIENT LOGO WALL (2-Row Opposing Marquee) */}
+            <ClientLogoWall />
 
-      {/* 10. ENTERPRISE ROI CALCULATOR WORKBENCH */}
-      <section className="relative py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <RoiCalculator />
-      </section>
+            {/* 3. TESTIMONIAL SLIDER (Autoplay 6s, Bobbing Mascots) */}
+            <TestimonialSlider />
+          </section>
+        </Scene>
 
-      {/* 11. SIGNATURE CASE STUDIES TRANSFORMATION DOSSIER */}
-      <CaseStudiesShowcase />
+        {/* T1: INK WAVE WIPE (Cream 200 -> Light Canvas) */}
+        <InkWipe from="cream" to="light" variant="a" id="wipe-proof-cases" />
 
-      {/* 12. GLOBAL COMPETENCY CENTRE HIGHLIGHT */}
-      <section className="relative py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="relative rounded-3xl bg-white border border-black/[0.08] p-8 sm:p-12 shadow-[0_12px_36px_-8px_rgba(0,0,0,0.05)] overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00a397]/10 border border-[#00a397]/20 text-[#00a397] text-xs font-mono font-semibold">
-                <Users className="w-3.5 h-3.5" />
-                <span>Global Competency Centre (GCC)</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#18181b] tracking-tight">
-                Nurturing the Next Generation of Global Technology Professionals
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
-                Operating across Australia, Malaysia, and India, our GCC initiative provides high-rigor mentorship, sponsored SAP &amp; cloud certifications, and real-world project deployments over a 2+ year trajectory through the <strong className="text-slate-900 font-semibold">Young Talent Program (YTP)</strong> and <strong className="text-slate-900 font-semibold">Discoverr.AI Startup Incubation</strong>.
-              </p>
-            </div>
+        {/* ============================================================
+            SCENE 6: CASE STUDIES (Light Scene, T7 Parallax + T6 Shared Element)
+            ============================================================ */}
+        <Scene theme="light" id="scene-cases" title="Transformation Dossiers">
+          <CaseStudiesShowcase />
+        </Scene>
 
-            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">
-              <Link
-                href="/gcc"
-                className="group flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#00a397] hover:bg-[#00857b] text-white font-semibold text-xs tracking-wide transition-all shadow-[0_4px_16px_rgba(0,163,151,0.25)] text-center cursor-pointer"
-              >
-                <span>Explore GCC Programs</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                href="/gcc#apply"
-                className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 border border-black/[0.1] text-slate-800 font-semibold text-xs tracking-wide transition-all shadow-2xs text-center cursor-pointer"
-              >
-                <span>Join Talent Community</span>
-              </Link>
-            </div>
+        {/* T1: INK WAVE WIPE (Light Canvas -> Forest 900) */}
+        <InkWipe from="light" to="forest" variant="b" id="wipe-cases-roi" />
+
+        {/* ============================================================
+            SCENE 7: ROI CALCULATOR & CHATINK LABS (Forest 900 Scene)
+            ============================================================ */}
+        <Scene theme="forest" id="scene-roi" title="ROI & Innovation Labs" className="bg-[#021814]">
+          <div className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12 sm:space-y-16">
+            <RoiCalculator />
+            <ChatInkSimulator />
           </div>
-        </div>
-      </section>
+        </Scene>
 
-      {/* 13. GLOBAL OFFICES & DELIVERY NETWORK */}
-      <section 
-        id="global-network"
-        className="relative py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
-      >
-        <GlobalOfficesMap />
-      </section>
+        {/* T1: INK WAVE WIPE (Forest 900 -> Light Canvas) */}
+        <InkWipe from="forest" to="light" variant="c" id="wipe-roi-consultation" />
 
-      {/* 14. EXECUTIVE CONSULTATION (CLOSING ACTION & PIPELINE RESOLUTION) */}
-      <ConsultationSection />
-    </div>
+        {/* ============================================================
+            SCENE 8: EXECUTIVE CONSULTATION & CTA (Light Scene)
+            ============================================================ */}
+        <Scene theme="light" id="scene-consultation" title="Consultation & Advisory">
+          <ConsultationSection />
+        </Scene>
+      </div>
   );
 }

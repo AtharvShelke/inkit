@@ -7,6 +7,7 @@ import { trustSignals } from '@/data/company';
 import { MilestoneTimeline } from '@/components/MilestoneTimeline';
 import { GlobalOfficesMap } from '@/components/GlobalOfficesMap';
 import { ConsultationSection } from '@/components/ConsultationSection';
+import { Eyebrow } from '@/components/brand/Eyebrow';
 
 export const metadata = {
   title: 'Our Story & Global Enterprise Vision | Ink IT Solutions',
@@ -18,9 +19,10 @@ export default function AboutUsPage() {
     <div className="relative min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-24 bg-transparent text-[#18181b]">
       {/* 1. HERO HEADER */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00a397]/10 border border-[#00a397]/20 text-[#00a397] text-xs font-mono font-semibold">
-          <Building2 className="w-3.5 h-3.5" />
-          <span>Founded in Melbourne, Australia · 2014 to 2026</span>
+        <div>
+          <Eyebrow icon={<Building2 className="w-3.5 h-3.5" />}>
+            Founded in Melbourne, Australia · 2014 to 2026
+          </Eyebrow>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-[#18181b] tracking-tight leading-tight">
           Our Story: Engineering Joy, Precision, and Real Enterprise Impact
@@ -41,7 +43,7 @@ export default function AboutUsPage() {
           </span>
         </div>
         <div className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-2xs text-center space-y-1">
-          <span className="text-3xl sm:text-4xl font-extrabold font-mono text-[#00a397] block">
+          <span className="text-3xl sm:text-4xl font-extrabold font-mono text-[#005a52] block">
             {trustSignals.yearsInBusiness}
           </span>
           <span className="text-xs text-slate-600 block font-medium">
@@ -73,8 +75,8 @@ export default function AboutUsPage() {
       <div className="space-y-8">
         <div className="text-center max-w-xl mx-auto space-y-2">
           <div className="flex items-center justify-center gap-2">
-            <Award className="w-4 h-4 text-[#00a397]" />
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#00a397] font-semibold">
+            <Award className="w-4 h-4 text-[#005a52]" />
+            <span className="text-xs font-mono uppercase tracking-widest text-[#005a52] font-semibold">
               Industry Credentials
             </span>
           </div>
@@ -88,10 +90,10 @@ export default function AboutUsPage() {
             <div key={i} className="p-6 sm:p-7 rounded-2xl bg-white border border-black/[0.08] shadow-2xs space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5 text-slate-900 font-bold text-base">
-                  <ShieldCheck className="w-5 h-5 text-[#00a397]" />
+                  <ShieldCheck className="w-5 h-5 text-[#005a52]" />
                   <span>{c.title}</span>
                 </div>
-                <span className="text-[10px] font-mono font-medium text-slate-500 px-2 py-0.5 rounded bg-[#f8f7f4] border border-black/[0.04]">
+                <span className="text-xs font-mono font-medium text-slate-600 px-2 py-0.5 rounded bg-[#f8f7f4] border border-black/[0.04]">
                   {c.issuer}
                 </span>
               </div>

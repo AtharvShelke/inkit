@@ -14,7 +14,7 @@ export function ArchitecturalTicker({ items }: ArchitecturalTickerProps) {
         {[...items, ...items, ...items].map((item, idx) => (
           <div key={idx} className="flex items-center space-x-3.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#00a397]" />
-            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-700">
+            <span className="text-xs sm:text-sm font-sans font-semibold tracking-normal text-slate-800">
               {item}
             </span>
           </div>

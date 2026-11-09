@@ -15,7 +15,9 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { LiquidRippleCanvas } from '@/components/LiquidRippleCanvas';
+import { IndustriesExplorer } from '@/components/IndustriesExplorer';
 import { ConsultationSection } from '@/components/ConsultationSection';
+import { Eyebrow } from '@/components/brand/Eyebrow';
 import { MOTION } from '@/lib/motion';
 
 export default function ServicesPage() {
@@ -50,9 +52,10 @@ export default function ServicesPage() {
     <div className="relative min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 bg-transparent text-[#18181b]">
       {/* Page Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00a397]/10 border border-[#00a397]/20 text-[#00a397] text-xs font-mono font-semibold">
-          <Workflow className="w-3.5 h-3.5" />
-          <span>Complete Capability Portfolio · 45 Enterprise Offerings</span>
+        <div>
+          <Eyebrow icon={<Workflow className="w-3.5 h-3.5" />}>
+            Complete capability portfolio · 45 enterprise offerings
+          </Eyebrow>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-[#18181b] tracking-tight leading-tight">
           Enterprise Services &amp; Cloud Transformation Matrix
@@ -73,7 +76,7 @@ export default function ServicesPage() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer ${
                   selectedCategory === cat.id
-                    ? 'bg-[#00a397] text-white shadow-xs'
+                    ? 'bg-[#007f74] text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900 bg-[#f8f7f4] hover:bg-black/[0.05]'
                 }`}
               >
@@ -84,7 +87,7 @@ export default function ServicesPage() {
 
           {/* Search Input */}
           <div className="relative w-full lg:w-72">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
@@ -97,15 +100,15 @@ export default function ServicesPage() {
 
         {/* Industry Sub-filter Row */}
         <div className="pt-3 border-t border-black/[0.05] flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-mono text-slate-500 font-bold flex items-center gap-1">
-            <Filter className="w-3.5 h-3.5 text-[#00a397]" />
+          <span className="font-mono text-slate-600 font-bold flex items-center gap-1">
+            <Filter className="w-3.5 h-3.5 text-[#005a52]" />
             Target Sector:
           </span>
           {industries.map((ind) => (
             <button
               key={ind}
               onClick={() => setSelectedIndustry(ind)}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-mono transition-all cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-all cursor-pointer ${
                 selectedIndustry === ind
                   ? 'bg-black text-white font-bold'
                   : 'bg-[#f5f4f0] text-slate-600 hover:text-slate-900'
@@ -114,7 +117,7 @@ export default function ServicesPage() {
               {ind === 'all' ? 'All Sectors' : ind}
             </button>
           ))}
-          <span className="ml-auto text-[11px] font-mono text-slate-400">
+          <span className="ml-auto text-xs font-mono text-slate-600">
             Showing {filteredServices.length} Capabilities
           </span>
         </div>
@@ -136,17 +139,17 @@ export default function ServicesPage() {
               <LiquidRippleCanvas color="#00a397" />
               <div className="space-y-4 relative z-10">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-[#00a397] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#00a397]/10 border border-[#00a397]/20">
+                  <span className="text-xs font-mono text-[#005a52] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#007f74]/10 border border-[#007f74]/30">
                     {service.categoryLabel}
                   </span>
                   {service.featured && (
-                    <span className="text-[10px] font-mono font-semibold text-amber-700 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                    <span className="text-xs font-mono font-semibold text-amber-700 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                       Featured
                     </span>
                   )}
                 </div>
 
-                <h2 className="text-lg font-bold text-slate-900 group-hover:text-[#00a397] transition-colors">
+                <h2 className="text-lg font-bold text-slate-900 group-hover:text-[#005a52] transition-colors">
                   {service.title}
                 </h2>
 
@@ -157,8 +160,8 @@ export default function ServicesPage() {
                 {/* Highlights */}
                 <div className="pt-2 space-y-1.5 border-t border-black/[0.04]">
                   {service.highlights.slice(0, 2).map((h, i) => (
-                    <div key={i} className="flex items-start gap-2 text-[11px] text-slate-700">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#00a397] shrink-0 mt-0.5" />
+                    <div key={i} className="flex items-start gap-2 text-xs text-slate-700">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#005a52] shrink-0 mt-0.5" />
                       <span className="line-clamp-1">{h}</span>
                     </div>
                   ))}
@@ -167,7 +170,7 @@ export default function ServicesPage() {
                 {/* Integration Pillars */}
                 <div className="flex flex-wrap gap-1 pt-1">
                   {service.integrationPillars.slice(0, 3).map((pillar, i) => (
-                    <span key={i} className="text-[9px] font-mono text-slate-500 px-2 py-0.5 rounded bg-[#f5f4f0] border border-black/[0.04]">
+                    <span key={i} className="text-xs font-mono text-slate-600 px-2 py-0.5 rounded bg-[#f5f4f0] border border-black/[0.04]">
                       {pillar}
                     </span>
                   ))}
@@ -175,15 +178,15 @@ export default function ServicesPage() {
               </div>
 
               <div className="pt-5 mt-4 border-t border-black/[0.06] flex items-center justify-between relative z-10">
-                <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-500">
+                <div className="flex items-center gap-1.5 text-xs font-mono text-slate-600">
                   <span>Impact:</span>
-                  <span className="text-[#00a397] font-bold">
+                  <span className="text-[#005a52] font-bold">
                     {service.businessImpact[0]?.metric}
                   </span>
                 </div>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="text-xs font-semibold text-[#00a397] group-hover:text-[#00857b] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                  className="text-xs font-semibold text-[#005a52] group-hover:text-[#00857b] inline-flex items-center gap-1 transition-colors cursor-pointer"
                 >
                   <span>Explore Blueprint</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -193,6 +196,11 @@ export default function ServicesPage() {
           ))}
         </AnimatePresence>
       </motion.div>
+
+      {/* Signature Industries Matrix */}
+      <section className="relative pt-8">
+        <IndustriesExplorer />
+      </section>
 
       {/* Consultation Primary Action */}
       <ConsultationSection />

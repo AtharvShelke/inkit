@@ -10,22 +10,22 @@ export default function TermsAndConditionsPage() {
   return (
     <div className="relative min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-12 bg-transparent text-[#18181b]">
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500 font-mono">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-600 font-mono">
         <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-[#00a397] font-semibold">Terms & Conditions</span>
+        <span className="text-[#005a52] font-semibold">Terms & Conditions</span>
       </nav>
 
       {/* Header */}
       <div className="space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00a397]/10 border border-[#00a397]/20 text-[#00a397] text-xs font-mono font-semibold">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#007f74]/10 border border-[#007f74]/30 text-[#005a52] text-xs font-mono font-semibold">
           <Scale className="w-3.5 h-3.5" />
           <span>Terms of Business · INK IT Solutions Pty Ltd</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#18181b] tracking-tight">
           Terms & Conditions of Business
         </h1>
-        <p className="text-xs font-mono text-slate-500">
+        <p className="text-xs font-mono text-slate-600">
           Last Updated: 2026 · Governed by the Laws of New South Wales, Australia
         </p>
       </div>
@@ -93,7 +93,7 @@ export default function TermsAndConditionsPage() {
           <div className="p-4 rounded-xl bg-[#f8f7f4] border border-black/[0.06] text-xs font-mono space-y-1 text-slate-700">
             <p className="text-slate-900 font-bold">Legal Counsel — INK IT Solutions Pty Ltd</p>
             <p>Suite 119, 370 St Kilda Road, Melbourne, VIC – 3004, Australia</p>
-            <p>Email: <a href="mailto:info@inkitsolutions.com.au" className="text-[#00a397] hover:underline font-semibold">info@inkitsolutions.com.au</a></p>
+            <p>Email: <a href="mailto:info@inkitsolutions.com.au" className="text-[#005a52] hover:underline font-semibold">info@inkitsolutions.com.au</a></p>
             <p>Phone: +61 423 29 7917</p>
           </div>
         </section>

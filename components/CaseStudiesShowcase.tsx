@@ -1,244 +1,201 @@
 'use client';
 
-import { useState, useRef } from 'react';
-import Link from 'next/link';
+import React, { useRef, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { 
   BarChart3, 
   ArrowRight,
-  TrendingUp,
-  Layers
+  Sparkles
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
 import { caseStudiesData, CaseStudyItem } from '@/data/case-studies';
-import { MOTION, getReducedMotion } from '@/lib/motion';
+import { registerGsapPlugins } from '@/lib/motion';
+import { MaskLines, InkButton } from '@/components/motion';
+import { Eyebrow } from '@/components/brand';
 
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
+registerGsapPlugins();
 
 export function CaseStudiesShowcase() {
-  const featured = caseStudiesData.filter((c) => c.featured).slice(0, 4);
-  const [activeStudy, setActiveStudy] = useState<CaseStudyItem>(featured[0] || caseStudiesData[0]);
-
+  const router = useRouter();
   const containerRef = useRef<HTMLElement>(null);
-  const cardsRailRef = useRef<HTMLDivElement>(null);
+  const cardsContainerRef = useRef<HTMLDivElement>(null);
 
-  // Velocity-based dynamic scroll skew
-  useGSAP(() => {
-    if (getReducedMotion() || !cardsRailRef.current) return;
+  // 3 featured case studies
+  const featuredStudies: CaseStudyItem[] = caseStudiesData.filter((c) => c.featured).slice(0, 3);
 
-    const cards = cardsRailRef.current.querySelectorAll('.case-card');
-    const setSkew = gsap.quickSetter(cards, 'skewY', 'deg');
-    const clampSkew = gsap.utils.clamp(-4, 4);
+  // T7: Depth Parallax Stack (-8 / 0 / +12) + Velocity Skew (<= 2 deg via quickSetter)
+  useEffect(() => {
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motionQuery.matches) return;
 
-    ScrollTrigger.create({
-      trigger: containerRef.current,
-      start: 'top bottom',
-      end: 'bottom top',
-      onUpdate: (self) => {
-        const skew = clampSkew(self.getVelocity() / -400);
-        setSkew(skew);
-        gsap.to(cards, {
-          skewY: 0,
-          duration: 0.8,
-          ease: 'power3.out',
-          overwrite: 'auto',
-        });
-      },
-    });
-  }, { scope: containerRef });
+    const container = containerRef.current;
+    const cardsEl = cardsContainerRef.current;
+    if (!container || !cardsEl) return;
+
+    const ctx = gsap.context(() => {
+      const cards = cardsEl.querySelectorAll('.case-editorial-card');
+      const bgLayers = cardsEl.querySelectorAll('.layer-bg');
+      const fgLayers = cardsEl.querySelectorAll('.layer-fg');
+
+      // T7 Skew Setter clamped to <= 2 degrees
+      const setSkew = gsap.quickSetter(cards, 'skewY', 'deg');
+      const clampSkew = gsap.utils.clamp(-2, 2);
+
+      // Depth Parallax Layers
+      gsap.to(bgLayers, {
+        yPercent: -8,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: container,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      });
+
+      gsap.to(fgLayers, {
+        yPercent: 12,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: container,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      });
+
+      // Velocity Skew Tracker
+      ScrollTrigger.create({
+        trigger: container,
+        start: 'top bottom',
+        end: 'bottom top',
+        onUpdate: (self) => {
+          const velocity = self.getVelocity();
+          const skewVal = clampSkew(velocity / -600);
+          setSkew(skewVal);
+          gsap.to(cards, {
+            skewY: 0,
+            duration: 0.6,
+            ease: 'power2.out',
+            overwrite: 'auto',
+          });
+        },
+      });
+    }, container);
+
+    return () => ctx.revert();
+  }, []);
+
+  // T6: Shared-Element Route Transition via View Transitions API
+  const handleCardClick = (e: React.MouseEvent, slug: string) => {
+    e.preventDefault();
+    const targetUrl = `/case-study/${slug}`;
+
+    if (typeof document !== 'undefined' && 'startViewTransition' in document) {
+      document.startViewTransition(() => {
+        router.push(targetUrl);
+      });
+    } else {
+      router.push(targetUrl);
+    }
+  };
 
   return (
     <section 
       ref={containerRef}
-      id="proof"
-      className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
-      aria-label="Verified Client Case Studies"
+      id="case-studies"
+      className="relative py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto select-none"
+      aria-label="Featured Client Case Studies"
     >
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <BarChart3 className="w-4 h-4 text-[#00a397]" />
-            <span className="text-[11px] font-mono tracking-widest text-[#00a397] uppercase font-bold">
-              Quantified Enterprise Outcomes
-            </span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#18181b]">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div className="space-y-2">
+          <Eyebrow icon={<BarChart3 className="w-3.5 h-3.5 text-[#007f74]" />}>
+            Verified enterprise dossiers
+          </Eyebrow>
+          <MaskLines as="h2" className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 text-balance">
             Proven Transformation Dossiers
-          </h2>
-          <p className="text-sm text-slate-600 mt-1 max-w-xl">
-            Real implementations delivered for leading higher education universities, healthcare networks, and industrial manufacturers with velocity-reactive planes.
+          </MaskLines>
+          <p className="text-sm sm:text-base text-slate-600 font-sans leading-relaxed max-w-[62ch]">
+            Real implementations delivered for leading universities, healthcare networks, and industrial manufacturers with velocity-reactive depth planes.
           </p>
         </div>
 
-        <Link
+        <InkButton
           href="/case-study"
-          className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-black/[0.1] text-xs font-semibold text-slate-800 hover:text-black transition-all shadow-xs shrink-0 cursor-pointer hover:border-[#00a397]/40"
+          variant="outline"
+          className="group px-5 py-2.5 text-sm font-semibold tracking-wide shrink-0"
         >
           <span>View All 10 Case Studies</span>
-          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-        </Link>
+          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+        </InkButton>
       </div>
 
-      {/* Interactive Dossier Split Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Dossier Switcher with Scroll-Velocity Skew */}
-        <div ref={cardsRailRef} className="lg:col-span-5 space-y-3">
-          {featured.map((study) => {
-            const isSelected = activeStudy.slug === study.slug;
-            return (
-              <button
-                key={study.slug}
-                onClick={() => setActiveStudy(study)}
-                onFocus={() => setActiveStudy(study)}
-                className={`case-card w-full text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer will-change-transform ${
-                  isSelected
-                    ? 'bg-white border-[#00a397] shadow-[0_8px_24px_-6px_rgba(0,163,151,0.18)] ring-1 ring-[#00a397]/30'
-                    : 'bg-white/60 border-black/[0.06] hover:bg-white hover:border-black/15'
-                }`}
+      {/* 3 Featured Large Editorial Cards */}
+      <div ref={cardsContainerRef} className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        {featuredStudies.map((study, idx) => (
+          <div
+            key={study.slug}
+            data-cursor="View"
+            onClick={(e) => handleCardClick(e, study.slug)}
+            className="case-editorial-card card-hover group relative rounded-3xl bg-white border border-black/[0.08] p-7 sm:p-8 flex flex-col justify-between shadow-xs cursor-pointer will-change-transform overflow-hidden"
+          >
+            {/* T7 Background Layer: Ambient Glow & Sector Aura */}
+            <div 
+              aria-hidden="true"
+              className="layer-bg absolute -top-12 -right-12 w-44 h-44 rounded-full bg-gradient-to-br from-[#22A9A2]/15 via-transparent to-transparent pointer-events-none will-change-transform"
+            />
+
+            {/* Main Editorial Body (Layer 2: Base) */}
+            <div className="relative z-10 space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#007f74]">
+                  {study.industry}
+                </span>
+                <span className="text-xs font-mono text-slate-600 font-semibold">
+                  CASE 0{idx + 1}
+                </span>
+              </div>
+
+              <h3 
+                style={{ viewTransitionName: `study-title-${study.slug}` }}
+                className="font-display text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-[#007f74] transition-colors leading-snug"
               >
-                <div className="flex items-center justify-between mb-1">
-                  <span className={`text-[10px] font-mono uppercase tracking-wider font-bold px-2 py-0.5 rounded ${
-                    isSelected ? 'bg-[#00a397]/10 text-[#00a397]' : 'bg-black/[0.04] text-slate-500'
-                  }`}>
-                    {study.industry}
-                  </span>
-                  <span className="text-[10px] font-mono text-slate-400">
-                    {study.location}
-                  </span>
-                </div>
+                {study.title}
+              </h3>
 
-                <div className="flex items-center justify-between mt-1">
-                  <span className="text-xs font-mono font-bold text-slate-500 uppercase">
-                    {study.client}
-                  </span>
-                  <div className={`w-2 h-2 rounded-full transition-colors ${isSelected ? 'bg-[#00a397] ring-4 ring-[#00a397]/20' : 'bg-slate-300'}`} />
-                </div>
+              <p className="font-sans text-xs sm:text-sm text-slate-600 leading-relaxed">
+                {study.summary}
+              </p>
+            </div>
 
-                <h3 className={`text-sm sm:text-base font-bold mt-0.5 transition-colors ${
-                  isSelected ? 'text-[#00a397]' : 'text-slate-900'
-                }`}>
-                  {study.title}
-                </h3>
-
-                <div className="flex items-center gap-2 mt-2 pt-2 border-t border-black/[0.04] text-[11px] font-mono">
-                  <TrendingUp className="w-3.5 h-3.5 text-[#00a397]" />
-                  <span className="text-slate-500">Key Outcome:</span>
-                  <span className="font-bold text-[#00a397]">
-                    {study.results[0]?.metric} {study.results[0]?.label}
-                  </span>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Right Dossier Detail Inspector with Motion AnimatePresence */}
-        <div className="lg:col-span-7 lg:sticky lg:top-28">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeStudy.slug}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -14 }}
-              transition={{ duration: MOTION.durations.base, ease: MOTION.easings.smooth }}
-              className="rounded-3xl bg-white border border-black/[0.08] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.06)] p-6 sm:p-8 space-y-6"
-            >
-              <div className="flex items-center justify-between pb-4 border-b border-black/[0.06]">
-                <div>
-                  <span className="text-[10px] font-mono text-[#00a397] font-bold uppercase tracking-wider block">
-                    Enterprise Client Case Dossier
-                  </span>
-                  <span className="text-xl font-bold text-slate-900">
-                    {activeStudy.client}
-                  </span>
-                </div>
-                <span className="text-[10px] font-mono px-3 py-1 rounded-full bg-[#f8f7f4] border border-black/[0.06] text-slate-700 font-semibold">
-                  {activeStudy.duration}
-                </span>
-              </div>
-
-              <div className="space-y-2">
-                <h3 className="text-lg font-bold text-slate-900">
-                  {activeStudy.tagline}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {activeStudy.summary}
-                </p>
-              </div>
-
-              {/* Problem vs Solution Split */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-[#faf9f6] border border-black/[0.05] space-y-2">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-rose-700 font-bold block">
-                    Operational Challenge
-                  </span>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {activeStudy.challenge}
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-[#f0f9f8] border border-[#00a397]/25 space-y-2">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#00a397] font-bold block">
-                    Architectural Solution
-                  </span>
-                  <p className="text-xs text-slate-700 leading-relaxed">
-                    {activeStudy.solution}
-                  </p>
-                </div>
-              </div>
-
-              {/* Quantified Metrics Grid */}
-              <div className="space-y-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-bold block">
-                  Quantified Performance Metrics
-                </span>
-                <div className="grid grid-cols-3 gap-3">
-                  {activeStudy.results.map((r, i) => (
-                    <div key={i} className="p-3 rounded-2xl bg-white border border-black/[0.06] text-center shadow-2xs">
-                      <span className="text-xl font-extrabold font-mono text-[#00a397] block">
-                        {r.metric}
-                      </span>
-                      <span className="text-[10px] text-slate-600 block mt-0.5 leading-snug font-medium">
-                        {r.label}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Technologies */}
-              <div className="flex flex-wrap items-center gap-1.5 pt-2">
-                <span className="text-xs text-slate-500 font-medium mr-1 flex items-center gap-1">
-                  <Layers className="w-3.5 h-3.5 text-[#00a397]" />
-                  Stack:
-                </span>
-                {activeStudy.technologies.map((t, i) => (
-                  <span key={i} className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-[#f5f4f0] border border-black/[0.04] text-slate-700 shadow-2xs">
-                    {t}
-                  </span>
+            {/* T7 Foreground Layer: Quantified Outcome Metrics & Action (Layer 3: +12 yPercent) */}
+            <div className="layer-fg relative z-10 mt-8 pt-6 border-t border-black/[0.06] space-y-5 will-change-transform">
+              <div className="grid grid-cols-2 gap-3">
+                {study.results.slice(0, 2).map((res, rIdx) => (
+                  <div key={rIdx} className="space-y-0.5">
+                    <span className="font-display text-xl sm:text-2xl font-extrabold text-[#007f74] block">
+                      {res.metric}
+                    </span>
+                    <span className="font-sans text-[12px] text-slate-600 leading-tight block">
+                      {res.label}
+                    </span>
+                  </div>
                 ))}
               </div>
 
-              {/* Deep Dive Action Link */}
-              <div className="pt-4 border-t border-black/[0.06] flex items-center justify-between">
-                <span className="text-xs text-slate-500 font-medium">
-                  Verified client outcome
+              {/* Action Trigger */}
+              <div className="flex items-center justify-between text-xs font-bold text-[#007f74] group-hover:text-[#005f57] pt-2">
+                <span className="flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Read Full Architecture Blueprint
                 </span>
-                <Link
-                  href={`/case-study/${activeStudy.slug}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00a397] hover:bg-[#00857b] text-white text-xs font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
-                >
-                  <span>Read Full Case Study</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

@@ -1,0 +1,305 @@
+{
+  "390": {
+    "viewport": "390x844",
+    "h1Typography": {
+      "fontFamily": "\"Bricolage Grotesque\", \"Bricolage Grotesque Fallback\", sans-serif",
+      "fontSize": "36px",
+      "letterSpacing": "-0.9px",
+      "lineHeight": "37.8px",
+      "lineCount": 4
+    },
+    "backgrounds": {
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "bodyBg": "rgb(252, 251, 249)",
+      "isSeamEqual": true
+    },
+    "alignment": {
+      "navPillLeft": 12,
+      "navLogoLeft": 29,
+      "heroTextLeft": 16,
+      "diffNavLogoVsHeroText": 13,
+      "isAligned": false
+    },
+    "boxes": {
+      "navPill": {
+        "x": 12,
+        "y": 12,
+        "width": 366,
+        "height": 56,
+        "top": 12,
+        "bottom": 68,
+        "left": 12,
+        "right": 378
+      },
+      "eyebrow": {
+        "x": 16,
+        "y": 105.3,
+        "width": 358,
+        "height": 19.5,
+        "top": 105.3,
+        "bottom": 124.8,
+        "left": 16,
+        "right": 374
+      },
+      "h1": {
+        "x": 16,
+        "y": 140.8,
+        "width": 358,
+        "height": 157.2,
+        "top": 140.8,
+        "bottom": 298,
+        "left": 16,
+        "right": 374
+      },
+      "subcopy": {
+        "x": 16,
+        "y": 322,
+        "width": 358,
+        "height": 115.2,
+        "top": 322,
+        "bottom": 437.2,
+        "left": 16,
+        "right": 374
+      },
+      "ctas": {
+        "x": 16,
+        "y": 469.2,
+        "width": 358,
+        "height": 118,
+        "top": 469.2,
+        "bottom": 587.2,
+        "left": 16,
+        "right": 374
+      },
+      "trust": {
+        "x": 16,
+        "y": 620.9,
+        "width": 358,
+        "height": 40,
+        "top": 620.9,
+        "bottom": 660.9,
+        "left": 16,
+        "right": 374
+      },
+      "visual": {
+        "x": 65,
+        "y": 716.9,
+        "width": 260,
+        "height": 260,
+        "top": 716.9,
+        "bottom": 976.9,
+        "left": 65,
+        "right": 325
+      },
+      "maxBottom": 976.9
+    },
+    "overflow": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "hasHorizontalOverflow": false
+    },
+    "clsScore": 0
+  },
+  "1440": {
+    "viewport": "1440x900",
+    "h1Typography": {
+      "fontFamily": "\"Bricolage Grotesque\", \"Bricolage Grotesque Fallback\", sans-serif",
+      "fontSize": "44px",
+      "letterSpacing": "-1.1px",
+      "lineHeight": "46.2px",
+      "lineCount": 3
+    },
+    "backgrounds": {
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "bodyBg": "rgb(252, 251, 249)",
+      "isSeamEqual": true
+    },
+    "alignment": {
+      "navPillLeft": 120,
+      "navLogoLeft": 145,
+      "heroTextLeft": 144,
+      "diffNavLogoVsHeroText": 1,
+      "isAligned": true
+    },
+    "boxes": {
+      "navPill": {
+        "x": 120,
+        "y": 16,
+        "width": 1200,
+        "height": 64,
+        "top": 16,
+        "bottom": 80,
+        "left": 120,
+        "right": 1320
+      },
+      "eyebrow": {
+        "x": 144,
+        "y": 272.7,
+        "width": 658.7,
+        "height": 19.5,
+        "top": 272.7,
+        "bottom": 292.2,
+        "left": 144,
+        "right": 802.7
+      },
+      "h1": {
+        "x": 144,
+        "y": 308.2,
+        "width": 658.7,
+        "height": 150.6,
+        "top": 308.2,
+        "bottom": 458.7,
+        "left": 144,
+        "right": 802.7
+      },
+      "subcopy": {
+        "x": 144,
+        "y": 482.7,
+        "width": 620.6,
+        "height": 57.6,
+        "top": 482.7,
+        "bottom": 540.3,
+        "left": 144,
+        "right": 764.6
+      },
+      "ctas": {
+        "x": 144,
+        "y": 572.3,
+        "width": 658.7,
+        "height": 50,
+        "top": 572.3,
+        "bottom": 622.3,
+        "left": 144,
+        "right": 802.7
+      },
+      "trust": {
+        "x": 144,
+        "y": 658.3,
+        "width": 658.7,
+        "height": 40,
+        "top": 658.3,
+        "bottom": 698.3,
+        "left": 144,
+        "right": 802.7
+      },
+      "visual": {
+        "x": 834.7,
+        "y": 254.8,
+        "width": 461.3,
+        "height": 461.3,
+        "top": 254.8,
+        "bottom": 716.2,
+        "left": 834.7,
+        "right": 1296
+      },
+      "maxBottom": 716.2
+    },
+    "overflow": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "hasHorizontalOverflow": false
+    },
+    "clsScore": 0
+  },
+  "1920": {
+    "viewport": "1920x1080",
+    "h1Typography": {
+      "fontFamily": "\"Bricolage Grotesque\", \"Bricolage Grotesque Fallback\", sans-serif",
+      "fontSize": "44px",
+      "letterSpacing": "-1.1px",
+      "lineHeight": "46.2px",
+      "lineCount": 3
+    },
+    "backgrounds": {
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "bodyBg": "rgb(252, 251, 249)",
+      "isSeamEqual": true
+    },
+    "alignment": {
+      "navPillLeft": 360,
+      "navLogoLeft": 385,
+      "heroTextLeft": 384,
+      "diffNavLogoVsHeroText": 1,
+      "isAligned": true
+    },
+    "boxes": {
+      "navPill": {
+        "x": 360,
+        "y": 16,
+        "width": 1200,
+        "height": 64,
+        "top": 16,
+        "bottom": 80,
+        "left": 360,
+        "right": 1560
+      },
+      "eyebrow": {
+        "x": 384,
+        "y": 359.8,
+        "width": 658.7,
+        "height": 19.5,
+        "top": 359.8,
+        "bottom": 379.3,
+        "left": 384,
+        "right": 1042.7
+      },
+      "h1": {
+        "x": 384,
+        "y": 395.3,
+        "width": 658.7,
+        "height": 150.6,
+        "top": 395.3,
+        "bottom": 545.8,
+        "left": 384,
+        "right": 1042.7
+      },
+      "subcopy": {
+        "x": 384,
+        "y": 569.8,
+        "width": 620.6,
+        "height": 57.6,
+        "top": 569.8,
+        "bottom": 627.4,
+        "left": 384,
+        "right": 1004.6
+      },
+      "ctas": {
+        "x": 384,
+        "y": 659.4,
+        "width": 658.7,
+        "height": 50,
+        "top": 659.4,
+        "bottom": 709.4,
+        "left": 384,
+        "right": 1042.7
+      },
+      "trust": {
+        "x": 384,
+        "y": 749.4,
+        "width": 658.7,
+        "height": 40,
+        "top": 749.4,
+        "bottom": 789.4,
+        "left": 384,
+        "right": 1042.7
+      },
+      "visual": {
+        "x": 1074.7,
+        "y": 343.9,
+        "width": 461.3,
+        "height": 461.3,
+        "top": 343.9,
+        "bottom": 805.3,
+        "left": 1074.7,
+        "right": 1536
+      },
+      "maxBottom": 805.3
+    },
+    "overflow": {
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "hasHorizontalOverflow": false
+    },
+    "clsScore": 0
+  }
+}

@@ -1,33 +1,118 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fcfbf9;
+  /* Brand core (design.md §2) */
+  --ink-forest-900: #1f3d2b;   /* deepest scene bg, text on light */
+  --ink-forest-700: #3f7a55;   /* hero band green from original */
+  --ink-forest-500: #5b9a6f;   /* wave layers */
+  --ink-mint-200:   #cfe6d3;   /* light wave tint */
+  --ink-teal-500:   #00a397;   /* primary CTA (keep from v1) */
+  --ink-teal-600:   #00857b;   /* hover */
+  --ink-teal-100:   #e6f6f4;   /* light tint */
+
+  /* Playful accents (blobs, badges, stats) */
+  --ink-coral-500:      #ee6f6c;
+  --ink-amber-400:      #f7bf6c;
+  --ink-periwinkle-400: #7f95d8;
+  --ink-plum-700:       #4b3f8f;
+
+  /* Neutrals */
+  --canvas:        #fcfbf9;
+  --cream-100:     #f5f4f0;
+  --cream-200:     #ebe8df;    /* original testimonial band */
+  --ink-950:       #111513;    /* near-black with green undertone */
+
+  /* Text tiers */
+  --text-strong:   #18181b;
+  --text-body:     #3f4a44;
+  --text-muted:    #6b7770;
+
+  /* Backward compatibility aliases */
+  --ink-teal:       var(--ink-teal-500);
+  --ink-teal-light: var(--ink-teal-100);
+  --ink-teal-dark:  var(--ink-teal-600);
+  --ink-forest:     var(--ink-forest-700);
+  --ink-cream:      var(--cream-100);
+  --ink-blue:       #1976d2;
+
+  --background: var(--canvas);
+  --foreground: var(--text-strong);
   --surface: #ffffff;
   --surface-raised: #f8f7f4;
-  --foreground: #18181b;
   --card-bg: #ffffff;
   --card-border: rgba(24, 24, 27, 0.08);
   --card-border-hover: rgba(0, 163, 151, 0.35);
 
-  /* Ink IT Brand Architecture Palette */
-  --ink-teal: #00a397;
-  --ink-teal-light: #e6f6f4;
-  --ink-teal-dark: #00857b;
-  --ink-forest: #41704c;
-  --ink-blue: #1976d2;
-  --ink-cream: #f5f4f0;
-
-  /* Elevation Shadows (Directional 315° light) */
+  /* Directional light elevation shadows */
   --shadow-l1: 0 1px 3px rgba(0, 0, 0, 0.02), 0 4px 12px rgba(0, 0, 0, 0.03);
   --shadow-l2: 0 8px 24px -6px rgba(0, 163, 151, 0.12), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
   --shadow-l3: 0 20px 48px -12px rgba(0, 0, 0, 0.12), 0 0 1px rgba(0, 0, 0, 0.15);
+
+  /* Font fallbacks */
+  --font-geist-sans: var(--font-sans);
+  --font-geist-mono: var(--font-mono);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* Fonts */
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Brand core colors */
+  --color-forest-900: var(--ink-forest-900);
+  --color-forest-700: var(--ink-forest-700);
+  --color-forest-500: var(--ink-forest-500);
+  --color-forest: var(--ink-forest-700);
+  --color-mint-200: var(--ink-mint-200);
+  --color-mint: var(--ink-mint-200);
+  --color-teal-500: var(--ink-teal-500);
+  --color-teal-600: var(--ink-teal-600);
+  --color-teal-100: var(--ink-teal-100);
+
+  /* Playful accents */
+  --color-coral-500: var(--ink-coral-500);
+  --color-coral: var(--ink-coral-500);
+  --color-amber-400: var(--ink-amber-400);
+  --color-amber: var(--ink-amber-400);
+  --color-periwinkle-400: var(--ink-periwinkle-400);
+  --color-periwinkle: var(--ink-periwinkle-400);
+  --color-plum-700: var(--ink-plum-700);
+  --color-plum: var(--ink-plum-700);
+
+  /* Neutrals */
+  --color-canvas: var(--canvas);
+  --color-cream-100: var(--cream-100);
+  --color-cream-200: var(--cream-200);
+  --color-cream: var(--cream-100);
+  --color-ink-950: var(--ink-950);
+
+  /* Text tiers */
+  --color-text-strong: var(--text-strong);
+  --color-text-body: var(--text-body);
+  --color-text-muted: var(--text-muted);
+
+  /* Aliases */
+  --color-ink-teal: var(--ink-teal);
+  --color-ink-teal-light: var(--ink-teal-light);
+  --color-ink-teal-dark: var(--ink-teal-dark);
+  --color-ink-forest: var(--ink-forest);
+  --color-ink-blue: var(--ink-blue);
+  --color-ink-cream: var(--ink-cream);
+  --color-ink-forest-900: var(--ink-forest-900);
+  --color-ink-forest-700: var(--ink-forest-700);
+  --color-ink-forest-500: var(--ink-forest-500);
+  --color-ink-mint-200: var(--ink-mint-200);
+  --color-ink-teal-500: var(--ink-teal-500);
+  --color-ink-teal-600: var(--ink-teal-600);
+  --color-ink-teal-100: var(--ink-teal-100);
+  --color-ink-coral-500: var(--ink-coral-500);
+  --color-ink-amber-400: var(--ink-amber-400);
+  --color-ink-periwinkle-400: var(--ink-periwinkle-400);
+  --color-ink-plum-700: var(--ink-plum-700);
 }
 
 * {
@@ -38,15 +123,143 @@ html {
   background-color: #fcfbf9;
   color: #18181b;
   color-scheme: light;
+  max-width: 100vw;
+  overflow-x: clip;
 }
 
 body {
   background-color: #fcfbf9;
   color: #18181b;
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  max-width: 100vw;
   overflow-x: clip;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Base & Balance */
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Fluid Typography Scale (design.md §3.1) */
+.text-display-xl {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.25rem, 2.5vw + 0.5rem, 2.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.text-display-lg {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.25rem, 4vw + 1rem, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.text-h2 {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.75rem, 2.5vw + 1rem, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.text-h3 {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.25rem, 1vw + 1rem, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.text-body-lg {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.text-body {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.text-small {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.text-mono-label {
+  font-family: var(--font-mono), monospace;
+  font-size: max(0.75rem, 12px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+
+/* Scene Theme Classes (design.md §2.1) */
+.scene-light {
+  --scene-bg: var(--canvas);
+  --scene-text: var(--text-strong);
+  --background: var(--canvas);
+  --foreground: var(--text-strong);
+  background-color: var(--canvas);
+  color: var(--text-strong);
+}
+
+.scene-forest {
+  --scene-bg: var(--ink-forest-900);
+  --scene-text: #ffffff;
+  --background: var(--ink-forest-900);
+  --foreground: #ffffff;
+  background-color: var(--ink-forest-900);
+  color: #ffffff;
+}
+
+.scene-dark {
+  --scene-bg: var(--ink-950);
+  --scene-text: #ffffff;
+  --background: var(--ink-950);
+  --foreground: #ffffff;
+  background-color: var(--ink-950);
+  color: #ffffff;
+}
+
+.scene-cream {
+  --scene-bg: var(--cream-200);
+  --scene-text: var(--text-strong);
+  --background: var(--cream-200);
+  --foreground: var(--text-strong);
+  background-color: var(--cream-200);
+  color: var(--text-strong);
+}
+
+/* T8: Radial Ink-Fill Keyframes */
+@keyframes inkRipple {
+  0% {
+    transform: scale(0);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
 }
 
 ::selection {
@@ -74,6 +287,105 @@ body {
   background: #00a397;
 }
 
+/* Focus states: 2px teal ring + 2px offset on every interactive element (Phase 12 §6) */
+:focus-visible {
+  outline: 2px solid #00a397 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px rgba(0, 163, 151, 0.25) !important;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #00a397 !important;
+  outline-offset: 2px !important;
+}
+
+/* Link hover: underline draws left->right (scaleX), 0.35s smooth (Phase 12 §3) */
+.link-draw-underline,
+.link-underline,
+.draw-underline,
+.hover-draw-underline {
+  position: relative;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.link-draw-underline::after,
+.link-underline::after,
+.draw-underline::after,
+.hover-draw-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #00a397;
+  transform: scaleX(0);
+  transform-origin: bottom left;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-draw-underline:hover::after,
+.link-underline:hover::after,
+.draw-underline:hover::after,
+.hover-draw-underline:hover::after,
+.link-draw-underline:focus-visible::after,
+.link-underline:focus-visible::after,
+.draw-underline:focus-visible::after,
+.hover-draw-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+footer a:not([class*="btn"]):not([class*="button"]):not([class*="rounded-full"]):not([class*="p-"]) {
+  position: relative;
+  text-decoration: none;
+  display: inline-block;
+}
+
+footer a:not([class*="btn"]):not([class*="button"]):not([class*="rounded-full"]):not([class*="p-"])::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: #00a397;
+  transform: scaleX(0);
+  transform-origin: bottom left;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+footer a:not([class*="btn"]):not([class*="button"]):not([class*="rounded-full"]):not([class*="p-"]):hover::after,
+footer a:not([class*="btn"]):not([class*="button"]):not([class*="rounded-full"]):not([class*="p-"]):focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Unified Card Hover Standard (Phase 12 §4): translateY(-4px) + L2 shadow + border teal/35% */
+.card-hover,
+.card-interactive,
+.case-editorial-card,
+.stat-card,
+.service-card {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.card-hover:hover,
+.card-interactive:hover,
+.case-editorial-card:hover,
+.stat-card:hover,
+.service-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 8px 24px -6px rgba(0, 163, 151, 0.16), 0 2px 6px -1px rgba(0, 0, 0, 0.04) !important;
+  border-color: rgba(0, 163, 151, 0.35) !important;
+}
+
 /* Elevation System Classes */
 .elevation-l1 {
   background: #ffffff;
@@ -85,7 +397,7 @@ body {
 .elevation-l1:hover {
   border-color: rgba(0, 163, 151, 0.35);
   box-shadow: var(--shadow-l2);
-  transform: translateY(-2px);
+  transform: translateY(-4px);
 }
 
 .elevation-l2 {
@@ -152,5 +464,42 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Ink Ripple Effect for Magnetic CTA */
+@keyframes ink-ripple {
+  0% {
+    width: 0px;
+    height: 0px;
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  100% {
+    width: 320px;
+    height: 320px;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.animate-ink-ripple {
+  animation: ink-ripple 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Shared Ink Layout Container (design.md §8.1 - §8.2) */
+.container-ink {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-ink {
+    padding-left: 24px;
+    padding-right: 24px;
   }
 }

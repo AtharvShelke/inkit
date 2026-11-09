@@ -14,6 +14,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { getReducedMotion } from '@/lib/motion';
+import { Eyebrow } from '@/components/brand';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -35,17 +36,15 @@ export function KineticAboutOverview() {
 
     const words = wordsContainerRef.current.querySelectorAll('.kinetic-word');
 
-    // Scroll-scrubbed word illumination & weight shift
+    // Scroll-scrubbed word illumination
     gsap.fromTo(
       words,
       {
         opacity: 0.22,
-        fontWeight: 400,
         color: '#71717a',
       },
       {
         opacity: 1,
-        fontWeight: 800,
         color: '#18181b',
         stagger: 0.05,
         ease: 'none',
@@ -90,13 +89,12 @@ export function KineticAboutOverview() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left Column: Kinetic statement and journey link */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00a397]/10 border border-[#00a397]/20 text-[#00a397] text-xs font-mono font-semibold">
-            <Building2 className="w-3.5 h-3.5" />
-            <span>Founded in Melbourne (2014)</span>
-          </div>
+          <Eyebrow variant="forest" icon={<Building2 className="w-3.5 h-3.5 text-teal-300" />}>
+            Founded in Melbourne (2014)
+          </Eyebrow>
 
           {/* Kinetic Statement Container */}
-          <div ref={wordsContainerRef} className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#18181b] leading-snug flex flex-wrap gap-x-2 gap-y-1">
+          <div ref={wordsContainerRef} className="font-display text-h2 font-extrabold tracking-tight text-white flex flex-wrap gap-x-2 gap-y-1">
             {STATEMENT_WORDS.map((w, i) => (
               <span key={i} className="kinetic-word inline-block transition-colors duration-150">
                 {w}
@@ -104,14 +102,14 @@ export function KineticAboutOverview() {
             ))}
           </div>
 
-          <p className="text-sm text-slate-600 leading-relaxed">
-            As an accredited <strong className="text-slate-900 font-semibold">SAP Gold Partner</strong> and <strong className="text-slate-900 font-semibold">ISO/IEC 27001:2022 certified</strong> organization, we orchestrate end-to-end customer and human experiences through cloud enterprise solutions, seamlessly integrating with legacy landscapes to ensure zero disruption.
+          <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-[62ch]">
+            As an accredited <strong className="text-white font-semibold">SAP Gold Partner</strong> and <strong className="text-white font-semibold">ISO/IEC 27001:2022 certified</strong> organization, we orchestrate end-to-end customer and human experiences through cloud enterprise solutions, seamlessly integrating with legacy landscapes to ensure zero disruption.
           </p>
 
           <div className="pt-2">
             <Link
               href="/about-us"
-              className="inline-flex items-center gap-2 text-xs font-semibold text-[#00a397] hover:text-[#00857b] transition-colors group cursor-pointer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-teal-300 hover:text-teal-200 transition-colors group cursor-pointer"
             >
               <span>Read our full journey from 2014 to 2026</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -125,10 +123,10 @@ export function KineticAboutOverview() {
             <div className="w-10 h-10 rounded-xl bg-[#00a397]/10 text-[#00a397] flex items-center justify-center group-hover:scale-105 transition-transform">
               <Layers className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-slate-900 group-hover:text-[#00a397] transition-colors">
+            <h3 className="font-display text-h3 font-bold text-slate-900 group-hover:text-[#00a397] transition-colors">
               Clean Core Methodology
             </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed max-w-[62ch]">
               We decouple proprietary customizations from the core ERP onto SAP BTP, safeguarding upgrades and reducing technical debt to zero.
             </p>
           </div>
@@ -137,10 +135,10 @@ export function KineticAboutOverview() {
             <div className="w-10 h-10 rounded-xl bg-[#1976d2]/10 text-[#1976d2] flex items-center justify-center group-hover:scale-105 transition-transform">
               <Sparkles className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-slate-900 group-hover:text-[#1976d2] transition-colors">
+            <h3 className="font-display text-h3 font-bold text-slate-900 group-hover:text-[#1976d2] transition-colors">
               SAP Joule &amp; Enterprise AI
             </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed max-w-[62ch]">
               Deploy process-aware generative AI copilots grounded natively in harmonized business data with enterprise ISO 27001 governance.
             </p>
           </div>
@@ -149,10 +147,10 @@ export function KineticAboutOverview() {
             <div className="w-10 h-10 rounded-xl bg-[#41704c]/10 text-[#41704c] flex items-center justify-center group-hover:scale-105 transition-transform">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-slate-900 group-hover:text-[#41704c] transition-colors">
+            <h3 className="font-display text-h3 font-bold text-slate-900 group-hover:text-[#41704c] transition-colors">
               ISO/IEC 27001 Certified
             </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed max-w-[62ch]">
               Rigorous Information Security Management System (ISMS) protecting proprietary customer intellectual property and transactional integrity.
             </p>
           </div>
@@ -161,10 +159,10 @@ export function KineticAboutOverview() {
             <div className="w-10 h-10 rounded-xl bg-[#00a397]/10 text-[#00a397] flex items-center justify-center group-hover:scale-105 transition-transform">
               <Globe2 className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-slate-900 group-hover:text-[#00a397] transition-colors">
+            <h3 className="font-display text-h3 font-bold text-slate-900 group-hover:text-[#00a397] transition-colors">
               Follow-The-Sun GDC
             </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed max-w-[62ch]">
               Strategic presence across Melbourne, Adelaide, USA, Dubai, Riyadh, Malaysia, Bangalore, Hyderabad, Noida, and Jaipur.
             </p>
           </div>

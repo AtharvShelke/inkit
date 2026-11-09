@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <div className="relative min-h-[80vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-20 overflow-hidden bg-[#fcfbf9] text-[#18181b]">
+    <div className="relative min-h-[80dvh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-20 overflow-hidden bg-[#fcfbf9] text-[#18181b]">
       <div className="ambient-glow-teal top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-25" />
 
       <div className="relative z-10 max-w-xl mx-auto text-center space-y-6">

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" fill="none" width="240" height="80">
+  <rect x="1" y="1" width="238" height="78" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <!-- Security Shield Emblem -->
+  <g transform="translate(14, 16)">
+    <circle cx="24" cy="24" r="23" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+    <path d="M24 8L13 13V24C13 31.5 17.7 38.5 24 40.5C30.3 38.5 35 31.5 35 24V13L24 8Z" fill="#15803D"/>
+    <!-- Inner shield check/star motif -->
+    <path d="M20 24.5L22.8 27.3L28.5 21" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Text Block -->
+  <text x="68" y="27" font-family="system-ui, -apple-system, 'Geist Sans', sans-serif" font-size="11" font-weight="700" fill="#0F172A" letter-spacing="0.06em">ISO/IEC 27001:2022</text>
+  <text x="68" y="44" font-family="system-ui, -apple-system, 'Geist Sans', sans-serif" font-size="9" font-weight="700" fill="#15803D" letter-spacing="0.1em">CERTIFIED ORGANIZATION</text>
+  <text x="68" y="58" font-family="system-ui, -apple-system, 'Geist Sans', sans-serif" font-size="8" font-weight="500" fill="#64748B" letter-spacing="0.02em">Information Security Management</text>
+</svg>
+

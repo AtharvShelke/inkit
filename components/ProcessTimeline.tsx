@@ -11,6 +11,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { MOTION, getReducedMotion } from '@/lib/motion';
+import { MaskLines } from '@/components/motion';
+import { Eyebrow } from '@/components/brand';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -114,14 +116,13 @@ export function ProcessTimeline() {
       aria-label="Clean Core Transformation Methodology"
     >
       <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00a397]/10 border border-[#00a397]/20 text-[#00a397] text-xs font-mono font-semibold">
-          <Workflow className="w-3.5 h-3.5" />
-          <span>The De-Risked Enterprise Pipeline</span>
-        </div>
-        <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#18181b]">
+        <Eyebrow variant="dark" icon={<Workflow className="w-3.5 h-3.5 text-teal-300" />} className="justify-center">
+          The de-risked enterprise pipeline
+        </Eyebrow>
+        <MaskLines as="h2" className="font-display text-h2 font-extrabold tracking-tight text-white">
           How We Work: From Legacy Debt to Clean Core Velocity
-        </h2>
-        <p className="text-sm text-slate-600">
+        </MaskLines>
+        <p className="text-sm sm:text-base text-slate-300 max-w-[62ch] mx-auto">
           A disciplined, 5-phase engineering protocol engineered to guarantee zero data loss, zero unplanned downtime, and complete upgrade immunity.
         </p>
       </div>
@@ -156,41 +157,41 @@ export function ProcessTimeline() {
                 onClick={() => setActiveStep(idx)}
                 className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer relative ${
                   isActive
-                    ? 'bg-white border-[#00a397] shadow-[0_8px_24px_-6px_rgba(0,163,151,0.18)] ring-1 ring-[#00a397]/30'
-                    : 'bg-white/60 border-black/[0.06] hover:bg-white hover:border-black/15'
+                    ? 'bg-white border-[#007f74] shadow-[0_8px_24px_-6px_rgba(0,127,116,0.18)] ring-1 ring-[#007f74]/30'
+                    : 'bg-white border-black/[0.08] hover:border-black/20'
                 }`}
               >
                 {/* Node Tick Circle */}
                 <div 
                   className={`absolute -left-5 top-5 w-3 h-3 rounded-full border-2 transition-all ${
                     isActive 
-                      ? 'bg-[#00a397] border-white ring-4 ring-[#00a397]/30 scale-125' 
+                      ? 'bg-[#007f74] border-white ring-4 ring-[#007f74]/30 scale-125' 
                       : idx < activeStep 
-                        ? 'bg-[#00a397] border-[#00a397]' 
+                        ? 'bg-[#007f74] border-[#007f74]' 
                         : 'bg-white border-slate-300'
                   }`} 
                 />
 
                 <div className="flex items-center justify-between mb-1">
-                  <span className={`text-[10px] font-mono font-bold uppercase tracking-wider ${
-                    isActive ? 'text-[#00a397]' : 'text-slate-400'
+                  <span className={`text-xs font-sans font-semibold tracking-normal ${
+                    isActive ? 'text-[#00756c]' : 'text-slate-600'
                   }`}>
                     {step.phase}
                   </span>
-                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-semibold ${
-                    isActive ? 'bg-[#00a397]/15 text-[#00a397]' : 'bg-black/[0.04] text-slate-500'
+                  <span className={`text-xs font-mono px-2.5 py-1 rounded font-semibold ${
+                    isActive ? 'bg-teal-50 text-teal-800' : 'bg-slate-100 text-slate-700'
                   }`}>
                     Step {step.number}
                   </span>
                 </div>
 
-                <h3 className={`text-sm sm:text-base font-bold transition-colors ${
-                  isActive ? 'text-slate-900' : 'text-slate-700'
+                <h3 className={`font-display text-h3 font-bold transition-colors ${
+                  isActive ? 'text-slate-900' : 'text-slate-800'
                 }`}>
                   {step.title}
                 </h3>
 
-                <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">
+                <p className="text-sm text-slate-600 mt-0.5 line-clamp-1">
                   {step.tagline}
                 </p>
               </button>
@@ -211,46 +212,47 @@ export function ProcessTimeline() {
             >
               <div className="flex items-center justify-between pb-4 border-b border-black/[0.06]">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#00a397] text-white font-mono font-bold flex items-center justify-center text-xs shadow-xs">
+                  <div className="w-8 h-8 rounded-xl bg-[#007f74] text-white font-mono font-bold flex items-center justify-center text-xs shadow-xs">
                     {PROCESS_STEPS[activeStep].number}
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono text-[#00a397] font-bold uppercase tracking-wider block">
+                    <span className="text-xs font-sans text-teal-700 font-semibold block">
                       {PROCESS_STEPS[activeStep].phase}
                     </span>
-                    <h3 className="text-lg font-bold text-slate-900">
+                    <h3 className="font-display text-h3 font-bold text-slate-900">
                       {PROCESS_STEPS[activeStep].title}
                     </h3>
                   </div>
                 </div>
 
-                <span className="text-[10px] font-mono font-bold text-emerald-800 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
+                <span className="text-xs font-sans font-semibold text-emerald-800 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
                   {PROCESS_STEPS[activeStep].checkpoint}
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-[62ch]">
                 {PROCESS_STEPS[activeStep].description}
               </p>
 
               <div className="p-4 rounded-2xl bg-[#f8f7f4] border border-black/[0.06] space-y-3">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-700 block">
-                  Key Phase Deliverables &amp; Artifacts:
+                <span className="text-xs font-sans font-bold tracking-wide text-slate-800 block">
+                  Key phase deliverables &amp; artifacts
                 </span>
                 <div className="space-y-2">
                   {PROCESS_STEPS[activeStep].deliverables.map((item, i) => (
-                    <div key={i} className="flex items-center gap-2.5 text-xs text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-[#00a397] shrink-0" />
+                    <div key={i} className="flex items-center gap-2.5 text-sm text-slate-700">
+                      <CheckCircle2 className="w-4 h-4 text-[#00756c] shrink-0" />
                       <span className="font-medium">{item}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="pt-2 flex items-center justify-between text-xs text-slate-500 border-t border-black/[0.06]">
+              <div className="pt-2 flex items-center justify-between text-sm text-slate-600 border-t border-black/[0.06]">
                 <span>Follows strict SAP Activate &amp; Clean Core governance</span>
-                <span className="font-mono text-[#00a397] font-bold flex items-center gap-1">
-                  100% Audit Traceable
+                <span className="text-teal-700 font-semibold flex items-center gap-1">
+                  <span className="font-mono font-bold">100%</span>
+                  <span>Audit Traceable</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>

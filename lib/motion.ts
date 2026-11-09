@@ -18,19 +18,26 @@ export const MOTION = {
     base: 0.35,        // 350ms - Card elevations, tab transitions, hover states
     deliberate: 0.65,  // 650ms - Modal expansion, section reveals, drawer wipes
     grand: 1.1,        // 1100ms - Hero entrance, architectural stage handoffs
+    scene: 1.4,        // 1400ms - Full scene boundary transitions
   },
   easings: {
-    // 3 enterprise motion curves
+    // Enterprise motion curves
     smooth: [0.16, 1, 0.3, 1] as const,       // Precision mechanical settling (Apple/Linear feel)
     expressive: [0.22, 1, 0.36, 1] as const,  // Organic liquid ink flow
-    sharp: [0.4, 0, 0.2, 1] as const,         // Data packet velocity snap
+    snap: [0.4, 0, 0.2, 1] as const,          // Data packet velocity snap
+    sharp: [0.4, 0, 0.2, 1] as const,         // Alias
   },
   easingsCss: {
     smooth: 'cubic-bezier(0.16, 1, 0.3, 1)',
     expressive: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    snap: 'cubic-bezier(0.4, 0, 0.2, 1)',
     sharp: 'cubic-bezier(0.4, 0, 0.2, 1)',
   },
   stagger: {
+    text: 0.035,       // Text line/word reveals
+    cards: 0.08,       // Card grids and orbital nodes
+    logos: 0.02,       // Client wall logo cascade
+    // Backward compatibility aliases
     fast: 0.035,
     base: 0.07,
     slow: 0.12,
@@ -38,9 +45,11 @@ export const MOTION = {
 } as const;
 
 export const GSAP_EASE = {
-  smooth: 'power3.out',
-  expressive: 'expo.out',
+  smooth: 'power3.out',               // cubic-bezier(.16,1,.3,1)
+  expressive: 'expo.out',             // cubic-bezier(.22,1,.36,1)
+  snap: 'power2.inOut',
   sharp: 'power2.inOut',
+  elastic: 'elastic.out(1, 0.6)',     // mascot / blob pop only
   kinetic: 'cubic-bezier(0.16, 1, 0.3, 1)',
 } as const;
 

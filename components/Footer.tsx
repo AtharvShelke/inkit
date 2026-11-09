@@ -55,17 +55,17 @@ export function Footer() {
             </div>
             <div>
               <span className="font-bold text-slate-900 block">SAP Gold Partner</span>
-              <span className="text-[11px] text-slate-500">Partner Maturity Award 2025</span>
+              <span className="text-xs text-slate-600">Partner Maturity Award 2025</span>
             </div>
           </div>
 
           <div className="flex items-center gap-3 p-3 rounded-2xl bg-white border border-black/[0.05] shadow-xs">
-            <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600">
+            <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-700">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
               <span className="font-bold text-slate-900 block">ISO/IEC 27001:2022</span>
-              <span className="text-[11px] text-slate-500">Certified Security Management</span>
+              <span className="text-xs text-slate-600">Certified Security Management</span>
             </div>
           </div>
 
@@ -75,7 +75,7 @@ export function Footer() {
             </div>
             <div>
               <span className="font-bold text-slate-900 block">Oracle Partner CoE</span>
-              <span className="text-[11px] text-slate-500">PeopleSoft & STP2 Center</span>
+              <span className="text-xs text-slate-600">PeopleSoft & STP2 Center</span>
             </div>
           </div>
 
@@ -85,7 +85,7 @@ export function Footer() {
             </div>
             <div>
               <span className="font-bold text-slate-900 block">300+ Enterprise Projects</span>
-              <span className="text-[11px] text-slate-500">Across APAC, Middle East & USA</span>
+              <span className="text-xs text-slate-600">Across APAC, Middle East & USA</span>
             </div>
           </div>
         </div>
@@ -128,7 +128,7 @@ export function Footer() {
 
           {/* Newsletter Box */}
           <div className="pt-4 max-w-md">
-            <span className="text-[11px] font-bold text-slate-800 uppercase tracking-wider block mb-2">
+            <span className="text-xs font-bold text-slate-800 uppercase tracking-wider block mb-2">
               Subscribe to Enterprise Insights
             </span>
             <form onSubmit={handleNewsletterSubmit} className="flex gap-2">
@@ -138,19 +138,19 @@ export function Footer() {
                 onChange={(e) => setNewsletterEmail(e.target.value)}
                 placeholder="corporate.email@domain.com"
                 required
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-black/10 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#00a397] transition-colors text-xs shadow-xs"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-black/10 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#00a397] transition-colors text-sm shadow-xs"
               />
               <button
                 type="submit"
                 aria-label="Submit newsletter subscription"
                 disabled={status === 'loading'}
-                className="px-4 py-2.5 rounded-xl bg-[#00a397] hover:bg-[#0d9488] text-white font-medium flex items-center justify-center shrink-0 transition-all disabled:opacity-50 shadow-xs cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-[#007f74] hover:bg-[#006b62] text-white font-medium flex items-center justify-center shrink-0 transition-all disabled:opacity-50 shadow-xs cursor-pointer min-h-[44px] min-w-[44px]"
               >
                 {status === 'loading' ? '...' : <ArrowRight className="w-3.5 h-3.5" />}
               </button>
             </form>
             {feedback && (
-              <p className={`mt-2 text-[11px] ${status === 'success' ? 'text-emerald-600' : 'text-rose-600'}`}>
+              <p className={`mt-2 text-xs ${status === 'success' ? 'text-emerald-700' : 'text-rose-700'}`}>
                 {feedback}
               </p>
             )}
@@ -204,7 +204,7 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/services" className="text-[#00a397] hover:underline inline-flex items-center gap-1 font-bold pt-1">
+              <Link href="/services" className="text-teal-700 hover:underline inline-flex items-center gap-1 font-bold pt-1">
                 View All 45 Capabilities →
               </Link>
             </li>
@@ -301,17 +301,31 @@ export function Footer() {
       </div>
 
       {/* Large Kinetic Wordmark over Calm Remnant Field */}
-      <div id="footer-wordmark" className="border-t border-black/[0.06] pt-12 pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden text-center select-none">
-        <h2 className="text-4xl sm:text-7xl lg:text-9xl font-black tracking-tighter text-slate-900/[0.08] hover:text-[#00a397]/25 transition-all duration-300 font-mono">
-          INK IT SOLUTIONS
-        </h2>
-        <span className="text-[10px] font-mono tracking-widest text-slate-400 uppercase block mt-2">
+      <div id="footer-wordmark" aria-hidden="true" className="border-t border-black/[0.06] pt-12 pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden text-center select-none">
+        <svg 
+          className="w-full h-auto max-h-24 sm:max-h-32 lg:max-h-40 pointer-events-none select-none transition-all duration-300" 
+          viewBox="0 0 1000 110" 
+          fill="none" 
+          aria-hidden="true"
+        >
+          <text 
+            x="50%" 
+            y="85" 
+            textAnchor="middle" 
+            fill="#0f172a" 
+            fillOpacity="0.06" 
+            className="font-display font-black text-[96px] tracking-tighter"
+          >
+            INK IT SOLUTIONS
+          </text>
+        </svg>
+        <span className="text-xs font-sans tracking-wide text-slate-600 block mt-2">
           Decoupled Clean Core · Autonomous Intelligence · Melbourne 2014–2026
         </span>
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-black/[0.06] py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+      <div className="border-t border-black/[0.06] py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
         <div>
           Copyrights © 2026 INK IT SOLUTIONS Pty Ltd. All Rights Reserved.
         </div>

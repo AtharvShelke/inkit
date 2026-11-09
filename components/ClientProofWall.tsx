@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { getReducedMotion } from '@/lib/motion';
+import { Eyebrow } from '@/components/brand';
 
 interface ClientItem {
   name: string;
@@ -34,9 +35,9 @@ export function ClientProofWall() {
       className="relative py-14 border-b border-black/[0.06] bg-[#f8f7f4]/80 backdrop-blur-xs overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 text-center">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-slate-500 font-semibold block">
-          Trusted by Tier-1 Enterprises Across APAC, Middle East &amp; Global Markets
-        </span>
+        <Eyebrow className="justify-center" textColor="text-slate-600">
+          Trusted by tier-1 enterprises across APAC, Middle East &amp; global markets
+        </Eyebrow>
       </div>
 
       {/* Floating horizontal drift container */}
@@ -61,12 +62,12 @@ export function ClientProofWall() {
                   isHovered ? 'border-[#00a397] ring-2 ring-[#00a397]/20 shadow-xs' : 'border-black/[0.07]'
                 }`}
               >
-                <span className={`text-xs font-bold tracking-wider uppercase transition-colors ${
+                <span className={`text-xs font-bold font-sans tracking-normal transition-colors ${
                   isHovered ? 'text-[#00a397]' : 'text-slate-800'
                 }`}>
                   {client.name}
                 </span>
-                <span className="text-[9px] font-mono text-slate-400 border-l border-black/[0.08] pl-2">
+                <span className="text-xs font-sans text-slate-600 border-l border-black/[0.08] pl-2">
                   {client.sector}
                 </span>
               </div>

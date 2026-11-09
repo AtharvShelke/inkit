@@ -10,10 +10,10 @@ export default function PrivacyPolicyPage() {
   return (
     <div className="relative min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-12 bg-transparent text-[#18181b]">
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500 font-mono">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-600 font-mono">
         <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-[#00a397] font-semibold">Privacy Policy</span>
+        <span className="text-[#005a52] font-semibold">Privacy Policy</span>
       </nav>
 
       {/* Header */}
@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#18181b] tracking-tight">
           INK IT Solutions — Privacy Policy
         </h1>
-        <p className="text-xs font-mono text-slate-500">
+        <p className="text-xs font-mono text-slate-600">
           Last Updated: 2026 · Governed by Privacy Act 1988 (Cth)
         </p>
       </div>
@@ -97,7 +97,7 @@ export default function PrivacyPolicyPage() {
           <div className="p-4 rounded-xl bg-[#f8f7f4] border border-black/[0.06] text-xs font-mono space-y-1 text-slate-700">
             <p className="text-slate-900 font-bold">Privacy Officer — INK IT Solutions Pty Ltd</p>
             <p>Suite 119, 370 St Kilda Road, Melbourne, VIC – 3004, Australia</p>
-            <p>Email: <a href="mailto:info@inkitsolutions.com.au" className="text-[#00a397] hover:underline font-semibold">info@inkitsolutions.com.au</a></p>
+            <p>Email: <a href="mailto:info@inkitsolutions.com.au" className="text-[#005a52] hover:underline font-semibold">info@inkitsolutions.com.au</a></p>
           </div>
         </section>
       </div>

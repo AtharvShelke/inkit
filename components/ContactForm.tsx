@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { CheckCircle2, AlertCircle, Sparkles, ArrowRight } from 'lucide-react';
+import { Eyebrow } from '@/components/brand/Eyebrow';
 
 interface ContactFormProps {
   defaultService?: string;
@@ -58,20 +59,19 @@ export function ContactForm({ defaultService }: ContactFormProps) {
 
   return (
     <div className="rounded-3xl bg-white border border-black/[0.08] p-6 sm:p-8 shadow-[0_15px_45px_-10px_rgba(0,0,0,0.05)]">
-      <div className="flex items-center gap-2 mb-2">
-        <Sparkles className="w-4 h-4 text-[#00a397]" />
-        <span className="text-[11px] font-mono uppercase tracking-wider text-[#00a397] font-bold">
-          Executive Enterprise Advisory
-        </span>
+      <div className="mb-2">
+        <Eyebrow icon={<Sparkles className="w-4 h-4 text-[#007f74]" />}>
+          Executive enterprise advisory
+        </Eyebrow>
       </div>
       <h3 className="text-xl font-extrabold text-slate-900 tracking-tight mb-6">
         Initiate a Confidential Project Consultation
       </h3>
 
       {status === 'success' ? (
-        <div className="p-6 rounded-2xl bg-[#f0f7f5] border border-[#00a397]/30 text-slate-800 space-y-3 animate-in fade-in">
+        <div className="p-6 rounded-2xl bg-[#f0f7f5] border border-[#007f74]/30 text-slate-800 space-y-3 animate-in fade-in">
           <div className="flex items-center gap-2 font-bold text-slate-900">
-            <CheckCircle2 className="w-5 h-5 text-[#00a397]" />
+            <CheckCircle2 className="w-5 h-5 text-[#007f74]" />
             <span>Consultation Request Confirmed</span>
           </div>
           <p className="text-xs leading-relaxed text-slate-600">
@@ -79,7 +79,7 @@ export function ContactForm({ defaultService }: ContactFormProps) {
           </p>
           <button
             onClick={() => setStatus('idle')}
-            className="text-xs font-bold text-[#00a397] hover:underline pt-2 inline-block cursor-pointer"
+            className="text-xs font-bold text-[#007f74] hover:underline pt-2 inline-block cursor-pointer"
           >
             Submit Another Request →
           </button>
@@ -187,7 +187,7 @@ export function ContactForm({ defaultService }: ContactFormProps) {
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="group w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#00a397] hover:bg-[#00857b] text-white font-semibold text-xs tracking-wider uppercase transition-all shadow-[0_4px_16px_rgba(0,163,151,0.25)] hover:shadow-[0_8px_24px_rgba(0,163,151,0.35)] cursor-pointer disabled:opacity-50"
+            className="group w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#007f74] hover:bg-[#00635a] text-white font-semibold text-xs tracking-wider uppercase transition-all shadow-[0_4px_16px_rgba(0,127,116,0.25)] hover:shadow-[0_8px_24px_rgba(0,127,116,0.35)] cursor-pointer disabled:opacity-50"
           >
             <span>{status === 'loading' ? 'Transmitting Details...' : 'Send Confidential Advisory Request'}</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

@@ -57,7 +57,7 @@ export default function GCCPage() {
     <div className="relative min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-20 bg-transparent text-[#18181b]">
       {/* 1. HERO HEADER */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00a397]/10 border border-[#00a397]/20 text-[#00a397] text-xs font-mono font-semibold">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#007f74]/10 border border-[#007f74]/30 text-[#005a52] text-xs font-mono font-semibold">
           <Users className="w-3.5 h-3.5" />
           <span>International Talent Acceleration · Australia · Malaysia · India</span>
         </div>
@@ -73,7 +73,7 @@ export default function GCCPage() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {gccData.stats.map((s, idx) => (
           <div key={idx} className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-2xs text-center space-y-1">
-            <span className="text-3xl sm:text-4xl font-extrabold font-mono text-[#00a397] block">
+            <span className="text-3xl sm:text-4xl font-extrabold font-mono text-[#005a52] block">
               {s.value}
             </span>
             <span className="text-xs text-slate-600 block font-medium">
@@ -93,21 +93,21 @@ export default function GCCPage() {
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#00a397] px-3 py-1 rounded-full bg-[#00a397]/10 border border-[#00a397]/20">
+                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#005a52] px-3 py-1 rounded-full bg-[#007f74]/10 border border-[#007f74]/30">
                   {prog.duration}
                 </span>
                 {prog.id === 'young-talent-program' ? (
-                  <GraduationCap className="w-6 h-6 text-[#00a397]" />
+                  <GraduationCap className="w-6 h-6 text-[#005a52]" />
                 ) : (
                   <Rocket className="w-6 h-6 text-[#1976d2]" />
                 )}
               </div>
 
               <div>
-                <span className="text-xs font-mono text-slate-500 block font-medium">
+                <span className="text-xs font-mono text-slate-600 block font-medium">
                   {prog.subtitle}
                 </span>
-                <h2 className="text-2xl font-bold text-slate-900 group-hover:text-[#00a397] transition-colors mt-1">
+                <h2 className="text-2xl font-bold text-slate-900 group-hover:text-[#005a52] transition-colors mt-1">
                   {prog.title}
                 </h2>
               </div>
@@ -124,7 +124,7 @@ export default function GCCPage() {
                 {prog.pillars.map((p, i) => (
                   <div key={i} className="p-3.5 rounded-xl bg-[#f8f7f4] border border-black/[0.06] space-y-1">
                     <h4 className="text-xs font-bold text-slate-900">{p.title}</h4>
-                    <p className="text-[11px] text-slate-600 leading-relaxed">{p.desc}</p>
+                    <p className="text-xs text-slate-600 leading-relaxed">{p.desc}</p>
                   </div>
                 ))}
               </div>
@@ -136,8 +136,8 @@ export default function GCCPage() {
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {prog.curriculum.map((c, i) => (
-                    <div key={i} className="flex items-center gap-2 text-[11px] text-slate-700">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#00a397] shrink-0" />
+                    <div key={i} className="flex items-center gap-2 text-xs text-slate-700">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#005a52] shrink-0" />
                       <span>{c}</span>
                     </div>
                   ))}
@@ -146,12 +146,12 @@ export default function GCCPage() {
             </div>
 
             <div className="pt-6 border-t border-black/[0.06] flex items-center justify-between">
-              <span className="text-xs text-slate-500 font-mono">
+              <span className="text-xs text-slate-600 font-mono">
                 Cohort Admissions Open
               </span>
               <a
                 href="#apply"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00a397] hover:bg-[#00857b] text-white text-xs font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#007f74] hover:bg-[#00635a] text-white text-xs font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
               >
                 <span>Apply for {prog.title.split('(')[0]}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -164,7 +164,7 @@ export default function GCCPage() {
       {/* 4. APPLICATION FORM */}
       <div id="apply" className="rounded-3xl bg-white border border-black/[0.08] p-8 sm:p-12 shadow-2xs max-w-3xl mx-auto space-y-8">
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00a397]/10 border border-[#00a397]/20 text-[#00a397] text-xs font-mono font-semibold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#007f74]/10 border border-[#007f74]/30 text-[#005a52] text-xs font-mono font-semibold">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Fast-Track Selection Portal</span>
           </div>
@@ -183,7 +183,7 @@ export default function GCCPage() {
             <p className="text-xs text-slate-600 max-w-md mx-auto">{feedback}</p>
             <button
               onClick={() => setStatus('idle')}
-              className="text-xs font-bold text-[#00a397] hover:underline pt-2 block mx-auto cursor-pointer"
+              className="text-xs font-bold text-[#005a52] hover:underline pt-2 block mx-auto cursor-pointer"
             >
               Submit another application →
             </button>
@@ -300,7 +300,7 @@ export default function GCCPage() {
             <button
               type="submit"
               disabled={status === 'loading'}
-              className="w-full py-3.5 px-6 rounded-xl bg-[#00a397] hover:bg-[#00857b] text-white font-semibold text-xs tracking-wider uppercase shadow-[0_4px_16px_rgba(0,163,151,0.25)] hover:shadow-[0_8px_24px_rgba(0,163,151,0.35)] transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+              className="w-full py-3.5 px-6 rounded-xl bg-[#007f74] hover:bg-[#00635a] text-white font-semibold text-xs tracking-wider uppercase shadow-[0_4px_16px_rgba(0,163,151,0.25)] hover:shadow-[0_8px_24px_rgba(0,163,151,0.35)] transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               {status === 'loading' ? (
                 <span>Submitting to GCC Selection Board...</span>

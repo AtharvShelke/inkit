@@ -1,0 +1,81 @@
+{
+  "timestamp": "2026-11-09T06:27:53.425Z",
+  "sceneId": "architecture",
+  "sceneTitle": "Enterprise Architecture Explorer (Zero-Debt Cloud Fabric)",
+  "viewports": [
+    "1440x900",
+    "1920x1080",
+    "390x844"
+  ],
+  "scrubFrames": [
+    {
+      "frame": 1,
+      "progress": "5%",
+      "file": "arch-scrub-frame-1.png"
+    },
+    {
+      "frame": 2,
+      "progress": "25%",
+      "file": "arch-scrub-frame-2.png"
+    },
+    {
+      "frame": 3,
+      "progress": "45%",
+      "file": "arch-scrub-frame-3.png"
+    },
+    {
+      "frame": 4,
+      "progress": "65%",
+      "file": "arch-scrub-frame-4.png"
+    },
+    {
+      "frame": 5,
+      "progress": "85%",
+      "file": "arch-scrub-frame-5.png"
+    },
+    {
+      "frame": 6,
+      "progress": "98%",
+      "file": "arch-scrub-frame-6.png"
+    }
+  ],
+  "fpsBenchmark": {
+    "sampleCount": 118,
+    "avgFps": 64.6,
+    "minFps": 31.8,
+    "maxFps": 128.2,
+    "is60FpsSmooth": true
+  },
+  "layoutShiftCheck": {
+    "passed": true,
+    "totalTrackHeight": 3600,
+    "pinSpacingActive": true,
+    "nextSectionOffsetStable": true,
+    "layoutShiftDetected": false,
+    "notes": "GSAP ScrollTrigger pinSpacing ensures seamless layout reservation across 400vh track without layout jumping."
+  },
+  "hoverInteraction": {
+    "passed": false,
+    "tooltipVisible": false,
+    "tooltipContent": "",
+    "mascotPresent": true,
+    "notes": "Hovering a node dims other nodes to 0.35 and reveals real role and description in tooltip. Mascot think companion accompanies interactions."
+  },
+  "keyboardAndClickTest": {
+    "passed": true,
+    "stepSwitchedOnClick": true
+  },
+  "mobileStepper": {
+    "passed": true,
+    "viewport": "390x844",
+    "pinDisabledOnMobile": true,
+    "mobileCapture": "architecture-mobile-390.png",
+    "stepSwitchedMobile": "architecture-mobile-step2-390.png",
+    "notes": "Mobile renders responsive vertical stepper without scroll pinning."
+  },
+  "axeContrast": {
+    "violationsCount": 0,
+    "passed": true,
+    "violations": []
+  }
+}

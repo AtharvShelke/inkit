@@ -34,7 +34,7 @@ export default function BlogPage() {
     <div className="relative min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 bg-transparent text-[#18181b]">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00a397]/10 border border-[#00a397]/20 text-[#00a397] text-xs font-mono font-semibold">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#007f74]/10 border border-[#007f74]/30 text-[#005a52] text-xs font-mono font-semibold">
           <BookOpen className="w-3.5 h-3.5" />
           <span>INK IT Solutions Editorial & Insights</span>
         </div>
@@ -53,20 +53,20 @@ export default function BlogPage() {
 
           <div className="space-y-4 max-w-3xl relative z-10">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#00a397] px-3 py-1 rounded-full bg-[#00a397]/10 border border-[#00a397]/20">
+              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#005a52] px-3 py-1 rounded-full bg-[#007f74]/10 border border-[#007f74]/30">
                 Featured · {featuredPost.category}
               </span>
-              <span className="text-xs font-mono text-slate-500 flex items-center gap-1.5 font-medium">
-                <Calendar className="w-3.5 h-3.5 text-slate-400" />
+              <span className="text-xs font-mono text-slate-600 flex items-center gap-1.5 font-medium">
+                <Calendar className="w-3.5 h-3.5 text-slate-600" />
                 {featuredPost.date}
               </span>
-              <span className="text-xs font-mono text-slate-500 flex items-center gap-1.5 font-medium">
-                <Clock className="w-3.5 h-3.5 text-slate-400" />
+              <span className="text-xs font-mono text-slate-600 flex items-center gap-1.5 font-medium">
+                <Clock className="w-3.5 h-3.5 text-slate-600" />
                 {featuredPost.readTime}
               </span>
             </div>
 
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#18181b] group-hover:text-[#00a397] transition-colors leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#18181b] group-hover:text-[#005a52] transition-colors leading-tight">
               {featuredPost.title}
             </h2>
 
@@ -77,7 +77,7 @@ export default function BlogPage() {
             <div className="pt-2">
               <Link
                 href={`/blog/${featuredPost.slug}`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00a397] hover:bg-[#008f84] text-white font-semibold text-xs tracking-wide transition-all shadow-[0_4px_15px_rgba(0,163,151,0.3)] cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#007f74] hover:bg-[#00635a] text-white font-semibold text-xs tracking-wide transition-all shadow-[0_4px_15px_rgba(0,163,151,0.3)] cursor-pointer"
               >
                 <span>Read Full Article</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -96,7 +96,7 @@ export default function BlogPage() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-[#00a397] text-white shadow-[0_4px_15px_rgba(0,163,151,0.3)]'
+                  ? 'bg-[#007f74] text-white shadow-[0_4px_15px_rgba(0,163,151,0.3)]'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-black/[0.04]'
               }`}
             >
@@ -106,7 +106,7 @@ export default function BlogPage() {
         </div>
 
         <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
@@ -133,15 +133,15 @@ export default function BlogPage() {
               <LiquidRippleCanvas color="#00a397" />
               <div className="space-y-4 relative z-10">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#00a397] px-2 py-0.5 rounded bg-[#00a397]/10 border border-[#00a397]/20">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#005a52] px-2 py-0.5 rounded bg-[#007f74]/10 border border-[#007f74]/30">
                     {post.category}
                   </span>
-                  <span className="text-xs font-mono text-slate-500 font-medium">
+                  <span className="text-xs font-mono text-slate-600 font-medium">
                     {post.readTime}
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#00a397] transition-colors leading-snug">
+                <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#005a52] transition-colors leading-snug">
                   {post.title}
                 </h3>
 
@@ -151,7 +151,7 @@ export default function BlogPage() {
 
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {post.tags.slice(0, 2).map((tag, i) => (
-                    <span key={i} className="text-[10px] font-mono text-slate-600 px-2 py-0.5 rounded bg-[#f5f4f0] border border-black/[0.04]">
+                    <span key={i} className="text-xs font-mono text-slate-600 px-2 py-0.5 rounded bg-[#f5f4f0] border border-black/[0.04]">
                       #{tag}
                     </span>
                   ))}
@@ -159,12 +159,12 @@ export default function BlogPage() {
               </div>
 
               <div className="pt-6 mt-4 border-t border-black/[0.06] flex items-center justify-between relative z-10">
-                <span className="text-[11px] font-mono text-slate-500 font-medium">
+                <span className="text-xs font-mono text-slate-600 font-medium">
                   {post.date}
                 </span>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="text-xs font-semibold text-[#00a397] group-hover:text-[#008f84] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                  className="text-xs font-semibold text-[#005a52] group-hover:text-[#008f84] inline-flex items-center gap-1 transition-colors cursor-pointer"
                 >
                   <span>Read Story</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
