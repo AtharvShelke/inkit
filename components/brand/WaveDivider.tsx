@@ -52,10 +52,6 @@ export function WaveDivider({
   const frontWaveRef = useRef<SVGPathElement>(null);
 
   const paths = WAVE_PATHS[variant] || WAVE_PATHS.a;
-  const morphVariant: WaveVariant = variant === 'a' ? 'b' : variant === 'b' ? 'c' : 'a';
-  const morphPaths = WAVE_PATHS[morphVariant];
-
-  const isReduced = typeof window !== 'undefined' ? getReducedMotion() : false;
 
   // Resolve palette layers dynamically from tokens
   const isMintTarget = to === 'mint';

@@ -22,7 +22,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { getReducedMotion } from '@/lib/motion';
-import { Mascot } from '@/components/brand/Mascot';
+import { FingerprintMark } from '@/components/brand/FingerprintMark';
 import { Eyebrow } from '@/components/brand/Eyebrow';
 import { MaskLines, InkButton } from '@/components/motion';
 
@@ -176,11 +176,11 @@ export function WhatWeDoRail() {
       className="relative w-full py-16 sm:py-20 lg:py-24 text-white overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12">
-        {/* Header with Mascot juggle on the left and H2 */}
+        {/* Header with Fingerprint mark on the left and H2 */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-center gap-4 sm:gap-6">
-            <div className="shrink-0">
-              <Mascot state="juggle" size={110} lookAtPointer={true} />
+            <div className="shrink-0 p-3 rounded-2xl bg-teal-500/10 border border-teal-500/20 shadow-lg shadow-teal-500/5">
+              <FingerprintMark size={64} glow={true} />
             </div>
             <div>
               <div className="mb-2">

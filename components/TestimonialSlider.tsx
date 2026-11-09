@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
-import { Mascot, Eyebrow } from '@/components/brand';
+import { Eyebrow } from '@/components/brand';
 
 export interface TestimonialItem {
   id: string;
@@ -200,25 +200,13 @@ export function TestimonialSlider() {
         </h2>
       </div>
 
-      {/* Main Testimonial Stage with Mascots on Left & Right */}
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-12 flex items-center justify-between gap-4">
-        
-        {/* Left Mascot (Subtle Bob) */}
-        <div 
-          aria-hidden="true"
-          className="hidden md:flex flex-col items-center justify-center shrink-0 w-20 lg:w-28 transition-transform pointer-events-none"
-          style={{
-            animation: isReducedMotion ? 'none' : 'mascot-bob-left 3.2s ease-in-out infinite',
-          }}
-        >
-          <Mascot state="wave" size={80} lookAtPointer={true} />
-        </div>
-
+      {/* Main Testimonial Stage */}
+      <div className="relative max-w-4xl mx-auto px-4 sm:px-6">
         {/* Center Testimonial Card */}
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="flex-1 rounded-3xl bg-[#fdfbf7] border border-black/[0.08] p-6 sm:p-10 lg:p-12 shadow-sm relative overflow-hidden transition-all duration-300"
+          className="rounded-3xl bg-[#fdfbf7] border border-black/[0.08] p-6 sm:p-10 lg:p-12 shadow-sm relative overflow-hidden transition-all duration-300"
         >
           <Quote className="w-10 h-10 sm:w-12 sm:h-12 text-[#22A9A2]/30 mb-4" />
 
@@ -276,17 +264,6 @@ export function TestimonialSlider() {
             </div>
           </div>
         </div>
-
-        {/* Right Mascot (Subtle Bob) */}
-        <div 
-          aria-hidden="true"
-          className="hidden md:flex flex-col items-center justify-center shrink-0 w-20 lg:w-28 transition-transform pointer-events-none"
-          style={{
-            animation: isReducedMotion ? 'none' : 'mascot-bob-right 3.6s ease-in-out infinite',
-          }}
-        >
-          <Mascot state="think" size={80} lookAtPointer={true} />
-        </div>
       </div>
 
       {/* Progress Dots Indicator (min 44px tap targets) */}
@@ -318,17 +295,6 @@ export function TestimonialSlider() {
         })}
       </div>
 
-      {/* CSS Keyframes for Subtle Mascot Bobbing */}
-      <style jsx global>{`
-        @keyframes mascot-bob-left {
-          0%, 100% { transform: translateY(0px) rotate(-1deg); }
-          50% { transform: translateY(-7px) rotate(1deg); }
-        }
-        @keyframes mascot-bob-right {
-          0%, 100% { transform: translateY(0px) rotate(1deg); }
-          50% { transform: translateY(-8px) rotate(-1deg); }
-        }
-      `}</style>
     </div>
   );
 }

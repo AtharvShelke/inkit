@@ -49,7 +49,7 @@ export const GSAP_EASE = {
   expressive: 'expo.out',             // cubic-bezier(.22,1,.36,1)
   snap: 'power2.inOut',
   sharp: 'power2.inOut',
-  elastic: 'elastic.out(1, 0.6)',     // mascot / blob pop only
+  elastic: 'elastic.out(1, 0.6)',     // accent blob pop only
   kinetic: 'cubic-bezier(0.16, 1, 0.3, 1)',
 } as const;
 

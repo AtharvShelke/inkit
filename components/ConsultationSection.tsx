@@ -7,7 +7,7 @@ import {
   CheckCircle2, 
   Clock 
 } from 'lucide-react';
-import { Mascot, Eyebrow, Blob } from '@/components/brand';
+import { FingerprintMark, Eyebrow, Blob } from '@/components/brand';
 import { MaskLines, InkButton } from '@/components/motion';
 
 function useReducedMotion(): boolean {
@@ -87,10 +87,10 @@ export function ConsultationSection() {
       {/* Main Glass Card */}
       <div className="relative z-10 rounded-3xl bg-white border border-black/[0.08] p-8 sm:p-12 lg:p-16 shadow-xl overflow-hidden text-center max-w-4xl mx-auto space-y-8">
         
-        {/* Mascot Centerpiece */}
+        {/* Fingerprint Mark Centerpiece */}
         <div className="relative inline-flex items-center justify-center">
-          <div className="w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center">
-            <Mascot state="wave" size={110} lookAtPointer={true} />
+          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-teal-50/80 border border-teal-500/20 flex items-center justify-center shadow-inner">
+            <FingerprintMark size={72} glow={true} />
           </div>
         </div>
 

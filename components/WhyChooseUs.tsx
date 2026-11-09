@@ -6,7 +6,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { getReducedMotion } from '@/lib/motion';
-import { Mascot } from '@/components/brand/Mascot';
+import { FingerprintMark } from '@/components/brand';
 import { Blob, BlobColor, BlobShape } from '@/components/brand/Blob';
 import { Eyebrow } from '@/components/brand/Eyebrow';
 import { MaskLines } from '@/components/motion';
@@ -98,10 +98,10 @@ export function WhyChooseUs() {
       className="relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
       aria-label="Why Choose Ink IT Solutions"
     >
-      {/* Header with Mascot present on the left */}
+      {/* Header with Fingerprint Mark on the left */}
       <div className="flex flex-col md:flex-row items-start md:items-center gap-6 mb-12 sm:mb-16">
-        <div className="shrink-0">
-          <Mascot state="present" size={130} lookAtPointer={true} />
+        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-teal-50 border border-teal-500/20 flex items-center justify-center shrink-0 shadow-sm">
+          <FingerprintMark size={48} glow={true} />
         </div>
         <div>
           <div className="mb-2">

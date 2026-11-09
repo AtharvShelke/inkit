@@ -45,13 +45,14 @@
 ### 1.2 The fingerprint is the planet
 The Ink IT fingerprint mark is the recurring protagonist: it is the core of the hero orbit, the hub of the architecture diagram, the point the satellites converge on in the CTA, and the large ridge artwork behind the services rail. Services are always shown as things that orbit or connect to it.
 
-### 1.3 Six rules
+### 1.3 Core rules
 1. **One focal point per viewport.**
 2. **Scenes, not sections.** 8 scenes with deliberate entrances/exits, alternating light and dark.
 3. **Colour is earned.** Green + teal carry the brand; coral, amber and periwinkle are small accents.
 4. **Motion has meaning.** It reveals structure, shows cause and effect, or guides attention.
 5. **Content integrity.** Every number and certification comes from the live site or client-approved content.
 6. **Immersion is testable.** If a scene does not pass its row of the contract in §9, it is not done.
+7. **No mascot or character art, ever.** The fingerprint ridge art and orbit system are the sole recurring brand protagonist. Character illustrations, floating figures, and cartoon states are banned across all scenes.
 
 ### 1.4 Audience arc
 Enterprise CIO/CTO/VP Apps → *Trust* (proof) → *Understand* (what they do) → *Believe* (case studies, ROI) → *Act* (book a briefing).

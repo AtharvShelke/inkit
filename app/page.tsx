@@ -42,7 +42,7 @@ export default function HomePage() {
         <InkWipe from="forest" to="light" variant="b" id="wipe-whatwedo-whyus" />
 
         {/* ============================================================
-            SCENE 3: WHY CHOOSE US (Light Scene, Blob Tiles & Mascot)
+            SCENE 3: WHY CHOOSE US (Light Scene, Blob Tiles & Proof)
             ============================================================ */}
         <Scene theme="light" id="scene-why-us" title="Why Choose Us">
           <WhyChooseUs />
@@ -84,13 +84,13 @@ export default function HomePage() {
             ============================================================ */}
         <Scene theme="cream" id="scene-proof" title="Verified Enterprise Proof" className="bg-[#f7f5f0]">
           <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 lg:space-y-20">
-            {/* 1. STATS TILES (Count-up T5 + Mascot Celebrate) */}
+            {/* 1. STATS TILES (Count-up T5 + Enterprise Proof) */}
             <StatsTiles />
 
             {/* 2. CLIENT LOGO WALL (2-Row Opposing Marquee) */}
             <ClientLogoWall />
 
-            {/* 3. TESTIMONIAL SLIDER (Autoplay 6s, Bobbing Mascots) */}
+            {/* 3. TESTIMONIAL SLIDER (Autoplay 6s, Verifiable Quotes) */}
             <TestimonialSlider />
           </section>
         </Scene>

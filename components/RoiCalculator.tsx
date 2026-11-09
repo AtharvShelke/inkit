@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, useSyncExternalStore, useCallback } from 'react';
 import gsap from 'gsap';
 import { Calculator, ArrowRight } from 'lucide-react';
-import { Eyebrow, Mascot } from '@/components/brand';
+import { Eyebrow, FingerprintMark } from '@/components/brand';
 import { InkButton } from '@/components/motion';
 
 function useReducedMotion(): boolean {
@@ -32,7 +32,6 @@ export function RoiCalculator() {
   // Animated display values (tweened over 0.6s)
   const [displaySavings, setDisplaySavings] = useState<number>(550000);
   const [displayHours, setDisplayHours] = useState<number>(28000);
-  const [mascotState, setMascotState] = useState<'idle' | 'celebrate' | 'think'>('idle');
 
   const prevSavingsRef = useRef<number>(550000);
   const tweenObjRef = useRef<{ savings: number; hours: number }>({ savings: 550000, hours: 28000 });
@@ -47,18 +46,8 @@ export function RoiCalculator() {
   const paybackMonths = Math.max(3.2, 8.5 - (erpUsers / 300)).toFixed(1);
   const targetHours = Math.round(erpUsers * 3.2 * 12 * 0.45 + (annualTickets * 0.4));
 
-  // Animate numbers with GSAP tween (0.6s) and check for >20% change for mascot celebrate
+  // Track previous savings for baseline comparison
   useEffect(() => {
-    const prev = prevSavingsRef.current;
-    const diffRatio = Math.abs(targetSavings - prev) / (prev || 1);
-
-    if (diffRatio > 0.2) {
-      setMascotState('celebrate');
-      const timer = setTimeout(() => {
-        setMascotState('idle');
-      }, 2500);
-      return () => clearTimeout(timer);
-    }
     prevSavingsRef.current = targetSavings;
   }, [targetSavings]);
 
@@ -101,9 +90,9 @@ export function RoiCalculator() {
         </div>
 
         <div className="flex items-center gap-3 self-start md:self-auto">
-          {/* Peeking Mascot Reacting to Calculation Results */}
-          <div className="w-14 h-14 flex items-center justify-center shrink-0">
-            <Mascot state={mascotState} size={52} lookAtPointer={true} />
+          {/* Fingerprint Mark Metric Indicator */}
+          <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+            <FingerprintMark size={32} glow={true} />
           </div>
           <div className="text-xs font-sans px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-teal-200">
             APAC &amp; Middle East Enterprise Model

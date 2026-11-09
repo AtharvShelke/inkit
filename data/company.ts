@@ -248,7 +248,7 @@ export const trustSignals = {
       title: 'Corporate Deal of the Year',
       organization: 'SAP GTMKOM Singapore',
       year: '2024',
-      description: 'Celebrated for executing complex, high-impact enterprise digital transformations across the Asia Pacific region.'
+      description: 'Recognized for executing complex, high-impact enterprise digital transformations across the Asia Pacific region.'
     }
   ]
 };

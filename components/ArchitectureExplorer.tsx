@@ -8,7 +8,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { Scene, MaskLines } from '@/components/motion';
-import { Eyebrow, Mascot } from '@/components/brand';
+import { Eyebrow, FingerprintMark } from '@/components/brand';
 import { registerGsapPlugins } from '@/lib/motion';
 import { 
   ARCH_STEPS, 
@@ -490,17 +490,17 @@ export function ArchitectureExplorer() {
                   </div>
                 )}
 
-                {/* Mascot Corner Companion ('think' State) */}
+                {/* Fingerprint Ridge Companion Badge */}
                 <div 
                   className="absolute bottom-4 right-4 flex items-center gap-3 px-3.5 py-2 rounded-2xl bg-[#020b09]/90 border border-white/10 shadow-lg pointer-events-none z-10"
                 >
-                  <div className="w-11 h-11 flex items-center justify-center shrink-0">
-                    <Mascot state="think" size={44} lookAtPointer={true} />
+                  <div className="w-10 h-10 flex items-center justify-center shrink-0">
+                    <FingerprintMark size={36} glow={true} />
                   </div>
                   <div className="text-left hidden sm:block">
                     <div className="text-[12px] font-sans font-semibold text-[#22A9A2] flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] animate-pulse" />
-                      Architecture Co-pilot
+                      Architecture Verification
                     </div>
                     <div className="text-[12px] font-sans text-slate-300">
                       Step {currentStep.number}: {currentStep.name}
