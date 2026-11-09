@@ -81,3 +81,4 @@ async function captureScreens() {
 }
 
 captureScreens().catch(console.error);
+

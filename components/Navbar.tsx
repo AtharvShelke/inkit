@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 import gsap from 'gsap';
@@ -246,23 +247,20 @@ export function Navbar() {
           isCompacted ? 'h-14 shadow-md' : 'h-14 lg:h-16 shadow-lg'
         }`}
       >
-        {/* Left: Logo mark + Wordmark only */}
+        {/* Left: Official brand logo */}
         <Link
           href="/"
           className="flex items-center gap-2.5 py-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-full"
         >
-          <div
-            aria-hidden="true"
-            className="relative flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-[#00857b] to-[#1976d2] p-[1.5px] shadow-2xs group-hover:scale-105 transition-transform"
-          >
-            <div className="w-full h-full bg-[#18181b] rounded-[9.5px] flex items-center justify-center font-bold text-xs tracking-tighter text-white">
-              <span className="text-[#38d4c7]">IN</span>
-              <span className="text-white">K</span>
-            </div>
-          </div>
-          <span className="font-display font-bold text-base sm:text-lg tracking-tight text-[#18181b] whitespace-nowrap">
-            Ink IT Solutions
-          </span>
+          <Image
+            src="/brand/logo.svg"
+            alt="Ink IT Solutions"
+            width={178}
+            height={43}
+            priority
+            unoptimized
+            className="h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02] sm:h-9 lg:h-10"
+          />
         </Link>
 
         {/* Centre: 5 Desktop Links in Sentence Case */}

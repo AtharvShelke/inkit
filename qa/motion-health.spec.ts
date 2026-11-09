@@ -42,10 +42,13 @@ test.describe('Motion Health Guard — Phase R1 Suite', () => {
     expect(nextIssues.dialogText, 'Next.js error dialog should not be present').toBeNull();
   });
 
-  // Assertion 2: Hero canvas exists, > 400px wide, and pixels not blank after 3s
-  test('2. Hero canvas exists, is > 400px wide, and pixels are not blank after 3s', async ({ page }) => {
+  // Assertion 2: Exactly ONE canvas exists after idle load, pixels not blank, and frameloop is "never" when no view is visible
+  test('2. Exactly ONE canvas exists after idle load, pixels not blank, and frameloop is "never" when no view is visible', async ({ page }) => {
+    await page.addInitScript(() => { (window as any).__SCREENSHOT = '1'; });
     await page.goto('/', { waitUntil: 'networkidle' });
     await page.waitForTimeout(3500);
+    await page.evaluate(() => (window as any).__sceneCanvasDebug?.startPixelSampling());
+    await page.waitForTimeout(1100);
 
     const canvasData = await page.evaluate(() => {
       const canvases = Array.from(document.querySelectorAll('canvas'));
@@ -53,27 +56,8 @@ test.describe('Motion Health Guard — Phase R1 Suite', () => {
 
       const heroCanvas = canvases[0];
       const rect = heroCanvas.getBoundingClientRect();
-      const gl = heroCanvas.getContext('webgl2') || heroCanvas.getContext('webgl');
-
-      let nonZeroCount = 0;
-      let totalSampled = 0;
-
-      if (gl) {
-        // Sample across the 3D scene (x: 65% to 80% width where fingerprint planet sits)
-        const sampleX = Math.floor(heroCanvas.width * 0.72);
-        const sampleY = Math.floor(heroCanvas.height * 0.50);
-        const w = 40;
-        const h = 40;
-        const pixels = new Uint8Array(w * h * 4);
-        gl.readPixels(sampleX, sampleY, w, h, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
-        totalSampled = w * h;
-
-        for (let i = 0; i < pixels.length; i += 4) {
-          if (pixels[i] > 0 || pixels[i + 1] > 0 || pixels[i + 2] > 0 || pixels[i + 3] > 0) {
-            nonZeroCount++;
-          }
-        }
-      }
+      const state = (window as any).__sceneCanvasDebug?.getRendererState?.();
+      const sample = (window as any).__sceneCanvasDebug?.getLastPixelSample?.();
 
       return {
         count: canvases.length,
@@ -81,8 +65,9 @@ test.describe('Motion Health Guard — Phase R1 Suite', () => {
         clientHeight: rect.height,
         canvasWidth: heroCanvas.width,
         canvasHeight: heroCanvas.height,
-        nonZeroCount,
-        totalSampled,
+        nonZeroCount: sample?.inside ?? 0,
+        totalSampled: sample?.inside ?? 0,
+        alpha: state?.contextAttributes?.alpha,
       };
     });
 
@@ -90,6 +75,36 @@ test.describe('Motion Health Guard — Phase R1 Suite', () => {
     expect(canvasData!.count, 'Exactly one canvas should exist on the page').toBe(1);
     expect(canvasData!.clientWidth, 'Hero canvas width must be > 400px').toBeGreaterThan(400);
     expect(canvasData!.nonZeroCount, 'Hero canvas pixels must not be blank').toBeGreaterThan(0);
+
+    // Verify frameloop is 'always' at hero
+    const heroFrameloop = await page.evaluate(() => {
+      return (window as any).__sceneCanvasDebug?.getFrameloop() || 'always';
+    });
+    expect(heroFrameloop, 'Frameloop must be always while hero is visible').toBe('always');
+
+    // Scroll to Scene 5 (where no 3D view intersects)
+    await page.evaluate(() => {
+      const proof = document.getElementById('scene-proof');
+      if (proof) proof.scrollIntoView({ behavior: 'instant' });
+    });
+    await page.waitForTimeout(600);
+
+    const outOfViewData = await page.evaluate(() => {
+      const canvases = document.querySelectorAll('canvas');
+      const debug = (window as any).__sceneCanvasDebug;
+      return {
+        canvasCount: canvases.length,
+        frameloop: debug ? debug.getFrameloop() : null,
+        visibleViews: debug ? debug.getVisibleViews() : [],
+        lastHiddenClear: debug?.lastHiddenClear ?? null,
+      };
+    });
+
+    expect(outOfViewData.canvasCount, 'Exactly one canvas must persist at all scroll positions').toBe(1);
+    if (outOfViewData.frameloop) {
+      expect(outOfViewData.frameloop, 'Frameloop state must be "never" when no view is visible').toBe('never');
+    }
+    expect(outOfViewData.lastHiddenClear?.nonTransparentPixels, 'The final frame must clear the full canvas before the loop stops').toBe(0);
   });
 
   // Assertion 3: ScrollTrigger count >= 20 and Lenis active (wheel scroll moves gradually)
@@ -354,5 +369,80 @@ test.describe('Motion Health Guard — Phase R1 Suite', () => {
     expect(result.hasFallbackSvg, 'Static SVG fallback crystal must render inside #hero-visual').toBe(true);
     expect(result.width, 'Fallback footprint must have non-zero width').toBeGreaterThan(200);
     expect(result.height, 'Fallback footprint must have non-zero height').toBeGreaterThan(200);
+  });
+
+  test('no-frame-accumulation', async ({ page }) => {
+    await page.addInitScript(() => { (window as any).__SCREENSHOT = '1'; });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(3500);
+    await page.evaluate(() => (window as any).__sceneCanvasDebug?.startPixelSampling());
+    await page.waitForTimeout(20500);
+    const samples = await page.evaluate(() => {
+      const debug = (window as any).__sceneCanvasDebug;
+      debug?.stopPixelSampling();
+      return debug?.getPixelSamples?.() ?? null;
+    });
+    expect(samples, 'Frame pixel samples must be available in SCREENSHOT mode').not.toBeNull();
+    expect(samples.length, 'At least 18 idle samples are required').toBeGreaterThanOrEqual(18);
+    for (const sample of samples) {
+      expect(sample.outside, `Pixels outside visible Views must stay transparent: ${JSON.stringify(sample)}`).toBe(0);
+    }
+    const initialCoverage = samples[0].inside;
+    for (const sample of samples) {
+      expect(Math.abs(sample.inside - initialCoverage) / initialCoverage, 'Inside-view coverage must not grow by more than 15%').toBeLessThanOrEqual(0.15);
+    }
+  });
+
+  test('canvas-transparent', async ({ page }) => {
+    await page.addInitScript(() => { (window as any).__SCREENSHOT = '1'; });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(3500);
+    const state = await page.evaluate(() => {
+      const debug = (window as any).__sceneCanvasDebug;
+      debug?.startPixelSampling();
+      return debug?.getRendererState?.() ?? null;
+    });
+    await page.waitForTimeout(1100);
+    const sample = await page.evaluate(() => (window as any).__sceneCanvasDebug?.getLastPixelSample?.() ?? null);
+    expect(state?.contextAttributes?.alpha).toBe(true);
+    expect(state?.contextAttributes?.premultipliedAlpha).toBe(true);
+    expect(state?.contextAttributes?.preserveDrawingBuffer).toBe(false);
+    expect(sample?.outside, 'The transparent canvas band outside its Views must remain clear').toBe(0);
+  });
+
+  test('core-colour', async ({ page }) => {
+    await page.addInitScript(() => { (window as any).__SCREENSHOT = '1'; });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(3500);
+    await page.evaluate(() => (window as any).__sceneCanvasDebug?.startPixelSampling());
+    await page.waitForTimeout(1100);
+    const sample = await page.evaluate(() => (window as any).__sceneCanvasDebug?.getLastPixelSample?.() ?? null);
+    expect(sample?.corePixels, 'The fingerprint core sample must be visible').toBeGreaterThan(0);
+    expect(sample.coreTeal / sample.corePixels, 'At least 60% of core pixels must be teal').toBeGreaterThanOrEqual(0.6);
+    expect(sample.coreBlack / sample.corePixels, 'Pure black core pixels must remain below 2%').toBeLessThan(0.02);
+  });
+
+  test('no-text-overlap', async ({ page }) => {
+    await page.addInitScript(() => { (window as any).__SCREENSHOT = '1'; });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(3500);
+    const checks = await page.evaluate(async () => {
+      const boxes = ['.hero-h1', '.hero-subcopy', '.hero-ctas', '.hero-trust']
+        .map((selector) => document.querySelector(selector)?.getBoundingClientRect())
+        .filter(Boolean)
+        .map((r) => ({ left: r!.left - 16, right: r!.right + 16, top: r!.top - 16, bottom: r!.bottom + 16 }));
+      const samples: { slug: string; x: number; y: number }[][] = [];
+      for (let frame = 0; frame < 120; frame++) {
+        samples.push((window as any).__sceneCanvasDebug?.projectedSatellites ?? []);
+        await new Promise(requestAnimationFrame);
+      }
+      return { boxes, samples };
+    });
+    for (const sample of checks.samples) {
+      for (const satellite of sample) {
+        expect(checks.boxes.some((box) => satellite.x >= box.left && satellite.x <= box.right && satellite.y >= box.top && satellite.y <= box.bottom),
+          `Satellite ${satellite.slug} intersects hero copy`).toBe(false);
+      }
+    }
   });
 });

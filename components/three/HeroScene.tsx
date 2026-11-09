@@ -6,6 +6,8 @@ import { useFrame } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import { FingerprintPlanet } from './FingerprintCore';
 import { SatellitesOrbits } from './SatellitesOrbits';
+import { heroProgress } from './progressRefs';
+import { isViewVisible } from './sceneVisibility';
 import { getReducedMotion } from '@/lib/motion';
 import gsap from 'gsap';
 
@@ -56,7 +58,7 @@ function AmbientDust({ count = 140 }: { count?: number }) {
   }, [count]);
 
   useFrame((state, delta) => {
-    if (!pointsRef.current || getReducedMotion()) return;
+    if (!isViewVisible('hero') || !pointsRef.current || getReducedMotion()) return;
     pointsRef.current.rotation.z += delta * 0.015;
     pointsRef.current.rotation.x += delta * 0.008;
   });
@@ -97,9 +99,11 @@ export function HeroScene({
   const sceneGroupRef = useRef<THREE.Group>(null);
   const pointerTarget = useRef({ x: 0, y: 0 });
 
-  // Camera scroll dolly: z: 8.0 -> 5.6
+  // Camera scroll dolly keeps the full orbit inside its tracked View.
   useFrame((state) => {
-    const targetZ = 8.0 - progress * 2.4;
+    if (!isViewVisible('hero')) return;
+    const curProgress = typeof progress === 'number' && progress > 0 ? progress : heroProgress.current;
+    const targetZ = 12.2 - curProgress * 1.0;
     state.camera.position.z = THREE.MathUtils.lerp(state.camera.position.z, targetZ, 0.1);
 
     // Damped pointer parallax (rotate scene group <= 8deg, camera shift +-0.4)
@@ -174,9 +178,9 @@ export function HeroScene({
     );
   }, []);
 
-  // Desktop scene center offset: X = 2.9 (centers over column 8-12 #hero-visual)
-  // Mobile scene center offset: X = 0 (centered inside #hero-visual container)
-  const groupOffsetX = isMobile ? 0 : 2.9;
+  // In View architecture, the View is bound directly to the hero-visual container rect
+  // Centered at X = 0 for both desktop and mobile
+  const groupOffsetX = 0;
 
   return (
     <>
@@ -186,7 +190,6 @@ export function HeroScene({
         position={[-6, 6, 5]}
         intensity={1.25}
         color="#ffffff"
-        castShadow
       />
       {/* Soft fill ambient */}
       <ambientLight intensity={0.35} color="#eef7f6" />
@@ -195,7 +198,7 @@ export function HeroScene({
 
       {/* Procedural Studio Environment via 3 Lightformers (Desktop only for peak mobile performance) */}
       {!isMobile && (
-        <Environment resolution={128}>
+        <Environment resolution={128} frames={1}>
           <Lightformer
             form="rect"
             intensity={1.8}

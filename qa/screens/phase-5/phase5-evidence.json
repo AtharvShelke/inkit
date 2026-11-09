@@ -3,24 +3,24 @@
     "390": {
       "width": 390,
       "height": 844,
-      "canvasCountInHero": 1
+      "canvasCountInHero": 0
     },
     "1440": {
       "width": 1440,
       "height": 900,
-      "canvasCountInHero": 1
+      "canvasCountInHero": 0
     },
     "1920": {
       "width": 1920,
       "height": 1080,
-      "canvasCountInHero": 1
+      "canvasCountInHero": 0
     }
   },
   "canvasChecks": {
-    "heroCanvasesInView": 1,
-    "totalCanvasesInView": 7,
-    "heroCanvasesOutOfView": 1,
-    "passed": true
+    "heroCanvasesInView": 0,
+    "totalCanvasesInView": 1,
+    "heroCanvasesOutOfView": 0,
+    "passed": false
   },
   "overlapTest": {
     "totalFrames": 120,

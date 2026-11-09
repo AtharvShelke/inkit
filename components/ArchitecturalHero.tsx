@@ -86,14 +86,11 @@ export function ArchitecturalHero() {
         paddingBottom: 'clamp(24px, 4dvh, 56px)',
       }}
     >
-      {/* 3D Fingerprint Planet & Services Satellites Scene */}
-      <HeroOrbit />
-
       <div className="container-ink w-full flex-1 flex flex-col justify-center">
         {/* Grid: text cols 1–7, visual cols 8–12 */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
           {/* Left Column (cols 1–7): Eyebrow, H1, Subcopy, CTAs, Trust row */}
-          <div className="lg:col-span-7 flex flex-col justify-center text-left z-10">
+          <div className="hero-copy lg:col-span-7 flex flex-col justify-center text-left z-10">
             {/* Eyebrow: Geist Sans 600, 13px, teal dot, sentence case: "Precision enterprise architecture" */}
             <Eyebrow className="hero-eyebrow mb-4">
               Precision enterprise architecture
@@ -153,7 +150,7 @@ export function ArchitecturalHero() {
                   height={40}
                   sizes="68px"
                   className="h-10 w-auto object-contain"
-                  style={{ width: 'auto', height: 'auto' }}
+                  style={{ width: 'auto' }}
                   priority
                 />
               </div>
@@ -166,7 +163,7 @@ export function ArchitecturalHero() {
                   height={40}
                   sizes="120px"
                   className="h-10 w-auto object-contain"
-                  style={{ width: 'auto', height: 'auto' }}
+                  style={{ width: 'auto' }}
                   priority
                 />
               </div>
@@ -175,25 +172,12 @@ export function ArchitecturalHero() {
 
           {/* Right Column (cols 8–12): 3D visual container with id="hero-visual" + SVG fallback crystal */}
           <div className="lg:col-span-5 flex items-center justify-center relative self-center mt-6 lg:mt-0 overflow-hidden">
-            {/* Soft radial mint glow (~700px, 35% opacity, centred behind #hero-visual only) */}
-            <div
-              className="absolute pointer-events-none rounded-full -z-10 max-w-full"
-              style={{
-                width: 'min(500px, 100%)',
-                height: 'min(500px, 100%)',
-                left: '50%',
-                top: '50%',
-                transform: 'translate(-50%, -50%)',
-                background: 'radial-gradient(circle, rgba(167, 243, 208, 0.35) 0%, rgba(167, 243, 208, 0.12) 45%, rgba(167, 243, 208, 0) 70%)',
-              }}
-              aria-hidden="true"
-            />
-
             <div
               id="hero-visual"
               ref={visualRef}
               className="w-full max-w-[280px] sm:max-w-[360px] lg:max-w-[min(40vw,560px)] aspect-square relative flex items-center justify-center self-center will-change-transform"
             >
+              <HeroOrbit />
             </div>
           </div>
         </div>

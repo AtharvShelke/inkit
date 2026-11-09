@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } from 'react';
+import dynamic from 'next/dynamic';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { 
@@ -10,6 +11,8 @@ import {
 import { Scene, MaskLines } from '@/components/motion';
 import { Eyebrow, FingerprintMark } from '@/components/brand';
 import { registerGsapPlugins } from '@/lib/motion';
+import { setArchitectureProgress } from '@/components/three/progressRefs';
+import { canRender3D } from '@/components/three/sceneVisibility';
 import { 
   ARCH_STEPS, 
   ARCH_DIAGRAM_NODES, 
@@ -17,6 +20,11 @@ import {
   ArchitectureStepInfo,
   ArchitectureDiagramNode
 } from './ArchitectureStepsData';
+
+const ArchitectureHub = dynamic(() => import('@/components/three/ArchitectureHub'), {
+  ssr: false,
+  loading: () => null,
+});
 
 registerGsapPlugins();
 
@@ -41,6 +49,18 @@ function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
 
+function subscribeTo3DPreferences(callback: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  reducedMotion.addEventListener('change', callback);
+  const connection = (navigator as Navigator & { connection?: EventTarget }).connection;
+  connection?.addEventListener('change', callback);
+  return () => {
+    reducedMotion.removeEventListener('change', callback);
+    connection?.removeEventListener('change', callback);
+  };
+}
+
 export function ArchitectureExplorer() {
   const containerRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
@@ -50,15 +70,16 @@ export function ArchitectureExplorer() {
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [pulseTime, setPulseTime] = useState<number>(0);
+  const has3D = useSyncExternalStore(subscribeTo3DPreferences, canRender3D, () => false);
 
   const isReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const isMobile = useMediaQuery('(max-width: 1023px)');
 
   const currentStep: ArchitectureStepInfo = ARCH_STEPS[activeStepIdx] || ARCH_STEPS[0];
 
-  // Pulse animation loop (SMIL-free)
+  // Pulse animation loop (SMIL-free) - only needed for SVG fallback when 3D is inactive
   useEffect(() => {
-    if (isReducedMotion) return;
+    if (isReducedMotion || has3D) return;
     let animId: number;
     let lastTime = performance.now();
 
@@ -71,7 +92,7 @@ export function ArchitectureExplorer() {
 
     animId = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(animId);
-  }, [isReducedMotion]);
+  }, [isReducedMotion, has3D]);
 
   // Desktop Pinning via ScrollTrigger
   useEffect(() => {
@@ -98,6 +119,7 @@ export function ArchitectureExplorer() {
         onUpdate: (self) => {
           const p = self.progress;
           setScrollProgress(p);
+          setArchitectureProgress(p);
           const stepIndex = Math.min(3, Math.floor(p * 4));
           setActiveStepIdx(stepIndex);
         },
@@ -148,7 +170,7 @@ export function ArchitectureExplorer() {
       theme="dark" 
       id="scene-architecture" 
       title="Enterprise Architecture Explorer"
-      className="bg-[#040f0d] text-white selection:bg-[#22A9A2]/30"
+      className="text-white selection:bg-[#22A9A2]/30"
     >
       {/* Outer Scroll Track for Desktop Pinning (4 viewport heights) */}
       <div 
@@ -234,18 +256,22 @@ export function ArchitectureExplorer() {
                             {step.details}
                           </p>
 
-                          {/* Approved Metrics Row (Mono ONLY for data values) */}
-                          <div className="flex flex-wrap items-center gap-4 pt-1">
-                            {step.metrics.map((m, mIdx) => (
-                              <div key={mIdx} className="flex flex-col">
-                                <span className="font-mono text-sm sm:text-base font-bold text-teal-300 tracking-tight">
-                                  {m.val}
-                                </span>
-                                <span className="text-[12px] font-sans text-slate-300">
-                                  {m.label}
-                                </span>
-                              </div>
-                            ))}
+                          {/* Active systems are named directly so the moving topology stays legible. */}
+                          <div className="grid grid-cols-2 gap-x-3 gap-y-2 pt-1">
+                            {step.highlightNodeIds.map((nodeId) => {
+                              const node = nodeMap.get(nodeId);
+                              if (!node) return null;
+                              return (
+                                <div key={node.id} className="min-w-0">
+                                  <span className="block truncate text-[12px] font-semibold leading-4 text-teal-200">
+                                    {node.label}
+                                  </span>
+                                  <span className="block truncate text-[12px] leading-4 text-slate-300">
+                                    {node.role}
+                                  </span>
+                                </div>
+                              );
+                            })}
                           </div>
                         </div>
                       )}
@@ -284,12 +310,18 @@ export function ArchitectureExplorer() {
                 tabIndex={0}
                 className="relative w-full h-[480px] sm:h-[540px] lg:h-[620px] rounded-3xl bg-[#020d0b]/90 border border-white/10 shadow-2xl backdrop-blur-xl overflow-hidden flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#22A9A2]"
               >
-                {/* SVG Architectural Topology Canvas */}
-                <svg
-                  viewBox="0 0 920 620"
-                  className="w-full h-full select-none"
-                  aria-label="Interactive Enterprise Architecture Topology Diagram"
-                >
+                {/* 3D Architecture Hub View or Static Fallback SVG */}
+                {has3D ? (
+                  <ArchitectureHub
+                    onHoverNode={setHoveredNodeId}
+                    activeStepIdx={activeStepIdx}
+                  />
+                ) : (
+                  <svg
+                    viewBox="0 0 920 620"
+                    className="w-full h-full select-none"
+                    aria-label="Interactive Enterprise Architecture Topology Diagram"
+                  >
                   <defs>
                     {/* Background Grid Pattern */}
                     <pattern id="arch-grid" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -466,6 +498,7 @@ export function ArchitectureExplorer() {
                     })}
                   </g>
                 </svg>
+                )}
 
                 {/* Floating Node Tooltip on Hover */}
                 {hoveredNode && (
@@ -475,7 +508,7 @@ export function ArchitectureExplorer() {
                   >
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#22A9A2]/20 text-[#22A9A2] border border-[#22A9A2]/30">
-                        {hoveredNode.status || 'Active Component'}
+                        {hoveredNode.role}
                       </span>
                       <span className="font-mono text-xs text-slate-400">
                         NODE::{hoveredNode.id.toUpperCase()}
@@ -500,7 +533,7 @@ export function ArchitectureExplorer() {
                   <div className="text-left hidden sm:block">
                     <div className="text-[12px] font-sans font-semibold text-[#22A9A2] flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] animate-pulse" />
-                      Architecture Verification
+                      Active system map
                     </div>
                     <div className="text-[12px] font-sans text-slate-300">
                       Step {currentStep.number}: {currentStep.name}

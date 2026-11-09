@@ -6,6 +6,7 @@ import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 import { useFrame } from '@react-three/fiber';
 import gsap from 'gsap';
 import { getReducedMotion } from '@/lib/motion';
+import { heroProgress } from './progressRefs';
 
 interface FingerprintCoreProps {
   progress?: number; // scroll progress
@@ -63,13 +64,13 @@ export function FingerprintPlanet({ progress = 0 }: FingerprintCoreProps) {
 
       if (shapes.length > 0) {
         const geom = new THREE.ExtrudeGeometry(shapes, {
-          depth: 0.12,
-          bevelEnabled: true,
-          bevelSegments: 3,
+          depth: 0.01,
+          bevelEnabled: false,
+          bevelSegments: 1,
           steps: 1,
           bevelSize: 0.02,
           bevelThickness: 0.02,
-          curveSegments: 10,
+          curveSegments: 6,
         });
         geom.computeBoundingBox();
         if (geom.boundingBox) {
@@ -91,6 +92,7 @@ export function FingerprintPlanet({ progress = 0 }: FingerprintCoreProps) {
       // Center geometry around (0, 0, 0)
       geom.translate(-totalCenter.x, -totalCenter.y, 0);
       geom.scale(scaleFactor, -scaleFactor, scaleFactor); // flip Y because SVG is Y-down
+      geom.computeVertexNormals();
 
       geom.computeBoundingBox();
       const c = new THREE.Vector3();
@@ -117,10 +119,17 @@ export function FingerprintPlanet({ progress = 0 }: FingerprintCoreProps) {
         clearcoat: 1.0,
         clearcoatRoughness: 0.2,
         emissive: new THREE.Color('#22A9A2'),
-        emissiveIntensity: 0.15,
+        // Keep the fingerprint readable across its shallow ridge faces, including
+        // the rear-facing facets that receive less procedural key light.
+        emissiveIntensity: 0.22,
       });
     });
   }, [geometries]);
+
+  useEffect(() => () => {
+    geometries.forEach((geometry) => geometry.dispose());
+    materials.forEach((material) => material.dispose());
+  }, [geometries, materials]);
 
   // Keep ref synchronized outside of render
   useEffect(() => {
@@ -167,8 +176,9 @@ export function FingerprintPlanet({ progress = 0 }: FingerprintCoreProps) {
     const breathScale = isReduced ? 1 : 1 + Math.sin((t * Math.PI * 2) / 6) * 0.01;
 
     // Scroll progress influence: Y rotation to 28deg, scale to 1.15
-    const scrollRotY = (progress * 28 * Math.PI) / 180;
-    const scrollScale = 1 + progress * 0.15;
+    const curProgress = typeof progress === 'number' && progress > 0 ? progress : (heroProgress?.current || 0);
+    const scrollRotY = (curProgress * 28 * Math.PI) / 180;
+    const scrollScale = 1 + curProgress * 0.15;
 
     groupRef.current.scale.setScalar(breathScale * scrollScale);
     groupRef.current.rotation.y = scrollRotY;
@@ -216,8 +226,6 @@ export function FingerprintPlanet({ progress = 0 }: FingerprintCoreProps) {
           geometry={geom}
           material={materials[idx]}
           position={[0, 0, idx * 0.02]}
-          castShadow
-          receiveShadow
         />
       ))}
     </group>

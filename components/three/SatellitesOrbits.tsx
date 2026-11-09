@@ -11,6 +11,8 @@ import {
   RingIndex,
   SatelliteService,
 } from './heroOrbitData';
+import { heroProgress } from './progressRefs';
+import { isViewVisible } from './sceneVisibility';
 import { getReducedMotion } from '@/lib/motion';
 import {
   Layers,
@@ -73,12 +75,35 @@ export function SatellitesOrbits({
   const speedMultipliers = useRef<Record<RingIndex, number>>({ 1: 1, 2: 1, 3: 1 });
   const anglesRef = useRef<Record<string, number>>({});
   const satelliteMeshRefs = useRef<Record<string, THREE.Mesh>>({});
-  const trailsPosRef = useRef<Record<string, THREE.Vector3[]>>({});
+  const sharedWorldPos = useRef(new THREE.Vector3());
+  const sharedProjected = useRef(new THREE.Vector3());
+  const trailMaterialRefs = useRef<Record<string, THREE.LineBasicMaterial | null>>({});
+  const ringGroupRefs = useRef<Record<RingIndex, THREE.Group | null>>({ 1: null, 2: null, 3: null });
 
   // Single shared sphere geometry for all satellites
-  const sphereGeometry = useMemo(() => new THREE.SphereGeometry(1, 24, 24), []);
+  const sphereGeometry = useMemo(() => new THREE.SphereGeometry(1, 16, 16), []);
+  const glowTexture = useMemo(() => {
+    const size = 32;
+    const data = new Uint8Array(size * size * 4);
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const distance = Math.hypot((x + 0.5 - size / 2) / (size / 2), (y + 0.5 - size / 2) / (size / 2));
+        const falloff = THREE.MathUtils.clamp(1 - distance, 0, 1);
+        const offset = (y * size + x) * 4;
+        data[offset] = 255;
+        data[offset + 1] = 255;
+        data[offset + 2] = 255;
+        data[offset + 3] = Math.round(falloff * falloff * 255);
+      }
+    }
+    const texture = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+    texture.minFilter = THREE.LinearFilter;
+    texture.magFilter = THREE.LinearFilter;
+    texture.needsUpdate = true;
+    return texture;
+  }, []);
 
-  // Pre-generate 3 ring line geometries (circle of radius R with 128 segments)
+  // Pre-generate 3 ring line geometries (circle of radius R with 64 segments)
   const ringGeometries = useMemo(() => {
     const geoms: Record<RingIndex, THREE.BufferGeometry> = {
       1: new THREE.BufferGeometry(),
@@ -87,9 +112,9 @@ export function SatellitesOrbits({
     };
 
     ([1, 2, 3] as RingIndex[]).forEach((ringId) => {
-      const radius = RING_CONFIGS[ringId].radius;
+      const radius = RING_CONFIGS[ringId].radius * 0.72;
       const points: THREE.Vector3[] = [];
-      const segments = 128;
+      const segments = 64;
       for (let i = 0; i <= segments; i++) {
         const theta = (i / segments) * Math.PI * 2;
         points.push(new THREE.Vector3(radius * Math.cos(theta), radius * Math.sin(theta), 0));
@@ -111,6 +136,21 @@ export function SatellitesOrbits({
     });
     return dict;
   }, [activeSatellites]);
+
+  const trailBuffers = useMemo<Record<string, { points: Float32Array; head: number; length: number }>>(() => {
+    const buffers: Record<string, { points: Float32Array; head: number; length: number }> = {};
+    activeSatellites.forEach((sat) => {
+      buffers[sat.slug] = { points: new Float32Array(16 * 3), head: 0, length: 0 };
+    });
+    return buffers;
+  }, [activeSatellites]);
+
+  React.useEffect(() => () => {
+    sphereGeometry.dispose();
+    glowTexture.dispose();
+    Object.values(ringGeometries).forEach((geometry) => geometry.dispose());
+    Object.values(trailGeometries).forEach((geometry) => geometry.dispose());
+  }, [sphereGeometry, glowTexture, ringGeometries, trailGeometries]);
 
   // Satellite interaction handlers
   const handlePointerOver = useCallback(
@@ -156,7 +196,13 @@ export function SatellitesOrbits({
 
   // Main animation loop
   useFrame((state, delta) => {
+    if (!isViewVisible('hero')) return;
     const isReduced = getReducedMotion();
+    const curProgress = typeof progress === 'number' && progress > 0 ? progress : (heroProgress?.current || 0);
+    const viewRect = document.getElementById('hero-visual')?.getBoundingClientRect();
+    const heroCopyRight = window.innerWidth >= 1024
+      ? document.querySelector('.hero-copy')?.getBoundingClientRect().right
+      : undefined;
 
     // Determine which ring has an active/hovered satellite
     const activeSat = activeSatellites.find((s) => s.slug === activeSlug);
@@ -172,6 +218,12 @@ export function SatellitesOrbits({
       const satellites = ringSatellites[ringId];
       const count = satellites.length;
 
+      // Update ring group scale dynamically
+      const ringGroup = ringGroupRefs.current[ringId];
+      if (ringGroup) {
+        ringGroup.scale.setScalar(1 + curProgress * 0.25);
+      }
+
       satellites.forEach((sat, i) => {
         // Deterministic initial phase offset
         if (anglesRef.current[sat.slug] === undefined) {
@@ -184,7 +236,7 @@ export function SatellitesOrbits({
         }
 
         const angle = anglesRef.current[sat.slug];
-        const radius = cfg.radius * (1 + progress * 0.25); // rings scale on scroll
+        const radius = cfg.radius * 0.72 * (1 + curProgress * 0.25); // rings scale on scroll
         const x = radius * Math.cos(angle);
         const y = radius * Math.sin(angle);
 
@@ -204,22 +256,35 @@ export function SatellitesOrbits({
             const isDimmed = activeSlug && !isThisActive;
             const targetEmissive = isThisActive ? 0.95 : isDimmed ? 0.25 : 0.65;
             mat.emissiveIntensity = THREE.MathUtils.lerp(mat.emissiveIntensity, targetEmissive, 0.15);
-            mat.opacity = THREE.MathUtils.lerp(mat.opacity, isDimmed ? 0.35 : 1.0, 0.15);
+            let screenOpacity = 1;
+            if (heroCopyRight !== undefined) {
+                mesh.getWorldPosition(sharedWorldPos.current);
+                sharedProjected.current.copy(sharedWorldPos.current).project(state.camera);
+                const screenX = (viewRect?.left ?? 0) + ((sharedProjected.current.x + 1) * (viewRect?.width ?? state.size.width)) / 2;
+                const t = THREE.MathUtils.clamp((screenX - (heroCopyRight + 16)) / 120, 0, 1);
+                screenOpacity = t * t * (3 - 2 * t);
+            }
+            const dimOpacity = isDimmed ? 0.35 : 1;
+            mat.opacity = THREE.MathUtils.lerp(mat.opacity, dimOpacity * screenOpacity, 0.15);
+            const trailMaterial = trailMaterialRefs.current[sat.slug];
+            if (trailMaterial) trailMaterial.opacity = screenOpacity * (isThisActive ? 0.65 : 0.22);
           }
 
-          // Update trail history (max 20 points)
+          // Fixed 16-point ring buffer; both storage and geometry stay allocated.
           if (enableTrails && !isReduced) {
-            const trail =
-              trailsPosRef.current[sat.slug] || (trailsPosRef.current[sat.slug] = []);
-            trail.push(new THREE.Vector3(x, y, 0));
-            if (trail.length > 20) {
-              trail.shift();
-            }
+            const trail = trailBuffers[sat.slug];
+            const writeAt = trail.length < 16 ? (trail.head + trail.length) % 16 : trail.head;
+            trail.points[writeAt * 3] = x;
+            trail.points[writeAt * 3 + 1] = y;
+            trail.points[writeAt * 3 + 2] = 0;
+            if (trail.length < 16) trail.length += 1;
+            else trail.head = (trail.head + 1) % 16;
             const geom = trailGeometries[sat.slug];
             if (geom) {
               const posAttr = geom.getAttribute('position') as THREE.BufferAttribute;
               for (let pIdx = 0; pIdx < trail.length; pIdx++) {
-                posAttr.setXYZ(pIdx, trail[pIdx].x, trail[pIdx].y, trail[pIdx].z);
+                const sourceAt = ((trail.head + pIdx) % 16) * 3;
+                posAttr.setXYZ(pIdx, trail.points[sourceAt], trail.points[sourceAt + 1], trail.points[sourceAt + 2]);
               }
               geom.setDrawRange(0, trail.length);
               posAttr.needsUpdate = true;
@@ -229,28 +294,33 @@ export function SatellitesOrbits({
       });
     });
 
-    // Expose screen projection data for automated Playwright overlap validation
-    // @ts-expect-error window.__heroDebug is a test harness hook
-    if (typeof window !== 'undefined' && window.__heroDebug && state.camera) {
+    // Expose screen projection data only for screenshot QA runs.
+    // @ts-expect-error screenshot-only debug hook
+    if (typeof window !== 'undefined' && window.__sceneCanvasDebug && state.camera) {
       const { camera, size } = state;
-      // @ts-expect-error test harness
-      window.__heroDebug.satellites = activeSatellites.map((sat) => {
+      const offsetX = viewRect?.left ?? 0;
+      const offsetY = viewRect?.top ?? 0;
+      const wp = sharedWorldPos.current;
+      const sp = sharedProjected.current;
+      // @ts-expect-error screenshot-only debug hook
+      window.__sceneCanvasDebug.projectedSatellites = activeSatellites.map((sat) => {
         const mesh = satelliteMeshRefs.current[sat.slug];
         if (!mesh) return { slug: sat.slug, x: 0, y: 0, z: 0 };
-        const worldPos = new THREE.Vector3();
-        mesh.getWorldPosition(worldPos);
-        const projected = worldPos.clone().project(camera);
-        const screenX = ((projected.x + 1) * size.width) / 2;
-        const screenY = ((-projected.y + 1) * size.height) / 2;
+        mesh.getWorldPosition(wp);
+        sp.copy(wp).project(camera);
+        const screenX = offsetX + ((sp.x + 1) * (viewRect?.width ?? size.width)) / 2;
+        const screenY = offsetY + ((-sp.y + 1) * (viewRect?.height ?? size.height)) / 2;
         return {
           slug: sat.slug,
           x: Math.round(screenX),
           y: Math.round(screenY),
-          z: projected.z,
+          z: sp.z,
         };
       });
     }
   });
+
+  const curProgress = typeof progress === 'number' && progress > 0 ? progress : (heroProgress?.current || 0);
 
   return (
     <group>
@@ -258,13 +328,16 @@ export function SatellitesOrbits({
         const cfg = RING_CONFIGS[ringId];
         const isRingActive =
           activeSlug && activeSatellites.find((s) => s.slug === activeSlug)?.ring === ringId;
-        const ringOpacity = isRingActive ? 0.55 : Math.max(0.08, 0.18 * (1 - progress * 0.6));
+        const ringOpacity = isRingActive ? 0.55 : Math.max(0.08, 0.18 * (1 - curProgress * 0.6));
 
         return (
           <group
             key={`ring-${ringId}`}
+            ref={(el) => {
+              ringGroupRefs.current[ringId] = el;
+            }}
             rotation={[cfg.tiltX, 0, cfg.tiltZ]}
-            scale={1 + progress * 0.25}
+            scale={1 + curProgress * 0.25}
           >
             {/* 1. Thin Ring Orbit Line (1px equivalent, 18% opacity) */}
             {/* @ts-expect-error R3F line JSX */}
@@ -289,6 +362,9 @@ export function SatellitesOrbits({
                     // @ts-expect-error R3F line JSX
                     <line geometry={trailGeometries[sat.slug]}>
                       <lineBasicMaterial
+                        ref={(material) => {
+                          trailMaterialRefs.current[sat.slug] = material;
+                        }}
                         color={cfg.color}
                         transparent
                         opacity={isSelected ? 0.65 : 0.22}
@@ -307,6 +383,17 @@ export function SatellitesOrbits({
                     onPointerOut={handlePointerOut}
                     onClick={(e) => handleClick(e, sat)}
                   >
+                    <sprite scale={[1.8, 1.8, 1]}>
+                      <spriteMaterial
+                        map={glowTexture}
+                        color={cfg.color}
+                        transparent
+                        opacity={isSelected ? 0.35 : 0.18}
+                        blending={THREE.AdditiveBlending}
+                        depthWrite={false}
+                        toneMapped={false}
+                      />
+                    </sprite>
                     <meshStandardMaterial
                       color={cfg.color}
                       metalness={0.1}
@@ -323,7 +410,7 @@ export function SatellitesOrbits({
                         center
                         transform
                         occlude="blending"
-                        distanceFactor={7.5}
+                        distanceFactor={16}
                         position={[0, 0.45, 0]}
                         className="pointer-events-auto"
                       >

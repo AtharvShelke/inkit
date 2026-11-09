@@ -44,6 +44,16 @@ export const MOTION = {
     base: 0.07,
     slow: 0.12,
   },
+  waveDrift: {
+    back: 8,
+    mid: 6,
+    front: 3,
+    backY: 6,
+    midY: 4,
+    frontY: 2,
+    revealScale: 0.72,
+    revealOffsetPercent: 12,
+  },
 } as const;
 
 export const GSAP_EASE = {

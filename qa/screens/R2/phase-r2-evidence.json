@@ -1,0 +1,101 @@
+{
+  "timestamp": "2026-11-09T10:39:45.597Z",
+  "targetUrl": "http://localhost:3000",
+  "canvasCounts": {
+    "390": [
+      {
+        "scrollY": 0,
+        "canvasCount": 1
+      }
+    ],
+    "1440": [
+      {
+        "scrollY": 0,
+        "canvasCount": 1
+      },
+      {
+        "scrollY": 800,
+        "canvasCount": 1
+      },
+      {
+        "scrollY": 1600,
+        "canvasCount": 1
+      },
+      {
+        "scrollY": 2600,
+        "canvasCount": 1
+      },
+      {
+        "scrollY": 3800,
+        "canvasCount": 1
+      },
+      {
+        "scrollY": 5200,
+        "canvasCount": 1
+      },
+      {
+        "scrollY": 6800,
+        "canvasCount": 1
+      }
+    ]
+  },
+  "fpsDesktop": {
+    "avgFps": 101.8,
+    "minFps": 61,
+    "sampleCount": 80
+  },
+  "fpsThrottled": {
+    "avgFps": 28.2,
+    "minFps": 7.9,
+    "sampleCount": 80
+  },
+  "bundleSizes": {
+    "largestAsyncChunk": "0n_8giq-hf-2l.js",
+    "largestAsyncChunkGzipKb": 236.7,
+    "under300KbBudget": true
+  },
+  "screenshots": [
+    "view1-hero-1440.png",
+    "view2-architecture-1440.png",
+    "view3-cta-1440.png",
+    "view1-hero-390.png",
+    "view2-architecture-390.png",
+    "view3-cta-390.png"
+  ],
+  "frameStrips": {
+    "hero_1440": [
+      "strip-hero-1440-f1.png",
+      "strip-hero-1440-f2.png",
+      "strip-hero-1440-f3.png",
+      "strip-hero-1440-f4.png"
+    ],
+    "arch_1440": [
+      "strip-arch-1440-step1.png",
+      "strip-arch-1440-step2.png",
+      "strip-arch-1440-step3.png",
+      "strip-arch-1440-step4.png"
+    ],
+    "cta_1440": [
+      "strip-cta-1440-f1.png",
+      "strip-cta-1440-f2.png",
+      "strip-cta-1440-f3.png",
+      "strip-cta-1440-f4.png"
+    ],
+    "hero_390": [
+      "strip-hero-390-f1.png",
+      "strip-hero-390-f2.png",
+      "strip-hero-390-f3.png"
+    ],
+    "arch_390": [
+      "strip-arch-390-step1.png",
+      "strip-arch-390-step2.png",
+      "strip-arch-390-step3.png",
+      "strip-arch-390-step4.png"
+    ],
+    "cta_390": [
+      "strip-cta-390-f1.png",
+      "strip-cta-390-f2.png",
+      "strip-cta-390-f3.png"
+    ]
+  }
+}

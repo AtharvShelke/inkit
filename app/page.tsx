@@ -12,6 +12,7 @@ import { CaseStudiesShowcase } from '@/components/CaseStudiesShowcase';
 import { ChatInkSimulator } from '@/components/ChatInkSimulator';
 import { RoiCalculator } from '@/components/RoiCalculator';
 import { ConsultationSection } from '@/components/ConsultationSection';
+import { SceneCanvasRoot } from '@/components/three/SceneCanvasRoot';
 import { 
   Scene, 
   InkWipe, 
@@ -127,6 +128,9 @@ export default function HomePage() {
         <Scene theme="light" id="scene-consultation" title="Consultation & Advisory">
           <ConsultationSection />
         </Scene>
+
+        {/* Global Single WebGL Canvas for 3D Moments (Hero, Architecture, CTA) */}
+        <SceneCanvasRoot />
       </div>
   );
 }

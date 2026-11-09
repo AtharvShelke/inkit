@@ -4,7 +4,7 @@ import React, { useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import { WaveDivider, WaveVariant } from '@/components/brand/WaveDivider';
 import { SceneTheme } from './SceneContext';
-import { getReducedMotion, registerGsapPlugins } from '@/lib/motion';
+import { getReducedMotion, MOTION, registerGsapPlugins } from '@/lib/motion';
 
 registerGsapPlugins();
 
@@ -30,7 +30,21 @@ export function InkWipe({
 
   // Map scene theme to WaveDivider target token
   const waveToToken =
-    to === 'forest' ? 'forest-900' : to === 'dark' ? 'forest-900' : to === 'light' ? 'mint' : 'canvas';
+    to === 'forest'
+      ? 'forest-900'
+      : to === 'dark'
+        ? 'ink-950'
+        : to === 'cream'
+          ? 'cream'
+          : 'canvas';
+  const outgoingSceneColor =
+    from === 'forest'
+      ? 'var(--ink-forest-900)'
+      : from === 'dark'
+        ? 'var(--ink-950)'
+        : from === 'cream'
+          ? 'var(--cream-200)'
+          : 'var(--canvas)';
 
   useEffect(() => {
     const trigger = containerRef.current;
@@ -62,8 +76,8 @@ export function InkWipe({
         gsap.fromTo(
           wipeEl,
           {
-            scaleY: 0.35,
-            yPercent: 35,
+            scaleY: MOTION.waveDrift.revealScale,
+            yPercent: MOTION.waveDrift.revealOffsetPercent,
             transformOrigin: flip ? 'top center' : 'bottom center',
           },
           {
@@ -93,6 +107,7 @@ export function InkWipe({
       aria-hidden="true"
       data-transition="T1-InkWipe"
       className={`relative w-full overflow-hidden select-none pointer-events-none -mb-[1px] ${className}`}
+      style={{ backgroundColor: outgoingSceneColor }}
     >
       <div ref={wipeRef} className="w-full will-change-transform">
         <WaveDivider

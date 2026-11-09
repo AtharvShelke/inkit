@@ -63,3 +63,4 @@ test.describe('Banned Mascot & Character Audit', () => {
     expect(allViolations).toHaveLength(0);
   });
 });
+

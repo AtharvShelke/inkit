@@ -33,14 +33,14 @@ export default function HeroCanvas3D({
       aria-hidden="true"
       dpr={dpr}
       frameloop={isVisible ? 'always' : 'never'}
-      camera={{ position: [0, 0, 8], fov: 45 }}
+      camera={{ position: [0, 0, 12.2], fov: 45 }}
       gl={{
         powerPreference: 'high-performance',
         antialias: true,
         stencil: false,
         alpha: true,
         depth: true,
-        preserveDrawingBuffer: true,
+        preserveDrawingBuffer: false,
       }}
       className="w-full h-full block"
     >
