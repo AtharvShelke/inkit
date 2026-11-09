@@ -15,7 +15,7 @@ import { ConsultationSection } from '@/components/ConsultationSection';
 import { SceneCanvasRoot } from '@/components/three/SceneCanvasRoot';
 import { 
   Scene, 
-  InkWipe, 
+  InkWipe,
   BlobPortal 
 } from '@/components/motion';
 
@@ -49,20 +49,19 @@ export default function HomePage() {
           <WhyChooseUs />
         </Scene>
 
-        {/* T1: INK WAVE WIPE (Light Canvas -> Forest 900) */}
-        <InkWipe from="light" to="forest" variant="c" id="wipe-whyus-about" />
-
         {/* ============================================================
             SCENE 4: PHILOSOPHY & KINETIC OVERVIEW (Forest Scene via T2 BlobPortal)
+            Circular green portal expands smoothly across scroll to reveal the deep green scene
             ============================================================ */}
-        <BlobPortal origin="75% 50%" blobColor="#ee6f6c" id="portal-about">
-          <Scene theme="forest" id="scene-about" title="Philosophy & Approach">
+        <BlobPortal origin="75% 50%" blobColor="#22A9A2" id="portal-about">
+          <Scene theme="forest" id="scene-about" title="Philosophy & Approach" className="bg-[#142b1e]">
             <KineticAboutOverview />
           </Scene>
         </BlobPortal>
 
-        {/* T1: INK WAVE WIPE (Forest 900 -> Ink Dark 950) */}
-        <InkWipe from="forest" to="dark" variant="b" id="wipe-about-architecture" />
+        {/* T1: INK WAVE WIPE (Forest 900 -> Ink Dark 950)
+            Appears seamlessly once the overview animation completes, transitioning into Scene 4 */}
+        <InkWipe from="forest" to="dark" variant="c" id="wipe-about-architecture" />
 
         {/* ============================================================
             SCENE 4 (FLAGSHIP): ARCHITECTURE EXPLORER (Dark 950 Scene)

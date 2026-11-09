@@ -18,7 +18,7 @@ export function BlobPortal({
   id = 'blob-portal',
   origin = '75% 50%',
   className = '',
-  blobColor = '#ee6f6c',
+  blobColor = '#22A9A2',
   children,
 }: BlobPortalProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -131,7 +131,7 @@ export function BlobPortal({
           left: origin.split(' ')[0] || '75%',
           top: origin.split(' ')[1] || '50%',
           transform: 'translate(-50%, -50%)',
-          background: `radial-gradient(circle, ${blobColor} 0%, #f7bf6c 40%, rgba(247,191,108,0) 70%)`,
+          background: `radial-gradient(circle, ${blobColor} 0%, rgba(34,169,162,0.3) 40%, rgba(0,0,0,0) 70%)`,
         }}
       />
 

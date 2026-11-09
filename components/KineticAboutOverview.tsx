@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import React, { useRef } from 'react';
 import Link from 'next/link';
 import { 
   Building2, 
@@ -20,49 +20,112 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const STATEMENT_WORDS = [
-  "A", "Global", "Technology", "Partner", "Built", "on", "Authenticity", "and", "Technical", "Precision.",
-  "Established", "in", "Melbourne", "in", "2014,", "INK", "IT", "Solutions", "replaces", "corporate", "stiffness",
-  "with", "authentic", "engineering", "excellence,", "clean", "core", "governance,", "and", "zero-debt", "cloud", "architecture."
+interface KineticWord {
+  text: string;
+  highlight?: boolean;
+}
+
+const STATEMENT_WORDS: KineticWord[] = [
+  { text: "Established" },
+  { text: "in" },
+  { text: "Melbourne," },
+  { text: "INK", highlight: true },
+  { text: "IT", highlight: true },
+  { text: "Solutions", highlight: true },
+  { text: "replaces" },
+  { text: "corporate" },
+  { text: "stiffness" },
+  { text: "with" },
+  { text: "authentic" },
+  { text: "engineering." },
+  { text: "Delivering" },
+  { text: "Clean", highlight: true },
+  { text: "Core", highlight: true },
+  { text: "modernization,", highlight: false },
+  { text: "enterprise", highlight: false },
+  { text: "AI,", highlight: true },
+  { text: "and", highlight: false },
+  { text: "zero-debt", highlight: true },
+  { text: "cloud", highlight: false },
+  { text: "governance.", highlight: false },
 ];
 
 export function KineticAboutOverview() {
   const containerRef = useRef<HTMLElement>(null);
   const wordsContainerRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
+  const progressLineRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     if (getReducedMotion() || !wordsContainerRef.current) return;
 
-    const words = wordsContainerRef.current.querySelectorAll('.kinetic-word');
+    const words = wordsContainerRef.current.querySelectorAll<HTMLElement>('.kinetic-word');
+    const highlights = wordsContainerRef.current.querySelectorAll<HTMLElement>('.kinetic-highlight');
+    const progressLine = progressLineRef.current;
 
-    // Scroll-scrubbed word illumination
-    gsap.fromTo(
+    // 1. Kinetic Typography Scrubbed Cascade
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: 'top 75%',
+        end: 'bottom 45%',
+        scrub: 0.7,
+      },
+    });
+
+    // Animate vertical progress tracking line
+    if (progressLine) {
+      tl.fromTo(
+        progressLine,
+        { scaleY: 0, transformOrigin: 'top center' },
+        { scaleY: 1, ease: 'none' },
+        0
+      );
+    }
+
+    // Kinetic words: physical lift, scale, and progressive illumination into pure white
+    tl.fromTo(
       words,
       {
-        opacity: 0.22,
-        color: '#71717a',
+        opacity: 0.28,
+        y: 12,
+        scale: 0.96,
+        color: 'rgba(255, 255, 255, 0.35)',
       },
       {
         opacity: 1,
-        color: '#18181b',
-        stagger: 0.05,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top 70%',
-          end: 'bottom 50%',
-          scrub: 0.8,
+        y: 0,
+        scale: 1,
+        color: '#ffffff',
+        stagger: {
+          each: 0.035,
+          from: 'start',
         },
-      }
+        ease: 'power2.out',
+      },
+      0
     );
 
-    // Stagger in the 4 pillars
+    // Highlighted key words ignite into luminous mint-teal (#2dd4bf)
+    tl.to(
+      highlights,
+      {
+        color: '#2dd4bf',
+        stagger: {
+          each: 0.04,
+          from: 'start',
+        },
+        ease: 'power2.out',
+      },
+      0.05
+    );
+
+    // 2. Cascade in the 4 interactive pillars
     if (cardsRef.current) {
       const cards = cardsRef.current.children;
       gsap.fromTo(
         cards,
-        { opacity: 0, y: 30, scale: 0.96 },
+        { opacity: 0, y: 36, scale: 0.95 },
         {
           opacity: 1,
           y: 0,
@@ -72,7 +135,7 @@ export function KineticAboutOverview() {
           ease: 'power3.out',
           scrollTrigger: {
             trigger: cardsRef.current,
-            start: 'top 80%',
+            start: 'top 82%',
           },
         }
       );
@@ -84,29 +147,57 @@ export function KineticAboutOverview() {
       ref={containerRef}
       id="about"
       aria-label="Why Ink IT Solutions"
-      className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+      className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden text-white"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      {/* Subtle ambient deep-forest glow */}
+      <div 
+        aria-hidden="true" 
+        className="pointer-events-none absolute -left-20 top-1/3 w-80 h-80 rounded-full bg-[#22A9A2]/10 blur-3xl" 
+      />
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
         {/* Left Column: Kinetic statement and journey link */}
         <div className="lg:col-span-5 space-y-6">
           <Eyebrow variant="forest" icon={<Building2 className="w-3.5 h-3.5 text-teal-300" />}>
             Founded in Melbourne (2014)
           </Eyebrow>
 
-          {/* Kinetic Statement Container */}
-          <div ref={wordsContainerRef} className="font-display text-h2 font-extrabold tracking-tight text-white flex flex-wrap gap-x-2 gap-y-1">
-            {STATEMENT_WORDS.map((w, i) => (
-              <span key={i} className="kinetic-word inline-block transition-colors duration-150">
-                {w}
-              </span>
-            ))}
+          {/* Kinetic Statement Container with Scrub Indicator */}
+          <div className="relative pl-5 sm:pl-6">
+            {/* Kinetic Progress Tracking Line */}
+            <div 
+              aria-hidden="true"
+              className="absolute left-0 top-1.5 bottom-1.5 w-[2px] bg-white/10 rounded-full overflow-hidden"
+            >
+              <div 
+                ref={progressLineRef} 
+                className="w-full h-full bg-gradient-to-b from-teal-400 to-emerald-300 rounded-full origin-top will-change-transform" 
+              />
+            </div>
+
+            <h2 
+              ref={wordsContainerRef} 
+              className="font-display text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold tracking-tight leading-[1.25] text-white flex flex-wrap gap-x-2 gap-y-1.5 select-none"
+            >
+              {STATEMENT_WORDS.map((w, i) => (
+                <span 
+                  key={i} 
+                  className={`kinetic-word inline-block will-change-[transform,opacity,color] transition-transform duration-150 hover:-translate-y-0.5 cursor-default ${
+                    w.highlight ? 'kinetic-highlight font-black' : ''
+                  }`}
+                >
+                  {w.text}
+                </span>
+              ))}
+            </h2>
           </div>
 
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-[62ch]">
-            As an accredited <strong className="text-white font-semibold">SAP Gold Partner</strong> and <strong className="text-white font-semibold">ISO/IEC 27001:2022 certified</strong> organization, we orchestrate end-to-end customer and human experiences through cloud enterprise solutions, seamlessly integrating with legacy landscapes to ensure zero disruption.
-          </p>
+          <div className="space-y-3 pt-1">
+            <p className="text-xs sm:text-sm text-emerald-100/80 font-medium tracking-wide flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-400" />
+              Accredited <strong className="text-white font-semibold">SAP Gold Partner</strong> · <strong className="text-white font-semibold">ISO/IEC 27001:2022 Certified</strong>
+            </p>
 
-          <div className="pt-2">
             <Link
               href="/about-us"
               className="inline-flex items-center gap-2 text-sm font-semibold text-teal-300 hover:text-teal-200 transition-colors group cursor-pointer"
@@ -119,51 +210,51 @@ export function KineticAboutOverview() {
 
         {/* Right Column: 4 Interactive Pillars */}
         <div ref={cardsRef} className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-2xs hover:border-[#00a397]/40 hover:shadow-xs transition-all space-y-3 group cursor-default">
-            <div className="w-10 h-10 rounded-xl bg-[#00a397]/10 text-[#00a397] flex items-center justify-center group-hover:scale-105 transition-transform">
+          <div className="p-5 sm:p-6 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-teal-400/50 hover:bg-white/[0.12] transition-all space-y-2.5 group cursor-default">
+            <div className="w-10 h-10 rounded-xl bg-teal-400/20 text-teal-300 flex items-center justify-center group-hover:scale-105 transition-all">
               <Layers className="w-5 h-5" />
             </div>
-            <h3 className="font-display text-h3 font-bold text-slate-900 group-hover:text-[#00a397] transition-colors">
+            <h3 className="font-display text-base sm:text-lg font-bold text-white group-hover:text-teal-300 transition-colors">
               Clean Core Methodology
             </h3>
-            <p className="text-sm text-slate-600 leading-relaxed max-w-[62ch]">
-              We decouple proprietary customizations from the core ERP onto SAP BTP, safeguarding upgrades and reducing technical debt to zero.
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Decoupling customizations to SAP BTP to safeguard upgrades and eliminate technical debt.
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-2xs hover:border-[#1976d2]/40 hover:shadow-xs transition-all space-y-3 group cursor-default">
-            <div className="w-10 h-10 rounded-xl bg-[#1976d2]/10 text-[#1976d2] flex items-center justify-center group-hover:scale-105 transition-transform">
+          <div className="p-5 sm:p-6 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-[#1976d2]/50 hover:bg-white/[0.12] transition-all space-y-2.5 group cursor-default">
+            <div className="w-10 h-10 rounded-xl bg-[#1976d2]/20 text-sky-300 flex items-center justify-center group-hover:scale-105 transition-all">
               <Sparkles className="w-5 h-5" />
             </div>
-            <h3 className="font-display text-h3 font-bold text-slate-900 group-hover:text-[#1976d2] transition-colors">
+            <h3 className="font-display text-base sm:text-lg font-bold text-white group-hover:text-sky-300 transition-colors">
               SAP Joule &amp; Enterprise AI
             </h3>
-            <p className="text-sm text-slate-600 leading-relaxed max-w-[62ch]">
-              Deploy process-aware generative AI copilots grounded natively in harmonized business data with enterprise ISO 27001 governance.
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Process-aware AI copilots grounded natively in business data with enterprise ISO governance.
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-2xs hover:border-[#41704c]/40 hover:shadow-xs transition-all space-y-3 group cursor-default">
-            <div className="w-10 h-10 rounded-xl bg-[#41704c]/10 text-[#41704c] flex items-center justify-center group-hover:scale-105 transition-transform">
+          <div className="p-5 sm:p-6 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-emerald-400/50 hover:bg-white/[0.12] transition-all space-y-2.5 group cursor-default">
+            <div className="w-10 h-10 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center group-hover:scale-105 transition-all">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <h3 className="font-display text-h3 font-bold text-slate-900 group-hover:text-[#41704c] transition-colors">
+            <h3 className="font-display text-base sm:text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
               ISO/IEC 27001 Certified
             </h3>
-            <p className="text-sm text-slate-600 leading-relaxed max-w-[62ch]">
-              Rigorous Information Security Management System (ISMS) protecting proprietary customer intellectual property and transactional integrity.
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Rigorous ISMS protecting client intellectual property, data residency, and transactional integrity.
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-2xs hover:border-[#00a397]/40 hover:shadow-xs transition-all space-y-3 group cursor-default">
-            <div className="w-10 h-10 rounded-xl bg-[#00a397]/10 text-[#00a397] flex items-center justify-center group-hover:scale-105 transition-transform">
+          <div className="p-5 sm:p-6 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-teal-400/50 hover:bg-white/[0.12] transition-all space-y-2.5 group cursor-default">
+            <div className="w-10 h-10 rounded-xl bg-teal-400/20 text-teal-300 flex items-center justify-center group-hover:scale-105 transition-all">
               <Globe2 className="w-5 h-5" />
             </div>
-            <h3 className="font-display text-h3 font-bold text-slate-900 group-hover:text-[#00a397] transition-colors">
+            <h3 className="font-display text-base sm:text-lg font-bold text-white group-hover:text-teal-300 transition-colors">
               Follow-The-Sun GDC
             </h3>
-            <p className="text-sm text-slate-600 leading-relaxed max-w-[62ch]">
-              Strategic presence across Melbourne, Adelaide, USA, Dubai, Riyadh, Malaysia, Bangalore, Hyderabad, Noida, and Jaipur.
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Global delivery centers across Melbourne, Adelaide, USA, Middle East, and India.
             </p>
           </div>
         </div>
@@ -171,4 +262,3 @@ export function KineticAboutOverview() {
     </section>
   );
 }
-
