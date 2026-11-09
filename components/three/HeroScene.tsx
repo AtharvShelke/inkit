@@ -123,6 +123,24 @@ export function HeroScene({
       state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, pointerTarget.current.x * 0.4, 0.06);
       state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, pointerTarget.current.y * 0.4, 0.06);
     }
+
+    // Expose window.__hero debug hook when SCREENSHOT=1 (design.md §7.6)
+    if (typeof window !== 'undefined') {
+      const isScreenshot =
+        (window as unknown as { __SCREENSHOT?: string }).__SCREENSHOT === '1' ||
+        process.env.NEXT_PUBLIC_SCREENSHOT === '1';
+      if (isScreenshot && sceneGroupRef.current) {
+        (window as unknown as { __hero?: object }).__hero = {
+          sceneGroup: sceneGroupRef.current,
+          rotation: {
+            x: sceneGroupRef.current.rotation.x,
+            y: sceneGroupRef.current.rotation.y,
+            z: sceneGroupRef.current.rotation.z,
+          },
+          pointer: { ...pointerTarget.current },
+        };
+      }
+    }
   });
 
   // Track pointer movements
@@ -136,7 +154,12 @@ export function HeroScene({
     };
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    return () => window.removeEventListener('pointermove', handlePointerMove);
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove);
+      if (typeof window !== 'undefined' && (window as unknown as { __hero?: object }).__hero) {
+        delete (window as unknown as { __hero?: object }).__hero;
+      }
+    };
   }, [isMobile]);
 
   // Intro sequence: 1.8s total (skip if reduced-motion)

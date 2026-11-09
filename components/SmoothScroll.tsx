@@ -30,6 +30,13 @@ export function SmoothScroll() {
 
     lenisRef.current = lenis;
 
+    // Expose motion engines on window for runtime health checks and QA
+    if (typeof window !== 'undefined') {
+      (window as unknown as { lenis?: Lenis; ScrollTrigger?: typeof ScrollTrigger; gsap?: typeof gsap }).lenis = lenis;
+      (window as unknown as { lenis?: Lenis; ScrollTrigger?: typeof ScrollTrigger; gsap?: typeof gsap }).ScrollTrigger = ScrollTrigger;
+      (window as unknown as { lenis?: Lenis; ScrollTrigger?: typeof ScrollTrigger; gsap?: typeof gsap }).gsap = gsap;
+    }
+
     // Connect Lenis to GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -63,6 +70,9 @@ export function SmoothScroll() {
       gsap.ticker.remove(tickerCallback);
       lenis.destroy();
       lenisRef.current = null;
+      if (typeof window !== 'undefined' && (window as unknown as { lenis?: Lenis }).lenis === lenis) {
+        delete (window as unknown as { lenis?: Lenis }).lenis;
+      }
     };
   }, []);
 

@@ -7,9 +7,11 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Register GSAP plugins safely on client side
+// Register GSAP plugins safely on client side and expose for QA
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
+  (window as unknown as { gsap?: typeof gsap; ScrollTrigger?: typeof ScrollTrigger }).gsap = gsap;
+  (window as unknown as { gsap?: typeof gsap; ScrollTrigger?: typeof ScrollTrigger }).ScrollTrigger = ScrollTrigger;
 }
 
 export const MOTION = {

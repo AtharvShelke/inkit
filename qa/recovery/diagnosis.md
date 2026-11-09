@@ -167,4 +167,47 @@ The following mascot components, SVG definitions, and references are currently a
 
 ---
 
-**End of Diagnosis. Ready for Step R1-0 commit.**
+## R1-2 Root Cause Repairs and Fix Log
+
+The following minimal, targeted fixes were applied to address each root cause confirmed in R1-0:
+
+1. **WebGL Context Exhaustion & Uncached Capability Checks**
+   - **File:** `components/three/HeroOrbit.tsx` (Lines 11–26)
+   - **Fix:** Introduced module-level variable `cachedWebGLSupport`. Evaluated WebGL support canvas context exactly once and returned the cached boolean for all subsequent renders.
+   - **Why:** Chrome limits WebGL contexts to 16. Calling `canvas.getContext('webgl')` on every component render exhausted contexts and spewed 70+ warnings.
+
+2. **Nested Dynamic Import Waterfall in Client Component Hierarchy**
+   - **File:** `components/three/HeroOrbit.tsx` (Line 4)
+   - **Fix:** Replaced nested `dynamic(() => import('./HeroCanvas3D'), { ssr: false })` with a direct import `import HeroCanvas3D from './HeroCanvas3D';`.
+   - **Why:** `ArchitecturalHero.tsx` already lazily imports `HeroOrbit` via `dynamic(..., { ssr: false })`. Nesting a second dynamic import stalled the chunk resolution chain under Turbopack in Next.js 16.
+
+3. **Delayed/Hung 3D Mount Sequence**
+   - **File:** `components/three/HeroOrbit.tsx` (Lines 82–115)
+   - **Fix:** Updated `scheduleMount` to trigger immediately when `document.readyState` is `'complete'` or `'interactive'`, and added a 350ms safety timer fallback if `requestIdleCallback` is delayed.
+   - **Why:** In automated headless environments or fast transitions, `requestIdleCallback` or `'load'` event listeners may never fire, leaving the 3D scene unmounted.
+
+4. **Premature Geometry Disposal in React StrictMode**
+   - **File:** `components/three/FingerprintCore.tsx` (Lines 130–136 removed)
+   - **Fix:** Removed the `useEffect` cleanup block that disposed `geometries` and `materials` on effect unmount.
+   - **Why:** `useMemo` caches the Three.js `ExtrudeGeometry` instances across the StrictMode mount/unmount/mount cycle. Calling `dispose()` in the first effect unmount stripped GPU buffers for the second mount, resulting in blank renders.
+
+5. **Missing Motion Globals on Window**
+   - **Files:** `components/SmoothScroll.tsx` (Lines 34–38, 70–72) & `lib/motion.ts` (Lines 10–15)
+   - **Fix:** Attached `lenis`, `ScrollTrigger`, and `gsap` to `window` (`window.lenis`, `window.ScrollTrigger`, `window.gsap`), and cleaned up `window.lenis` on unmount.
+   - **Why:** QA health checks and telemetry need access to inspect active motion instances, tickers, and triggers at runtime.
+
+6. **Missing `window.__hero` Debug Hook**
+   - **File:** `components/three/HeroScene.tsx` (Lines 125–144)
+   - **Fix:** When `SCREENSHOT=1` or `__SCREENSHOT === '1'`, exposed `window.__hero = { sceneGroup, rotation, pointer }` in `useFrame` and cleaned up on unmount.
+   - **Why:** Satisfies design.md §7.6 requirement for pointer-linked and scene rotation verification without polluting production runtime.
+
+7. **Stuck Initial States (`opacity: 0`) on Feature Tiles**
+   - **File:** `components/WhyChooseUs.tsx` (Lines 77–93)
+   - **Fix:** Changed `gsap.from` to `gsap.fromTo` with explicit `start: 'top 85%'` and `toggleActions: 'play none none none'`.
+   - **Why:** `gsap.from` left elements stuck at inline `opacity: 0` before triggers activated or if scroll passed quickly. `gsap.fromTo` ensures clean progression and guarantees visibility.
+
+8. **Blank Dark Zones & Pin Spacer Distances**
+   - **File:** `components/WhatWeDoRail.tsx` (Line 139)
+   - **Fix:** Changed pin end distance from `+=${totalScroll + 400}` to `+=${totalScroll}`.
+   - **Why:** The extra 400px forced an unnecessary 400px blank pinned pause where the user scrolled with no animation occurring. Setting end exactly to `+=${totalScroll}` creates a seamless handoff to the next scene.
+

@@ -136,7 +136,7 @@ export function WhatWeDoRail() {
             pin: true,
             scrub: 1,
             start: 'top top',
-            end: () => `+=${totalScroll + 400}`,
+            end: () => `+=${totalScroll}`,
             invalidateOnRefresh: true,
           },
         });

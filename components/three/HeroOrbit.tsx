@@ -2,26 +2,25 @@
 
 import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import HeroCanvas3D from './HeroCanvas3D';
 import { HeroOrbitFallback } from '../brand/HeroOrbitFallback';
 import { heroSatellites } from './heroOrbitData';
 import { getReducedMotion } from '@/lib/motion';
 
-const HeroCanvas3D = dynamic(() => import('./HeroCanvas3D'), {
-  ssr: false,
-  loading: () => <HeroOrbitFallback />,
-});
-
+let cachedWebGLSupport: boolean | null = null;
 function checkWebGLSupport(): boolean {
   if (typeof window === 'undefined') return false;
+  if (cachedWebGLSupport !== null) return cachedWebGLSupport;
   try {
     const canvas = document.createElement('canvas');
-    return !!(
+    cachedWebGLSupport = !!(
       window.WebGLRenderingContext &&
       (canvas.getContext('webgl') || canvas.getContext('experimental-webgl'))
     );
+    return cachedWebGLSupport;
   } catch {
+    cachedWebGLSupport = false;
     return false;
   }
 }
@@ -79,25 +78,31 @@ export default function HeroOrbit({ progress = 0 }: HeroOrbitProps) {
   const hasWebGL = typeof window !== 'undefined' && checkWebGLSupport() && !checkSaveData();
   const shouldRender3D = hasWebGL && !isReduced && mounted;
 
-  // Mount after LCP via requestIdleCallback
+  // Mount after LCP via requestIdleCallback with safety fallback
   useEffect(() => {
     let idleId: number | undefined;
     let timerId: NodeJS.Timeout | undefined;
+    let safetyTimer: NodeJS.Timeout | undefined;
 
     if (typeof window !== 'undefined') {
       const scheduleMount = () => {
         if ('requestIdleCallback' in window) {
           idleId = window.requestIdleCallback(() => setMounted(true));
         } else {
-          timerId = setTimeout(() => setMounted(true), 800);
+          timerId = setTimeout(() => setMounted(true), 150);
         }
       };
 
-      if (document.readyState === 'complete') {
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
         scheduleMount();
       } else {
         window.addEventListener('load', scheduleMount, { once: true });
       }
+
+      // Safety fallback: ensure mounted after 350ms even if idle callback stalls
+      safetyTimer = setTimeout(() => {
+        setMounted(true);
+      }, 350);
     }
 
     return () => {
@@ -105,6 +110,7 @@ export default function HeroOrbit({ progress = 0 }: HeroOrbitProps) {
         window.cancelIdleCallback(idleId);
       }
       if (timerId) clearTimeout(timerId);
+      if (safetyTimer) clearTimeout(safetyTimer);
     };
   }, []);
 

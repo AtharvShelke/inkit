@@ -74,19 +74,27 @@ export function WhyChooseUs() {
 
       const tiles = tilesRef.current.children;
 
-      gsap.from(tiles, {
-        scale: 0.88,
-        opacity: 0,
-        y: 28,
-        duration: 0.85,
-        stagger: 0.08,
-        ease: 'elastic.out(1, 0.6)',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-          once: true,
+      gsap.fromTo(
+        tiles,
+        {
+          scale: 0.88,
+          opacity: 0,
+          y: 28,
         },
-      });
+        {
+          scale: 1,
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          stagger: 0.08,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+          },
+        }
+      );
     },
     { scope: sectionRef }
   );

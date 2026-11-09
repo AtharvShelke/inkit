@@ -127,14 +127,6 @@ export function FingerprintPlanet({ progress = 0 }: FingerprintCoreProps) {
     materialsRef.current = materials;
   }, [materials]);
 
-  // Clean dispose
-  useEffect(() => {
-    return () => {
-      geometries.forEach((g) => g.dispose());
-      materials.forEach((m) => m.dispose());
-    };
-  }, [geometries, materials]);
-
   // 3. Scan Pulse every 5s (emissive wave outer -> inner over 1.2s, power2.inOut)
   useEffect(() => {
     if (getReducedMotion()) return;
