@@ -157,41 +157,41 @@ export function ProcessTimeline() {
                 onClick={() => setActiveStep(idx)}
                 className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer relative ${
                   isActive
-                    ? 'bg-white border-[#007f74] shadow-[0_8px_24px_-6px_rgba(0,127,116,0.18)] ring-1 ring-[#007f74]/30'
-                    : 'bg-white border-black/[0.08] hover:border-black/20'
+                    ? 'bg-white/10 border-[#22A9A2] shadow-[0_8px_24px_-6px_rgba(34,169,162,0.25)] ring-1 ring-[#22A9A2]/40 text-white'
+                    : 'bg-white/[0.04] border-white/10 hover:border-white/20 text-slate-300 hover:text-white'
                 }`}
               >
                 {/* Node Tick Circle */}
                 <div 
                   className={`absolute -left-5 top-5 w-3 h-3 rounded-full border-2 transition-all ${
                     isActive 
-                      ? 'bg-[#007f74] border-white ring-4 ring-[#007f74]/30 scale-125' 
+                      ? 'bg-[#22A9A2] border-white ring-4 ring-[#22A9A2]/30 scale-125' 
                       : idx < activeStep 
-                        ? 'bg-[#007f74] border-[#007f74]' 
-                        : 'bg-white border-slate-300'
+                        ? 'bg-[#22A9A2] border-[#22A9A2]' 
+                        : 'bg-black/80 border-slate-600'
                   }`} 
                 />
 
                 <div className="flex items-center justify-between mb-1">
                   <span className={`text-xs font-sans font-semibold tracking-normal ${
-                    isActive ? 'text-[#00756c]' : 'text-slate-600'
+                    isActive ? 'text-teal-300' : 'text-slate-400'
                   }`}>
                     {step.phase}
                   </span>
                   <span className={`text-xs font-mono px-2.5 py-1 rounded font-semibold ${
-                    isActive ? 'bg-teal-50 text-teal-800' : 'bg-slate-100 text-slate-700'
+                    isActive ? 'bg-teal-500/20 text-teal-300 border border-teal-500/30' : 'bg-white/5 text-slate-400 border border-white/5'
                   }`}>
                     Step {step.number}
                   </span>
                 </div>
 
                 <h3 className={`font-display text-h3 font-bold transition-colors ${
-                  isActive ? 'text-slate-900' : 'text-slate-800'
+                  isActive ? 'text-white' : 'text-slate-200'
                 }`}>
                   {step.title}
                 </h3>
 
-                <p className="text-sm text-slate-600 mt-0.5 line-clamp-1">
+                <p className="text-sm text-slate-400 mt-0.5 line-clamp-1">
                   {step.tagline}
                 </p>
               </button>
@@ -208,49 +208,49 @@ export function ProcessTimeline() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: MOTION.durations.base, ease: MOTION.easings.smooth }}
-              className="rounded-3xl bg-white border border-black/[0.08] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.06)] p-6 sm:p-8 space-y-6"
+              className="rounded-3xl bg-white/[0.04] border border-white/10 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.3)] p-6 sm:p-8 space-y-6 backdrop-blur-md text-white"
             >
-              <div className="flex items-center justify-between pb-4 border-b border-black/[0.06]">
+              <div className="flex items-center justify-between pb-4 border-b border-white/10">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#007f74] text-white font-mono font-bold flex items-center justify-center text-xs shadow-xs">
+                  <div className="w-8 h-8 rounded-xl bg-[#22A9A2] text-white font-mono font-bold flex items-center justify-center text-xs shadow-xs">
                     {PROCESS_STEPS[activeStep].number}
                   </div>
                   <div>
-                    <span className="text-xs font-sans text-teal-700 font-semibold block">
+                    <span className="text-xs font-sans text-teal-300 font-semibold block">
                       {PROCESS_STEPS[activeStep].phase}
                     </span>
-                    <h3 className="font-display text-h3 font-bold text-slate-900">
+                    <h3 className="font-display text-h3 font-bold text-white">
                       {PROCESS_STEPS[activeStep].title}
                     </h3>
                   </div>
                 </div>
 
-                <span className="text-xs font-sans font-semibold text-emerald-800 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
+                <span className="text-xs font-sans font-semibold text-teal-300 bg-teal-500/10 border border-teal-500/20 px-2.5 py-1 rounded-full">
                   {PROCESS_STEPS[activeStep].checkpoint}
                 </span>
               </div>
 
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-[62ch]">
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-[62ch]">
                 {PROCESS_STEPS[activeStep].description}
               </p>
 
-              <div className="p-4 rounded-2xl bg-[#f8f7f4] border border-black/[0.06] space-y-3">
-                <span className="text-xs font-sans font-bold tracking-wide text-slate-800 block">
+              <div className="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-3">
+                <span className="text-xs font-sans font-bold tracking-wide text-slate-200 block">
                   Key phase deliverables &amp; artifacts
                 </span>
                 <div className="space-y-2">
                   {PROCESS_STEPS[activeStep].deliverables.map((item, i) => (
-                    <div key={i} className="flex items-center gap-2.5 text-sm text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-[#00756c] shrink-0" />
+                    <div key={i} className="flex items-center gap-2.5 text-sm text-slate-200">
+                      <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0" />
                       <span className="font-medium">{item}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="pt-2 flex items-center justify-between text-sm text-slate-600 border-t border-black/[0.06]">
+              <div className="pt-2 flex items-center justify-between text-sm text-slate-400 border-t border-white/10">
                 <span>Follows strict SAP Activate &amp; Clean Core governance</span>
-                <span className="text-teal-700 font-semibold flex items-center gap-1">
+                <span className="text-teal-300 font-semibold flex items-center gap-1">
                   <span className="font-mono font-bold">100%</span>
                   <span>Audit Traceable</span>
                   <ArrowRight className="w-3.5 h-3.5" />

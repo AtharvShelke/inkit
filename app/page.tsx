@@ -83,7 +83,7 @@ export default function HomePage() {
             SCENE 5: VERIFIED ENTERPRISE PROOF (Cream Scene)
             ============================================================ */}
         <Scene theme="cream" id="scene-proof" title="Verified Enterprise Proof" className="bg-[#f7f5f0]">
-          <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 lg:space-y-20">
+          <div className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 lg:space-y-20">
             {/* 1. STATS TILES (Count-up T5 + Enterprise Proof) */}
             <StatsTiles />
 
@@ -92,7 +92,7 @@ export default function HomePage() {
 
             {/* 3. TESTIMONIAL SLIDER (Autoplay 6s, Verifiable Quotes) */}
             <TestimonialSlider />
-          </section>
+          </div>
         </Scene>
 
         {/* T1: INK WAVE WIPE (Cream 200 -> Light Canvas) */}

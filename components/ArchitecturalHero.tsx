@@ -92,12 +92,15 @@ export function ArchitecturalHero() {
           {/* Left Column (cols 1–7): Eyebrow, H1, Subcopy, CTAs, Trust row */}
           <div className="hero-copy lg:col-span-7 flex flex-col justify-center text-left z-10">
             {/* Eyebrow: Geist Sans 600, 13px, teal dot, sentence case: "Precision enterprise architecture" */}
-            <Eyebrow className="hero-eyebrow mb-4">
-              Precision enterprise architecture
+            <Eyebrow className="hero-eyebrow mb-4 sm:mb-5">
+              <span className="inline-flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#00a397] animate-pulse" />
+                <span>Precision enterprise architecture · Clean Core Pioneers</span>
+              </span>
             </Eyebrow>
 
             {/* H1: "Your customers and employees deserve better." + "Let’s do it together." */}
-            <h1 className="hero-h1 text-display-xl text-balance tracking-tight text-[#18181b]">
+            <h1 className="hero-h1 text-display-xl font-extrabold tracking-[-0.03em] leading-[1.02] text-[#18181b] text-balance">
               <span className="hero-h1-mask block overflow-hidden">
                 <span className="hero-h1-inner block">
                   Your customers and employees
@@ -108,7 +111,7 @@ export function ArchitecturalHero() {
                   deserve better.
                 </span>
               </span>
-              <span className="hero-h1-mask block overflow-hidden mt-1 sm:mt-2 text-teal-700">
+              <span className="hero-h1-mask block overflow-hidden mt-1 sm:mt-2 text-[#00857b]">
                 <span className="hero-h1-inner block">
                   Let’s do it together.
                 </span>
@@ -116,7 +119,7 @@ export function ArchitecturalHero() {
             </h1>
 
             {/* Subcopy: 2 lines max, text-body-lg size, max 52ch */}
-            <p className="hero-subcopy text-[1.125rem] leading-[1.6] text-slate-600 font-normal max-w-[52ch] mt-6">
+            <p className="hero-subcopy text-[1.125rem] sm:text-[1.2rem] leading-[1.6] text-slate-600 font-normal max-w-[50ch] mt-6 sm:mt-7">
               We architect SAP S/4HANA Clean Core migrations, orchestrate SAP Joule AI, and build side-by-side cloud extensions on SAP BTP.
             </p>
 
@@ -125,7 +128,7 @@ export function ArchitecturalHero() {
               <InkButton
                 href="/services"
                 variant="primary"
-                className="group px-7 py-3.5 h-[52px] sm:h-auto min-h-[44px] text-sm tracking-wide"
+                className="group px-7 py-3.5 h-[52px] sm:h-auto min-h-[44px] text-sm tracking-wide shadow-md shadow-teal-500/20"
               >
                 <span>Explore our offerings</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -134,14 +137,14 @@ export function ArchitecturalHero() {
               <InkButton
                 href="/contact-us#consultation"
                 variant="outline"
-                className="px-6 py-3.5 h-[52px] sm:h-auto min-h-[44px] text-sm tracking-wide"
+                className="px-6 py-3.5 h-[52px] sm:h-auto min-h-[44px] text-sm tracking-wide bg-white/80 backdrop-blur-xs"
               >
                 <span>Book a consultation</span>
               </InkButton>
             </div>
 
             {/* Trust row beneath CTAs: SAP Gold Partner badge + ISO/IEC 27001 badge */}
-            <div className="hero-trust flex items-center gap-4 sm:gap-5 mt-[clamp(24px,4dvh,40px)]">
+            <div className="hero-trust flex flex-wrap items-center gap-4 sm:gap-6 mt-[clamp(24px,4dvh,40px)] pt-4 border-t border-black/[0.06]">
               <div className="h-10 flex items-center">
                 <Image
                   src="/brand/sap-gold-logo.png"
@@ -167,15 +170,27 @@ export function ArchitecturalHero() {
                   priority
                 />
               </div>
+              <div className="hidden sm:block text-xs font-sans text-slate-500 font-medium max-w-[24ch] leading-tight">
+                Verified Enterprise Gold Partner &amp; ISO 27001 Certified
+              </div>
             </div>
           </div>
 
           {/* Right Column (cols 8–12): 3D visual container with id="hero-visual" + SVG fallback crystal */}
-          <div className="lg:col-span-5 flex items-center justify-center relative self-center mt-6 lg:mt-0 overflow-hidden">
+          <div className="lg:col-span-5 flex items-center justify-center relative self-center mt-6 lg:mt-0">
+            {/* Ambient soft mint aura behind 3D visual */}
+            <div
+              className="absolute inset-0 -inset-x-8 -inset-y-8 rounded-full pointer-events-none opacity-80"
+              style={{
+                background: 'radial-gradient(circle at 50% 50%, rgba(207, 230, 211, 0.45) 0%, rgba(207, 230, 211, 0.15) 50%, transparent 70%)',
+                filter: 'blur(32px)',
+              }}
+              aria-hidden="true"
+            />
             <div
               id="hero-visual"
               ref={visualRef}
-              className="w-full max-w-[280px] sm:max-w-[360px] lg:max-w-[min(40vw,560px)] aspect-square relative flex items-center justify-center self-center will-change-transform"
+              className="w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[540px] xl:max-w-[600px] aspect-square relative flex items-center justify-center self-center will-change-transform z-10"
             >
               <HeroOrbit />
             </div>

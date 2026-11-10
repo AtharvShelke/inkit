@@ -64,13 +64,13 @@ export function FingerprintPlanet({ progress = 0 }: FingerprintCoreProps) {
 
       if (shapes.length > 0) {
         const geom = new THREE.ExtrudeGeometry(shapes, {
-          depth: 0.01,
-          bevelEnabled: false,
-          bevelSegments: 1,
+          depth: 0.08,
+          bevelEnabled: true,
+          bevelSegments: 2,
           steps: 1,
-          bevelSize: 0.02,
-          bevelThickness: 0.02,
-          curveSegments: 6,
+          bevelSize: 0.015,
+          bevelThickness: 0.015,
+          curveSegments: 8,
         });
         geom.computeBoundingBox();
         if (geom.boundingBox) {

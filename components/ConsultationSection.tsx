@@ -100,7 +100,7 @@ export function ConsultationSection() {
       className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto select-none overflow-hidden"
       aria-label="Executive Architecture Consultation"
     >
-      {/* 6 Floating Blob/Hand Shapes with Pointer Parallax (depth 8-24px) - Keep 2 max on <768px */}
+      {/* 6 Floating Brand Blobs with Pointer Parallax (depth 8-24px) - Keep 2 max on <768px */}
       {!isReducedMotion && floatingElements.map((item, idx) => (
         <div
           key={item.id}

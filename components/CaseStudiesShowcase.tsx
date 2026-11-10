@@ -150,10 +150,15 @@ export function CaseStudiesShowcase() {
             {/* Main Editorial Body (Layer 2: Base) */}
             <div className="relative z-10 space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#007f74]">
-                  {study.industry}
-                </span>
-                <span className="text-xs font-mono text-slate-600 font-semibold">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#007f74]">
+                    {study.industry}
+                  </span>
+                  <span className="text-xs font-semibold text-slate-800 font-sans">
+                    {study.client}
+                  </span>
+                </div>
+                <span className="text-xs font-mono text-slate-500 font-semibold">
                   CASE 0{idx + 1}
                 </span>
               </div>
