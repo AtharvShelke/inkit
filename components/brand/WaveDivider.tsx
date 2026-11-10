@@ -79,68 +79,101 @@ export function WaveDivider({
   const frontFill = sceneColor(to);
   const fromFill = sceneColor(from);
 
-  // Horizontal scroll drift with ScrollTrigger scrub: 1
+  // Continuous fluid multi-layer wave undulation with viewport & tab throttling
   useGSAP(
     () => {
       if (getReducedMotion() || !containerRef.current) return;
 
       const trigger = containerRef.current;
+      const tweens: gsap.core.Tween[] = [];
 
-      // The three bands move at different speeds and depths as this boundary
-      // crosses the viewport. All animated properties remain transforms.
+      // 1. Back wave (Layer 1: Mint): Continuous organic wave rolling & breathing
       if (backWaveRef.current) {
-        gsap.fromTo(
-          backWaveRef.current,
-          { x: -MOTION.waveDrift.back, y: -MOTION.waveDrift.backY },
-          {
-            x: MOTION.waveDrift.back,
-            y: MOTION.waveDrift.backY,
-            ease: 'none',
-            scrollTrigger: {
-              trigger,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 1,
-            },
-          }
+        tweens.push(
+          gsap.fromTo(
+            backWaveRef.current,
+            { x: -90, y: -8 },
+            {
+              x: 90,
+              y: 8,
+              duration: 5.6,
+              ease: 'sine.inOut',
+              repeat: -1,
+              yoyo: true,
+            }
+          )
         );
       }
 
+      // 2. Mid wave (Layer 2: Forest-500): Out-of-phase undulating counter-flow
       if (midWaveRef.current) {
-        gsap.fromTo(
-          midWaveRef.current,
-          { x: MOTION.waveDrift.mid, y: MOTION.waveDrift.midY },
-          {
-            x: -MOTION.waveDrift.mid,
-            y: -MOTION.waveDrift.midY,
-            ease: 'none',
-            scrollTrigger: {
-              trigger,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 1,
-            },
-          }
+        tweens.push(
+          gsap.fromTo(
+            midWaveRef.current,
+            { x: 80, y: 7 },
+            {
+              x: -80,
+              y: -7,
+              duration: 4.2,
+              ease: 'sine.inOut',
+              repeat: -1,
+              yoyo: true,
+            }
+          )
         );
       }
 
+      // 3. Front wave (Layer 3: Incoming scene): Gentle liquid tide swell
       if (frontWaveRef.current) {
-        gsap.fromTo(
-          frontWaveRef.current,
-          { x: -MOTION.waveDrift.front, y: -MOTION.waveDrift.frontY },
-          {
-            x: MOTION.waveDrift.front,
-            y: MOTION.waveDrift.frontY,
-            ease: 'none',
-            scrollTrigger: {
-              trigger,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 1,
-            },
-          }
+        tweens.push(
+          gsap.fromTo(
+            frontWaveRef.current,
+            { x: -50, y: -4 },
+            {
+              x: 50,
+              y: 4,
+              duration: 3.4,
+              ease: 'sine.inOut',
+              repeat: -1,
+              yoyo: true,
+            }
+          )
         );
       }
+
+      // Only run when wave boundary is within the viewport (max 2 looping animations per viewport)
+      const rect = trigger.getBoundingClientRect();
+      const inView = rect.bottom > 0 && rect.top < window.innerHeight;
+      if (!inView) {
+        tweens.forEach((t) => t.pause());
+      }
+
+      ScrollTrigger.create({
+        trigger,
+        start: 'top bottom',
+        end: 'bottom top',
+        onEnter: () => tweens.forEach((t) => t.play()),
+        onLeave: () => tweens.forEach((t) => t.pause()),
+        onEnterBack: () => tweens.forEach((t) => t.play()),
+        onLeaveBack: () => tweens.forEach((t) => t.pause()),
+      });
+
+      // Pause when tab is backgrounded
+      const handleVisibility = () => {
+        if (document.hidden) {
+          tweens.forEach((t) => t.pause());
+        } else {
+          const r = trigger.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < window.innerHeight) {
+            tweens.forEach((t) => t.play());
+          }
+        }
+      };
+      document.addEventListener('visibilitychange', handleVisibility);
+
+      return () => {
+        document.removeEventListener('visibilitychange', handleVisibility);
+      };
     },
     { scope: containerRef, dependencies: [variant] }
   );

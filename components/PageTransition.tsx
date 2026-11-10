@@ -48,9 +48,11 @@ const TRAILING_WAVES = {
 
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const prevPathnameRef = useRef<string>(pathname);
 
   // Root elements and visual layers
   const overlayRef = useRef<HTMLDivElement>(null);
+  const curtainRef = useRef<HTMLDivElement>(null);
   const leadBackRef = useRef<SVGPathElement>(null);
   const leadMidRef = useRef<SVGPathElement>(null);
   const leadFrontRef = useRef<SVGPathElement>(null);
@@ -89,15 +91,26 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     // Stage 0: Initial page load renders immediately without artificial delay
     if (isFirstMount.current) {
       isFirstMount.current = false;
+      prevPathnameRef.current = pathname;
       setDisplayedChildren(children);
       return;
     }
 
+    // Only transition if the pathname actually changed
+    if (pathname === prevPathnameRef.current) {
+      if (!isTransitioningRef.current) {
+        setDisplayedChildren(children);
+      }
+      return;
+    }
+    prevPathnameRef.current = pathname;
+
     const overlay = overlayRef.current;
+    const curtain = curtainRef.current;
     const isReduced = getReducedMotion();
 
     // Respect reduced-motion preferences: immediate content swap, zero animation
-    if (isReduced || !overlay) {
+    if (isReduced || !overlay || !curtain) {
       setDisplayedChildren(children);
       return;
     }
@@ -110,6 +123,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
         setDisplayedChildren(nextChildrenRef.current);
         return;
       } else if (!isCoveredRef.current) {
+        // Still wiping in: it will swap to the newest nextChildrenRef.current at peak coverage
         return;
       }
       activeTimelineRef.current.kill();
@@ -119,12 +133,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     isTransitioningRef.current = true;
     isCoveredRef.current = false;
 
-    // Kill any orphaned route ScrollTriggers to protect memory and framerate (< 40 instances)
-    if (typeof window !== 'undefined') {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-    }
-
-    // 260px vertical offset buffer ensures the 176px wave crests are 100% offscreen
+    // 260px vertical offset buffer ensures the wave crests are 100% offscreen
     // at entry and exit, eliminating any visual straight cuts or viewport edge clipping.
     const WAVE_OFFSET = 260;
 
@@ -134,7 +143,10 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     const ctx = gsap.context(() => {
       // 1. Initial State: Reset wave positions & transforms
       gsap.set(overlay, {
-        display: 'flex',
+        display: 'block',
+      });
+
+      gsap.set(curtain, {
         yPercent: 100,
         y: WAVE_OFFSET,
         force3D: true,
@@ -142,26 +154,24 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       });
 
       // Leading wave initial offsets
-      if (leadBackRef.current) gsap.set(leadBackRef.current, { x: -70, scaleY: 0.88 });
-      if (leadMidRef.current) gsap.set(leadMidRef.current, { x: 60, scaleY: 1.12 });
+      if (leadBackRef.current) gsap.set(leadBackRef.current, { x: -60, scaleY: 0.92 });
+      if (leadMidRef.current) gsap.set(leadMidRef.current, { x: 50, scaleY: 1.1 });
       if (leadFrontRef.current) gsap.set(leadFrontRef.current, { x: 0, scaleY: 1.0 });
 
       // Trailing wave initial offsets
       if (trailFrontRef.current) gsap.set(trailFrontRef.current, { x: 0, scaleY: 1.0 });
-      if (trailMidRef.current) gsap.set(trailMidRef.current, { x: -50, scaleY: 0.9 });
-      if (trailBackRef.current) gsap.set(trailBackRef.current, { x: 60, scaleY: 1.15 });
+      if (trailMidRef.current) gsap.set(trailMidRef.current, { x: -40, scaleY: 0.92 });
+      if (trailBackRef.current) gsap.set(trailBackRef.current, { x: 50, scaleY: 1.12 });
 
       // Atmosphere & fingerprint initial state
-      if (fluidAuraRef.current) gsap.set(fluidAuraRef.current, { opacity: 0, scale: 0.85 });
-      if (watermarkRef.current) gsap.set(watermarkRef.current, { opacity: 0, scale: 0.95 });
-      if (fingerprintWrapRef.current) gsap.set(fingerprintWrapRef.current, { opacity: 0, scale: 0.88, y: 14 });
-      if (fingerprintGlowRef.current) gsap.set(fingerprintGlowRef.current, { opacity: 0, scale: 0.6 });
+      if (fluidAuraRef.current) gsap.set(fluidAuraRef.current, { opacity: 0, scale: 0.9 });
+      if (watermarkRef.current) gsap.set(watermarkRef.current, { opacity: 0, scale: 0.95, rotation: -14 });
+      if (fingerprintWrapRef.current) gsap.set(fingerprintWrapRef.current, { opacity: 0, scale: 0.92, y: 10 });
+      if (fingerprintGlowRef.current) gsap.set(fingerprintGlowRef.current, { opacity: 0, scale: 0.7 });
 
       const ridges = overlay.querySelectorAll('.trans-fp-ridge');
       gsap.set(ridges, {
-        opacity: 0,
-        scale: 0.88,
-        transformOrigin: 'center center',
+        opacity: 0.25,
         fill: '#4ef0e4', // luminous cyan initial pulse
       });
 
@@ -173,62 +183,69 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       });
       activeTimelineRef.current = tl;
 
-      // STAGE 1: Fluid Arrival & Coverage (~0.58s)
-      // The deep forest fluid mass sweeps upward from below the screen
-      tl.to(overlay, {
+      // STAGE 1: Fluid Arrival & Coverage (~0.44s)
+      // The deep forest fluid mass sweeps upward smoothly with organic liquid deceleration
+      tl.to(curtain, {
         yPercent: 0,
         y: 0,
-        duration: 0.58,
-        ease: 'power3.inOut',
+        duration: 0.44,
+        ease: 'power2.inOut',
         onComplete: () => {
           isCoveredRef.current = true;
           // Peak coverage reached: swap page content behind solid fluid mass (zero flash)
           setDisplayedChildren(nextChildrenRef.current);
 
-          // Reset scroll cleanly while fully masked
           if (typeof window !== 'undefined') {
-            window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+            // Pause Lenis smooth scroll while masked to prevent wheel jitter
             const win = window as unknown as {
-              lenis?: { scrollTo: (target: number, opts: { immediate: boolean }) => void };
+              lenis?: {
+                stop: () => void;
+                scrollTo: (target: number, opts: { immediate: boolean }) => void;
+              };
             };
+            win.lenis?.stop();
             win.lenis?.scrollTo(0, { immediate: true });
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+
+            // Safely kill orphaned route ScrollTriggers now that screen is fully covered
+            ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
           }
         },
       }, 0);
 
       // Differential horizontal fluid drift & organic wave swelling during arrival
       if (leadBackRef.current) {
-        tl.to(leadBackRef.current, { x: 70, scaleY: 1.15, duration: 0.58, ease: 'sine.inOut' }, 0);
+        tl.to(leadBackRef.current, { x: 60, scaleY: 1.12, duration: 0.44, ease: 'sine.inOut' }, 0);
       }
       if (leadMidRef.current) {
-        tl.to(leadMidRef.current, { x: -60, scaleY: 0.9, duration: 0.58, ease: 'sine.inOut' }, 0);
+        tl.to(leadMidRef.current, { x: -50, scaleY: 0.92, duration: 0.44, ease: 'sine.inOut' }, 0);
       }
       if (leadFrontRef.current) {
-        tl.to(leadFrontRef.current, { scaleY: 1.06, duration: 0.58, ease: 'power2.inOut' }, 0);
+        tl.to(leadFrontRef.current, { scaleY: 1.05, duration: 0.44, ease: 'power2.inOut' }, 0);
       }
 
       // Atmospheric ambient glow bloom as fluid fills screen
       if (fluidAuraRef.current) {
-        tl.to(fluidAuraRef.current, { opacity: 0.75, scale: 1.1, duration: 0.38, ease: 'power2.out' }, 0.25);
+        tl.to(fluidAuraRef.current, { opacity: 0.65, scale: 1.05, duration: 0.28, ease: 'power2.out' }, 0.20);
       }
 
-      // STAGE 2 & 3: Ink Fingerprint Loading Identity (~0.45s)
-      // Fingerprint container emerges at peak coverage
+      // STAGE 2: Ink Fingerprint Loading Identity (~0.22s)
+      // Unified fingerprint mark container emerges smoothly at peak coverage
       if (fingerprintWrapRef.current) {
         tl.to(fingerprintWrapRef.current, {
           opacity: 1,
           scale: 1,
           y: 0,
-          duration: 0.32,
-          ease: 'power3.out',
-        }, '>=0.02');
+          duration: 0.22,
+          ease: 'power2.out',
+        }, '-=0.06');
       }
 
       if (fingerprintGlowRef.current) {
         tl.to(fingerprintGlowRef.current, {
-          opacity: 0.65,
-          scale: 1.25,
-          duration: 0.4,
+          opacity: 0.6,
+          scale: 1.2,
+          duration: 0.28,
           ease: 'power2.out',
         }, '<');
       }
@@ -236,98 +253,104 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       if (watermarkRef.current) {
         tl.to(watermarkRef.current, {
           opacity: 0.05,
-          scale: 1.04,
-          duration: 0.45,
-          ease: 'sine.inOut',
+          scale: 1.02,
+          rotation: -10,
+          duration: 0.32,
+          ease: 'sine.out',
         }, '<');
       }
 
-      // Progressive 16-ridge emergence with biometric cyan-teal scan pulse
+      // Progressive 16-ridge biometric cyan-to-teal scan pulse across unified mark
       if (ridges.length > 0) {
         tl.to(ridges, {
           opacity: 1,
-          scale: 1,
-          duration: 0.22,
-          stagger: 0.016,
-          ease: 'power2.out',
-        }, '<0.04');
+          duration: 0.16,
+          stagger: 0.008,
+          ease: 'power1.out',
+        }, '<0.02');
 
         tl.to(ridges, {
           fill: '#22A9A2',
-          duration: 0.28,
-          stagger: 0.016,
+          duration: 0.20,
+          stagger: 0.008,
           ease: 'power1.out',
-        }, '<0.08');
+        }, '<0.04');
       }
 
-      // Calm hold at full identity resolution (~140ms)
-      tl.to({}, { duration: 0.14 });
+      // Crisp identity recognition beat (~80ms)
+      tl.to({}, { duration: 0.08 });
 
-      // STAGE 4: Fluid Transformation & Exit (~0.62s)
-      // Fingerprint mark dissolves / is visually absorbed into the fluid
+      // STAGE 3: Fluid Transformation & Exit (~0.46s)
+      // Fingerprint mark dissolves with upward fluid momentum
       if (fingerprintWrapRef.current) {
         tl.to(fingerprintWrapRef.current, {
           opacity: 0,
-          scale: 1.05,
-          y: -14,
-          duration: 0.26,
+          scale: 1.04,
+          y: -10,
+          duration: 0.20,
           ease: 'power2.in',
         });
       }
       if (fingerprintGlowRef.current) {
         tl.to(fingerprintGlowRef.current, {
           opacity: 0,
-          scale: 0.8,
-          duration: 0.24,
+          scale: 0.85,
+          duration: 0.18,
           ease: 'power2.in',
         }, '<');
       }
       if (watermarkRef.current) {
         tl.to(watermarkRef.current, {
           opacity: 0,
-          duration: 0.24,
+          duration: 0.18,
           ease: 'power2.in',
         }, '<');
       }
       if (fluidAuraRef.current) {
         tl.to(fluidAuraRef.current, {
           opacity: 0,
-          duration: 0.3,
+          duration: 0.22,
           ease: 'power2.in',
         }, '<');
       }
 
       // Exit wave: Fluid sweeps upward off the screen, unveiling incoming page
-      tl.to(overlay, {
+      tl.to(curtain, {
         yPercent: -100,
         y: -WAVE_OFFSET,
-        duration: 0.62,
-        ease: 'power3.inOut',
+        duration: 0.46,
+        ease: 'power2.inOut',
         onComplete: () => {
           gsap.set(overlay, {
             display: 'none',
+          });
+          gsap.set(curtain, {
             yPercent: 100,
             y: WAVE_OFFSET,
           });
           isCoveredRef.current = false;
           isTransitioningRef.current = false;
 
-          // STAGE 5: Final Reveal & ScrollTrigger recalibration
+          // Resume Lenis smooth scroll and recalibrate ScrollTrigger
           if (typeof window !== 'undefined') {
+            const win = window as unknown as {
+              lenis?: { start: () => void };
+            };
+            win.lenis?.start();
             ScrollTrigger.refresh();
           }
         },
-      }, '-=0.12');
+      }, '-=0.10');
 
       // Trailing waves differential liquid drift during exit
       if (trailFrontRef.current) {
-        tl.to(trailFrontRef.current, { scaleY: 0.94, duration: 0.62, ease: 'power2.inOut' }, '<');
+        tl.to(trailFrontRef.current, { scaleY: 0.94, x: -30, duration: 0.46, ease: 'power2.inOut' }, '<');
       }
       if (trailMidRef.current) {
-        tl.to(trailMidRef.current, { x: 50, scaleY: 1.1, duration: 0.62, ease: 'sine.inOut' }, '<');
+        tl.to(trailMidRef.current, { x: 40, scaleY: 1.1, duration: 0.46, ease: 'sine.inOut' }, '<');
       }
       if (trailBackRef.current) {
-        tl.to(trailBackRef.current, { x: -60, scaleY: 0.88, duration: 0.62, ease: 'sine.inOut' }, '<');
+        tl.to(trailBackRef.current, { x: -50, scaleY: 0.9, duration: 0.46, ease: 'sine.inOut' }, '<');
       }
     }, overlayRef);
 
@@ -341,136 +364,141 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
         ref={overlayRef}
         id="route-ink-wipe-overlay"
         aria-hidden="true"
-        className="fixed inset-0 z-[9999] pointer-events-none hidden bg-[#021814] flex flex-col justify-between will-change-transform transform-gpu select-none"
-        style={{
-          backfaceVisibility: 'hidden',
-          WebkitBackfaceVisibility: 'hidden',
-          transform: 'translate3d(0, 100%, 0)',
-        }}
+        className="fixed inset-0 z-[9999] pointer-events-none hidden select-none overflow-visible"
       >
-        {/* Leading Fluid Surface (Multi-layer organic crests) */}
-        <div className="w-full h-32 sm:h-44 md:h-52 -mt-32 sm:-mt-44 md:-mt-52 pointer-events-none relative overflow-visible transform-gpu">
-          <svg
-            viewBox="0 0 3000 160"
-            preserveAspectRatio="none"
-            className="w-full h-full block absolute inset-0 overflow-visible"
-            shapeRendering="geometricPrecision"
-          >
-            {/* Back Wave: Translucent Teal Accent */}
-            <path
-              ref={leadBackRef}
-              d={LEADING_WAVES.back}
-              fill="rgba(0, 163, 151, 0.45)"
-              shapeRendering="geometricPrecision"
-              className="will-change-transform transform-gpu origin-bottom"
-            />
-            {/* Mid Wave: Deep Forest Emerald */}
-            <path
-              ref={leadMidRef}
-              d={LEADING_WAVES.mid}
-              fill="#0e382e"
-              shapeRendering="geometricPrecision"
-              className="will-change-transform transform-gpu origin-bottom"
-            />
-            {/* Front Wave: Primary Deep Forest Ink */}
-            <path
-              ref={leadFrontRef}
-              d={LEADING_WAVES.front}
-              fill="#021814"
-              shapeRendering="geometricPrecision"
-              className="will-change-transform transform-gpu origin-bottom"
-            />
-          </svg>
-        </div>
-
-        {/* Center Fluid Body: Atmospheric Depth & Fingerprint Identity */}
-        <div className="flex-1 w-full relative flex items-center justify-center overflow-hidden">
-          {/* Subtle Ambient Radial Ink Illumination */}
-          <div
-            ref={fluidAuraRef}
-            className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(34,169,162,0.12),transparent_70%)] will-change-transform transform-gpu opacity-0"
-          />
-
-          {/* Deep Faint Watermark Ridge Texture */}
-          <div
-            ref={watermarkRef}
-            className="absolute w-72 h-72 sm:w-96 sm:h-96 pointer-events-none select-none opacity-0 will-change-transform transform-gpu"
-          >
+        {/* Full-bleed fluid curtain moving as a single unified vertical mass */}
+        <div
+          ref={curtainRef}
+          className="w-full h-full relative flex items-center justify-center bg-[#021814] will-change-transform"
+          style={{
+            backfaceVisibility: 'hidden',
+            WebkitBackfaceVisibility: 'hidden',
+          }}
+        >
+          {/* Leading Fluid Surface (Multi-layer organic crests attached above solid body) */}
+          <div className="absolute bottom-full left-0 right-0 w-full h-36 sm:h-48 md:h-56 pointer-events-none overflow-visible -mb-[2px]">
             <svg
-              viewBox="2 0 42 43"
-              fill="#22A9A2"
-              className="w-full h-full object-contain rotate-[-12deg]"
+              viewBox="0 0 3000 160"
+              preserveAspectRatio="none"
+              className="w-full h-full block absolute inset-0 overflow-visible"
+              shapeRendering="geometricPrecision"
             >
-              {FINGERPRINT_RIDGES.map((ridge) => (
-                <path key={`wm-${ridge.id}`} d={ridge.d} />
-              ))}
+              {/* Back Wave: Translucent Teal Accent */}
+              <path
+                ref={leadBackRef}
+                d={LEADING_WAVES.back}
+                fill="rgba(0, 163, 151, 0.45)"
+                shapeRendering="geometricPrecision"
+                style={{ transformBox: 'fill-box', transformOrigin: '50% 100%' }}
+              />
+              {/* Mid Wave: Deep Forest Emerald */}
+              <path
+                ref={leadMidRef}
+                d={LEADING_WAVES.mid}
+                fill="#0e382e"
+                shapeRendering="geometricPrecision"
+                style={{ transformBox: 'fill-box', transformOrigin: '50% 100%' }}
+              />
+              {/* Front Wave: Primary Deep Forest Ink */}
+              <path
+                ref={leadFrontRef}
+                d={LEADING_WAVES.front}
+                fill="#021814"
+                shapeRendering="geometricPrecision"
+                style={{ transformBox: 'fill-box', transformOrigin: '50% 100%' }}
+              />
             </svg>
           </div>
 
-          {/* Ink Fingerprint Loading Identity */}
-          <div
-            ref={fingerprintWrapRef}
-            className="relative z-10 flex flex-col items-center justify-center pointer-events-none select-none will-change-transform transform-gpu"
-          >
-            {/* Soft Central Glow */}
+          {/* Center Fluid Body: Atmospheric Depth & Fingerprint Identity */}
+          <div className="w-full h-full relative flex items-center justify-center overflow-hidden">
+            {/* Subtle Ambient Radial Ink Illumination */}
             <div
-              ref={fingerprintGlowRef}
-              className="absolute w-32 h-32 sm:w-44 sm:h-44 rounded-full bg-[#22A9A2]/25 blur-2xl pointer-events-none will-change-transform transform-gpu"
+              ref={fluidAuraRef}
+              className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(34,169,162,0.14),transparent_70%)] opacity-0"
             />
 
-            {/* 16-Ridge Fingerprint Mark */}
-            <svg
-              ref={fingerprintSvgRef}
-              viewBox="2 0 42 43"
-              className="w-16 h-16 sm:w-20 sm:h-20 relative z-10 block will-change-transform transform-gpu"
+            {/* Deep Faint Watermark Ridge Texture */}
+            <div
+              ref={watermarkRef}
+              className="absolute w-72 h-72 sm:w-96 sm:h-96 pointer-events-none select-none opacity-0"
             >
-              {FINGERPRINT_RIDGES.map((ridge) => (
-                <path
-                  key={ridge.id}
-                  id={`trans-${ridge.id}`}
-                  d={ridge.d}
-                  className="trans-fp-ridge"
-                  fill="#22A9A2"
-                  shapeRendering="geometricPrecision"
-                />
-              ))}
+              <svg
+                viewBox="2 0 42 43"
+                fill="#22A9A2"
+                className="w-full h-full object-contain rotate-[-12deg]"
+              >
+                {FINGERPRINT_RIDGES.map((ridge) => (
+                  <path key={`wm-${ridge.id}`} d={ridge.d} />
+                ))}
+              </svg>
+            </div>
+
+            {/* Ink Fingerprint Loading Identity */}
+            <div
+              ref={fingerprintWrapRef}
+              className="relative z-10 flex flex-col items-center justify-center pointer-events-none select-none"
+            >
+              {/* Soft Central Glow */}
+              <div
+                ref={fingerprintGlowRef}
+                className="absolute w-36 h-36 sm:w-48 sm:h-48 rounded-full bg-[#22A9A2]/25 blur-2xl pointer-events-none"
+              />
+
+              {/* 16-Ridge Fingerprint Mark */}
+              <svg
+                ref={fingerprintSvgRef}
+                viewBox="2 0 42 43"
+                className="w-16 h-16 sm:w-20 sm:h-20 relative z-10 block"
+              >
+                {FINGERPRINT_RIDGES.map((ridge) => (
+                  <path
+                    key={ridge.id}
+                    id={`trans-${ridge.id}`}
+                    d={ridge.d}
+                    className="trans-fp-ridge"
+                    fill="#22A9A2"
+                    shapeRendering="geometricPrecision"
+                  />
+                ))}
+              </svg>
+            </div>
+          </div>
+
+          {/* Trailing Fluid Surface (Multi-layer organic meniscus unveiling incoming page) */}
+          <div className="absolute top-full left-0 right-0 w-full h-36 sm:h-48 md:h-56 pointer-events-none overflow-visible -mt-[2px]">
+            <svg
+              viewBox="0 0 3000 160"
+              preserveAspectRatio="none"
+              className="w-full h-full block absolute inset-0 overflow-visible"
+              shapeRendering="geometricPrecision"
+            >
+              {/* Back Wave: Translucent Teal Highlight Trail */}
+              <path
+                ref={trailBackRef}
+                d={TRAILING_WAVES.back}
+                fill="rgba(0, 163, 151, 0.45)"
+                shapeRendering="geometricPrecision"
+                style={{ transformBox: 'fill-box', transformOrigin: '50% 0%' }}
+              />
+              {/* Mid Wave: Deep Forest Emerald */}
+              <path
+                ref={trailMidRef}
+                d={TRAILING_WAVES.mid}
+                fill="#0e382e"
+                shapeRendering="geometricPrecision"
+                style={{ transformBox: 'fill-box', transformOrigin: '50% 0%' }}
+              />
+              {/* Front Wave: Solid Deep Forest Ink lifting first */}
+              <path
+                ref={trailFrontRef}
+                d={TRAILING_WAVES.front}
+                fill="#021814"
+                shapeRendering="geometricPrecision"
+                style={{ transformBox: 'fill-box', transformOrigin: '50% 0%' }}
+              />
             </svg>
           </div>
-        </div>
-
-        {/* Trailing Fluid Surface (Multi-layer organic meniscus unveiling page) */}
-        <div className="w-full h-32 sm:h-44 md:h-52 -mb-32 sm:-mb-44 md:-mb-52 pointer-events-none relative overflow-visible transform-gpu">
-          <svg
-            viewBox="0 0 3000 160"
-            preserveAspectRatio="none"
-            className="w-full h-full block absolute inset-0 overflow-visible"
-            shapeRendering="geometricPrecision"
-          >
-            {/* Front Wave: Solid Deep Forest Ink lifting first */}
-            <path
-              ref={trailFrontRef}
-              d={TRAILING_WAVES.front}
-              fill="#021814"
-              shapeRendering="geometricPrecision"
-              className="will-change-transform transform-gpu origin-top"
-            />
-            {/* Mid Wave: Deep Forest Emerald */}
-            <path
-              ref={trailMidRef}
-              d={TRAILING_WAVES.mid}
-              fill="#0e382e"
-              shapeRendering="geometricPrecision"
-              className="will-change-transform transform-gpu origin-top"
-            />
-            {/* Back Wave: Translucent Teal Highlight Trail */}
-            <path
-              ref={trailBackRef}
-              d={TRAILING_WAVES.back}
-              fill="rgba(0, 163, 151, 0.45)"
-              shapeRendering="geometricPrecision"
-              className="will-change-transform transform-gpu origin-top"
-            />
-          </svg>
         </div>
       </div>
 
