@@ -278,7 +278,7 @@ function TactileServiceCard({ service, index }: { service: ServiceCard; index: n
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="service-card group relative flex-none w-[310px] sm:w-[340px] lg:w-[360px] h-[460px] sm:h-[480px] p-5 sm:p-6 rounded-[22px] bg-gradient-to-b from-[#132820]/95 via-[#0e1f18]/95 to-[#091510]/98 backdrop-blur-md text-white border border-white/[0.12] hover:border-teal-400/50 shadow-2xl snap-start flex flex-col justify-between transition-all duration-300 will-change-transform overflow-hidden cursor-pointer"
+      className="service-card group relative flex-none w-[320px] sm:w-[350px] lg:w-[380px] h-[500px] sm:h-[520px] lg:h-[530px] p-5 sm:p-6 rounded-[22px] bg-gradient-to-b from-[#132820]/95 via-[#0e1f18]/95 to-[#091510]/98 backdrop-blur-md text-white border border-white/[0.12] hover:border-teal-400/50 shadow-2xl snap-start flex flex-col justify-between transition-all duration-300 will-change-transform overflow-hidden cursor-pointer"
       style={{
         transformStyle: 'preserve-3d',
         transform: isHovered && !getReducedMotion()
@@ -303,70 +303,76 @@ function TactileServiceCard({ service, index }: { service: ServiceCard; index: n
         className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none z-10"
       />
 
-      {/* Top Header Row: Icon + Badge + Index Numeral */}
-      <div style={{ transform: 'translateZ(26px)' }} className="flex items-center justify-between mb-2 z-10">
-        <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 text-teal-300 flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:border-teal-400/40 group-hover:bg-teal-500/15 group-hover:text-teal-200 shadow-sm">
-          <Icon className="w-5 h-5 transition-all duration-300" />
+      {/* 1. TITLE UP: Category Eyebrow, System Code, and Capability Title */}
+      <div style={{ transform: 'translateZ(30px)' }} className="z-10 flex flex-col">
+        <div className="flex items-center justify-between text-[11px] font-mono text-white/50 mb-1.5">
+          <span className="tracking-wider uppercase text-[11px] text-teal-300 font-semibold">{service.category}</span>
+          <span className="tracking-widest text-[10px] text-teal-400/80 font-mono px-1.5 py-0.5 rounded bg-white/5 border border-white/10">{meta.code}</span>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-mono text-teal-300/90 font-medium tracking-tight">
-            <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
-            {meta.badge}
-          </span>
-          <span className="font-mono text-xs text-white/30 font-bold ml-1">
-            {String(index + 1).padStart(2, '0')}
-          </span>
+        <div className="flex items-center gap-2.5">
+          <div className="w-7 h-7 rounded-lg bg-teal-500/10 border border-teal-500/20 text-teal-300 flex items-center justify-center shrink-0 group-hover:border-teal-400/40 group-hover:bg-teal-500/20 transition-colors">
+            <Icon className="w-3.5 h-3.5 text-teal-300" />
+          </div>
+          <h3 className="font-display text-lg sm:text-xl font-bold text-white group-hover:text-teal-200 transition-colors tracking-tight line-clamp-1">
+            {service.name}
+          </h3>
         </div>
       </div>
 
-      {/* Category Signature Architectural Visualizer Viewport */}
+      {/* 2. THEN VISUAL: High-Visibility Architectural Visualizer Viewport */}
       <div 
-        style={{ transform: 'translateZ(22px)' }} 
-        className="w-full h-[110px] my-1 rounded-xl bg-black/40 border border-white/[0.08] overflow-hidden relative flex items-center justify-center px-2 py-1.5 group-hover:border-white/20 transition-colors"
+        style={{ transform: 'translateZ(24px)' }} 
+        className="w-full h-[165px] sm:h-[175px] lg:h-[185px] my-2.5 rounded-xl bg-[#03140c]/90 border border-teal-500/25 group-hover:border-teal-400/50 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_8px_24px_rgba(0,0,0,0.4)] overflow-hidden relative flex items-center justify-center p-2 transition-all duration-300 shrink-0"
       >
+        {/* Engineering blueprint grid */}
         <div 
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:16px_16px] opacity-40 pointer-events-none" 
+          className="absolute inset-0 bg-[linear-gradient(to_right,rgba(45,212,191,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(45,212,191,0.06)_1px,transparent_1px)] bg-[size:14px_14px] pointer-events-none" 
+        />
+        {/* Ambient accent glow */}
+        <div 
+          aria-hidden="true" 
+          className="absolute inset-0 pointer-events-none opacity-25 group-hover:opacity-45 transition-opacity" 
+          style={{ background: `radial-gradient(ellipse 80% 60% at 50% 50%, ${meta.accent.primary}35 0%, transparent 80%)` }} 
+        />
+        {/* Top rim highlight */}
+        <div 
+          aria-hidden="true" 
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-400/40 to-transparent pointer-events-none" 
         />
         <CapabilityVisualizer serviceId={service.id} isHovered={isHovered} accent={meta.accent} />
       </div>
 
-      {/* Core Typography & Enterprise Capability Content */}
-      <div style={{ transform: 'translateZ(30px)' }} className="mt-1 z-10 flex-1 flex flex-col justify-start">
-        <div className="flex items-center justify-between text-[11px] font-mono text-white/45 mb-1">
-          <span className="tracking-wider uppercase text-[10.5px] text-teal-400/90 font-semibold">{service.category}</span>
-          <span className="tracking-widest text-[10px] text-white/30">{meta.code}</span>
-        </div>
-        <h3 className="font-display text-lg sm:text-xl font-bold text-white group-hover:text-teal-200 transition-colors tracking-tight line-clamp-1">
-          {service.name}
-        </h3>
-        <p className="text-xs sm:text-[13px] text-slate-200/90 font-sans leading-relaxed mt-1 line-clamp-2">
-          {service.tagline}
-        </p>
+      {/* 3. THEN INFO AND REST: Tagline, Highlights Badges, and Action CTA */}
+      <div style={{ transform: 'translateZ(28px)' }} className="z-10 flex-1 flex flex-col justify-between pt-1">
+        <div>
+          <p className="text-xs sm:text-[13px] text-slate-200/90 font-sans leading-relaxed line-clamp-2">
+            {service.tagline}
+          </p>
 
-        {/* Tangible Key Capability Highlights (Induces Reading) */}
-        <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
-          {meta.highlights.map((h) => (
-            <span
-              key={h}
-              className="text-[10.5px] font-mono px-2 py-0.5 rounded-md bg-white/[0.05] border border-white/10 text-slate-300 group-hover:border-teal-400/30 group-hover:text-teal-200 transition-colors"
-            >
-              {h}
-            </span>
-          ))}
+          {/* Tangible Key Capability Highlights */}
+          <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
+            {meta.highlights.map((h) => (
+              <span
+                key={h}
+                className="text-[10.5px] font-mono px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-slate-200 group-hover:border-teal-400/40 group-hover:text-teal-200 transition-colors"
+              >
+                {h}
+              </span>
+            ))}
+          </div>
         </div>
-      </div>
 
-      {/* Interactive Command Bar & CTA Action */}
-      <div
-        className="pt-3 mt-2 border-t border-white/[0.08] flex items-center justify-between text-xs font-semibold text-teal-300 group-hover:text-teal-100 transition-colors z-10"
-        style={{ transform: 'translateZ(36px)' }}
-      >
-        <span className="flex items-center gap-1.5">
-          <span>Explore Architecture</span>
-        </span>
-        <div className="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-teal-500 group-hover:text-white group-hover:border-teal-400 transition-all duration-200">
-          <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+        {/* Interactive Command Bar & CTA Action */}
+        <div
+          className="pt-3 mt-3 border-t border-white/[0.08] flex items-center justify-between text-xs font-semibold text-teal-300 group-hover:text-teal-100 transition-colors"
+        >
+          <span className="flex items-center gap-1.5">
+            <span>Explore Architecture</span>
+          </span>
+          <div className="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-teal-500 group-hover:text-white group-hover:border-teal-400 transition-all duration-200">
+            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </div>
         </div>
       </div>
     </Link>
@@ -412,7 +418,7 @@ export function WhatWeDoRail() {
         : Math.min(RAIL_SERVICES.length - 1, activeIndex + 1);
       jumpToCard(targetIndex);
     } else if (trackRef.current) {
-      const cardWidth = 320;
+      const cardWidth = 350;
       trackRef.current.scrollBy({
         left: direction === 'left' ? -cardWidth : cardWidth,
         behavior: 'smooth',

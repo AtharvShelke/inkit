@@ -14,7 +14,10 @@ import gsap from 'gsap';
 interface HeroSceneProps {
   progress?: number;
   focusedSlug?: string | null;
-  onHoverSatellite?: (slug: string | null) => void;
+  activeSlug?: string | null;
+  clickedSlug?: string | null;
+  onClickSatellite?: (slug: string) => void;
+  onActiveSatelliteChange?: (slug: string) => void;
   isMobile?: boolean;
   maxSatellites?: number;
   enableTrails?: boolean;
@@ -90,7 +93,10 @@ function AmbientDust({ count = 140 }: { count?: number }) {
 export function HeroScene({
   progress = 0,
   focusedSlug = null,
-  onHoverSatellite,
+  activeSlug = null,
+  clickedSlug = null,
+  onClickSatellite,
+  onActiveSatelliteChange,
   isMobile = false,
   maxSatellites = 12,
   enableTrails = true,
@@ -231,8 +237,10 @@ export function HeroScene({
         {/* Orbit Rings and Satellites */}
         <SatellitesOrbits
           progress={progress}
-          focusedSlug={focusedSlug}
-          onHoverSatellite={onHoverSatellite}
+          activeSlug={activeSlug || focusedSlug}
+          clickedSlug={clickedSlug}
+          onClickSatellite={onClickSatellite}
+          onActiveSatelliteChange={onActiveSatelliteChange}
           maxSatellites={maxSatellites}
           enableTrails={enableTrails}
         />

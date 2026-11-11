@@ -88,3 +88,41 @@ export const heroSatellites: SatelliteService[] = Object.entries(selectedSlugsMa
   })
   .filter((item): item is SatelliteService => item !== null);
 
+// Front-right showcase spot per ring where satellite is in front of the fingerprint core (Z > 0) and to the right (X > 0)
+export const SHOWCASE_SPOTS: Record<RingIndex, number> = {
+  1: (38 * Math.PI) / 180,  // Ring 1 showcase spot: ~0.663 rad (~38 deg)
+  2: (338 * Math.PI) / 180, // Ring 2 showcase spot: ~5.899 rad (~338 deg)
+  3: (18 * Math.PI) / 180,  // Ring 3 showcase spot: ~0.314 rad (~18 deg)
+};
+
+// Continuous tour order: interleaved across rings to guarantee min separation >= 60 deg on all rings
+export const CONTINUOUS_TOUR: { slug: string; ring: RingIndex }[] = [
+  { slug: 'sap-s-4-hana', ring: 1 },           // 0: R1 (S/4HANA)
+  { slug: 'sap-ariba-service', ring: 3 },      // 1: R3 (Ariba)
+  { slug: 'sap-signavio', ring: 2 },          // 2: R2 (Signavio)
+  { slug: 'sap-sales-service-cloud', ring: 3 },// 3: R3 (Sales & Service)
+  { slug: 'sap-joule-service', ring: 1 },      // 4: R1 (Joule AI)
+  { slug: 'intelligent-automation', ring: 2 }, // 5: R2 (RPA & Agents)
+  { slug: 'successfactors', ring: 3 },         // 6: R3 (SuccessFactors)
+  { slug: 'sap-btp-service', ring: 1 },        // 7: R1 (SAP BTP)
+  { slug: 'sap-cloud-alm-service', ring: 2 },  // 8: R2 (Cloud ALM)
+  { slug: 'sap-ibp', ring: 3 },                // 9: R3 (Supply Chain)
+  { slug: 'sap-analytics-cloud', ring: 2 },    // 10: R2 (Analytics)
+  { slug: 'peoplesoft', ring: 3 },             // 11: R3 (PeopleSoft)
+];
+
+// Time per satellite showcase arrival (at least 3.0s as requested)
+export const T_STAGGER = 3.6; // 3.6 seconds
+export const T_CYCLE = CONTINUOUS_TOUR.length * T_STAGGER; // 43.2 seconds
+export const ORBIT_OMEGA = (2 * Math.PI) / T_CYCLE; // Constant orbital angular velocity (~0.1454 rad/s)
+
+// Exact deterministic angular offsets on rings guaranteeing continuous sequential showcase arrivals
+export const SATELLITE_OFFSETS: Record<string, number> = {};
+CONTINUOUS_TOUR.forEach((item, k) => {
+  const t_k = k * T_STAGGER;
+  let offset = (SHOWCASE_SPOTS[item.ring] - ORBIT_OMEGA * t_k) % (Math.PI * 2);
+  if (offset < 0) offset += Math.PI * 2;
+  SATELLITE_OFFSETS[item.slug] = offset;
+});
+
+

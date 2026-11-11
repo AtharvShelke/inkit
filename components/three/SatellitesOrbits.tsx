@@ -3,77 +3,53 @@
 import React, { useRef, useMemo, useState, useCallback } from 'react';
 import * as THREE from 'three';
 import { useFrame, ThreeEvent } from '@react-three/fiber';
-import { Html } from '@react-three/drei';
-import { useRouter } from 'next/navigation';
 import {
   heroSatellites,
   RING_CONFIGS,
   RingIndex,
   SatelliteService,
+  SHOWCASE_SPOTS,
+  CONTINUOUS_TOUR,
+  T_STAGGER,
+  T_CYCLE,
+  ORBIT_OMEGA,
+  SATELLITE_OFFSETS,
 } from './heroOrbitData';
 import { heroProgress } from './progressRefs';
 import { isViewVisible } from './sceneVisibility';
 import { getReducedMotion } from '@/lib/motion';
-import {
-  Layers,
-  Cloud,
-  Sparkles,
-  Workflow,
-  Activity,
-  Zap,
-  BarChart3,
-  ShoppingBag,
-  Users,
-  HeartHandshake,
-  Boxes,
-  GraduationCap,
-  ArrowRight,
-} from 'lucide-react';
 
 interface SatellitesOrbitsProps {
   progress?: number;
-  focusedSlug?: string | null;
-  onHoverSatellite?: (slug: string | null) => void;
+  activeSlug?: string | null;
+  clickedSlug?: string | null;
+  onClickSatellite?: (slug: string) => void;
+  onActiveSatelliteChange?: (slug: string) => void;
   maxSatellites?: number;
   enableTrails?: boolean;
 }
 
-// Icon mapping helper
-const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
-  Layers,
-  Cloud,
-  Sparkles,
-  Workflow,
-  Activity,
-  Zap,
-  BarChart3,
-  ShoppingBag,
-  Users,
-  HeartHandshake,
-  Boxes,
-  GraduationCap,
-};
-
 export function SatellitesOrbits({
   progress = 0,
-  focusedSlug = null,
-  onHoverSatellite,
+  activeSlug = null,
+  clickedSlug = null,
+  onClickSatellite,
+  onActiveSatelliteChange,
   maxSatellites = 12,
   enableTrails = true,
 }: SatellitesOrbitsProps) {
-  const router = useRouter();
-
-  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
-  const activeSlug = focusedSlug || hoveredSlug;
+  const [hoveredSphereSlug, setHoveredSphereSlug] = useState<string | null>(null);
 
   // Active satellites list (capped if on mobile)
   const activeSatellites = useMemo(() => {
     return heroSatellites.slice(0, maxSatellites);
   }, [maxSatellites]);
 
-  // Track speed easing multipliers per ring: 1.0 -> 0.2 when hovered
-  const speedMultipliers = useRef<Record<RingIndex, number>>({ 1: 1, 2: 1, 3: 1 });
-  const anglesRef = useRef<Record<string, number>>({});
+  // Continuous orbital clock and click-alignment offset
+  const orbitTimeRef = useRef<number>(0);
+  const clickAlignmentRef = useRef<number>(0);
+  const lastActiveStepRef = useRef<number>(-1);
+
   const satelliteMeshRefs = useRef<Record<string, THREE.Mesh>>({});
   const sharedWorldPos = useRef(new THREE.Vector3());
   const sharedProjected = useRef(new THREE.Vector3());
@@ -152,37 +128,35 @@ export function SatellitesOrbits({
     Object.values(trailGeometries).forEach((geometry) => geometry.dispose());
   }, [sphereGeometry, glowTexture, ringGeometries, trailGeometries]);
 
-  // Satellite interaction handlers
+  // Satellite interaction handlers: hover provides subtle sphere glow, click triggers showcase lock
   const handlePointerOver = useCallback(
     (e: ThreeEvent<PointerEvent>, sat: SatelliteService) => {
       e.stopPropagation();
-      setHoveredSlug(sat.slug);
-      onHoverSatellite?.(sat.slug);
+      setHoveredSphereSlug(sat.slug);
       if (typeof document !== 'undefined') {
         document.body.style.cursor = 'pointer';
       }
     },
-    [onHoverSatellite]
+    []
   );
 
   const handlePointerOut = useCallback(
     (e: ThreeEvent<PointerEvent>) => {
       e.stopPropagation();
-      setHoveredSlug(null);
-      onHoverSatellite?.(null);
+      setHoveredSphereSlug(null);
       if (typeof document !== 'undefined') {
         document.body.style.cursor = 'default';
       }
     },
-    [onHoverSatellite]
+    []
   );
 
   const handleClick = useCallback(
     (e: ThreeEvent<MouseEvent>, sat: SatelliteService) => {
       e.stopPropagation();
-      router.push(`/services/${sat.slug}`);
+      onClickSatellite?.(sat.slug);
     },
-    [router]
+    [onClickSatellite]
   );
 
   // Group satellite list by ring
@@ -194,7 +168,7 @@ export function SatellitesOrbits({
     };
   }, [activeSatellites]);
 
-  // Main animation loop
+  // Continuous orbital motion loop (like real planetary satellites)
   useFrame((state, delta) => {
     if (!isViewVisible('hero')) return;
     const isReduced = getReducedMotion();
@@ -204,39 +178,62 @@ export function SatellitesOrbits({
       ? document.querySelector('.hero-copy')?.getBoundingClientRect().right
       : undefined;
 
-    // Determine which ring has an active/hovered satellite
-    const activeSat = activeSatellites.find((s) => s.slug === activeSlug);
-    const activeRing = activeSat?.ring;
+    // Advance continuous orbital clock smoothly every frame without pausing
+    if (!isReduced) {
+      orbitTimeRef.current += delta;
+    }
+    const currentAngle = (orbitTimeRef.current * ORBIT_OMEGA) % (Math.PI * 2);
+
+    // If a satellite was clicked, smoothly calculate alignment to bring it to its showcase spot
+    let targetClickDelta = 0;
+    if (clickedSlug) {
+      const clickedSat = activeSatellites.find((s) => s.slug === clickedSlug);
+      if (clickedSat) {
+        const baseAngle = ((SATELLITE_OFFSETS[clickedSat.slug] ?? 0) + currentAngle) % (Math.PI * 2);
+        const spotAngle = SHOWCASE_SPOTS[clickedSat.ring];
+        const diff = (spotAngle - baseAngle) % (Math.PI * 2);
+        targetClickDelta = ((diff + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+      }
+    }
+
+    // Smoothly ease alignment offset towards target (damped spring transition)
+    const lerpSpeed = clickedSlug ? 1 - Math.exp(-6 * delta) : 1 - Math.exp(-4 * delta);
+    clickAlignmentRef.current += (targetClickDelta - clickAlignmentRef.current) * lerpSpeed;
+
+    // Detect when each satellite enters the showcase arrival checkpoint in idle mode
+    if (!clickedSlug) {
+      const normalizedTime = ((orbitTimeRef.current % T_CYCLE) + T_CYCLE) % T_CYCLE;
+      const step = Math.floor(normalizedTime / T_STAGGER);
+      if (step !== lastActiveStepRef.current) {
+        lastActiveStepRef.current = step;
+        const featured = CONTINUOUS_TOUR[step % CONTINUOUS_TOUR.length];
+        if (featured) {
+          onActiveSatelliteChange?.(featured.slug);
+        }
+      }
+    }
+
+    // Determine current featured satellite (clicked lock overrides tour step)
+    const currentActiveSlug =
+      clickedSlug ||
+      activeSlug ||
+      CONTINUOUS_TOUR[Math.floor((((orbitTimeRef.current % T_CYCLE) + T_CYCLE) % T_CYCLE) / T_STAGGER)]?.slug;
 
     ([1, 2, 3] as RingIndex[]).forEach((ringId) => {
-      const isRingHovered = activeRing === ringId;
-      const targetMult = isRingHovered ? 0.2 : 1.0;
-      // Smooth ease towards 0.2x speed
-      speedMultipliers.current[ringId] += (targetMult - speedMultipliers.current[ringId]) * Math.min(1, delta * 5);
-
       const cfg = RING_CONFIGS[ringId];
       const satellites = ringSatellites[ringId];
-      const count = satellites.length;
 
-      // Update ring group scale dynamically
+      // Update ring group scale dynamically on scroll
       const ringGroup = ringGroupRefs.current[ringId];
       if (ringGroup) {
         ringGroup.scale.setScalar(1 + curProgress * 0.25);
       }
 
-      satellites.forEach((sat, i) => {
-        // Deterministic initial phase offset
-        if (anglesRef.current[sat.slug] === undefined) {
-          anglesRef.current[sat.slug] = (i / count) * Math.PI * 2 + ringId * 0.73;
-        }
-
-        // Increment angle
-        if (!isReduced) {
-          anglesRef.current[sat.slug] += cfg.speed * speedMultipliers.current[ringId] * delta;
-        }
-
-        const angle = anglesRef.current[sat.slug];
-        const radius = cfg.radius * 0.72 * (1 + curProgress * 0.25); // rings scale on scroll
+      satellites.forEach((sat) => {
+        // Continuous orbital position: base deterministic offset + continuous angle + smooth click alignment
+        const baseOffset = SATELLITE_OFFSETS[sat.slug] ?? 0;
+        const angle = baseOffset + currentAngle + clickAlignmentRef.current;
+        const radius = cfg.radius * 0.72 * (1 + curProgress * 0.25);
         const x = radius * Math.cos(angle);
         const y = radius * Math.sin(angle);
 
@@ -244,33 +241,44 @@ export function SatellitesOrbits({
         if (mesh) {
           mesh.position.set(x, y, 0);
 
-          // Satellite scaling when active: 1.35x
-          const isThisActive = activeSlug === sat.slug;
+          // Satellite scaling when active (1.45x) or hovered by pointer (1.18x)
+          const isThisActive = currentActiveSlug === sat.slug;
+          const isThisHovered = hoveredSphereSlug === sat.slug;
           const baseSize = sat.ring === 1 ? 0.24 : sat.ring === 2 ? 0.26 : 0.28;
-          const targetScale = isThisActive ? baseSize * 1.35 : baseSize;
-          mesh.scale.setScalar(THREE.MathUtils.lerp(mesh.scale.x, targetScale, 0.15));
+          const targetScale = isThisActive
+            ? baseSize * 1.45
+            : isThisHovered
+            ? baseSize * 1.18
+            : baseSize;
+          mesh.scale.setScalar(THREE.MathUtils.lerp(mesh.scale.x, targetScale, 0.18));
 
-          // Dim others to 0.35 when one is active
+          // Dim others to 0.20 when one is active
           const mat = mesh.material as THREE.MeshStandardMaterial;
           if (mat) {
-            const isDimmed = activeSlug && !isThisActive;
-            const targetEmissive = isThisActive ? 0.95 : isDimmed ? 0.25 : 0.65;
-            mat.emissiveIntensity = THREE.MathUtils.lerp(mat.emissiveIntensity, targetEmissive, 0.15);
+            const isDimmed = !!currentActiveSlug && !isThisActive && !isThisHovered;
+            const targetEmissive = isThisActive
+              ? 1.0
+              : isThisHovered
+              ? 0.88
+              : isDimmed
+              ? 0.20
+              : 0.65;
+            mat.emissiveIntensity = THREE.MathUtils.lerp(mat.emissiveIntensity, targetEmissive, 0.18);
             let screenOpacity = 1;
             if (heroCopyRight !== undefined) {
-                mesh.getWorldPosition(sharedWorldPos.current);
-                sharedProjected.current.copy(sharedWorldPos.current).project(state.camera);
-                const screenX = (viewRect?.left ?? 0) + ((sharedProjected.current.x + 1) * (viewRect?.width ?? state.size.width)) / 2;
-                const t = THREE.MathUtils.clamp((screenX - (heroCopyRight + 16)) / 120, 0, 1);
-                screenOpacity = t * t * (3 - 2 * t);
+              mesh.getWorldPosition(sharedWorldPos.current);
+              sharedProjected.current.copy(sharedWorldPos.current).project(state.camera);
+              const screenX = (viewRect?.left ?? 0) + ((sharedProjected.current.x + 1) * (viewRect?.width ?? state.size.width)) / 2;
+              const t = THREE.MathUtils.clamp((screenX - (heroCopyRight + 16)) / 120, 0, 1);
+              screenOpacity = t * t * (3 - 2 * t);
             }
             const dimOpacity = isDimmed ? 0.35 : 1;
-            mat.opacity = THREE.MathUtils.lerp(mat.opacity, dimOpacity * screenOpacity, 0.15);
+            mat.opacity = THREE.MathUtils.lerp(mat.opacity, dimOpacity * screenOpacity, 0.18);
             const trailMaterial = trailMaterialRefs.current[sat.slug];
-            if (trailMaterial) trailMaterial.opacity = screenOpacity * (isThisActive ? 0.65 : 0.22);
+            if (trailMaterial) trailMaterial.opacity = screenOpacity * (isThisActive ? 0.75 : 0.22);
           }
 
-          // Fixed 16-point ring buffer; both storage and geometry stay allocated.
+          // Fixed 16-point ring buffer trail update along continuous path
           if (enableTrails && !isReduced) {
             const trail = trailBuffers[sat.slug];
             const writeAt = trail.length < 16 ? (trail.head + trail.length) % 16 : trail.head;
@@ -294,7 +302,7 @@ export function SatellitesOrbits({
       });
     });
 
-    // Expose screen projection data only for screenshot QA runs.
+    // Expose screen projection data only for screenshot QA runs
     // @ts-expect-error screenshot-only debug hook
     if (typeof window !== 'undefined' && window.__sceneCanvasDebug && state.camera) {
       const { camera, size } = state;
@@ -326,9 +334,9 @@ export function SatellitesOrbits({
     <group>
       {([1, 2, 3] as RingIndex[]).map((ringId) => {
         const cfg = RING_CONFIGS[ringId];
-        const isRingActive =
-          activeSlug && activeSatellites.find((s) => s.slug === activeSlug)?.ring === ringId;
-        const ringOpacity = isRingActive ? 0.55 : Math.max(0.08, 0.18 * (1 - curProgress * 0.6));
+        const currentActiveSat = activeSatellites.find((s) => s.slug === (clickedSlug || activeSlug));
+        const isRingActive = currentActiveSat?.ring === ringId;
+        const ringOpacity = isRingActive ? 0.65 : Math.max(0.08, 0.18 * (1 - curProgress * 0.6));
 
         return (
           <group
@@ -339,7 +347,7 @@ export function SatellitesOrbits({
             rotation={[cfg.tiltX, 0, cfg.tiltZ]}
             scale={1 + curProgress * 0.25}
           >
-            {/* 1. Thin Ring Orbit Line (1px equivalent, 18% opacity) */}
+            {/* 1. Thin Ring Orbit Line (1px equivalent, dynamic opacity) */}
             {/* @ts-expect-error R3F line JSX */}
             <line geometry={ringGeometries[ringId]}>
               <lineBasicMaterial
@@ -352,8 +360,8 @@ export function SatellitesOrbits({
 
             {/* 2. Satellites and Trails on this ring */}
             {ringSatellites[ringId].map((sat) => {
-              const IconComp = ICON_MAP[sat.icon] || Layers;
               const isSelected = activeSlug === sat.slug;
+              const isHovered = hoveredSphereSlug === sat.slug;
 
               return (
                 <group key={sat.slug}>
@@ -367,7 +375,7 @@ export function SatellitesOrbits({
                         }}
                         color={cfg.color}
                         transparent
-                        opacity={isSelected ? 0.65 : 0.22}
+                        opacity={isSelected ? 0.75 : 0.22}
                         blending={THREE.AdditiveBlending}
                       />
                     </line>
@@ -388,7 +396,7 @@ export function SatellitesOrbits({
                         map={glowTexture}
                         color={cfg.color}
                         transparent
-                        opacity={isSelected ? 0.35 : 0.18}
+                        opacity={isSelected ? 0.45 : isHovered ? 0.32 : 0.18}
                         blending={THREE.AdditiveBlending}
                         depthWrite={false}
                         toneMapped={false}
@@ -399,45 +407,10 @@ export function SatellitesOrbits({
                       metalness={0.1}
                       roughness={0.15}
                       emissive={cfg.color}
-                      emissiveIntensity={isSelected ? 0.95 : 0.65}
+                      emissiveIntensity={isSelected ? 1.0 : 0.65}
                       transparent
                       opacity={1}
                     />
-
-                    {/* Drei <Html> Label Chip: transform, occlude="blending", shown ONLY on hover/focus */}
-                    {isSelected && (
-                      <Html
-                        center
-                        transform
-                        occlude="blending"
-                        distanceFactor={16}
-                        position={[0, 0.45, 0]}
-                        className="pointer-events-auto"
-                      >
-                        <div
-                          onClick={() => router.push(`/services/${sat.slug}`)}
-                          className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-900 backdrop-blur-md border border-white/20 shadow-2xl text-white cursor-pointer select-none whitespace-nowrap transition-all duration-200 animate-in fade-in zoom-in-95"
-                          style={{
-                            boxShadow: `0 8px 24px -4px ${cfg.color}40`,
-                          }}
-                        >
-                          <div
-                            className="w-5 h-5 rounded-full flex items-center justify-center shrink-0"
-                            style={{ backgroundColor: `${cfg.color}33`, color: cfg.color }}
-                          >
-                            <IconComp className="w-3.5 h-3.5" />
-                          </div>
-                          <div className="flex flex-col text-left">
-                            <span className="text-xs font-sans font-semibold tracking-tight text-white leading-tight">
-                              {sat.shortName}
-                            </span>
-                            <span className="text-xs font-sans text-teal-300 flex items-center gap-1">
-                              Explore <ArrowRight className="w-2.5 h-2.5 inline" />
-                            </span>
-                          </div>
-                        </div>
-                      </Html>
-                    )}
                   </mesh>
                 </group>
               );
