@@ -497,8 +497,8 @@ function ArchitectureScene({
       {/* Main Tilt Group */}
       <group ref={sceneRef}>
         {/* Center Fingerprint Planet Core */}
-        <group scale={[0.65, 0.65, 0.65]} position={[0, 0, 0]}>
-          <FingerprintPlanet progress={0} />
+        <group scale={[0.40, 0.40, 0.40]} position={[0, 0, -0.1]}>
+          <FingerprintPlanet progress={0} useHeroProgress={false} />
         </group>
 
         {/* 3 Concentric Orbit Rings */}

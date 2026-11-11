@@ -24,6 +24,9 @@ if (typeof window !== 'undefined') {
 export function ArchitecturalHero() {
   const containerRef = useRef<HTMLElement>(null);
   const visualRef = useRef<HTMLDivElement>(null);
+  const bgGridRef = useRef<HTMLDivElement>(null);
+  const bgSpaceRef = useRef<HTMLDivElement>(null);
+  const bgGlowRef = useRef<HTMLDivElement>(null);
 
   // T4 mask-line reveal on H1, subcopy/CTAs fade-up 16px, visual scale-in from .92
   // Gracefully handles JS-disabled or reduced-motion by leaving HTML 100% visible by default
@@ -32,11 +35,20 @@ export function ArchitecturalHero() {
 
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
+    // 0. Background depth layers entrance: soft cinematic fade-in
+    tl.fromTo(
+      ['.hero-bg-grid', '.hero-bg-space', '.hero-bg-glow'],
+      { opacity: 0 },
+      { opacity: 1, duration: 1.0, stagger: 0.08 },
+      0
+    );
+
     // 1. Eyebrow fade
     tl.fromTo(
       '.hero-eyebrow',
       { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.45 }
+      { opacity: 1, y: 0, duration: 0.45 },
+      0.1
     );
 
     // 2. T4 Mask-line reveal on H1 (stagger .08)
@@ -63,7 +75,7 @@ export function ArchitecturalHero() {
       '-=0.6'
     );
 
-    // 5. ScrollTrigger progress tracking for 3D camera dolly and orbit scrub
+    // 5. ScrollTrigger progress tracking for 3D camera dolly, orbit scrub & background parallax
     ScrollTrigger.create({
       trigger: containerRef.current,
       start: 'top top',
@@ -71,8 +83,60 @@ export function ArchitecturalHero() {
       scrub: 1,
       onUpdate: (self) => {
         setHeroProgress(self.progress);
+        const p = self.progress;
+        if (bgGridRef.current) gsap.set(bgGridRef.current, { y: p * -35 });
+        if (bgSpaceRef.current) gsap.set(bgSpaceRef.current, { y: p * -65 });
+        if (bgGlowRef.current) gsap.set(bgGlowRef.current, { y: p * -45 });
       },
     });
+
+    // 6. Pointer parallax for high-immersion depth (GSAP quickTo 60fps tracking)
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(pointer: fine)').matches &&
+      bgGridRef.current &&
+      bgSpaceRef.current &&
+      bgGlowRef.current
+    ) {
+      const gridX = gsap.quickTo(bgGridRef.current, 'x', { duration: 0.8, ease: 'power2.out' });
+      const gridY = gsap.quickTo(bgGridRef.current, 'y', { duration: 0.8, ease: 'power2.out' });
+      const spaceX = gsap.quickTo(bgSpaceRef.current, 'x', { duration: 1.2, ease: 'power2.out' });
+      const spaceY = gsap.quickTo(bgSpaceRef.current, 'y', { duration: 1.2, ease: 'power2.out' });
+      const glowX = gsap.quickTo(bgGlowRef.current, 'x', { duration: 1.6, ease: 'power2.out' });
+      const glowY = gsap.quickTo(bgGlowRef.current, 'y', { duration: 1.6, ease: 'power2.out' });
+
+      const onPointerMove = (e: PointerEvent) => {
+        if (!containerRef.current) return;
+        const rect = containerRef.current.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / rect.width - 0.5;
+        const relY = (e.clientY - rect.top) / rect.height - 0.5;
+
+        gridX(relX * 10);
+        gridY(relY * 10);
+        spaceX(relX * 22);
+        spaceY(relY * 22);
+        glowX(relX * 36);
+        glowY(relY * 36);
+      };
+
+      const onPointerLeave = () => {
+        gridX(0);
+        gridY(0);
+        spaceX(0);
+        spaceY(0);
+        glowX(0);
+        glowY(0);
+      };
+
+      const el = containerRef.current;
+      el.addEventListener('pointermove', onPointerMove, { passive: true });
+      el.addEventListener('pointerleave', onPointerLeave, { passive: true });
+
+      return () => {
+        el.removeEventListener('pointermove', onPointerMove);
+        el.removeEventListener('pointerleave', onPointerLeave);
+      };
+    }
   }, { scope: containerRef });
 
   return (
@@ -86,7 +150,120 @@ export function ArchitecturalHero() {
         paddingBottom: 'clamp(24px, 4dvh, 56px)',
       }}
     >
-      <div className="container-ink w-full flex-1 flex flex-col justify-center">
+      {/* ============================================================
+          IMMERSIVE BACKGROUND DEPTH: LIGHT ARCHITECTURAL GRID & CELESTIAL SPACE
+          - Crisp 56px hairline architectural grid with coordinate junctions
+          - Subtle space constellation depth nodes in distant parallax
+          - Soft, cohesive celestial atmospheric aura behind 3D core
+          ============================================================ */}
+      <div 
+        className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0" 
+        aria-hidden="true"
+      >
+        {/* Layer 1: Soft Atmospheric Celestial Glow */}
+        <div
+          ref={bgGlowRef}
+          className="hero-bg-glow absolute inset-0 pointer-events-none will-change-transform"
+        >
+          {/* Subtle luminous aura behind 3D planet & satellites */}
+          <div
+            className="absolute top-[8%] right-[-6%] sm:right-[2%] lg:right-[6%] w-[480px] sm:w-[620px] lg:w-[760px] aspect-square rounded-full blur-[80px] sm:blur-[100px] opacity-60 pointer-events-none"
+            style={{
+              background: 'radial-gradient(circle, rgba(207, 230, 211, 0.45) 0%, rgba(34, 169, 162, 0.15) 40%, transparent 70%)',
+            }}
+          />
+
+          {/* Gentle directional light on upper-left */}
+          <div
+            className="absolute top-[-10%] left-[-5%] sm:left-[5%] w-[450px] sm:w-[600px] h-[450px] rounded-full blur-[90px] opacity-40 pointer-events-none"
+            style={{
+              background: 'radial-gradient(ellipse at 30% 20%, rgba(230, 246, 244, 0.7) 0%, rgba(207, 230, 211, 0.2) 45%, transparent 70%)',
+            }}
+          />
+        </div>
+
+        {/* Layer 2: Clean Architectural Light Grid */}
+        <div
+          ref={bgGridRef}
+          className="hero-bg-grid absolute inset-0 pointer-events-none will-change-transform"
+          style={{
+            maskImage: 'radial-gradient(ellipse 80% 75% at 55% 45%, black 20%, rgba(0, 0, 0, 0.4) 60%, transparent 85%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 80% 75% at 55% 45%, black 20%, rgba(0, 0, 0, 0.4) 60%, transparent 85%)',
+          }}
+        >
+          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              {/* 56px Architectural Hairline Grid */}
+              <pattern id="hero-architectural-grid" width="56" height="56" patternUnits="userSpaceOnUse">
+                <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(24, 24, 27, 0.035)" strokeWidth="1" />
+              </pattern>
+              {/* Subtle Coordinate Crosshairs every 168px (3x3 grid) */}
+              <pattern id="hero-coordinate-marks" width="168" height="168" patternUnits="userSpaceOnUse">
+                <path d="M -4 0 L 4 0 M 0 -4 L 0 4" stroke="rgba(0, 163, 151, 0.18)" strokeWidth="1" />
+                <circle cx="84" cy="84" r="1" fill="rgba(0, 163, 151, 0.12)" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#hero-architectural-grid)" />
+            <rect width="100%" height="100%" fill="url(#hero-coordinate-marks)" />
+          </svg>
+        </div>
+
+        {/* Layer 3: Deep Space Constellation & Telemetry Depth Nodes */}
+        <div
+          ref={bgSpaceRef}
+          className="hero-bg-space absolute inset-0 pointer-events-none will-change-transform"
+        >
+          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            {/* Faint constellation connecting vectors */}
+            <g stroke="rgba(0, 163, 151, 0.09)" strokeWidth="1" strokeDasharray="3 6">
+              <line x1="68%" y1="22%" x2="78%" y2="28%" />
+              <line x1="78%" y1="28%" x2="86%" y2="20%" />
+              <line x1="78%" y1="28%" x2="74%" y2="44%" />
+              <line x1="74%" y1="44%" x2="88%" y2="52%" />
+              <line x1="88%" y1="52%" x2="82%" y2="68%" />
+              <line x1="74%" y1="44%" x2="62%" y2="56%" />
+              <line x1="62%" y1="56%" x2="55%" y2="48%" />
+              <line x1="62%" y1="56%" x2="66%" y2="72%" />
+            </g>
+
+            {/* Micro star/telemetry nodes */}
+            {[
+              { cx: '68%', cy: '22%', r: 1.5, opacity: 0.35, color: '#00a397' },
+              { cx: '78%', cy: '28%', r: 2.0, opacity: 0.45, color: '#00a397' },
+              { cx: '86%', cy: '20%', r: 1.2, opacity: 0.25, color: '#7f95d8' },
+              { cx: '92%', cy: '36%', r: 1.5, opacity: 0.30, color: '#00a397' },
+              { cx: '74%', cy: '44%', r: 2.2, opacity: 0.50, color: '#00a397' },
+              { cx: '88%', cy: '52%', r: 1.8, opacity: 0.40, color: '#7f95d8' },
+              { cx: '82%', cy: '68%', r: 1.5, opacity: 0.35, color: '#00a397' },
+              { cx: '62%', cy: '56%', r: 2.0, opacity: 0.45, color: '#00a397' },
+              { cx: '55%', cy: '48%', r: 1.2, opacity: 0.25, color: '#7f95d8' },
+              { cx: '66%', cy: '72%', r: 1.6, opacity: 0.30, color: '#00a397' },
+              { cx: '58%', cy: '30%', r: 1.2, opacity: 0.25, color: '#00a397' },
+              { cx: '84%', cy: '78%', r: 1.4, opacity: 0.30, color: '#7f95d8' },
+              { cx: '48%', cy: '62%', r: 1.0, opacity: 0.20, color: '#00a397' },
+              { cx: '72%', cy: '14%', r: 1.2, opacity: 0.25, color: '#00a397' },
+            ].map((pt, i) => (
+              <g key={i}>
+                <circle
+                  cx={pt.cx}
+                  cy={pt.cy}
+                  r={pt.r * 2.5}
+                  fill={pt.color}
+                  opacity={pt.opacity * 0.3}
+                />
+                <circle
+                  cx={pt.cx}
+                  cy={pt.cy}
+                  r={pt.r}
+                  fill={pt.color}
+                  opacity={pt.opacity}
+                />
+              </g>
+            ))}
+          </svg>
+        </div>
+      </div>
+      <div className="container-ink relative z-10 w-full flex-1 flex flex-col justify-center">
         {/* Grid: text cols 1–7, visual cols 8–12 */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
           {/* Left Column (cols 1–7): Eyebrow, H1, Subcopy, CTAs, Trust row */}
@@ -143,7 +320,7 @@ export function ArchitecturalHero() {
               </InkButton>
             </div>
 
-            {/* Trust row beneath CTAs: SAP Gold Partner badge + ISO/IEC 27001 badge */}
+            {/* Trust row beneath CTAs: SAP Gold Partner badge + Oracle Partner badge + ISO/IEC 27001 badge */}
             <div className="hero-trust flex flex-wrap items-center gap-4 sm:gap-6 mt-[clamp(24px,4dvh,40px)] pt-4 border-t border-black/[0.06]">
               <div className="h-10 flex items-center">
                 <Image
@@ -153,6 +330,19 @@ export function ArchitecturalHero() {
                   height={40}
                   sizes="68px"
                   className="h-10 w-auto object-contain"
+                  style={{ width: 'auto' }}
+                  priority
+                />
+              </div>
+              <div className="h-7 w-[1px] bg-slate-300/80" aria-hidden="true" />
+              <div className="h-10 flex items-center">
+                <Image
+                  src="/brand/oracle-partner-logo.png"
+                  alt="Oracle Partner"
+                  width={105}
+                  height={40}
+                  sizes="105px"
+                  className="h-9 w-auto object-contain"
                   style={{ width: 'auto' }}
                   priority
                 />
@@ -171,7 +361,7 @@ export function ArchitecturalHero() {
                 />
               </div>
               <div className="hidden sm:block text-xs font-sans text-slate-500 font-medium max-w-[24ch] leading-tight">
-                Verified Enterprise Gold Partner &amp; ISO 27001 Certified
+                Verified SAP Gold, Oracle Partner &amp; ISO 27001 Certified
               </div>
             </div>
           </div>

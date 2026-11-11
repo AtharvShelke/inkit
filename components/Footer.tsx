@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { 
   ShieldCheck, 
   Award, 
@@ -70,8 +71,14 @@ export function Footer() {
           </div>
 
           <div className="flex items-center gap-3 p-3 rounded-2xl bg-white border border-black/[0.05] shadow-xs">
-            <div className="p-2.5 rounded-xl bg-blue-500/10 text-[#1976d2]">
-              <CheckCircle2 className="w-5 h-5" />
+            <div className="p-2 rounded-xl bg-slate-50 border border-black/[0.06] flex items-center justify-center shrink-0">
+              <Image
+                src="/brand/oracle-partner-logo.png"
+                alt="Oracle Partner"
+                width={70}
+                height={26}
+                className="h-5 w-auto object-contain"
+              />
             </div>
             <div>
               <span className="font-bold text-slate-900 block">Oracle Partner CoE</span>
@@ -95,17 +102,61 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
         {/* Column 1: Company & HQ */}
         <div className="lg:col-span-2 space-y-4">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00a397] to-[#1976d2] flex items-center justify-center font-bold text-white text-xs shadow-xs">
-              INK
-            </div>
-            <span className="text-sm font-bold text-slate-900 tracking-wider uppercase">
-              Ink IT Solutions
-            </span>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-lg"
+          >
+            <Image
+              src="/brand/logo.svg"
+              alt="Ink IT Solutions"
+              width={178}
+              height={43}
+              unoptimized
+              className="h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+            />
           </Link>
           <p className="text-slate-600 leading-relaxed text-xs max-w-sm">
-            Global IT consulting & systems integration company established in 2014 in Melbourne. Specializing in SAP S/4HANA Clean Core, SAP Joule AI, modern CX, and enterprise digital transformation.
+            Global IT consulting &amp; systems integration company established in 2014 in Melbourne. Specializing in SAP S/4HANA Clean Core, SAP Joule AI, modern CX, Oracle PeopleSoft CoE, and enterprise digital transformation.
           </p>
+
+          {/* Official Partner Badges (Verified on inkitsolutions.com.au) */}
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="https://partnerfinder.sap.com/profile/0001722919"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="SAP Gold Partner Profile"
+              className="h-8 flex items-center hover:opacity-80 transition-opacity"
+            >
+              <Image
+                src="/brand/sap-gold-logo.png"
+                alt="SAP Gold Partner"
+                width={68}
+                height={32}
+                className="h-8 w-auto object-contain"
+              />
+            </a>
+            <div className="h-6 w-[1px] bg-slate-300" aria-hidden="true" />
+            <div className="h-8 flex items-center">
+              <Image
+                src="/brand/oracle-partner-logo.png"
+                alt="Oracle Partner"
+                width={86}
+                height={32}
+                className="h-7 w-auto object-contain"
+              />
+            </div>
+            <div className="h-6 w-[1px] bg-slate-300" aria-hidden="true" />
+            <div className="h-8 flex items-center">
+              <Image
+                src="/brand/iso-27001-badge.svg"
+                alt="ISO/IEC 27001:2022 Certified"
+                width={86}
+                height={32}
+                className="h-7 w-auto object-contain"
+              />
+            </div>
+          </div>
 
           <div className="space-y-2 pt-2">
             <div className="flex items-start gap-2.5 text-slate-700">
@@ -300,30 +351,7 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Large Kinetic Wordmark over Calm Remnant Field */}
-      <div id="footer-wordmark" aria-hidden="true" className="border-t border-black/[0.06] pt-12 pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden text-center select-none">
-        <svg 
-          className="w-full h-auto max-h-24 sm:max-h-32 lg:max-h-40 pointer-events-none select-none transition-all duration-300" 
-          viewBox="0 0 1000 110" 
-          fill="none" 
-          aria-hidden="true"
-        >
-          <text 
-            x="50%" 
-            y="85" 
-            textAnchor="middle" 
-            fill="#0f172a" 
-            fillOpacity="0.06" 
-            className="font-display font-black text-[96px] tracking-tighter"
-          >
-            INK IT SOLUTIONS
-          </text>
-        </svg>
-        <span className="text-xs font-sans tracking-wide text-slate-600 block mt-2">
-          Decoupled Clean Core · Autonomous Intelligence · Melbourne 2014–2026
-        </span>
-      </div>
-
+      
       {/* Bottom Bar */}
       <div className="border-t border-black/[0.06] py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
         <div>

@@ -17,7 +17,7 @@ import { MaskLines, InkButton } from '@/components/motion';
 import { Eyebrow } from '@/components/brand';
 
 export function ServicesExplorer() {
-  const featured = servicesData.filter((s) => s.featured).slice(0, 6);
+  const featured = servicesData.filter((s) => s.featured).slice(0, 7);
   const [selectedService, setSelectedService] = useState<ServiceItem>(featured[0] || servicesData[0]);
 
   const containerRef = useRef<HTMLElement>(null);

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { 
   Cloud, 
@@ -13,6 +13,8 @@ import {
   Wrench, 
   Activity, 
   Users,
+  Database,
+  GraduationCap,
   ChevronLeft,
   ChevronRight,
   ArrowRight,
@@ -26,12 +28,14 @@ import { FingerprintMark } from '@/components/brand/FingerprintMark';
 import { FingerprintRidgeArt } from '@/components/brand/FingerprintRidgeArt';
 import { Eyebrow } from '@/components/brand/Eyebrow';
 import { MaskLines, InkButton } from '@/components/motion';
+import { CapabilityVisualizer } from '@/components/rail/RailVisualizations';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
 interface ServiceCard {
+  id: string;
   slug: string;
   name: string;
   tagline: string;
@@ -41,6 +45,7 @@ interface ServiceCard {
 
 const RAIL_SERVICES: ServiceCard[] = [
   {
+    id: 'rail-cloud-alm',
     slug: 'sap-cloud-alm-service',
     name: 'SAP Cloud ALM',
     tagline: 'Streamlined application lifecycle management for implementation, operations, and services.',
@@ -48,6 +53,7 @@ const RAIL_SERVICES: ServiceCard[] = [
     icon: Cloud,
   },
   {
+    id: 'rail-signavio',
     slug: 'sap-signavio',
     name: 'SAP Signavio',
     tagline: 'End-to-end business process intelligence, process mining, and automated journey modeling.',
@@ -55,6 +61,7 @@ const RAIL_SERVICES: ServiceCard[] = [
     icon: Workflow,
   },
   {
+    id: 'rail-ariba',
     slug: 'sap-ariba-service',
     name: 'SAP Ariba & Fieldglass',
     tagline: 'Intelligent procurement, contingent workforce management, and supply network orchestration.',
@@ -62,6 +69,7 @@ const RAIL_SERVICES: ServiceCard[] = [
     icon: Boxes,
   },
   {
+    id: 'rail-btp',
     slug: 'sap-btp-service',
     name: 'SAP Integration Suite (BTP)',
     tagline: 'Decoupled event mesh, API management, and side-by-side cloud microservice runtime.',
@@ -69,6 +77,7 @@ const RAIL_SERVICES: ServiceCard[] = [
     icon: Layers,
   },
   {
+    id: 'rail-s4hana',
     slug: 'sap-s-4-hana',
     name: 'SAP S/4HANA Cloud',
     tagline: 'Next-generation ERP suite on in-memory HANA with zero-debt Clean Core architecture.',
@@ -76,6 +85,7 @@ const RAIL_SERVICES: ServiceCard[] = [
     icon: Cpu,
   },
   {
+    id: 'rail-joule',
     slug: 'sap-joule-service',
     name: 'SAP Joule & Business AI',
     tagline: 'Grounded enterprise copilot orchestrating conversational workflows and autonomous agents.',
@@ -83,6 +93,7 @@ const RAIL_SERVICES: ServiceCard[] = [
     icon: Sparkles,
   },
   {
+    id: 'rail-sales-service',
     slug: 'sap-sales-service-cloud',
     name: 'SAP Sales & Service Cloud',
     tagline: 'Unified customer engagement, field technician dispatching, and omnichannel CX.',
@@ -90,6 +101,7 @@ const RAIL_SERVICES: ServiceCard[] = [
     icon: MessageSquare,
   },
   {
+    id: 'rail-fsm',
     slug: 'sap-fsm',
     name: 'SAP Field Service (FSM)',
     tagline: 'Real-time mobile technician routing, IoT telematics, and automated warranty dispatch.',
@@ -97,6 +109,7 @@ const RAIL_SERVICES: ServiceCard[] = [
     icon: Wrench,
   },
   {
+    id: 'rail-ibp',
     slug: 'sap-ibp',
     name: 'SAP Integrated Business Planning',
     tagline: 'Synchronized demand-supply balancing, inventory optimization, and sales forecasting.',
@@ -104,23 +117,127 @@ const RAIL_SERVICES: ServiceCard[] = [
     icon: Activity,
   },
   {
+    id: 'rail-successfactors',
     slug: 'successfactors',
     name: 'SAP SuccessFactors HXM',
     tagline: 'Total workforce experience management, core HR payroll, and talent development.',
     category: 'People Experience',
     icon: Users,
   },
+  {
+    id: 'rail-oracle-peoplesoft',
+    slug: 'peoplesoft',
+    name: 'Oracle PeopleSoft HCM & Campus',
+    tagline: 'Dedicated Centre of Excellence services for enterprise PeopleSoft, STP Phase 2, and student lifecycles.',
+    category: 'Oracle Partner CoE',
+    icon: GraduationCap,
+  },
+  {
+    id: 'rail-oracle-ebs',
+    slug: 'peoplesoft',
+    name: 'Oracle E-Business Suite',
+    tagline: 'Deliver enterprise business faster, better, and to highest standards with seasoned global EBS expertise.',
+    category: 'Oracle Enterprise',
+    icon: Database,
+  },
 ];
 
-function TactileServiceCard({ service }: { service: ServiceCard }) {
+interface ServiceMeta {
+  code: string;
+  badge: string;
+  highlights: string[];
+  accent: {
+    primary: string;
+    secondary: string;
+    glow: string;
+  };
+}
+
+const SERVICE_META: Record<string, ServiceMeta> = {
+  'rail-cloud-alm': {
+    code: 'SYS-ALM',
+    badge: 'LIFECYCLE OPS',
+    highlights: ['Zero-Infra', 'Automated Health', 'Continuous Delivery'],
+    accent: { primary: '#22A9A2', secondary: '#2dd4bf', glow: 'rgba(34,169,162,0.25)' },
+  },
+  'rail-signavio': {
+    code: 'BPI-SIG',
+    badge: 'PROCESS MINING',
+    highlights: ['Process Mining', 'BPMN Simulation', 'Journey Modeling'],
+    accent: { primary: '#5b9a6f', secondary: '#22A9A2', glow: 'rgba(91,154,111,0.25)' },
+  },
+  'rail-ariba': {
+    code: 'SCM-ARI',
+    badge: 'SUPPLY NETWORK',
+    highlights: ['Contingent Matrix', 'Spend Visibility', 'Global Sourcing'],
+    accent: { primary: '#f7bf6c', secondary: '#22A9A2', glow: 'rgba(247,191,108,0.25)' },
+  },
+  'rail-btp': {
+    code: 'BTP-INT',
+    badge: 'CLEAN CORE BUS',
+    highlights: ['Decoupled Event Mesh', 'Side-by-Side Runtime', 'REST/OData APIs'],
+    accent: { primary: '#7f95d8', secondary: '#2dd4bf', glow: 'rgba(127,149,216,0.25)' },
+  },
+  'rail-s4hana': {
+    code: 'ERP-S4H',
+    badge: 'IN-MEMORY HANA',
+    highlights: ['Zero-Debt Core', 'In-Memory HANA', 'Instant Close'],
+    accent: { primary: '#22A9A2', secondary: '#6ee7b7', glow: 'rgba(34,169,162,0.28)' },
+  },
+  'rail-joule': {
+    code: 'AI-JOU',
+    badge: 'AUTONOMOUS AI',
+    highlights: ['Autonomous Agents', 'Semantic Business Data', 'Zero Leakage'],
+    accent: { primary: '#818cf8', secondary: '#22A9A2', glow: 'rgba(129,140,248,0.25)' },
+  },
+  'rail-sales-service': {
+    code: 'CX-ENG',
+    badge: 'OMNICHANNEL CX',
+    highlights: ['Unified 360° CX', 'Real-Time Dispatch', 'Omnichannel'],
+    accent: { primary: '#f7bf6c', secondary: '#ee6f6c', glow: 'rgba(238,111,108,0.22)' },
+  },
+  'rail-fsm': {
+    code: 'FSM-GEO',
+    badge: 'IOT TELEMATICS',
+    highlights: ['GPS Dynamic Routing', 'IoT Telematics', 'SLA 45m Dispatch'],
+    accent: { primary: '#34d399', secondary: '#22A9A2', glow: 'rgba(52,211,153,0.25)' },
+  },
+  'rail-ibp': {
+    code: 'IBP-BAL',
+    badge: 'S&OP EQUILIBRIUM',
+    highlights: ['Demand-Supply Sync', 'Predictive S&OP', 'Inventory Balancing'],
+    accent: { primary: '#38bdf8', secondary: '#7f95d8', glow: 'rgba(56,189,248,0.25)' },
+  },
+  'rail-successfactors': {
+    code: 'HXM-TAL',
+    badge: 'TOTAL WORKFORCE',
+    highlights: ['Total Workforce', 'STP Phase 2', 'Skills Constellation'],
+    accent: { primary: '#ee6f6c', secondary: '#22A9A2', glow: 'rgba(238,111,108,0.22)' },
+  },
+  'rail-oracle-peoplesoft': {
+    code: 'COE-PS',
+    badge: 'AU CoE VERIFIED',
+    highlights: ['Australian CoE', 'Campus Lifecycle', 'Compliance Shield'],
+    accent: { primary: '#fbbf24', secondary: '#22A9A2', glow: 'rgba(251,191,36,0.25)' },
+  },
+  'rail-oracle-ebs': {
+    code: 'EBS-TRX',
+    badge: 'HIGH THROUGHPUT',
+    highlights: ['High-Throughput DB', '99.99% Availability', 'Zero-Downtime'],
+    accent: { primary: '#22A9A2', secondary: '#818cf8', glow: 'rgba(34,169,162,0.25)' },
+  },
+};
+
+function TactileServiceCard({ service, index }: { service: ServiceCard; index: number }) {
   const cardRef = useRef<HTMLAnchorElement>(null);
-  const [tilt, setTilt] = useState<{ x: number; y: number; glareX: number; glareY: number }>({
-    x: 0,
-    y: 0,
-    glareX: 50,
-    glareY: 50,
-  });
   const [isHovered, setIsHovered] = useState(false);
+
+  const meta = SERVICE_META[service.id] || {
+    code: `CAP-0${index + 1}`,
+    badge: 'ENTERPRISE TECH',
+    highlights: ['Enterprise Core', 'Cloud Native', 'Verified SLA'],
+    accent: { primary: '#22A9A2', secondary: '#2dd4bf', glow: 'rgba(34,169,162,0.25)' },
+  };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (getReducedMotion() || !cardRef.current) return;
@@ -129,12 +246,12 @@ function TactileServiceCard({ service }: { service: ServiceCard }) {
     const y = e.clientY - rect.top;
     const px = (x / rect.width - 0.5) * 2;
     const py = (y / rect.height - 0.5) * 2;
-    setTilt({
-      x: -py * 7,
-      y: px * 7,
-      glareX: (x / rect.width) * 100,
-      glareY: (y / rect.height) * 100,
-    });
+    
+    // Direct hardware-accelerated CSS custom property injection
+    cardRef.current.style.setProperty('--rx', `${-py * 6}deg`);
+    cardRef.current.style.setProperty('--ry', `${px * 6}deg`);
+    cardRef.current.style.setProperty('--gx', `${(x / rect.width) * 100}%`);
+    cardRef.current.style.setProperty('--gy', `${(y / rect.height) * 100}%`);
   };
 
   const handleMouseEnter = () => {
@@ -143,7 +260,12 @@ function TactileServiceCard({ service }: { service: ServiceCard }) {
 
   const handleMouseLeave = () => {
     setIsHovered(false);
-    setTilt({ x: 0, y: 0, glareX: 50, glareY: 50 });
+    if (cardRef.current) {
+      cardRef.current.style.setProperty('--rx', '0deg');
+      cardRef.current.style.setProperty('--ry', '0deg');
+      cardRef.current.style.setProperty('--gx', '50%');
+      cardRef.current.style.setProperty('--gy', '50%');
+    }
   };
 
   const Icon = service.icon;
@@ -156,49 +278,96 @@ function TactileServiceCard({ service }: { service: ServiceCard }) {
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="service-card group relative flex-none w-[280px] sm:w-[320px] lg:w-[360px] p-6 sm:p-7 rounded-[22px] bg-white text-slate-900 border border-black/[0.08] shadow-lg snap-start flex flex-col justify-between transition-transform duration-200 will-change-transform overflow-hidden cursor-pointer"
+      className="service-card group relative flex-none w-[310px] sm:w-[340px] lg:w-[360px] h-[460px] sm:h-[480px] p-5 sm:p-6 rounded-[22px] bg-gradient-to-b from-[#132820]/95 via-[#0e1f18]/95 to-[#091510]/98 backdrop-blur-md text-white border border-white/[0.12] hover:border-teal-400/50 shadow-2xl snap-start flex flex-col justify-between transition-all duration-300 will-change-transform overflow-hidden cursor-pointer"
       style={{
         transformStyle: 'preserve-3d',
         transform: isHovered && !getReducedMotion()
-          ? `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) translateY(-6px)`
-          : 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)',
+          ? 'perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px)'
+          : 'perspective(1200px) rotateX(0deg) rotateY(0deg) translateY(0px)',
+        transition: isHovered ? 'transform 0.08s ease-out' : 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
       }}
     >
-      {/* Moving Glare Overlay */}
+      {/* Specular Glare & Atmospheric Spotlight Overlay */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
-        style={{
-          background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(0, 163, 151, 0.15) 0%, rgba(255, 255, 255, 0.5) 35%, transparent 65%)`,
-        }}
+        suppressHydrationWarning
         aria-hidden="true"
+        className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"
+        style={{
+          backgroundImage: `radial-gradient(circle 360px at var(--gx, 50%) var(--gy, 50%), ${meta.accent.glow} 0%, rgba(255, 255, 255, 0.06) 40%, transparent 70%)`,
+        }}
       />
 
-      {/* Layered Content */}
-      <div style={{ transform: 'translateZ(20px)' }}>
-        <div className="flex items-center justify-between mb-5">
-          <div className="w-12 h-12 rounded-xl bg-teal-50 border border-teal-200/80 text-teal-700 flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:bg-[#00a397] group-hover:text-white shadow-xs">
-            <Icon className="w-6 h-6 transition-all duration-300 group-hover:stroke-[2.5]" />
-          </div>
-          <span className="text-xs font-sans font-semibold tracking-normal px-2.5 py-1 rounded bg-black/[0.04] text-slate-600 border border-black/[0.04]">
-            {service.category}
+      {/* Subtle Directional Top Rim Light */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none z-10"
+      />
+
+      {/* Top Header Row: Icon + Badge + Index Numeral */}
+      <div style={{ transform: 'translateZ(26px)' }} className="flex items-center justify-between mb-2 z-10">
+        <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 text-teal-300 flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:border-teal-400/40 group-hover:bg-teal-500/15 group-hover:text-teal-200 shadow-sm">
+          <Icon className="w-5 h-5 transition-all duration-300" />
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-mono text-teal-300/90 font-medium tracking-tight">
+            <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
+            {meta.badge}
+          </span>
+          <span className="font-mono text-xs text-white/30 font-bold ml-1">
+            {String(index + 1).padStart(2, '0')}
           </span>
         </div>
-
-        <h3 className="font-display text-h3 font-bold text-slate-900 group-hover:text-[#00857b] transition-colors">
-          {service.name}
-        </h3>
-
-        <p className="text-sm text-slate-600 leading-relaxed mt-2 line-clamp-3">
-          {service.tagline}
-        </p>
       </div>
 
-      <div
-        className="pt-5 mt-5 border-t border-black/[0.06] flex items-center justify-between text-xs font-semibold text-[#00857b] group-hover:text-[#005f58]"
-        style={{ transform: 'translateZ(14px)' }}
+      {/* Category Signature Architectural Visualizer Viewport */}
+      <div 
+        style={{ transform: 'translateZ(22px)' }} 
+        className="w-full h-[110px] my-1 rounded-xl bg-black/40 border border-white/[0.08] overflow-hidden relative flex items-center justify-center px-2 py-1.5 group-hover:border-white/20 transition-colors"
       >
-        <span>Explore Architecture</span>
-        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+        <div 
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:16px_16px] opacity-40 pointer-events-none" 
+        />
+        <CapabilityVisualizer serviceId={service.id} isHovered={isHovered} accent={meta.accent} />
+      </div>
+
+      {/* Core Typography & Enterprise Capability Content */}
+      <div style={{ transform: 'translateZ(30px)' }} className="mt-1 z-10 flex-1 flex flex-col justify-start">
+        <div className="flex items-center justify-between text-[11px] font-mono text-white/45 mb-1">
+          <span className="tracking-wider uppercase text-[10.5px] text-teal-400/90 font-semibold">{service.category}</span>
+          <span className="tracking-widest text-[10px] text-white/30">{meta.code}</span>
+        </div>
+        <h3 className="font-display text-lg sm:text-xl font-bold text-white group-hover:text-teal-200 transition-colors tracking-tight line-clamp-1">
+          {service.name}
+        </h3>
+        <p className="text-xs sm:text-[13px] text-slate-200/90 font-sans leading-relaxed mt-1 line-clamp-2">
+          {service.tagline}
+        </p>
+
+        {/* Tangible Key Capability Highlights (Induces Reading) */}
+        <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
+          {meta.highlights.map((h) => (
+            <span
+              key={h}
+              className="text-[10.5px] font-mono px-2 py-0.5 rounded-md bg-white/[0.05] border border-white/10 text-slate-300 group-hover:border-teal-400/30 group-hover:text-teal-200 transition-colors"
+            >
+              {h}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Interactive Command Bar & CTA Action */}
+      <div
+        className="pt-3 mt-2 border-t border-white/[0.08] flex items-center justify-between text-xs font-semibold text-teal-300 group-hover:text-teal-100 transition-colors z-10"
+        style={{ transform: 'translateZ(36px)' }}
+      >
+        <span className="flex items-center gap-1.5">
+          <span>Explore Architecture</span>
+        </span>
+        <div className="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-teal-500 group-hover:text-white group-hover:border-teal-400 transition-all duration-200">
+          <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+        </div>
       </div>
     </Link>
   );
@@ -208,8 +377,50 @@ export function WhatWeDoRail() {
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const railWrapperRef = useRef<HTMLDivElement>(null);
+  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
 
-  // T3: Pinned Horizontal Rail ScrollTrigger
+  const [progress, setProgress] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  // Jump to specific capability card smoothly
+  const jumpToCard = (index: number) => {
+    if (window.innerWidth >= 1024 && scrollTriggerRef.current) {
+      const st = scrollTriggerRef.current;
+      const progressFraction = index / (RAIL_SERVICES.length - 1);
+      const targetScroll = st.start + progressFraction * (st.end - st.start);
+      window.scrollTo({
+        top: targetScroll,
+        behavior: 'smooth',
+      });
+    } else if (trackRef.current) {
+      const cards = trackRef.current.children;
+      if (cards[index]) {
+        (cards[index] as HTMLElement).scrollIntoView({
+          behavior: 'smooth',
+          inline: 'start',
+          block: 'nearest',
+        });
+      }
+    }
+  };
+
+  // Keyboard and arrow button navigation handler
+  const handleScroll = (direction: 'left' | 'right') => {
+    if (window.innerWidth >= 1024 && scrollTriggerRef.current) {
+      const targetIndex = direction === 'left' 
+        ? Math.max(0, activeIndex - 1)
+        : Math.min(RAIL_SERVICES.length - 1, activeIndex + 1);
+      jumpToCard(targetIndex);
+    } else if (trackRef.current) {
+      const cardWidth = 320;
+      trackRef.current.scrollBy({
+        left: direction === 'left' ? -cardWidth : cardWidth,
+        behavior: 'smooth',
+      });
+    }
+  };
+
+  // T3: Pinned Horizontal Rail ScrollTrigger (Desktop)
   useGSAP(
     () => {
       if (getReducedMotion() || !containerRef.current || !trackRef.current || !railWrapperRef.current) return;
@@ -231,12 +442,20 @@ export function WhatWeDoRail() {
             start: 'top top',
             end: () => `+=${totalScroll}`,
             invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              setProgress(self.progress);
+              const cardIdx = Math.round(self.progress * (RAIL_SERVICES.length - 1));
+              setActiveIndex(Math.min(RAIL_SERVICES.length - 1, Math.max(0, cardIdx)));
+            },
           },
         });
+
+        scrollTriggerRef.current = tween.scrollTrigger || null;
 
         return () => {
           tween.scrollTrigger?.kill();
           tween.kill();
+          scrollTriggerRef.current = null;
         };
       });
 
@@ -245,20 +464,33 @@ export function WhatWeDoRail() {
     { scope: containerRef }
   );
 
-  // Keyboard and arrow button navigation handler
-  const handleScroll = (direction: 'left' | 'right') => {
-    if (window.innerWidth >= 1024) {
-      const scrollStep = window.innerHeight * 0.75;
-      window.scrollBy({
-        top: direction === 'left' ? -scrollStep : scrollStep,
-        behavior: 'smooth',
-      });
-    } else if (trackRef.current) {
-      const cardWidth = 320;
-      trackRef.current.scrollBy({
-        left: direction === 'left' ? -cardWidth : cardWidth,
-        behavior: 'smooth',
-      });
+  // Mobile Touch Scroll Synchronization
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const handleMobileScroll = () => {
+      if (window.innerWidth >= 1024) return;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll <= 0) return;
+      const currentScroll = track.scrollLeft;
+      const currentProgress = currentScroll / maxScroll;
+      setProgress(currentProgress);
+      const cardIdx = Math.round(currentProgress * (RAIL_SERVICES.length - 1));
+      setActiveIndex(Math.min(RAIL_SERVICES.length - 1, Math.max(0, cardIdx)));
+    };
+
+    track.addEventListener('scroll', handleMobileScroll, { passive: true });
+    return () => track.removeEventListener('scroll', handleMobileScroll);
+  }, []);
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      handleScroll('left');
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      handleScroll('right');
     }
   };
 
@@ -266,86 +498,143 @@ export function WhatWeDoRail() {
     <div
       ref={containerRef}
       id="discover-what-we-do"
-      className="relative w-full py-16 sm:py-20 lg:py-24 text-white overflow-hidden bg-[#1f3d2b]"
+      className="relative w-full py-8 sm:py-10 lg:py-12 text-white overflow-hidden bg-[#1f3d2b]"
     >
-      {/* Background Fingerprint Ridge Artwork across 3 Parallax Layers */}
+      {/* Background Fingerprint Ridge Artwork across Parallax Layers */}
       <FingerprintRidgeArt containerTrigger={containerRef} />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12">
+      {/* Atmospheric High-Tech Grid & Precision Coordinates */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0" aria-hidden="true">
+        <div
+          suppressHydrationWarning
+          className="absolute -top-[20%] left-1/4 w-[600px] lg:w-[800px] h-[600px] lg:h-[800px] rounded-full opacity-20 blur-3xl pointer-events-none"
+          style={{
+            backgroundImage: 'radial-gradient(circle, rgba(34, 169, 162, 0.3) 0%, rgba(31, 61, 43, 0.1) 60%, transparent 80%)',
+          }}
+        />
+        <div className="absolute top-6 right-8 text-[11px] font-mono text-white/20 hidden lg:block tracking-widest text-right">
+          <span>SYS.GRID // 33.8688° S, 151.2093° E</span>
+          <br />
+          <span className="text-teal-400/40">ENTERPRISE CLUSTER // ACTIVE</span>
+        </div>
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 sm:mb-6">
         {/* Header with Fingerprint mark on the left and H2 */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex items-center gap-4 sm:gap-6">
-            <div className="shrink-0 p-3 rounded-2xl bg-teal-500/10 border border-teal-500/20 shadow-lg shadow-teal-500/5">
-              <FingerprintMark size={64} glow={true} />
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="flex items-center gap-4 sm:gap-5">
+            <div className="shrink-0 p-2.5 rounded-2xl bg-teal-500/10 border border-teal-500/20 shadow-lg shadow-teal-500/5">
+              <FingerprintMark size={52} glow={true} />
             </div>
             <div>
-              <div className="mb-2 flex items-center gap-3">
+              <div className="mb-1.5 flex items-center gap-3">
                 <Eyebrow variant="forest">
                   Full-stack enterprise modernization
                 </Eyebrow>
                 <span className="text-xs font-mono text-teal-300/80 px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 hidden sm:inline-block">
-                  10 CAPABILITIES
+                  {RAIL_SERVICES.length} CAPABILITIES
                 </span>
               </div>
-              <MaskLines as="h2" className="font-display text-h2 font-extrabold text-white tracking-tight text-balance">
+              <MaskLines as="h2" className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight text-balance">
                 Discover what we do
               </MaskLines>
-              <p className="text-sm sm:text-base text-slate-300 mt-1 max-w-[62ch]">
+              <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-[62ch]">
                 From modular S/4HANA Clean Core to generative AI copilots and decoupled integration mesh architectures.
               </p>
             </div>
           </div>
 
-          {/* Desktop & Mobile Arrow Controls */}
+          {/* Desktop & Mobile Navigation Controls */}
           <div className="flex items-center gap-2 self-end md:self-center shrink-0">
             <button
               type="button"
               onClick={() => handleScroll('left')}
-              className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 flex items-center justify-center text-white transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+              className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 flex items-center justify-center text-white transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 disabled:opacity-30 disabled:cursor-not-allowed"
               aria-label="Scroll services left"
+              disabled={activeIndex === 0}
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               type="button"
               onClick={() => handleScroll('right')}
-              className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 flex items-center justify-center text-white transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+              className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/15 flex items-center justify-center text-white transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 disabled:opacity-30 disabled:cursor-not-allowed"
               aria-label="Scroll services right"
+              disabled={activeIndex === RAIL_SERVICES.length - 1}
             >
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
         </div>
+
+        {/* Telemetry HUD & Interactive Scrub Bar */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mt-4 pt-3 border-t border-white/10 text-xs font-mono">
+          {/* Active Capability Telemetry Pill */}
+          <div className="flex items-center gap-2.5">
+            <span className="text-teal-300/80 uppercase tracking-widest text-[11px]">
+              NODE [{String(activeIndex + 1).padStart(2, '0')} / {String(RAIL_SERVICES.length).padStart(2, '0')}]
+            </span>
+            <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-teal-400" />
+            <span className="text-white font-semibold tracking-normal font-sans text-xs sm:text-sm">
+              {RAIL_SERVICES[activeIndex]?.name}
+            </span>
+          </div>
+
+          {/* Interactive Scrubber Ticks (Jump to Capability) */}
+          <div className="hidden md:flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/30 border border-white/10">
+            {RAIL_SERVICES.map((srv, idx) => (
+              <button
+                key={srv.id}
+                type="button"
+                onClick={() => jumpToCard(idx)}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === activeIndex
+                    ? 'w-7 bg-teal-400 shadow-[0_0_8px_rgba(34,169,162,0.8)]'
+                    : 'w-2 bg-white/25 hover:bg-white/50'
+                }`}
+                aria-label={`Jump to ${srv.name}`}
+                title={`${idx + 1}. ${srv.name}`}
+              />
+            ))}
+          </div>
+
+          {/* Scrub Telemetry Percentage */}
+          <div className="flex items-center gap-2 text-white/50 self-end sm:self-auto text-[11px]">
+            <span>ECOSYSTEM COVERAGE</span>
+            <span className="text-teal-400 font-bold">{Math.round(progress * 100)}%</span>
+          </div>
+        </div>
       </div>
 
-      {/* Pinned Horizontal Rail (T3) on Desktop / Native Scroll-Snap Carousel on Mobile */}
+      {/* Pinned Horizontal Rail on Desktop / Native Scroll-Snap Carousel on Mobile */}
       <div ref={railWrapperRef} className="w-full relative z-10 px-4 sm:px-6 lg:px-8">
         <div
           ref={trackRef}
           data-cursor="Drag"
-          className="flex gap-5 sm:gap-6 lg:will-change-transform overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none scrollbar-none pb-4 lg:pb-0"
+          onKeyDown={handleKeyDown}
+          className="flex gap-5 sm:gap-6 lg:will-change-transform overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none scrollbar-none pb-4 lg:pb-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/50 rounded-2xl"
           tabIndex={0}
           role="region"
           aria-label="Horizontal Services Rail"
         >
-          {RAIL_SERVICES.map((service) => (
-            <TactileServiceCard key={service.slug} service={service} />
+          {RAIL_SERVICES.map((service, index) => (
+            <TactileServiceCard key={service.id} service={service} index={index} />
           ))}
         </div>
       </div>
 
       {/* Premium Packaged Solutions Blurb & View All Action */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16 pt-8 border-t border-white/10">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-6 sm:p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-10 pt-6 border-t border-white/10">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
           <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-teal-400/10 text-teal-300 border border-teal-400/20 flex items-center justify-center shrink-0 mt-0.5">
-              <PackageCheck className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-xl bg-teal-400/10 text-teal-300 border border-teal-400/20 flex items-center justify-center shrink-0 mt-0.5">
+              <PackageCheck className="w-4 h-4" />
             </div>
             <div>
               <h4 className="text-sm sm:text-base font-display font-bold text-white">
                 Premium packaged solutions ready for rapid deployment
               </h4>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-[62ch]">
+              <p className="text-xs sm:text-sm text-slate-300 mt-0.5 max-w-[62ch]">
                 Fixed-scope accelerators including HR Imprint, Council Management Software, and ChatINK delivering production go-lives in weeks.
               </p>
             </div>
@@ -354,7 +643,7 @@ export function WhatWeDoRail() {
           <InkButton
             href="/services"
             variant="primary"
-            className="shrink-0 px-6 py-3 text-sm font-semibold tracking-wide"
+            className="shrink-0 px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wide"
           >
             <span>View all 45 capabilities</span>
             <ArrowRight className="w-3.5 h-3.5" />

@@ -11,6 +11,7 @@ import { heroProgress } from './progressRefs';
 interface FingerprintCoreProps {
   progress?: number; // scroll progress
   introActive?: boolean;
+  useHeroProgress?: boolean;
 }
 
 // 16 authentic SVG ridge paths from /public/brand/ink-fingerprint-mark.svg (viewBox "2 0 42 43")
@@ -33,7 +34,10 @@ const RIDGE_PATHS = [
   'M11.28,6.15c0.04-0.04,0.1-0.05,0.12-0.02c0.02,0.03-0.04,0.05-0.07,0.07C11.31,6.19,11.3,6.17,11.28,6.15z',
 ];
 
-export function FingerprintPlanet({ progress = 0 }: FingerprintCoreProps) {
+export function FingerprintPlanet({
+  progress = 0,
+  useHeroProgress = true,
+}: FingerprintCoreProps) {
   const groupRef = useRef<THREE.Group>(null);
   const materialsRef = useRef<THREE.MeshPhysicalMaterial[]>([]);
 
@@ -176,7 +180,10 @@ export function FingerprintPlanet({ progress = 0 }: FingerprintCoreProps) {
     const breathScale = isReduced ? 1 : 1 + Math.sin((t * Math.PI * 2) / 6) * 0.01;
 
     // Scroll progress influence: Y rotation to 28deg, scale to 1.15
-    const curProgress = typeof progress === 'number' && progress > 0 ? progress : (heroProgress?.current || 0);
+    const curProgress =
+      useHeroProgress && progress === 0
+        ? (heroProgress?.current || 0)
+        : (progress || 0);
     const scrollRotY = (curProgress * 28 * Math.PI) / 180;
     const scrollScale = 1 + curProgress * 0.15;
 

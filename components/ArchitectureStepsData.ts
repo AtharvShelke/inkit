@@ -321,7 +321,6 @@ export const ARCH_DIAGRAM_CONNECTIONS: ArchitectureDiagramConnection[] = [
   // Step 0 Core Connections
   { id: 'c-s4-hana', from: 's4hana', to: 'hana-db', step: 0 },
   { id: 'c-s4-alm', from: 's4hana', to: 'cloud-alm', step: 0 },
-  { id: 'c-s4-sig', from: 's4hana', to: 'signavio', step: 0 },
   { id: 'c-hana-sig', from: 'hana-db', to: 'signavio', step: 0 },
   { id: 'c-alm-sig', from: 'cloud-alm', to: 'signavio', step: 0 },
 

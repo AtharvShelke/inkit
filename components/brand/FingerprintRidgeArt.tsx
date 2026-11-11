@@ -10,9 +10,9 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-// 16 authentic ridge paths from /public/brand/ink-fingerprint-mark.svg
+// 16 authentic ridge paths from /public/brand/ink-fingerprint-mark.svg (viewBox="2 0 42 43")
 const RIDGES = [
-  { id: 'ridge-00', d: 'M23.87,0.25c0.47,0.17,0.94,0.32,1.38,0.57c0.66,0.38,1.17,0.89,1.53,1.56c0.04,0.08,0.07,0.16,0.12,0.27 c-2.36-0.4-4.68-0.35-7.03,0.15c0.17-0.49,0.43-0.87,0.77-1.2c0.74-0.72,1.65-1.1,2.65-1.31c0.07-0.01,0.14-0.03,0.21-0.05 C23.61,0.25,23.74,0.25,23.87,0.25z', layer: 'inner' },
+  { id: 'ridge-00', d: 'M23.87,0.25c0.47,0.17,0.94,0.32,1.38,0.57c0.66,0.38,1.17,0.89,1.53,1.56c0.04,0.08,0.07,0.16,0.12,0.27 c-2.36-0.4-4.68-0.35-7.03,0.15c0.17-0.49,0.43-0.87,0.77-1.2c0.74-0.72,1.65-1.1,2.65-1.31c0.07-0.01,0.14-0.03,0.21-0.05 C23.61,0.25,23.74,0.25,23.87,0.25z', layer: 'outer' },
   { id: 'ridge-01', d: 'M8.15,28.47c-0.51-1.02-1.02-2.03-1.52-3.04c-0.22-0.44-0.23-0.44,0.1-0.78c1.15-1.2,2.22-2.47,3.17-3.83 c0.7-1,1.27-2.07,1.86-3.13c0.58-1.04,1.26-2,2.06-2.87c1.67-1.82,3.7-3.07,6-3.92c1.01-0.37,2.04-0.65,3.12-0.71 c0.43-0.02,0.84,0.04,1.23,0.23c0.44,0.22,0.71,0.8,0.63,1.36c-0.12,0.85-0.59,1.21-1.46,1.1c-0.92-0.11-1.83-0.22-2.75,0.02 c-1.49,0.4-2.77,1.13-3.78,2.31c-0.03,0.04-0.06,0.07-0.09,0.11c-0.05,0.07-0.1,0.15-0.03,0.24c0.06,0.09,0.15,0.1,0.26,0.07 c0.57-0.15,1.13-0.34,1.68-0.53c1.61-0.55,3.25-0.98,4.96-1.09c2.08-0.13,4.04,0.32,5.91,1.2c1.68,0.79,3.17,1.87,4.55,3.1 c1.94,1.74,3.59,3.73,5.13,5.82c0.13,0.17,0.15,0.33,0.06,0.53c-0.5,1.11-0.99,2.21-1.49,3.32c-0.02,0.06-0.04,0.13-0.14,0.15 c-0.17-0.43-0.32-0.87-0.51-1.29c-0.86-1.95-1.97-3.73-3.42-5.3c-2.41-2.61-5.36-4.13-8.91-4.5c-1.96-0.2-3.88-0.03-5.76,0.58 c-1.52,0.49-2.84,1.33-4.06,2.35c-1.95,1.64-3.66,3.5-5.08,5.62c-0.55,0.83-1.07,1.67-1.52,2.56C8.31,28.26,8.28,28.38,8.15,28.47z', layer: 'mid' },
   { id: 'ridge-02', d: 'M4.57,20.18c-0.23-0.87-0.46-1.72-0.69-2.56c-0.04-0.14,0-0.21,0.14-0.27c1.69-0.78,3.19-1.84,4.49-3.17 c0.41-0.42,0.77-0.88,1.12-1.36c0.88-1.23,2.04-2.14,3.31-2.94c2.51-1.57,5.2-2.67,8.1-3.3c1.39-0.3,2.8-0.51,4.23-0.45 c1.75,0.07,3.44,0.45,5.08,1.08c2.57,0.99,4.86,2.44,6.98,4.19c1.07,0.88,2.09,1.82,3.05,2.81c0.55,0.57,1.08,1.16,1.59,1.77 c0.14,0.17,0.18,0.33,0.11,0.55c-0.27,0.91-0.53,1.83-0.79,2.74c-0.02,0.06,0,0.17-0.09,0.17c-0.08,0-0.09-0.09-0.13-0.15 c-1.06-1.87-2.36-3.56-3.93-5.03c-2.26-2.11-4.88-3.58-7.8-4.53c-1.29-0.42-2.61-0.67-3.97-0.78c-2.68-0.21-5.25,0.27-7.75,1.22 c-0.99,0.38-1.98,0.75-2.88,1.32c-0.72,0.45-1.35,1.02-1.8,1.75c-0.8,1.3-1.88,2.27-3.28,2.88c-0.78,0.34-1.42,0.87-2.08,1.38 c-0.95,0.73-1.85,1.5-2.68,2.36C4.8,19.93,4.7,20.05,4.57,20.18z', layer: 'outer' },
   { id: 'ridge-03', d: 'M34.73,33.23c-0.14-1.33-0.35-2.58-0.75-3.8c-0.52-1.59-1.29-3.04-2.41-4.29c-1.88-2.09-4.22-3.27-7-3.59 c-2.92-0.33-5.48,0.5-7.73,2.36c-1.62,1.34-3.03,2.87-4.15,4.66c-0.78,1.24-1.36,2.56-1.82,3.94c-0.02,0.06-0.05,0.13-0.09,0.24 c-0.22-0.46-0.41-0.87-0.61-1.28c-0.22-0.47-0.43-0.95-0.67-1.42c-0.14-0.28-0.15-0.51,0.01-0.8c0.7-1.29,1.51-2.5,2.46-3.62 c1.32-1.55,2.84-2.88,4.5-4.06c1.37-0.97,2.84-1.75,4.46-2.21c2.78-0.8,5.46-0.51,8,0.87c2.68,1.46,4.64,3.65,6.11,6.28 c0.59,1.05,1.07,2.14,1.45,3.28c0.06,0.18,0.06,0.32-0.04,0.49c-0.54,0.92-1.07,1.84-1.6,2.76C34.82,33.11,34.79,33.15,34.73,33.23 z', layer: 'mid' },
@@ -27,14 +27,13 @@ const RIDGES = [
   { id: 'ridge-12', d: 'M24.87,25.64c1.02,0,1.83,0.26,2.52,0.83c0.66,0.55,0.75,1.56,0.2,2.23c-0.18,0.23-0.48,0.26-0.77,0.08 c-0.39-0.25-0.79-0.48-1.24-0.59c-0.37-0.09-0.75-0.12-1.13-0.07c-0.24,0.03-0.49,0.02-0.74-0.03c-0.41-0.09-0.64-0.39-0.65-0.95 c-0.01-0.74,0.28-1.19,1.01-1.39C24.36,25.66,24.67,25.63,24.87,25.64z', layer: 'inner' },
   { id: 'ridge-13', d: 'M43.13,10.92c-0.15-0.21-0.29-0.43-0.44-0.64c-0.82-1.18-1.89-2.06-3.12-2.78c-0.27-0.16-0.53-0.31-0.8-0.47 c-0.08-0.05-0.19-0.09-0.14-0.21c0.05-0.12,0.15-0.08,0.25-0.07c1.1,0.17,2.19,0.38,3.3,0.45c0.35,0.02,0.7,0.03,1.05,0.04 c0.19,0,0.28,0.08,0.31,0.28c0.17,1.09,0.1,2.16-0.28,3.21C43.24,10.8,43.21,10.87,43.13,10.92z', layer: 'outer' },
   { id: 'ridge-14', d: 'M6.37,6.99c-1.75,1.21-2.89,2.8-3.66,4.76c-0.07-0.38-0.13-0.69-0.19-1c-0.06-0.32-0.12-0.64-0.16-0.96 C2.28,9.13,2.2,8.47,2.12,7.81C2.1,7.67,2.17,7.58,2.29,7.53C3.06,7.18,3.85,6.97,4.7,6.91C5.24,6.87,5.77,6.91,6.37,6.99z', layer: 'outer' },
-  { id: 'ridge-15', d: 'M11.28,6.15c0.04-0.04,0.1-0.05,0.12-0.02c0.02,0.03-0.04,0.05-0.07,0.07C11.31,6.19,11.3,6.17,11.28,6.15z', layer: 'inner' },
+  { id: 'ridge-15', d: 'M11.28,6.15c0.04-0.04,0.1-0.05,0.12-0.02c0.02,0.03-0.04,0.05-0.07,0.07C11.31,6.19,11.3,6.17,11.28,6.15z', layer: 'mid' },
 ];
 
 export function FingerprintRidgeArt({ containerTrigger }: { containerTrigger?: React.RefObject<HTMLElement | null> }) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const outerGroupRef = useRef<SVGGElement>(null);
-  const midGroupRef = useRef<SVGGElement>(null);
-  const innerGroupRef = useRef<SVGGElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
+  const markRef = useRef<SVGSVGElement>(null);
 
   useGSAP(
     () => {
@@ -42,27 +41,10 @@ export function FingerprintRidgeArt({ containerTrigger }: { containerTrigger?: R
 
       const trigger = containerTrigger?.current || rootRef.current;
 
-      // Parallax speeds and subtle counter-rotations across scroll depth
-      if (outerGroupRef.current) {
-        gsap.to(outerGroupRef.current, {
-          yPercent: -18,
-          rotation: 6,
-          transformOrigin: 'center center',
-          ease: 'none',
-          scrollTrigger: {
-            trigger,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1,
-          },
-        });
-      }
-
-      if (midGroupRef.current) {
-        gsap.to(midGroupRef.current, {
-          yPercent: -28,
-          rotation: -8,
-          transformOrigin: 'center center',
+      // Soft ambient light field parallax
+      if (glowRef.current) {
+        gsap.to(glowRef.current, {
+          yPercent: -12,
           ease: 'none',
           scrollTrigger: {
             trigger,
@@ -73,17 +55,17 @@ export function FingerprintRidgeArt({ containerTrigger }: { containerTrigger?: R
         });
       }
 
-      if (innerGroupRef.current) {
-        gsap.to(innerGroupRef.current, {
-          yPercent: -40,
-          rotation: 12,
-          transformOrigin: 'center center',
+      // Unified authentic 16-ridge fingerprint mark parallax
+      // Moves as a pristine whole to preserve 100% geometric integrity
+      if (markRef.current) {
+        gsap.to(markRef.current, {
+          yPercent: -6,
           ease: 'none',
           scrollTrigger: {
             trigger,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 1.5,
+            scrub: 1,
           },
         });
       }
@@ -99,29 +81,36 @@ export function FingerprintRidgeArt({ containerTrigger }: { containerTrigger?: R
     >
       {/* Soft ambient radial forest mint glow */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full opacity-20 pointer-events-none blur-3xl"
+        ref={glowRef}
+        suppressHydrationWarning
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] lg:w-[900px] h-[700px] lg:h-[900px] rounded-full opacity-20 pointer-events-none blur-3xl will-change-transform"
         style={{
-          background: 'radial-gradient(circle, rgba(34, 169, 162, 0.35) 0%, rgba(91, 154, 111, 0.15) 50%, transparent 75%)',
+          backgroundImage: 'radial-gradient(circle, rgba(34, 169, 162, 0.35) 0%, rgba(91, 154, 111, 0.12) 50%, transparent 75%)',
         }}
       />
 
+      {/* Authentic 16-ridge Ink IT fingerprint watermark */}
       <svg
-        viewBox="0 0 45 45"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] sm:w-[960px] lg:w-[1240px] h-auto max-w-none opacity-[0.14]"
-        fill="currentColor"
+        ref={markRef}
+        viewBox="2 0 42 43"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] sm:w-[680px] lg:w-[820px] xl:w-[920px] h-auto max-w-none opacity-[0.14] will-change-transform"
+        fill="#22A9A2"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <g ref={outerGroupRef} className="text-[#cfe6d3] transition-colors">
+        {/* Outer ridges */}
+        <g className="text-[#22A9A2] opacity-80 transition-opacity duration-300">
           {RIDGES.filter((r) => r.layer === 'outer').map((r) => (
             <path key={r.id} id={`art-${r.id}`} d={r.d} />
           ))}
         </g>
-        <g ref={midGroupRef} className="text-[#22A9A2] transition-colors">
+        {/* Mid ridges */}
+        <g className="text-[#22A9A2] opacity-90 transition-opacity duration-300">
           {RIDGES.filter((r) => r.layer === 'mid').map((r) => (
             <path key={r.id} id={`art-${r.id}`} d={r.d} />
           ))}
         </g>
-        <g ref={innerGroupRef} className="text-[#a7f3d0] transition-colors">
+        {/* Inner core ridges */}
+        <g className="text-[#2dd4bf] opacity-100 transition-opacity duration-300">
           {RIDGES.filter((r) => r.layer === 'inner').map((r) => (
             <path key={r.id} id={`art-${r.id}`} d={r.d} />
           ))}

@@ -9,7 +9,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { Scene, MaskLines } from '@/components/motion';
-import { Eyebrow, FingerprintMark } from '@/components/brand';
+import { Eyebrow, FingerprintMark, FINGERPRINT_RIDGES } from '@/components/brand';
 import { registerGsapPlugins } from '@/lib/motion';
 import { setArchitectureProgress } from '@/components/three/progressRefs';
 import { canRender3D } from '@/components/three/sceneVisibility';
@@ -182,27 +182,27 @@ export function ArchitectureExplorer() {
           ref={pinRef}
           className={`${
             isMobile || isReducedMotion 
-              ? 'relative w-full' 
-              : 'w-full h-[100dvh] flex flex-col justify-center overflow-hidden'
+              ? 'relative w-full py-8' 
+              : 'w-full h-[100dvh] flex flex-col justify-center pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-10 overflow-hidden'
           } px-4 sm:px-6 lg:px-12 max-w-[1700px] mx-auto`}
         >
           {/* Main Grid: Left Step List & Right Topology Diagram */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="my-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 xl:gap-12 items-center">
             
             {/* =========================================================
                 LEFT COLUMN: STICKY PROGRESSIVE STEP LIST (Cols 1-5)
                 ========================================================= */}
-            <div className="lg:col-span-5 flex flex-col justify-center space-y-6">
+            <div className="lg:col-span-5 flex flex-col justify-center space-y-4 lg:space-y-5">
               
               {/* Header */}
-              <div className="space-y-2">
+              <div className="space-y-1.5 sm:space-y-2">
                 <Eyebrow variant="dark" icon={<Activity className="w-3.5 h-3.5 text-teal-300" />}>
                   Enterprise architecture topology
                 </Eyebrow>
-                <MaskLines as="h2" className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-white tracking-tight text-balance">
+                <MaskLines as="h2" className="text-2xl sm:text-3xl lg:text-3xl xl:text-4xl font-display font-extrabold text-white tracking-tight text-balance">
                   Zero-Debt Cloud Fabric
                 </MaskLines>
-                <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-[55ch]">
+                <p className="text-xs sm:text-sm lg:text-[15px] text-slate-300 font-sans leading-relaxed max-w-[55ch]">
                   Explore how INK IT Solutions decouples core business logic, orchestrates side-by-side microservices on SAP BTP, and deploys contextual Joule AI agents with zero base-code modifications.
                 </p>
               </div>
@@ -211,7 +211,7 @@ export function ArchitectureExplorer() {
               <div 
                 role="tablist" 
                 aria-label="Architecture Steps"
-                className="space-y-2.5"
+                className="space-y-1.5 sm:space-y-2"
               >
                 {ARCH_STEPS.map((step, idx) => {
                   const isActive = activeStepIdx === idx;
@@ -223,53 +223,82 @@ export function ArchitectureExplorer() {
                       aria-selected={isActive}
                       aria-controls="architecture-diagram"
                       onClick={() => handleStepClick(idx)}
-                      className={`w-full text-left transition-all duration-300 rounded-2xl p-4 cursor-pointer border ${
+                      className={`w-full text-left transition-all duration-300 rounded-2xl p-3 sm:p-3.5 cursor-pointer border ${
                         isActive
-                          ? 'bg-white/[0.08] border-[#22A9A2]/40 shadow-lg shadow-[#22A9A2]/10 ring-1 ring-[#22A9A2]/30'
-                          : 'bg-white/[0.02] border-white/5 hover:bg-white/[0.04] hover:border-white/10 opacity-70 hover:opacity-100'
+                          ? 'bg-white/[0.08] border-[#22A9A2]/40 shadow-lg shadow-[#22A9A2]/10 ring-1 ring-[#22A9A2]/30 border-l-4 border-l-[#22A9A2]'
+                          : 'bg-white/[0.02] border-white/5 hover:bg-white/[0.04] hover:border-white/10 opacity-75 hover:opacity-100'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                          <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border transition-colors ${
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className={`text-xs font-mono font-semibold px-2.5 py-0.5 sm:py-1 rounded-full border transition-colors shrink-0 ${
                             isActive
                               ? 'bg-[#22A9A2]/20 border-[#22A9A2]/40 text-teal-200'
-                              : 'bg-white/5 border-white/10 text-slate-200'
+                              : 'bg-white/5 border-white/10 text-slate-300'
                           }`}>
                             STEP {step.number}
                           </span>
-                          <h3 className={`text-base sm:text-lg font-display font-bold transition-colors ${
-                            isActive ? 'text-white' : 'text-slate-300'
-                          }`}>
-                            {step.name}
-                          </h3>
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2">
+                              <h3 className={`text-sm sm:text-base lg:text-lg font-display font-bold transition-colors truncate ${
+                                isActive ? 'text-white' : 'text-slate-300'
+                              }`}>
+                                {step.name}
+                              </h3>
+                              {isActive && (
+                                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/25 text-teal-300 shrink-0">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
+                                  {step.status}
+                                </span>
+                              )}
+                            </div>
+                            <p className={`text-xs font-sans truncate mt-0.5 ${
+                              isActive ? 'text-teal-300/90 font-medium' : 'text-slate-400'
+                            }`}>
+                              {step.subtitle}
+                            </p>
+                          </div>
                         </div>
-                        <ChevronRight className={`w-4 h-4 transition-transform duration-300 ${
+                        <ChevronRight className={`w-4 h-4 transition-transform duration-300 shrink-0 ml-2 ${
                           isActive ? 'text-[#22A9A2] rotate-90' : 'text-slate-400'
                         }`} />
                       </div>
 
-                      {/* Active Step Expanded Detail */}
+                      {/* Active Step Expanded Detail & Verified Metrics */}
                       {isActive && (
-                        <div className="mt-3.5 pt-3.5 border-t border-white/10 space-y-3">
-                          <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
+                        <div className="mt-2.5 pt-2.5 border-t border-white/10 space-y-2.5">
+                          <p className="text-xs sm:text-[13px] text-slate-200 font-sans leading-relaxed">
                             {step.details}
                           </p>
 
-                          {/* Active systems are named directly so the moving topology stays legible. */}
-                          <div className="grid grid-cols-2 gap-x-3 gap-y-2 pt-1">
+                          {/* Verified Performance Metrics */}
+                          <div className="grid grid-cols-3 gap-1.5 pt-0.5">
+                            {step.metrics.map((metric) => (
+                              <div key={metric.label} className="p-1.5 sm:p-2 rounded-xl bg-black/40 border border-white/10 text-center">
+                                <span className="block font-mono text-xs sm:text-sm font-bold text-teal-200">
+                                  {metric.val}
+                                </span>
+                                <span className="block text-[10px] sm:text-[11px] font-sans text-slate-300 truncate mt-0.5">
+                                  {metric.label}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+
+                          {/* Active Systems / Node Chips */}
+                          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                            <span className="text-[10px] sm:text-[11px] font-mono text-white/40 mr-1">SYSTEMS:</span>
                             {step.highlightNodeIds.map((nodeId) => {
                               const node = nodeMap.get(nodeId);
                               if (!node) return null;
                               return (
-                                <div key={node.id} className="min-w-0">
-                                  <span className="block truncate text-[12px] font-semibold leading-4 text-teal-200">
-                                    {node.label}
-                                  </span>
-                                  <span className="block truncate text-[12px] leading-4 text-slate-300">
-                                    {node.role}
-                                  </span>
-                                </div>
+                                <span
+                                  key={node.id}
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/[0.05] border border-white/10 text-[10px] sm:text-[11px] font-mono text-teal-200"
+                                >
+                                  <span className="w-1 h-1 rounded-full bg-teal-400" />
+                                  {node.label}
+                                </span>
                               );
                             })}
                           </div>
@@ -302,13 +331,13 @@ export function ArchitectureExplorer() {
             {/* =========================================================
                 RIGHT COLUMN: ONE LARGE TOPOLOGY DIAGRAM (Cols 6-12)
                 ========================================================= */}
-            <div className="lg:col-span-7 relative">
+            <div className="lg:col-span-7 relative flex flex-col justify-center">
               <div 
                 id="architecture-diagram"
                 role="tabpanel"
                 aria-labelledby={`arch-tab-${currentStep.id}`}
                 tabIndex={0}
-                className="relative w-full h-[480px] sm:h-[540px] lg:h-[620px] rounded-3xl bg-[#020d0b]/90 border border-white/10 shadow-2xl backdrop-blur-xl overflow-hidden flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#22A9A2]"
+                className="relative w-full h-[380px] sm:h-[440px] lg:h-[480px] xl:h-[520px] rounded-3xl bg-[#020d0b]/90 border border-white/10 shadow-2xl backdrop-blur-xl overflow-hidden flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#22A9A2]"
               >
                 {/* 3D Architecture Hub View or Static Fallback SVG */}
                 {has3D ? (
@@ -355,6 +384,13 @@ export function ArchitectureExplorer() {
                   <circle cx="460" cy="320" r="140" fill="none" stroke="rgba(255,255,255,0.04)" strokeDasharray="4 6" />
                   <circle cx="460" cy="320" r="240" fill="none" stroke="rgba(255,255,255,0.03)" strokeDasharray="6 8" />
                   <circle cx="460" cy="320" r="340" fill="none" stroke="rgba(255,255,255,0.02)" strokeDasharray="8 10" />
+
+                  {/* Central Hub Brand Fingerprint Fallback (16 authentic ridges) */}
+                  <g transform="translate(426.4, 285.6) scale(1.6)" fill="#22A9A2" opacity="0.65" pointerEvents="none">
+                    {FINGERPRINT_RIDGES.map((ridge) => (
+                      <path key={ridge.id} id={`fallback-${ridge.id}`} d={ridge.d} />
+                    ))}
+                  </g>
 
                   {/* 1. Connection Lines between Nodes */}
                   <g className="connections-layer">
@@ -486,7 +522,7 @@ export function ArchitectureExplorer() {
                             y={node.r + 32}
                             textAnchor="middle"
                             fill={isStepActive ? nodeColor : '#475569'}
-                            fontSize="11"
+                            fontSize="12"
                             fontWeight="500"
                             fontFamily="var(--font-sans), system-ui, sans-serif"
                             className="pointer-events-none select-none transition-colors duration-300"
