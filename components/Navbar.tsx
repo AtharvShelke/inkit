@@ -22,7 +22,8 @@ import {
   Building2,
   Globe2
 } from 'lucide-react';
-import { getReducedMotion } from '@/lib/motion';
+import { getReducedMotion, GSAP_EASE, MOTION } from '@/lib/motion';
+import { usePageTransition } from '@/components/transition';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -86,7 +87,12 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
-  const [magneticPos, setMagneticPos] = useState({ x: 0, y: 0 });
+  const magneticCtaRef = useRef<HTMLAnchorElement>(null);
+  const magneticSettersRef = useRef<{
+    element: HTMLAnchorElement;
+    x: (value: number) => void;
+    y: (value: number) => void;
+  } | null>(null);
   const [ripples, setRipples] = useState<Ripple[]>([]);
   const mounted = useSyncExternalStore(
     emptySubscribe,
@@ -94,6 +100,18 @@ export function Navbar() {
     () => false
   );
   const [prevPathname, setPrevPathname] = useState(pathname);
+  const { stage } = usePageTransition();
+  const [prevStage, setPrevStage] = useState(stage);
+
+  if (prevStage !== stage) {
+    setPrevStage(stage);
+    if (stage === 'navigating_out' || stage === 'covering') {
+      setMobileMenuOpen(false);
+      setServicesOpen(false);
+      setAboutOpen(false);
+    }
+  }
+
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
     setMobileMenuOpen(false);
@@ -148,11 +166,34 @@ export function Navbar() {
 
     gsap.to(headerRef.current, {
       y: isVisible ? 0 : -96,
-      duration: isReduced ? 0.01 : 0.35,
-      ease: 'power3.out',
+      duration: isReduced ? 0.01 : MOTION.durations.base,
+      ease: GSAP_EASE.smooth,
       overwrite: 'auto',
     });
   }, [isVisible]);
+
+  // First-load interface entrance runs on the inner nav, leaving the header's
+  // scroll-driven position animation on its outer wrapper.
+  useEffect(() => {
+    const nav = headerRef.current?.querySelector('nav');
+    if (!nav || getReducedMotion()) return;
+
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        nav,
+        { y: -10, opacity: 0 },
+        { y: 0, opacity: 1, duration: MOTION.durations.deliberate, delay: 0.06, ease: GSAP_EASE.smooth }
+      );
+    }, headerRef);
+
+    return () => context.revert();
+  }, []);
+
+  useEffect(() => () => {
+    const element = magneticSettersRef.current?.element;
+    if (element) gsap.killTweensOf(element, 'x,y');
+    magneticSettersRef.current = null;
+  }, []);
 
   // Mobile menu focus trap and ESC key listener
   useEffect(() => {
@@ -207,14 +248,24 @@ export function Navbar() {
   // Magnetic hover handler
   const handleMagneticMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (getReducedMotion()) return;
+    const element = magneticCtaRef.current ?? e.currentTarget;
+    if (magneticSettersRef.current?.element !== element) {
+      magneticSettersRef.current = {
+        element,
+        x: gsap.quickTo(element, 'x', { duration: MOTION.durations.base, ease: GSAP_EASE.smooth }),
+        y: gsap.quickTo(element, 'y', { duration: MOTION.durations.base, ease: GSAP_EASE.smooth }),
+      };
+    }
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
     const y = (e.clientY - rect.top - rect.height / 2) * 0.25;
-    setMagneticPos({ x, y });
+    magneticSettersRef.current.x(x);
+    magneticSettersRef.current.y(y);
   };
 
   const handleMagneticLeave = () => {
-    setMagneticPos({ x: 0, y: 0 });
+    magneticSettersRef.current?.x(0);
+    magneticSettersRef.current?.y(0);
   };
 
   // Ink ripple on click
@@ -361,7 +412,7 @@ export function Navbar() {
                     >
                       <div>
                         <span className="text-xs font-bold text-teal-700 block">
-                          Explore all 45 capabilities
+                          Explore services
                         </span>
                         <span className="text-xs text-teal-700 block">
                           Full enterprise cloud matrix
@@ -532,13 +583,11 @@ export function Navbar() {
 
           {/* Primary CTA: "Get in touch" with magnetic hover & ink-fill ripple */}
           <Link
+            ref={magneticCtaRef}
             href="/contact-us"
             onMouseMove={handleMagneticMove}
             onMouseLeave={handleMagneticLeave}
             onPointerDown={handlePointerDown}
-            style={{
-              transform: `translate3d(${magneticPos.x}px, ${magneticPos.y}px, 0)`,
-            }}
             className="hidden sm:inline-flex relative overflow-hidden items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#007f74] hover:bg-[#006e64] text-white font-sans font-medium text-sm whitespace-nowrap shadow-xs transition-colors min-h-[44px] group will-change-transform"
           >
             {/* Ink ripple expansion from click point */}

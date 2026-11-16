@@ -16,7 +16,7 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="relative min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-20 bg-transparent text-[#18181b]">
+    <div className="relative min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-20 bg-transparent text-[#18181b]">
       {/* 1. HERO HEADER */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div>

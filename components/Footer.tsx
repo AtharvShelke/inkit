@@ -65,7 +65,7 @@ export function Footer() {
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <span className="font-bold text-slate-900 block">ISO/IEC 27001:2022</span>
+              <span className="font-bold text-slate-900 block">ISO 27001</span>
               <span className="text-xs text-slate-600">Certified Security Management</span>
             </div>
           </div>
@@ -91,8 +91,8 @@ export function Footer() {
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <div>
-              <span className="font-bold text-slate-900 block">300+ Enterprise Projects</span>
-              <span className="text-xs text-slate-600">Across APAC, Middle East & USA</span>
+              <span className="font-bold text-slate-900 block">50+ Clients</span>
+              <span className="text-xs text-slate-600">Across its published regional footprint</span>
             </div>
           </div>
         </div>
@@ -150,7 +150,7 @@ export function Footer() {
             <div className="h-8 flex items-center">
               <Image
                 src="/brand/iso-27001-badge.svg"
-                alt="ISO/IEC 27001:2022 Certified"
+                alt="ISO 27001 certified"
                 width={86}
                 height={32}
                 className="h-7 w-auto object-contain"
@@ -256,7 +256,7 @@ export function Footer() {
             </li>
             <li>
               <Link href="/services" className="text-teal-700 hover:underline inline-flex items-center gap-1 font-bold pt-1">
-                View All 45 Capabilities →
+                View services →
               </Link>
             </li>
           </ul>
@@ -270,22 +270,12 @@ export function Footer() {
           <ul className="space-y-2.5">
             <li>
               <Link href="/products/chatink" className="hover:text-[#00a397] transition-colors">
-                ChatINK (SAP Store Certified)
-              </Link>
-            </li>
-            <li>
-              <Link href="/products/sapblox" className="hover:text-[#00a397] transition-colors">
-                SAPBlox Blockchain Platform
+                ChatInk · SAP Store app
               </Link>
             </li>
             <li>
               <Link href="/services/premium-packaged-solutions" className="hover:text-[#00a397] transition-colors">
                 HR Imprint (Packaged HR Solution)
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/council-management-software" className="hover:text-[#00a397] transition-colors">
-                Council Management Software
               </Link>
             </li>
             <li>

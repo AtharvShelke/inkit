@@ -28,48 +28,46 @@ interface FeatureTile {
 
 const WHY_CHOOSE_TILES: FeatureTile[] = [
   {
-    title: 'Around the clock support',
+    title: 'Regional delivery teams',
     description:
-      'Follow-the-sun global delivery centers across Australia, USA, Middle East, and India providing 24/7 mission-critical response SLAs.',
+      'SAP’s partner profile describes INK IT Solutions delivery teams across Australia, India, the Middle East, the United States, Malaysia, and Singapore.',
     color: 'coral',
     accentHex: '#ff6f59',
     shape: 1,
     icon: Clock,
-    tag: 'Global Delivery Model',
-    stat: '24/7 Follow-the-sun SLAs',
+    tag: 'Regional presence',
   },
   {
-    title: 'Swift implementation',
+    title: 'SAP expertise',
     description:
-      'Pre-built Clean Core accelerators, verified migration playbooks, and automated testing pipelines reducing deployment cycles by up to 40%.',
+      'SAP lists expertise across SuccessFactors, SAP CX, S/4HANA, Ariba, SAP BTP, and business AI.',
     color: 'amber',
     accentHex: '#f59e0b',
     shape: 2,
     icon: Zap,
-    tag: 'Accelerated Delivery',
-    stat: 'Up to 40% Faster Cutovers',
+    tag: 'SAP Gold Partner',
+    stat: 'SAP Gold Partner',
   },
   {
-    title: 'ROI-driven strategy',
+    title: 'Enterprise technology services',
     description:
-      'Decoupled architectures that eliminate legacy technical debt, dramatically reduce ongoing TCO, and unlock measurable productivity dividends.',
+      'INK IT Solutions lists services across enterprise applications, customer experience, human experience, integration, and cloud platforms.',
     color: 'plum',
     accentHex: '#544d80',
     shape: 3,
     icon: TrendingUp,
-    tag: 'Technical Debt Elimination',
-    stat: 'Measurable TCO Reduction',
+    tag: 'Service portfolio',
   },
   {
-    title: 'Customer-driven focus',
+    title: 'Information security',
     description:
-      'ISO/IEC 27001:2022 certified governance with executive co-sponsorship, high-touch empathy, and guaranteed zero-disruption cutovers.',
+      'The company story states that INK IT Solutions is ISO 27001 certified.',
     color: 'teal',
     accentHex: '#007f74',
     shape: 4,
     icon: Users,
-    tag: 'Certified Governance',
-    stat: 'ISO 27001:2022 Accredited',
+    tag: 'ISO 27001 certified',
+    stat: 'ISO 27001 certified',
   },
 ];
 
@@ -138,7 +136,7 @@ export function WhyChooseUs() {
           </div>
         </div>
 
-        <div className="hidden lg:flex items-center gap-2 self-end text-xs font-mono text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full border border-black/[0.06]">
+        <div className="hidden lg:flex items-center gap-2 self-end text-xs font-mono text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full border border-black/[0.06]">
           <span className="w-2 h-2 rounded-full bg-[#00a397]" />
           <span>4 ARCHITECTURAL PILLARS</span>
         </div>

@@ -424,8 +424,8 @@ function JouleVisualizer({ isHovered, accent }: { isHovered: boolean; accent: Vi
         <rect width="90" height="18" rx="6" fill="rgba(34,169,162,0.2)" />
         <text x="6" y="13" fill="#5eead4" fontSize="7" fontFamily="var(--font-mono, monospace)" fontWeight="700">BUSINESS PROMPT</text>
         <rect x="6" y="24" width="78" height="34" rx="4" fill="#051913" stroke="rgba(255,255,255,0.2)" />
-        <text x="10" y="38" fill="#ffffff" fontSize="8" fontFamily="var(--font-sans, sans-serif)" fontWeight="600">"Approve supplier PO</text>
-        <text x="10" y="50" fill="#ffffff" fontSize="8" fontFamily="var(--font-sans, sans-serif)" fontWeight="600">under $150K SLA"</text>
+        <text x="10" y="38" fill="#ffffff" fontSize="8" fontFamily="var(--font-sans, sans-serif)" fontWeight="600">&ldquo;Approve supplier PO</text>
+        <text x="10" y="50" fill="#ffffff" fontSize="8" fontFamily="var(--font-sans, sans-serif)" fontWeight="600">under $150K SLA&rdquo;</text>
         <text x="6" y="72" fill="#94a3b8" fontSize="7" fontFamily="var(--font-mono, monospace)" fontWeight="600">Natural Lang Context</text>
       </g>
 

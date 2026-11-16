@@ -1,16 +1,15 @@
 'use client';
 
-import React, { useMemo, useRef, useEffect } from 'react';
+import  { useMemo, useRef, useEffect } from 'react';
 import * as THREE from 'three';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 import { useFrame } from '@react-three/fiber';
 import gsap from 'gsap';
 import { getReducedMotion } from '@/lib/motion';
-import { heroProgress } from './progressRefs';
+import { heroProgress, heroEntrance } from './progressRefs';
 
 interface FingerprintCoreProps {
-  progress?: number; // scroll progress
-  introActive?: boolean;
+  progress?: number;
   useHeroProgress?: boolean;
 }
 
@@ -34,113 +33,232 @@ const RIDGE_PATHS = [
   'M11.28,6.15c0.04-0.04,0.1-0.05,0.12-0.02c0.02,0.03-0.04,0.05-0.07,0.07C11.31,6.19,11.3,6.17,11.28,6.15z',
 ];
 
+// Helper to compute distance from 2D point to line segment
+function distToSegment(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const l2 = dx * dx + dy * dy;
+  if (l2 < 1e-8) {
+    const ex = px - ax;
+    const ey = py - ay;
+    return Math.sqrt(ex * ex + ey * ey);
+  }
+  let t = ((px - ax) * dx + (py - ay) * dy) / l2;
+  t = Math.max(0, Math.min(1, t));
+  const projX = ax + t * dx;
+  const projY = ay + t * dy;
+  const qx = px - projX;
+  const qy = py - projY;
+  return Math.sqrt(qx * qx + qy * qy);
+}
+
+// Module-level cache so geometry is extruded and crowned only once across the entire session
+interface FingerprintData {
+  geometries: THREE.ExtrudeGeometry[];
+  ridgeOrder: number[];
+}
+
+let cachedFingerprintData: FingerprintData | null = null;
+
+function getFingerprintData(): FingerprintData {
+  if (typeof window === 'undefined') {
+    return { geometries: [], ridgeOrder: [] };
+  }
+  if (cachedFingerprintData) {
+    return cachedFingerprintData;
+  }
+
+  const geoms: THREE.ExtrudeGeometry[] = [];
+  const centers: { index: number; dist: number }[] = [];
+  const totalBox = new THREE.Box3();
+  const ridgePolygons: { x: number; y: number }[][] = [];
+
+  // Parse each ridge path into shapes and sample boundary contours
+  RIDGE_PATHS.forEach((pathD) => {
+    let shapes: THREE.Shape[] = [];
+    try {
+      const p = new SVGLoader().parse(
+        `<svg xmlns="http://www.w3.org/2000/svg"><path d="${pathD}"/></svg>`
+      ).paths[0];
+      if (p) shapes = p.toShapes();
+    } catch {
+      shapes = [];
+    }
+
+    if (shapes.length > 0) {
+      // High-performance smooth extrusion: optimal segment density for 60fps instant initialization
+      const geom = new THREE.ExtrudeGeometry(shapes, {
+        depth: 0.38,
+        bevelEnabled: true,
+        bevelSegments: 4,
+        steps: 1,
+        bevelSize: 0.16,
+        bevelThickness: 0.16,
+        curveSegments: 16,
+      });
+      geom.computeBoundingBox();
+      if (geom.boundingBox) {
+        totalBox.union(geom.boundingBox);
+      }
+      geoms.push(geom);
+
+      // Sample 2D perimeter points for ridge crowning distance field
+      try {
+        const pts = shapes[0].getPoints(16);
+        ridgePolygons.push(pts.map((pt) => ({ x: pt.x, y: pt.y })));
+      } catch {
+        ridgePolygons.push([]);
+      }
+    } else {
+      ridgePolygons.push([]);
+    }
+  });
+
+  const totalCenter = new THREE.Vector3();
+  totalBox.getCenter(totalCenter);
+  const totalSize = new THREE.Vector3();
+  totalBox.getSize(totalSize);
+
+  // Refined scale factor: visually dominant on the left (~4.8 units wide)
+  const scaleFactor = 4.8 / (totalSize.x || 40);
+
+  // Sculpt each ridge geometry: center, scale, and apply smooth curvilinear crowning
+  geoms.forEach((geom, idx) => {
+    // 1. Shift to center and invert Y to match SVG coordinate system
+    geom.translate(-totalCenter.x, -totalCenter.y, 0);
+    geom.scale(scaleFactor, -scaleFactor, scaleFactor);
+
+    // Local perimeter points in scaled coordinates
+    const poly = (ridgePolygons[idx] || []).map((pt) => ({
+      x: (pt.x - totalCenter.x) * scaleFactor,
+      y: -(pt.y - totalCenter.y) * scaleFactor,
+    }));
+
+    const pos = geom.attributes.position;
+    const vertexCount = pos.count;
+
+    // Compute local ridge centroid for distance hierarchy
+    geom.computeBoundingBox();
+    const localCenter = new THREE.Vector3();
+    geom.boundingBox?.getCenter(localCenter);
+    const distFromOrigin = localCenter.length();
+    centers.push({ index: idx, dist: distFromOrigin });
+
+    // Ridge height scale: center whorl is slightly taller and more prominent
+    const heightMultiplier = Math.max(0.85, 1.08 - (distFromOrigin / 3.0) * 0.22);
+
+    // Physical Layer Depth Stratification:
+    // Inner whorl ridges step forward in Z relative to outer ridges,
+    // creating genuine physical parallax between adjacent fingerprint strata
+    const layerStepZ = (1 - Math.min(1, distFromOrigin / 2.8)) * 0.18;
+
+    for (let i = 0; i < vertexCount; i++) {
+      const x = pos.getX(i);
+      const y = pos.getY(i);
+      const z = pos.getZ(i);
+
+      // A. Global Organic Convex Dome: center arches toward the camera
+      const rSq = (x / 2.5) ** 2 + (y / 2.8) ** 2;
+      const globalBow = Math.max(0, 1 - rSq * 0.40) * 0.72;
+
+      // B. Curvilinear Ridge Crest Crowning (Rounded Toroidal Cross-Section):
+      // Eliminates flat planar extruded caps; rounds the ridge crest continuously
+      let crownElevation = 0;
+      if (poly.length > 2 && z > 0.08) {
+        let minDist = 999;
+        const len = poly.length;
+        for (let s = 0; s < len; s++) {
+          const next = (s + 1) % len;
+          const d = distToSegment(x, y, poly[s].x, poly[s].y, poly[next].x, poly[next].y);
+          if (d < minDist) {
+            minDist = d;
+            if (minDist < 0.02) break; // early exit for edge vertices
+          }
+        }
+        // Characteristic ridge ribbon half-width (~0.16 units)
+        const normDist = Math.min(1.0, minDist / 0.16);
+        // Smooth cosine arch: 0 at boundary edge, 1 at the central ridge crest
+        const arch = Math.sin(normDist * Math.PI * 0.5);
+        crownElevation = arch * 0.22 * heightMultiplier;
+      }
+
+      // C. Subtle Biometric Surface Micro-Nuance (Precision Handcrafted Optical Glass Feel)
+      const microUndulation = Math.sin(x * 1.4 + y * 1.1) * 0.024;
+
+      pos.setZ(i, (z + globalBow + crownElevation + microUndulation + layerStepZ) * heightMultiplier);
+    }
+
+    geom.computeVertexNormals();
+    geom.computeBoundingBox();
+  });
+
+  centers.sort((a, b) => b.dist - a.dist);
+
+  cachedFingerprintData = {
+    geometries: geoms,
+    ridgeOrder: centers.map((c) => c.index),
+  };
+
+  return cachedFingerprintData;
+}
+
 export function FingerprintPlanet({
   progress = 0,
   useHeroProgress = true,
 }: FingerprintCoreProps) {
   const groupRef = useRef<THREE.Group>(null);
   const materialsRef = useRef<THREE.MeshPhysicalMaterial[]>([]);
+  const centerLightRef = useRef<THREE.PointLight>(null);
+  const jewelLight1Ref = useRef<THREE.PointLight>(null);
+  const jewelLight2Ref = useRef<THREE.PointLight>(null);
 
-  // 1. Build ExtrudeGeometry per ridge path
-  const { geometries, ridgeOrder } = useMemo(() => {
-    if (typeof window === 'undefined') {
-      return { geometries: [], ridgeOrder: [] };
-    }
+  // 1. Reconstruct Genuine 3D Sculptural Fingerprint:
+  const { geometries, ridgeOrder } = useMemo(() => getFingerprintData(), []);
 
-    const geoms: THREE.ExtrudeGeometry[] = [];
-    const centers: { index: number; dist: number }[] = [];
+  // 2. High-End Satin Metallic Teal PBR Material System:
+  // - Satin metallic character with broad, silky anisotropic reflections
+  // - Subtle brushed-metal finish (eliminating plastic mirror highlights)
+  // - Deep forest to midnight emerald-teal chromatic depth gradient
+  const ridgeMaterials = useMemo(() => {
+    return geometries.map((_, idx) => {
+      // Find rank from center (0 = farthest, 1 = closest)
+      const rankIdx = ridgeOrder.indexOf(idx);
+      const normalizedRank = ridgeOrder.length > 1 ? rankIdx / (ridgeOrder.length - 1) : 0.5;
 
-    const totalBox = new THREE.Box3();
+      // Satin metallic teal gradient across fingerprint whorls:
+      // Inner whorl is rich brand emerald-teal #22A9A2, outer rim is architectural deep teal #107B70
+      const outerColor = new THREE.Color('#107B70');
+      const innerColor = new THREE.Color('#22A9A2');
+      const baseColor = outerColor.clone().lerp(innerColor, normalizedRank);
 
-    RIDGE_PATHS.forEach((pathD) => {
-      // Robust SVG path parsing
-      let shapes: THREE.Shape[] = [];
-      try {
-        const p = new SVGLoader().parse(
-          `<svg xmlns="http://www.w3.org/2000/svg"><path d="${pathD}"/></svg>`
-        ).paths[0];
-        if (p) {
-          shapes = p.toShapes();
-        }
-      } catch {
-        shapes = [];
-      }
-
-      if (shapes.length > 0) {
-        const geom = new THREE.ExtrudeGeometry(shapes, {
-          depth: 0.08,
-          bevelEnabled: true,
-          bevelSegments: 2,
-          steps: 1,
-          bevelSize: 0.015,
-          bevelThickness: 0.015,
-          curveSegments: 8,
-        });
-        geom.computeBoundingBox();
-        if (geom.boundingBox) {
-          totalBox.union(geom.boundingBox);
-        }
-        geoms.push(geom);
-      }
-    });
-
-    const totalCenter = new THREE.Vector3();
-    totalBox.getCenter(totalCenter);
-    const totalSize = new THREE.Vector3();
-    totalBox.getSize(totalSize);
-
-    // Target ~3.2 units wide
-    const scaleFactor = 3.2 / (totalSize.x || 40);
-
-    geoms.forEach((geom, idx) => {
-      // Center geometry around (0, 0, 0)
-      geom.translate(-totalCenter.x, -totalCenter.y, 0);
-      geom.scale(scaleFactor, -scaleFactor, scaleFactor); // flip Y because SVG is Y-down
-      geom.computeVertexNormals();
-
-      geom.computeBoundingBox();
-      const c = new THREE.Vector3();
-      geom.boundingBox?.getCenter(c);
-      centers.push({ index: idx, dist: c.length() });
-    });
-
-    // Sort ridges from outer (large dist) to inner (small dist) for the inward scan pulse
-    centers.sort((a, b) => b.dist - a.dist);
-
-    return {
-      geometries: geoms,
-      ridgeOrder: centers.map((c) => c.index),
-    };
-  }, []);
-
-  // 2. Setup Physical Material per ridge with layered depth z = index * 0.02
-  const materials = useMemo(() => {
-    return geometries.map(() => {
       return new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color('#22A9A2'),
-        metalness: 0.15,
-        roughness: 0.35,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.2,
-        emissive: new THREE.Color('#22A9A2'),
-        // Keep the fingerprint readable across its shallow ridge faces, including
-        // the rear-facing facets that receive less procedural key light.
-        emissiveIntensity: 0.22,
+        color: baseColor,
+        metalness: 0.28, // Satin metallic enterprise finish with rich diffuse body
+        roughness: 0.26, // Brushed satin micro-texture
+        clearcoat: 0.35, // Subtle protective optical finish
+        clearcoatRoughness: 0.20,
+        reflectivity: 0.85,
+        ior: 1.54,
+        sheen: 0.35,
+        sheenColor: new THREE.Color('#8ED6CE'), // Luminous sage-teal edge sheen
+        specularColor: new THREE.Color('#D8E5E2'), // Soft platinum specular reflection
+        specularIntensity: 0.95,
+        emissive: new THREE.Color('#107268'),
+        emissiveIntensity: 0.20, // Subtle internal occlusion depth & brand radiance
       });
     });
-  }, [geometries]);
+  }, [geometries, ridgeOrder]);
 
+  // Cleanup WebGL material resources on unmount
   useEffect(() => () => {
-    geometries.forEach((geometry) => geometry.dispose());
-    materials.forEach((material) => material.dispose());
-  }, [geometries, materials]);
+    ridgeMaterials.forEach((m) => m.dispose());
+  }, [ridgeMaterials]);
 
-  // Keep ref synchronized outside of render
   useEffect(() => {
-    materialsRef.current = materials;
-  }, [materials]);
+    materialsRef.current = ridgeMaterials;
+  }, [ridgeMaterials]);
 
-  // 3. Scan Pulse every 5s (emissive wave outer -> inner over 1.2s, power2.inOut)
+  // Periodic optical caustics pulse: delicate wave traveling through the ridges every 6s
   useEffect(() => {
     if (getReducedMotion()) return;
 
@@ -152,87 +270,144 @@ export function FingerprintPlanet({
         const mat = materialsRef.current[ridgeIdx];
         if (!mat) return;
 
-        const delay = (rank / count) * 0.8;
+        const delay = (rank / count) * 0.70;
         tl.to(
           mat,
           {
-            emissiveIntensity: 0.85,
-            duration: 0.28,
-            ease: 'power2.inOut',
+            emissiveIntensity: 0.18,
+            duration: 0.40,
+            ease: 'sine.inOut',
             yoyo: true,
             repeat: 1,
           },
           delay
         );
       });
-    }, 5000);
+    }, 6000);
 
     return () => clearInterval(interval);
   }, [ridgeOrder]);
 
-  // 4. Idle breathing scale (1 <-> 1.02 over 6s) & scroll reactive updates
+  // Frame animation: continuous organic floating, tilting & breathing scale
   useFrame((state) => {
     if (!groupRef.current) return;
     const isReduced = getReducedMotion();
-
     const t = state.clock.getElapsedTime();
-    // Idle 6s sine breathing
-    const breathScale = isReduced ? 1 : 1 + Math.sin((t * Math.PI * 2) / 6) * 0.01;
+    const breathScale = isReduced ? 1 : 1 + Math.sin(t * 1.1) * 0.010;
 
-    // Scroll progress influence: Y rotation to 28deg, scale to 1.15
+    // Cinematic Opening Emergence parameters
+    const emergence = isReduced ? 1.0 : (heroEntrance?.fingerprintEmergence ?? 1.0);
+    const fpScale = isReduced ? 1.0 : (heroEntrance?.fingerprintScale ?? 1.0);
+
+    // Jewel point lights power up gently during brand emergence
+    if (centerLightRef.current) {
+      centerLightRef.current.intensity = THREE.MathUtils.lerp(0.0, 0.85, emergence);
+    }
+    if (jewelLight1Ref.current) {
+      jewelLight1Ref.current.intensity = THREE.MathUtils.lerp(0.0, 0.65, emergence);
+    }
+    if (jewelLight2Ref.current) {
+      jewelLight2Ref.current.intensity = THREE.MathUtils.lerp(0.0, 0.55, emergence);
+    }
+
+    // Dynamic ridge highlight wave, longitudinal contour sweeps, and progressive whorl-to-rim emergence
+    if (!isReduced && heroEntrance && !heroEntrance.isComplete) {
+      const count = ridgeOrder.length;
+      ridgeOrder.forEach((ridgeIdx, rank) => {
+        const mat = materialsRef.current[ridgeIdx];
+        if (!mat) return;
+        // rank 0 is outer rim, rank 15 is inner whorl
+        const normalizedInner = rank / Math.max(1, count - 1);
+        const ridgeReveal = THREE.MathUtils.clamp(
+          (emergence - (1 - normalizedInner) * 0.42) / 0.58,
+          0,
+          1
+        );
+        mat.emissiveIntensity = THREE.MathUtils.lerp(0.0, 0.20, ridgeReveal);
+
+        // Subtle highlights travelling across surface during emergence
+        if (emergence > 0.15 && emergence < 0.98) {
+          const wavePhase = (emergence * 4.0 - (1 - normalizedInner) * 2.5);
+          if (wavePhase > 0 && wavePhase < Math.PI) {
+            mat.emissiveIntensity += Math.sin(wavePhase) * 0.12 * ridgeReveal;
+          }
+          // Micro longitudinal specular contour glint highlighting physical ridge crests
+          const contourGlint = Math.sin(t * 3.8 + normalizedInner * Math.PI * 3.0);
+          if (contourGlint > 0.6) {
+            mat.emissiveIntensity += (contourGlint - 0.6) * 0.08 * ridgeReveal;
+          }
+        }
+      });
+    }
+
+    // Continuous living ambient pulse in the fingerprint core
+    if (!isReduced && (heroEntrance?.isComplete ?? true)) {
+      if (centerLightRef.current) {
+        centerLightRef.current.intensity = 0.85 + Math.sin(t * 1.0) * 0.12;
+      }
+      if (jewelLight1Ref.current) {
+        jewelLight1Ref.current.intensity = 0.65 + Math.cos(t * 0.9) * 0.08;
+      }
+      if (jewelLight2Ref.current) {
+        jewelLight2Ref.current.intensity = 0.55 + Math.sin(t * 0.8 + 0.8) * 0.08;
+      }
+
+      // Traveling harmonic subtle ripple across the 16 extruded ridges
+      const count = ridgeOrder.length;
+      const wavePhase = t * 1.5;
+      ridgeOrder.forEach((ridgeIdx, rank) => {
+        const mat = materialsRef.current[ridgeIdx];
+        if (!mat) return;
+        const normalizedRank = rank / Math.max(1, count - 1);
+        const wave = Math.sin(wavePhase - normalizedRank * Math.PI * 2.0);
+        const waveGlow = wave > 0.4 ? (wave - 0.4) * 0.06 : 0;
+        mat.emissiveIntensity = 0.20 + waveGlow;
+      });
+    }
+
     const curProgress =
       useHeroProgress && progress === 0
         ? (heroProgress?.current || 0)
         : (progress || 0);
-    const scrollRotY = (curProgress * 28 * Math.PI) / 180;
-    const scrollScale = 1 + curProgress * 0.15;
+    const scrollRotY = (curProgress * 22 * Math.PI) / 180;
+    const scrollScale = 1 + curProgress * 0.08;
 
-    groupRef.current.scale.setScalar(breathScale * scrollScale);
-    groupRef.current.rotation.y = scrollRotY;
+    if (!isReduced) {
+      // Continuous smooth organic 3D hover and dramatic tilted perspective
+      groupRef.current.position.y = -0.05 + Math.sin(t * 0.55) * 0.045;
+      groupRef.current.position.x = -0.15 + Math.cos(t * 0.42) * 0.035;
+      groupRef.current.rotation.y = 0.14 + Math.sin(t * 0.36) * 0.045 + scrollRotY;
+      groupRef.current.rotation.x = 0.24 + Math.cos(t * 0.30) * 0.035;
+      groupRef.current.rotation.z = -0.04 + Math.sin(t * 0.40) * 0.018;
+    } else {
+      groupRef.current.position.set(-0.15, -0.05, 0);
+      groupRef.current.rotation.y = 0.14 + scrollRotY;
+      groupRef.current.rotation.x = 0.24;
+      groupRef.current.rotation.z = -0.04;
+    }
+
+    groupRef.current.scale.setScalar(breathScale * scrollScale * fpScale);
   });
 
   return (
-    <group ref={groupRef}>
-      {/* Additive Back Glow Plane (radial gradient, opacity <= 0.35, mint/teal) */}
-      <mesh position={[0, 0, -0.06]}>
-        <planeGeometry args={[4.2, 4.2]} />
-        <meshBasicMaterial
-          transparent
-          opacity={0.32}
-          blending={THREE.AdditiveBlending}
-          depthWrite={false}
-        >
-          {/* Procedural radial gradient texture canvas */}
-          <canvasTexture
-            attach="map"
-            image={useMemo(() => {
-              if (typeof document === 'undefined') return undefined;
-              const canvas = document.createElement('canvas');
-              canvas.width = 256;
-              canvas.height = 256;
-              const ctx = canvas.getContext('2d');
-              if (ctx) {
-                const grad = ctx.createRadialGradient(128, 128, 10, 128, 128, 120);
-                grad.addColorStop(0, 'rgba(34, 169, 162, 0.85)');
-                grad.addColorStop(0.4, 'rgba(0, 163, 151, 0.45)');
-                grad.addColorStop(0.75, 'rgba(207, 230, 211, 0.15)');
-                grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, 256, 256);
-              }
-              return canvas;
-            }, [])}
-          />
-        </meshBasicMaterial>
-      </mesh>
+    <group
+      ref={groupRef}
+      // Orient the sculpture to match reference perspective: tilted in 3D foreshortening
+      position={[-0.15, -0.05, 0]}
+      rotation={[0.24, 0.14, -0.04]}
+    >
+      {/* Subtle inner core illumination: internal ambient fill providing soft depth */}
+      <pointLight ref={centerLightRef} position={[0, 0.1, 0.35]} intensity={0.85} color="#1EB2A6" distance={4.5} />
+      <pointLight ref={jewelLight1Ref} position={[-0.7, 1.0, 0.2]} intensity={0.65} color="#22A9A2" distance={4.0} />
+      <pointLight ref={jewelLight2Ref} position={[0.7, -0.9, 0.2]} intensity={0.55} color="#35C4B8" distance={4.0} />
 
-      {/* Layered Ridge Meshes: z = index * 0.02 */}
+      {/* The 16 Raised Sculptural Fingerprint Ridges - genuine 3D satin metallic teal sculpture */}
       {geometries.map((geom, idx) => (
         <mesh
-          key={idx}
+          key={`ridge-${idx}`}
           geometry={geom}
-          material={materials[idx]}
-          position={[0, 0, idx * 0.02]}
+          material={ridgeMaterials[idx]}
+          position={[0, 0, 0.05]}
         />
       ))}
     </group>

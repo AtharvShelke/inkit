@@ -195,7 +195,7 @@ export function KineticAboutOverview() {
           <div className="space-y-3 pt-1">
             <p className="text-xs sm:text-sm text-emerald-100/80 font-medium tracking-wide flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-teal-400" />
-              Accredited <strong className="text-white font-semibold">SAP Gold Partner</strong> · <strong className="text-white font-semibold">ISO/IEC 27001:2022 Certified</strong>
+              <strong className="text-white font-semibold">SAP Gold Partner</strong> · <strong className="text-white font-semibold">ISO 27001 certified</strong>
             </p>
 
             <Link

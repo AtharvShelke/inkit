@@ -31,7 +31,7 @@ export default function BlogPage() {
   const featuredPost = blogPostsData.find((p) => p.featured) || blogPostsData[0];
 
   return (
-    <div className="relative min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 bg-transparent text-[#18181b]">
+    <div className="relative min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 bg-transparent text-[#18181b]">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#007f74]/10 border border-[#007f74]/30 text-[#005a52] text-xs font-mono font-semibold">

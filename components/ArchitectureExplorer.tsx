@@ -253,7 +253,7 @@ export function ArchitectureExplorer() {
                               )}
                             </div>
                             <p className={`text-xs font-sans truncate mt-0.5 ${
-                              isActive ? 'text-teal-300/90 font-medium' : 'text-slate-400'
+                              isActive ? 'text-teal-200 font-medium' : 'text-slate-300'
                             }`}>
                               {step.subtitle}
                             </p>
@@ -272,7 +272,7 @@ export function ArchitectureExplorer() {
                           </p>
 
                           {/* Verified Performance Metrics */}
-                          <div className="grid grid-cols-3 gap-1.5 pt-0.5">
+                          {step.metrics.length > 0 && <div className="grid grid-cols-3 gap-1.5 pt-0.5">
                             {step.metrics.map((metric) => (
                               <div key={metric.label} className="p-1.5 sm:p-2 rounded-xl bg-black/40 border border-white/10 text-center">
                                 <span className="block font-mono text-xs sm:text-sm font-bold text-teal-200">
@@ -283,18 +283,18 @@ export function ArchitectureExplorer() {
                                 </span>
                               </div>
                             ))}
-                          </div>
+                          </div>}
 
                           {/* Active Systems / Node Chips */}
                           <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                            <span className="text-[10px] sm:text-[11px] font-mono text-white/40 mr-1">SYSTEMS:</span>
+                            <span className="text-xs font-mono text-white/75 mr-1">SYSTEMS:</span>
                             {step.highlightNodeIds.map((nodeId) => {
                               const node = nodeMap.get(nodeId);
                               if (!node) return null;
                               return (
                                 <span
                                   key={node.id}
-                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/[0.05] border border-white/10 text-[10px] sm:text-[11px] font-mono text-teal-200"
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/[0.05] border border-white/10 text-xs font-mono text-teal-200"
                                 >
                                   <span className="w-1 h-1 rounded-full bg-teal-400" />
                                   {node.label}

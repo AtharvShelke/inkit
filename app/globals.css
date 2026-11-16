@@ -503,3 +503,460 @@ footer a:not([class*="btn"]):not([class*="button"]):not([class*="rounded-full"])
     padding-right: 24px;
   }
 }
+
+/* Critical Pre-Hydration Zero-Flash Curtain (design.md §9) */
+#ink-initial-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(ellipse 80% 80% at 50% 50%, #04241d 0%, #021712 40%, #010e0b 70%, #000504 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  opacity: 1;
+  overflow: hidden;
+  will-change: opacity;
+  contain: strict;
+}
+
+html.ink-intro-bypassed #ink-initial-curtain {
+  display: none !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+
+/* Cosmic Depth Aura (Hardware Composited) */
+.initial-curtain-bg-cone {
+  position: absolute;
+  width: 720px;
+  height: 720px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 50% 50%, rgba(34, 169, 162, 0.16) 0%, rgba(6, 41, 34, 0.08) 50%, transparent 75%);
+  pointer-events: none;
+  animation: curtainBgConeAnim 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes curtainBgConeAnim {
+  0% {
+    transform: scale(0.65) translateZ(0);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.25) translateZ(0);
+    opacity: 0.55;
+  }
+}
+
+/* Cinematic Anamorphic Lens Flare Line & Beam (Hardware Composited, Pure Biometric Lighting) */
+.initial-curtain-flare {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform: translateY(-50%) scaleX(0);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 169, 162, 0.04) 15%,
+    rgba(45, 212, 191, 0.25) 32%,
+    rgba(56, 232, 219, 0.85) 47%,
+    #ffffff 50%,
+    rgba(56, 232, 219, 0.85) 53%,
+    rgba(45, 212, 191, 0.25) 68%,
+    rgba(34, 169, 162, 0.04) 85%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+  animation: curtainFlareAnim 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.initial-curtain-flare-beam {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 32px;
+  margin-top: -16px;
+  transform: scaleX(0);
+  background: radial-gradient(
+    ellipse 65% 50% at 50% 50%,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(56, 232, 219, 0.22) 28%,
+    rgba(34, 169, 162, 0.08) 55%,
+    transparent 85%
+  );
+  pointer-events: none;
+  opacity: 0;
+  animation: curtainFlareBeamAnim 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes curtainFlareAnim {
+  0% {
+    transform: translateY(-50%) scaleX(0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(-50%) scaleX(1.15);
+    opacity: 0.95;
+  }
+  70% {
+    transform: translateY(-50%) scaleX(1.28);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-50%) scaleX(1.35);
+    opacity: 0.15;
+  }
+}
+
+@keyframes curtainFlareBeamAnim {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  35% {
+    transform: scaleX(1.1);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scaleX(1.22);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scaleX(1.3);
+    opacity: 0.1;
+  }
+}
+
+/* Volumetric Atmospheric Glow, Halo & Optical Bloom */
+.initial-curtain-glow {
+  will-change: transform, opacity;
+  animation: curtainGlowAnim 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes curtainGlowAnim {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.1;
+  }
+  30% {
+    transform: scale(1.2);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.05);
+    opacity: 0.6;
+  }
+}
+
+.initial-curtain-halo {
+  will-change: transform, opacity;
+  animation: curtainHaloAnim 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes curtainHaloAnim {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.05;
+  }
+  30% {
+    transform: scale(1.15);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.02);
+    opacity: 0.45;
+  }
+}
+
+.initial-curtain-bloom {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.7) 0%, rgba(94, 234, 212, 0.45) 30%, rgba(34, 169, 162, 0.2) 60%, transparent 80%);
+  pointer-events: none;
+  animation: curtainBloomAnim 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes curtainBloomAnim {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  20% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+  55% {
+    transform: scale(1.05);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.35;
+  }
+}
+
+/* Primary Cyan & Secondary Soft Mint Shockwave Rings */
+.initial-curtain-shockwave {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120px;
+  height: 120px;
+  margin-left: -60px;
+  margin-top: -60px;
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 232, 219, 0.75);
+  box-shadow: 0 0 20px rgba(56, 232, 219, 0.45), inset 0 0 12px rgba(56, 232, 219, 0.2);
+  transform: scale(0.2);
+  opacity: 0;
+  pointer-events: none;
+  animation: curtainShockwaveAnim 1.7s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+  will-change: transform, opacity;
+}
+
+.initial-curtain-shockwave-secondary {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120px;
+  height: 120px;
+  margin-left: -60px;
+  margin-top: -60px;
+  border-radius: 9999px;
+  border: 1px solid rgba(167, 243, 208, 0.55);
+  box-shadow: 0 0 16px rgba(94, 234, 212, 0.35);
+  transform: scale(0.2);
+  opacity: 0;
+  pointer-events: none;
+  animation: curtainShockwaveSecondaryAnim 1.7s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes curtainShockwaveAnim {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: scale(3.0);
+    opacity: 0;
+  }
+}
+
+@keyframes curtainShockwaveSecondaryAnim {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Luminous Central Ignition Spark Point */
+.initial-curtain-spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  margin-top: -6px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 14px 4px rgba(255, 255, 255, 0.9), 0 0 28px 8px rgba(56, 232, 219, 0.75), 0 0 44px 14px rgba(34, 169, 162, 0.5);
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+  animation: curtainSparkAnim 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes curtainSparkAnim {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  16% {
+    transform: scale(1.6);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(0.7);
+    opacity: 0.3;
+  }
+}
+
+/* Protagonist Mark Spatial Forward Camera Dolly (Netflix/Prime Depth) */
+.initial-curtain-mark {
+  animation: curtainMarkDolly 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes curtainMarkDolly {
+  0% {
+    transform: scale(0.92) translateZ(0);
+    opacity: 0.4;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.02) translateZ(0);
+    opacity: 1;
+  }
+}
+
+/* 16-Ridge Biometric Ridge Styling (GPU-composited vector interpolation without CPU filter repaints) */
+.initial-curtain-ridge {
+  will-change: fill, opacity;
+  transform-origin: center center;
+  transition: fill 0.4s ease, opacity 0.4s ease;
+}
+
+.curtain-ridge-core {
+  animation: ridgeCorePulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ridgeCorePulse {
+  0% {
+    fill: #052620;
+    opacity: 0.35;
+  }
+  18% {
+    fill: #ffffff;
+    opacity: 1;
+  }
+  38% {
+    fill: #5eead4;
+    opacity: 1;
+  }
+  100% {
+    fill: #22A9A2;
+    opacity: 1;
+  }
+}
+
+.curtain-ridge-mid {
+  animation: ridgeMidPulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
+}
+
+@keyframes ridgeMidPulse {
+  0% {
+    fill: #052620;
+    opacity: 0.35;
+  }
+  26% {
+    fill: #38e8db;
+    opacity: 1;
+  }
+  48% {
+    fill: #2dd4bf;
+    opacity: 1;
+  }
+  100% {
+    fill: #22A9A2;
+    opacity: 1;
+  }
+}
+
+.curtain-ridge-outer {
+  animation: ridgeOuterPulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards;
+}
+
+@keyframes ridgeOuterPulse {
+  0% {
+    fill: #052620;
+    opacity: 0.35;
+  }
+  30% {
+    fill: #2dd4bf;
+    opacity: 0.9;
+  }
+  50% {
+    fill: #4ef0e4;
+    opacity: 1;
+  }
+  100% {
+    fill: #22A9A2;
+    opacity: 1;
+  }
+}
+
+/* Identity Eyebrow */
+.initial-curtain-text {
+  animation: curtainTextAnim 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes curtainTextAnim {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  25% {
+    opacity: 0.95;
+    transform: translateY(0);
+  }
+  75% {
+    opacity: 0.95;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* Zero-flash initial state for animated hero elements before master sequence executes */
+html:not(.ink-intro-bypassed) header {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+html:not(.ink-intro-bypassed) .hero-split-surface {
+  opacity: 0;
+  clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+}
+
+html:not(.ink-intro-bypassed) .hero-badge-pill,
+html:not(.ink-intro-bypassed) .hero-h1-inner,
+html:not(.ink-intro-bypassed) .hero-subcopy,
+html:not(.ink-intro-bypassed) .hero-ctas,
+html:not(.ink-intro-bypassed) .hero-bottom-bar,
+html:not(.ink-intro-bypassed) .hero-stats,
+html:not(.ink-intro-bypassed) .hero-scroll-indicator {
+  opacity: 0;
+}
+
+

@@ -436,17 +436,18 @@ export function WhatWeDoRail() {
       // Desktop >= 1024px: Pin container and translate rail horizontally on scroll
       mm.add('(min-width: 1024px)', () => {
         const track = trackRef.current!;
-        const totalScroll = track.scrollWidth - railWrapperRef.current!.clientWidth;
+        const getTotalScroll = () =>
+          Math.max(100, (trackRef.current?.scrollWidth ?? 0) - (railWrapperRef.current?.clientWidth ?? 0));
 
         const tween = gsap.to(track, {
-          x: () => -totalScroll,
+          x: () => -getTotalScroll(),
           ease: 'none',
           scrollTrigger: {
             trigger: containerRef.current,
             pin: true,
             scrub: 1,
             start: 'top top',
-            end: () => `+=${totalScroll}`,
+            end: () => `+=${getTotalScroll()}`,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               setProgress(self.progress);
@@ -504,26 +505,12 @@ export function WhatWeDoRail() {
     <div
       ref={containerRef}
       id="discover-what-we-do"
-      className="relative w-full py-8 sm:py-10 lg:py-12 text-white overflow-hidden bg-[#1f3d2b]"
+      className="relative w-full py-8 sm:py-10 lg:py-12 text-white overflow-hidden bg-[#1f3d2b] scroll-mt-6"
     >
       {/* Background Fingerprint Ridge Artwork across Parallax Layers */}
       <FingerprintRidgeArt containerTrigger={containerRef} />
 
-      {/* Atmospheric High-Tech Grid & Precision Coordinates */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0" aria-hidden="true">
-        <div
-          suppressHydrationWarning
-          className="absolute -top-[20%] left-1/4 w-[600px] lg:w-[800px] h-[600px] lg:h-[800px] rounded-full opacity-20 blur-3xl pointer-events-none"
-          style={{
-            backgroundImage: 'radial-gradient(circle, rgba(34, 169, 162, 0.3) 0%, rgba(31, 61, 43, 0.1) 60%, transparent 80%)',
-          }}
-        />
-        <div className="absolute top-6 right-8 text-[11px] font-mono text-white/20 hidden lg:block tracking-widest text-right">
-          <span>SYS.GRID // 33.8688° S, 151.2093° E</span>
-          <br />
-          <span className="text-teal-400/40">ENTERPRISE CLUSTER // ACTIVE</span>
-        </div>
-      </div>
+     
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 sm:mb-6">
         {/* Header with Fingerprint mark on the left and H2 */}
@@ -577,10 +564,7 @@ export function WhatWeDoRail() {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mt-4 pt-3 border-t border-white/10 text-xs font-mono">
           {/* Active Capability Telemetry Pill */}
           <div className="flex items-center gap-2.5">
-            <span className="text-teal-300/80 uppercase tracking-widest text-[11px]">
-              NODE [{String(activeIndex + 1).padStart(2, '0')} / {String(RAIL_SERVICES.length).padStart(2, '0')}]
-            </span>
-            <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-teal-400" />
+            
             <span className="text-white font-semibold tracking-normal font-sans text-xs sm:text-sm">
               {RAIL_SERVICES[activeIndex]?.name}
             </span>
@@ -605,7 +589,7 @@ export function WhatWeDoRail() {
           </div>
 
           {/* Scrub Telemetry Percentage */}
-          <div className="flex items-center gap-2 text-white/50 self-end sm:self-auto text-[11px]">
+          <div className="flex items-center gap-2 text-white/80 self-end sm:self-auto text-xs">
             <span>ECOSYSTEM COVERAGE</span>
             <span className="text-teal-400 font-bold">{Math.round(progress * 100)}%</span>
           </div>
@@ -651,7 +635,7 @@ export function WhatWeDoRail() {
             variant="primary"
             className="shrink-0 px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wide"
           >
-            <span>View all 45 capabilities</span>
+            <span>View all services</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </InkButton>
         </div>

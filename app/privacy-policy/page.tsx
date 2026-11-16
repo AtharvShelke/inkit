@@ -35,7 +35,7 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-3">
           <h2 className="text-base font-bold text-slate-900">1. Introduction</h2>
           <p>
-            INK IT Solutions Pty Ltd (&quot;INK IT Solutions&quot;, &quot;we&quot;, &quot;our&quot;, &quot;us&quot;) is deeply committed to protecting your privacy and complying with the <em>Privacy Act 1988 (Cth)</em>, the <em>Australian Privacy Principles (APPs)</em>, and international data protection standards including ISO/IEC 27001:2022. This policy outlines how we collect, use, store, and disclose personal and corporate information.
+            INK IT Solutions Pty Ltd (&quot;INK IT Solutions&quot;, &quot;we&quot;, &quot;our&quot;, &quot;us&quot;) is committed to protecting your privacy and complying with the <em>Privacy Act 1988 (Cth)</em>, the <em>Australian Privacy Principles (APPs)</em>, and applicable information security standards. This policy outlines how we collect, use, store, and disclose personal and corporate information.
           </p>
         </section>
 
@@ -59,7 +59,7 @@ export default function PrivacyPolicyPage() {
             <li>Schedule an executive architecture briefing or consultation.</li>
             <li>Subscribe to our enterprise insight publications or webinars.</li>
             <li>Submit proposals, project scopes, or career applications.</li>
-            <li>Interact with our proprietary product sandboxes (ChatINK, SAPBlox).</li>
+            <li>Interact with our products and services.</li>
           </ul>
         </section>
 
@@ -78,7 +78,7 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-3">
           <h2 className="text-base font-bold text-slate-900">5. Information Security & Data Governance</h2>
           <p>
-            As an ISO/IEC 27001:2022 certified organization, INK IT Solutions maintains stringent technical, administrative, and physical security measures. All communications are encrypted in transit via modern TLS protocols, and stored data is protected by role-based access control (RBAC), multi-factor authentication (MFA), and audit logging.
+            INK IT Solutions’ company story states that the organization is ISO 27001 certified. For current information about the certification scope and specific security controls, contact the company.
           </p>
         </section>
 

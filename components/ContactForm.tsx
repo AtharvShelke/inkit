@@ -156,8 +156,7 @@ export function ContactForm({ defaultService }: ContactFormProps) {
               <option value="SAP Joule & Enterprise AI">SAP Joule &amp; Enterprise AI Copilot</option>
               <option value="SAP Sales & Service Cloud (CX)">SAP Sales &amp; Service Cloud (CX Suite)</option>
               <option value="Oracle PeopleSoft HCM & STP2">Oracle PeopleSoft HCM &amp; Single Touch Payroll Phase 2</option>
-              <option value="ChatINK (2-Way SMS for SuccessFactors)">ChatINK (SAP Store Certified 2-Way SMS)</option>
-              <option value="SAPBlox BTP Blockchain Connector">SAPBlox Enterprise Blockchain Connector</option>
+              <option value="ChatInk (conversational AI for SuccessFactors)">ChatInk (SAP SuccessFactors conversational AI)</option>
               <option value="Global Competency Centre (GCC)">Global Competency Centre (GCC) Talent Solutions</option>
             </select>
           </div>

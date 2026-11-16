@@ -1,23 +1,12 @@
 'use client';
 
-import React, { useRef, useMemo, useState, useCallback } from 'react';
+import { useRef, useMemo, useEffect, useState } from 'react';
 import * as THREE from 'three';
-import { useFrame, ThreeEvent } from '@react-three/fiber';
-import {
-  heroSatellites,
-  RING_CONFIGS,
-  RingIndex,
-  SatelliteService,
-  SHOWCASE_SPOTS,
-  CONTINUOUS_TOUR,
-  T_STAGGER,
-  T_CYCLE,
-  ORBIT_OMEGA,
-  SATELLITE_OFFSETS,
-} from './heroOrbitData';
-import { heroProgress } from './progressRefs';
-import { isViewVisible } from './sceneVisibility';
+import { DecalGeometry } from 'three/examples/jsm/geometries/DecalGeometry.js';
+import { useFrame, useThree } from '@react-three/fiber';
 import { getReducedMotion } from '@/lib/motion';
+import { HERO_ORB_SERVICE_SLUGS } from './heroOrbitData';
+import { heroEntrance } from './progressRefs';
 
 interface SatellitesOrbitsProps {
   progress?: number;
@@ -25,396 +14,811 @@ interface SatellitesOrbitsProps {
   clickedSlug?: string | null;
   onClickSatellite?: (slug: string) => void;
   onActiveSatelliteChange?: (slug: string) => void;
+  isMobile?: boolean;
   maxSatellites?: number;
   enableTrails?: boolean;
 }
 
-export function SatellitesOrbits({
-  progress = 0,
-  activeSlug = null,
-  clickedSlug = null,
-  onClickSatellite,
-  onActiveSatelliteChange,
-  maxSatellites = 12,
-  enableTrails = true,
-}: SatellitesOrbitsProps) {
-  const [hoveredSphereSlug, setHoveredSphereSlug] = useState<string | null>(null);
+type NodeType = 'sap' | 'cloud' | 'analytics' | 'architecture';
 
-  // Active satellites list (capped if on mobile)
-  const activeSatellites = useMemo(() => {
-    return heroSatellites.slice(0, maxSatellites);
-  }, [maxSatellites]);
+// Mathematical Keplerian 3D orbital position helper
+function getOrbitPoint(
+  theta: number,
+  a: number,
+  b: number,
+  incline: number,
+  rot: number
+): THREE.Vector3 {
+  const x0 = a * Math.cos(theta);
+  const y0 = b * Math.sin(theta);
+  const cosR = Math.cos(rot);
+  const sinR = Math.sin(rot);
+  const x1 = x0 * cosR - y0 * sinR;
+  const y1 = x0 * sinR + y0 * cosR;
+  const cosI = Math.cos(incline);
+  const sinI = Math.sin(incline);
+  const y2 = y1 * cosI;
+  const z2 = -y1 * sinI;
+  return new THREE.Vector3(x1, y2, z2);
+}
 
-  // Continuous orbital clock and click-alignment offset
-  const orbitTimeRef = useRef<number>(0);
-  const clickAlignmentRef = useRef<number>(0);
-  const lastActiveStepRef = useRef<number>(-1);
+// 4 Major Planetary Technology Satellites (Rich jewel-tone color system matching brand tokens)
+interface PlanetaryMoonDef {
+  id: NodeType;
+  slug: string;
+  name: string;
+  shortName: string;
+  tagline: string;
+  radius: number;
+  semiMajorA: number;
+  semiMinorB: number;
+  inclination: number; // Distinct orbital tilt in radians
+  orbitRotation: number;
+  orbitSpeed: number;
+  initialPhase: number;
+  color: string;
+  emissiveColor: string;
+  accentColor: string;
+}
 
-  const satelliteMeshRefs = useRef<Record<string, THREE.Mesh>>({});
-  const sharedWorldPos = useRef(new THREE.Vector3());
-  const sharedProjected = useRef(new THREE.Vector3());
-  const trailMaterialRefs = useRef<Record<string, THREE.LineBasicMaterial | null>>({});
-  const ringGroupRefs = useRef<Record<RingIndex, THREE.Group | null>>({ 1: null, 2: null, 3: null });
+const PLANETARY_MOONS: PlanetaryMoonDef[] = [
+  {
+    id: 'sap',
+    slug: HERO_ORB_SERVICE_SLUGS.sap,
+    name: 'SAP S/4HANA',
+    shortName: 'Clean Core ERP',
+    tagline: 'Enterprise Transformation',
+    radius: 0.48,
+    semiMajorA: 4.6,
+    semiMinorB: 2.6,
+    inclination: 0.50, // +28.6 deg inclination
+    orbitRotation: -0.22,
+    orbitSpeed: 0.082,
+    initialPhase: 1.65, // Upper-left
+    color: '#0D4D45', // Muted Deep Emerald / Architectural Teal
+    emissiveColor: '#042420',
+    accentColor: '#8BB2A6', // Desaturated sage
+  },
+  {
+    id: 'cloud',
+    slug: HERO_ORB_SERVICE_SLUGS.cloud,
+    name: 'SAP BTP Cloud',
+    shortName: 'Cloud Extensibility',
+    tagline: 'Integration & Apps',
+    radius: 0.44,
+    semiMajorA: 6.2,
+    semiMinorB: 3.4,
+    inclination: -0.38, // Counter-inclination: -21.8 deg
+    orbitRotation: 0.28,
+    orbitSpeed: 0.068,
+    initialPhase: 5.80, // Mid-right
+    color: '#1B3F58', // Restrained cool slate-blue
+    emissiveColor: '#0B1E2B',
+    accentColor: '#8CAABF', // Desaturated mist-blue
+  },
+  {
+    id: 'analytics',
+    slug: HERO_ORB_SERVICE_SLUGS.analytics,
+    name: 'Analytics Cloud',
+    shortName: 'Real-Time Telemetry',
+    tagline: 'Predictive Intelligence',
+    radius: 0.42,
+    semiMajorA: 7.8,
+    semiMinorB: 4.1,
+    inclination: 0.42, // +24.1 deg inclination
+    orbitRotation: -0.36,
+    orbitSpeed: 0.052,
+    initialPhase: 3.10, // Far-left
+    color: '#4E5F6B', // Desaturated silver / platinum-graphite
+    emissiveColor: '#1E2830',
+    accentColor: '#B5C4CC', // Platinum sheen
+  },
+  {
+    id: 'architecture',
+    slug: HERO_ORB_SERVICE_SLUGS.architecture,
+    name: 'Signavio Architecture',
+    shortName: 'Process Intelligence',
+    tagline: 'Mining & Optimization',
+    radius: 0.44,
+    semiMajorA: 8.4,
+    semiMinorB: 4.2,
+    inclination: -0.38, // Counter-inclination: -21.8 deg
+    orbitRotation: 0.18,
+    orbitSpeed: 0.042,
+    initialPhase: 4.20, // Lower-left / lower-center trajectory
+    color: '#9E824C', // Champagne Gold / Burnished Bronze
+    emissiveColor: '#3D3016',
+    accentColor: '#D9C59A', // Soft champagne
+  },
+];
 
-  // Single shared sphere geometry for all satellites
-  const sphereGeometry = useMemo(() => new THREE.SphereGeometry(1, 16, 16), []);
-  const glowTexture = useMemo(() => {
-    const size = 32;
-    const data = new Uint8Array(size * size * 4);
-    for (let y = 0; y < size; y++) {
-      for (let x = 0; x < size; x++) {
-        const distance = Math.hypot((x + 0.5 - size / 2) / (size / 2), (y + 0.5 - size / 2) / (size / 2));
-        const falloff = THREE.MathUtils.clamp(1 - distance, 0, 1);
-        const offset = (y * size + x) * 4;
-        data[offset] = 255;
-        data[offset + 1] = 255;
-        data[offset + 2] = 255;
-        data[offset + 3] = Math.round(falloff * falloff * 255);
-      }
-    }
-    const texture = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
-    texture.minFilter = THREE.LinearFilter;
-    texture.magFilter = THREE.LinearFilter;
-    texture.needsUpdate = true;
-    return texture;
-  }, []);
+// 5th grand sweeping orbital arc spanning the celestial background (Warm Champagne Starlight Sheen)
+const COSMIC_SWEEP_ORBIT = {
+  semiMajorA: 11.6,
+  semiMinorB: 5.6,
+  inclination: 0.54,
+  orbitRotation: 0.14,
+};
 
-  // Pre-generate 3 ring line geometries (circle of radius R with 64 segments)
-  const ringGeometries = useMemo(() => {
-    const geoms: Record<RingIndex, THREE.BufferGeometry> = {
-      1: new THREE.BufferGeometry(),
-      2: new THREE.BufferGeometry(),
-      3: new THREE.BufferGeometry(),
+// 3 small satin pearl moonlets revolving along orbits
+const MOONLETS = [
+  { a: 4.6, b: 2.6, inc: 0.50, rot: -0.22, speed: 0.075, phase: 5.2, r: 0.050 },
+  { a: 6.2, b: 3.4, inc: -0.38, rot: 0.28, speed: 0.062, phase: 3.6, r: 0.055 },
+  { a: 8.4, b: 4.2, inc: -0.38, rot: 0.18, speed: 0.040, phase: 2.5, r: 0.048 },
+];
+
+// Traveling photon specular glints along orbital tracks
+const PHOTON_PULSES = [
+  { a: 4.6, b: 2.6, inc: 0.50, rot: -0.22, speed: 0.16, phase: 0.0, color: '#C8B282' }, // Champagne
+  { a: 6.2, b: 3.4, inc: -0.38, rot: 0.28, speed: 0.13, phase: 2.3, color: '#B0C0C4' }, // Silver
+  { a: 8.4, b: 4.2, inc: -0.38, rot: 0.18, speed: 0.08, phase: 1.1, color: '#D4C49E' }, // Soft champagne
+];
+
+// Refined, subtle stardust wake trailing each major satellite
+const TRAIL_OFFSETS = [0.035, 0.075];
+const TRAIL_SCALES = [0.014, 0.009];
+const TRAIL_OPACITIES = [0.18, 0.08];
+
+// Precision high-DPI (512x512) laser-etched architectural vector insignia for satellite medallions
+function createDecalTexture(type: NodeType, maxAnisotropy: number): THREE.CanvasTexture | null {
+  if (typeof document === 'undefined') return null;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  ctx.clearRect(0, 0, 512, 512);
+
+  if (type === 'sap') {
+    // Subtle satin circular recess
+    ctx.fillStyle = 'rgba(4, 28, 25, 0.50)';
+    ctx.beginPath();
+    ctx.arc(256, 256, 175, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Laser-etched hairline border
+    ctx.strokeStyle = 'rgba(216, 229, 226, 0.35)';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Architectural SAP wordmark in muted platinum
+    ctx.fillStyle = '#E8F0EE';
+    ctx.font = '700 96px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('SAP', 256, 258);
+  } else if (type === 'cloud') {
+    // Subtle satin circular recess
+    ctx.fillStyle = 'rgba(11, 30, 43, 0.50)';
+    ctx.beginPath();
+    ctx.arc(256, 256, 175, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(200, 218, 230, 0.30)';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Architectural cloud network node topology
+    ctx.strokeStyle = '#E8F0EE';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    const path = new Path2D(
+      'M 180 300 C 150 300, 130 275, 130 245 C 130 218, 152 195, 180 192 C 192 155, 225 130, 265 130 C 315 130, 350 162, 358 208 C 380 212, 396 230, 396 255 C 396 280, 376 300, 350 300 Z'
+    );
+    ctx.stroke(path);
+
+    // Center interconnected telemetry node
+    ctx.fillStyle = '#E8F0EE';
+    ctx.beginPath();
+    ctx.arc(265, 230, 12, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (type === 'analytics') {
+    // Subtle satin circular recess
+    ctx.fillStyle = 'rgba(30, 40, 48, 0.50)';
+    ctx.beginPath();
+    ctx.arc(256, 256, 175, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(200, 218, 230, 0.30)';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Precision scientific telemetry datum lines
+    ctx.fillStyle = '#E8F0EE';
+    ctx.beginPath();
+    ctx.roundRect(175, 245, 34, 75, 8);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.roundRect(239, 195, 34, 125, 8);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.roundRect(303, 145, 34, 175, 8);
+    ctx.fill();
+
+    // Precision datum horizon line
+    ctx.strokeStyle = 'rgba(232, 240, 238, 0.70)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(150, 335);
+    ctx.lineTo(362, 335);
+    ctx.stroke();
+  } else if (type === 'architecture') {
+    // Subtle satin circular recess
+    ctx.fillStyle = 'rgba(48, 38, 18, 0.50)';
+    ctx.beginPath();
+    ctx.arc(256, 256, 175, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(240, 230, 205, 0.35)';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Precision wireframe isometric governance geometry
+    const drawIsometricPrism = (cx: number, cy: number, r: number) => {
+      ctx.strokeStyle = '#F5EEDB';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Top rhomb
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - r);
+      ctx.lineTo(cx + r * 0.866, cy - r * 0.5);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(cx - r * 0.866, cy - r * 0.5);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Down edges
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx, cy + r);
+      ctx.moveTo(cx + r * 0.866, cy - r * 0.5);
+      ctx.lineTo(cx + r * 0.866, cy + r * 0.5);
+      ctx.moveTo(cx - r * 0.866, cy - r * 0.5);
+      ctx.lineTo(cx - r * 0.866, cy + r * 0.5);
+      ctx.stroke();
+
+      // Bottom V
+      ctx.beginPath();
+      ctx.moveTo(cx - r * 0.866, cy + r * 0.5);
+      ctx.lineTo(cx, cy + r);
+      ctx.lineTo(cx + r * 0.866, cy + r * 0.5);
+      ctx.stroke();
     };
 
-    ([1, 2, 3] as RingIndex[]).forEach((ringId) => {
-      const radius = RING_CONFIGS[ringId].radius * 0.72;
-      const points: THREE.Vector3[] = [];
-      const segments = 64;
-      for (let i = 0; i <= segments; i++) {
-        const theta = (i / segments) * Math.PI * 2;
-        points.push(new THREE.Vector3(radius * Math.cos(theta), radius * Math.sin(theta), 0));
-      }
-      geoms[ringId].setFromPoints(points);
-    });
+    drawIsometricPrism(256, 240, 68);
+  }
 
-    return geoms;
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.anisotropy = Math.min(maxAnisotropy, 4);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+export function SatellitesOrbits(props?: SatellitesOrbitsProps) {
+  const { activeSlug = null, enableTrails = true } = props ?? {};
+  const maxAnisotropy = useThree((state) => state.gl.capabilities.getMaxAnisotropy());
+
+  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
+  const speedFactorRef = useRef(1.0);
+  const satScaleSmoothRef = useRef<number[]>([1, 1, 1, 1]);
+
+  const moonGroupRefs = useRef<(THREE.Group | null)[]>([]);
+  const sphereMeshRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const moonletMeshRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const photonMeshRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const trailMeshRefs = useRef<(THREE.Mesh | null)[]>([]);
+
+  useEffect(() => {
+    return () => {
+      document.body.style.cursor = '';
+    };
   }, []);
 
-  // Pre-generate trail geometries per satellite
-  const trailGeometries = useMemo(() => {
-    const dict: Record<string, THREE.BufferGeometry> = {};
-    activeSatellites.forEach((sat) => {
-      const g = new THREE.BufferGeometry();
-      const positions = new Float32Array(24 * 3); // 24 points max
-      g.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      dict[sat.slug] = g;
-    });
-    return dict;
-  }, [activeSatellites]);
+  // 1. Genuine 3D Multi-Planar Wire Orbits (Unveiled one by one)
+  const { coreGeometries, glowGeometries } = useMemo(() => {
+    const allOrbits = [
+      ...PLANETARY_MOONS.map((m) => ({
+        a: m.semiMajorA,
+        b: m.semiMinorB,
+        inc: m.inclination,
+        rot: m.orbitRotation,
+      })),
+      {
+        a: COSMIC_SWEEP_ORBIT.semiMajorA,
+        b: COSMIC_SWEEP_ORBIT.semiMinorB,
+        inc: COSMIC_SWEEP_ORBIT.inclination,
+        rot: COSMIC_SWEEP_ORBIT.orbitRotation,
+      },
+    ];
 
-  const trailBuffers = useMemo<Record<string, { points: Float32Array; head: number; length: number }>>(() => {
-    const buffers: Record<string, { points: Float32Array; head: number; length: number }> = {};
-    activeSatellites.forEach((sat) => {
-      buffers[sat.slug] = { points: new Float32Array(16 * 3), head: 0, length: 0 };
-    });
-    return buffers;
-  }, [activeSatellites]);
+    const cores: THREE.TubeGeometry[] = [];
+    const glows: THREE.TubeGeometry[] = [];
 
-  React.useEffect(() => () => {
-    sphereGeometry.dispose();
-    glowTexture.dispose();
-    Object.values(ringGeometries).forEach((geometry) => geometry.dispose());
-    Object.values(trailGeometries).forEach((geometry) => geometry.dispose());
-  }, [sphereGeometry, glowTexture, ringGeometries, trailGeometries]);
-
-  // Satellite interaction handlers: hover provides subtle sphere glow, click triggers showcase lock
-  const handlePointerOver = useCallback(
-    (e: ThreeEvent<PointerEvent>, sat: SatelliteService) => {
-      e.stopPropagation();
-      setHoveredSphereSlug(sat.slug);
-      if (typeof document !== 'undefined') {
-        document.body.style.cursor = 'pointer';
+    allOrbits.forEach((orbit) => {
+      const sampleCount = 120;
+      const pts: THREE.Vector3[] = [];
+      for (let i = 0; i < sampleCount; i++) {
+        const theta = (i / sampleCount) * Math.PI * 2;
+        pts.push(getOrbitPoint(theta, orbit.a, orbit.b, orbit.inc, orbit.rot));
       }
-    },
-    []
-  );
+      const curve = new THREE.CatmullRomCurve3(pts, true);
 
-  const handlePointerOut = useCallback(
-    (e: ThreeEvent<PointerEvent>) => {
-      e.stopPropagation();
-      setHoveredSphereSlug(null);
-      if (typeof document !== 'undefined') {
-        document.body.style.cursor = 'default';
-      }
-    },
-    []
-  );
+      // Sleek metallic core filament: ultra-thin, razor-sharp trajectory (radius: 0.0035, 8 segments)
+      cores.push(new THREE.TubeGeometry(curve, 180, 0.0035, 8, true));
+      // Subtle ambient depth sheath (radius: 0.006, 6 segments)
+      glows.push(new THREE.TubeGeometry(curve, 120, 0.006, 6, true));
+    });
 
-  const handleClick = useCallback(
-    (e: ThreeEvent<MouseEvent>, sat: SatelliteService) => {
-      e.stopPropagation();
-      onClickSatellite?.(sat.slug);
-    },
-    [onClickSatellite]
-  );
+    return { coreGeometries: cores, glowGeometries: glows };
+  }, []);
 
-  // Group satellite list by ring
-  const ringSatellites = useMemo(() => {
+  // 2. Individual Orbit Materials: Elegant Astronomical Visual Hierarchy
+  // Visual hierarchy:
+  // 1. Primary orbit (Orbit 0, SAP S/4HANA): Subtle champagne metallic
+  // 2. Secondary orbit (Orbit 1, SAP BTP Cloud): Muted silver
+  // 3. Secondary orbit (Orbit 2, Analytics Cloud): Platinum-slate
+  // 4. Tertiary orbit (Orbit 3, Signavio Architecture): Low-opacity deep teal
+  // 5. Cosmic sweep (Orbit 4): Gossamer champagne starlight
+  const orbitMaterials = useMemo(() => {
+    const orbitConfigs = [
+      { core: '#C8B282', emissive: '#3D341D', glow: '#C8B282', metalness: 0.88, roughness: 0.22, maxCoreOp: 0.60, maxGlowOp: 0.12 }, // Primary: Champagne metallic
+      { core: '#B0C0C4', emissive: '#1E2B2E', glow: '#B0C0C4', metalness: 0.82, roughness: 0.26, maxCoreOp: 0.45, maxGlowOp: 0.08 }, // Secondary: Muted silver
+      { core: '#9EACB5', emissive: '#1B242B', glow: '#9EACB5', metalness: 0.80, roughness: 0.28, maxCoreOp: 0.38, maxGlowOp: 0.06 }, // Secondary: Platinum-slate
+      { core: '#145A50', emissive: '#072420', glow: '#145A50', metalness: 0.65, roughness: 0.35, maxCoreOp: 0.28, maxGlowOp: 0.05 }, // Tertiary: Deep teal
+      { core: '#D4C49E', emissive: '#2B2412', glow: '#D4C49E', metalness: 0.75, roughness: 0.30, maxCoreOp: 0.18, maxGlowOp: 0.04 }, // Sweep: Gossamer champagne
+    ];
+
+    const coreMats = orbitConfigs.map(
+      (c) =>
+        new THREE.MeshStandardMaterial({
+          color: new THREE.Color(c.core),
+          metalness: c.metalness,
+          roughness: c.roughness,
+          emissive: new THREE.Color(c.emissive),
+          emissiveIntensity: 0.12,
+          transparent: true,
+          opacity: 0,
+        })
+    );
+
+    const glowMats = orbitConfigs.map(
+      (c) =>
+        new THREE.MeshBasicMaterial({
+          color: new THREE.Color(c.glow),
+          transparent: true,
+          opacity: 0,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        })
+    );
+
+    return { coreMats, glowMats, configs: orbitConfigs };
+  }, []);
+
+  // 3. Satin Platinum/Champagne Pearl Material for small moonlets
+  const pearlMaterial = useMemo(() => {
+    return new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color('#E8EBEA'),
+      metalness: 0.65,
+      roughness: 0.24,
+      clearcoat: 0.28,
+      clearcoatRoughness: 0.18,
+      emissive: new THREE.Color('#0F2622'),
+      emissiveIntensity: 0.08,
+      transparent: true,
+      opacity: 0,
+    });
+  }, []);
+
+  // 4. Traveling photon specular glints
+  const photonMaterials = useMemo(() => {
+    return PHOTON_PULSES.map(
+      (p) =>
+        new THREE.MeshBasicMaterial({
+          color: new THREE.Color(p.color),
+          transparent: true,
+          opacity: 0,
+          blending: THREE.AdditiveBlending,
+        })
+    );
+  }, []);
+
+  // 5. Comet wake telemetry trail materials
+  const trailMaterials = useMemo(() => {
+    return PLANETARY_MOONS.flatMap((moon) =>
+      TRAIL_OPACITIES.map(
+        (op) =>
+          new THREE.MeshBasicMaterial({
+            color: new THREE.Color(moon.accentColor),
+            transparent: true,
+            opacity: op,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          })
+      )
+    );
+  }, []);
+
+  // 6. High-resolution vector decal textures for technology marks
+  const decalTextures = useMemo(() => {
     return {
-      1: activeSatellites.filter((s) => s.ring === 1),
-      2: activeSatellites.filter((s) => s.ring === 2),
-      3: activeSatellites.filter((s) => s.ring === 3),
+      sap: createDecalTexture('sap', maxAnisotropy),
+      cloud: createDecalTexture('cloud', maxAnisotropy),
+      analytics: createDecalTexture('analytics', maxAnisotropy),
+      architecture: createDecalTexture('architecture', maxAnisotropy),
     };
-  }, [activeSatellites]);
+  }, [maxAnisotropy]);
 
-  // Continuous orbital motion loop (like real planetary satellites)
-  useFrame((state, delta) => {
-    if (!isViewVisible('hero')) return;
-    const isReduced = getReducedMotion();
-    const curProgress = typeof progress === 'number' && progress > 0 ? progress : (heroProgress?.current || 0);
-    const viewRect = document.getElementById('hero-visual')?.getBoundingClientRect();
-    const heroCopyRight = window.innerWidth >= 1024
-      ? document.querySelector('.hero-copy')?.getBoundingClientRect().right
-      : undefined;
+  // 7. Pre-bake curved decal geometries conforming exactly to sphere front curvature
+  const decalGeometries = useMemo(() => {
+    return PLANETARY_MOONS.map((moon) => {
+      const dummySphere = new THREE.Mesh(new THREE.SphereGeometry(moon.radius, 48, 48));
+      return new DecalGeometry(
+        dummySphere,
+        new THREE.Vector3(0, 0, moon.radius),
+        new THREE.Euler(0, 0, 0),
+        new THREE.Vector3(moon.radius * 1.25, moon.radius * 1.25, moon.radius * 0.45)
+      );
+    });
+  }, []);
 
-    // Advance continuous orbital clock smoothly every frame without pausing
-    if (!isReduced) {
-      orbitTimeRef.current += delta;
-    }
-    const currentAngle = (orbitTimeRef.current * ORBIT_OMEGA) % (Math.PI * 2);
-
-    // If a satellite was clicked, smoothly calculate alignment to bring it to its showcase spot
-    let targetClickDelta = 0;
-    if (clickedSlug) {
-      const clickedSat = activeSatellites.find((s) => s.slug === clickedSlug);
-      if (clickedSat) {
-        const baseAngle = ((SATELLITE_OFFSETS[clickedSat.slug] ?? 0) + currentAngle) % (Math.PI * 2);
-        const spotAngle = SHOWCASE_SPOTS[clickedSat.ring];
-        const diff = (spotAngle - baseAngle) % (Math.PI * 2);
-        targetClickDelta = ((diff + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+  // 8. Precision decal materials receiving scene lighting
+  const decalMaterials = useMemo(() => {
+    const mats: Record<string, THREE.MeshStandardMaterial> = {};
+    PLANETARY_MOONS.forEach((moon) => {
+      const tex = decalTextures[moon.id];
+      if (tex) {
+        mats[moon.id] = new THREE.MeshStandardMaterial({
+          map: tex,
+          transparent: true,
+          polygonOffset: true,
+          polygonOffsetFactor: -4,
+          polygonOffsetUnits: -4,
+          roughness: 0.22,
+          metalness: 0.20,
+          depthTest: true,
+          depthWrite: false,
+        });
       }
-    }
+    });
+    return mats;
+  }, [decalTextures]);
 
-    // Smoothly ease alignment offset towards target (damped spring transition)
-    const lerpSpeed = clickedSlug ? 1 - Math.exp(-6 * delta) : 1 - Math.exp(-4 * delta);
-    clickAlignmentRef.current += (targetClickDelta - clickAlignmentRef.current) * lerpSpeed;
-
-    // Detect when each satellite enters the showcase arrival checkpoint in idle mode
-    if (!clickedSlug) {
-      const normalizedTime = ((orbitTimeRef.current % T_CYCLE) + T_CYCLE) % T_CYCLE;
-      const step = Math.floor(normalizedTime / T_STAGGER);
-      if (step !== lastActiveStepRef.current) {
-        lastActiveStepRef.current = step;
-        const featured = CONTINUOUS_TOUR[step % CONTINUOUS_TOUR.length];
-        if (featured) {
-          onActiveSatelliteChange?.(featured.slug);
-        }
-      }
-    }
-
-    // Determine current featured satellite (clicked lock overrides tour step)
-    const currentActiveSlug =
-      clickedSlug ||
-      activeSlug ||
-      CONTINUOUS_TOUR[Math.floor((((orbitTimeRef.current % T_CYCLE) + T_CYCLE) % T_CYCLE) / T_STAGGER)]?.slug;
-
-    ([1, 2, 3] as RingIndex[]).forEach((ringId) => {
-      const cfg = RING_CONFIGS[ringId];
-      const satellites = ringSatellites[ringId];
-
-      // Update ring group scale dynamically on scroll
-      const ringGroup = ringGroupRefs.current[ringId];
-      if (ringGroup) {
-        ringGroup.scale.setScalar(1 + curProgress * 0.25);
-      }
-
-      satellites.forEach((sat) => {
-        // Continuous orbital position: base deterministic offset + continuous angle + smooth click alignment
-        const baseOffset = SATELLITE_OFFSETS[sat.slug] ?? 0;
-        const angle = baseOffset + currentAngle + clickAlignmentRef.current;
-        const radius = cfg.radius * 0.72 * (1 + curProgress * 0.25);
-        const x = radius * Math.cos(angle);
-        const y = radius * Math.sin(angle);
-
-        const mesh = satelliteMeshRefs.current[sat.slug];
-        if (mesh) {
-          mesh.position.set(x, y, 0);
-
-          // Satellite scaling when active (1.45x) or hovered by pointer (1.18x)
-          const isThisActive = currentActiveSlug === sat.slug;
-          const isThisHovered = hoveredSphereSlug === sat.slug;
-          const baseSize = sat.ring === 1 ? 0.24 : sat.ring === 2 ? 0.26 : 0.28;
-          const targetScale = isThisActive
-            ? baseSize * 1.45
-            : isThisHovered
-            ? baseSize * 1.18
-            : baseSize;
-          mesh.scale.setScalar(THREE.MathUtils.lerp(mesh.scale.x, targetScale, 0.18));
-
-          // Dim others to 0.20 when one is active
-          const mat = mesh.material as THREE.MeshStandardMaterial;
-          if (mat) {
-            const isDimmed = !!currentActiveSlug && !isThisActive && !isThisHovered;
-            const targetEmissive = isThisActive
-              ? 1.0
-              : isThisHovered
-              ? 0.88
-              : isDimmed
-              ? 0.20
-              : 0.65;
-            mat.emissiveIntensity = THREE.MathUtils.lerp(mat.emissiveIntensity, targetEmissive, 0.18);
-            let screenOpacity = 1;
-            if (heroCopyRight !== undefined) {
-              mesh.getWorldPosition(sharedWorldPos.current);
-              sharedProjected.current.copy(sharedWorldPos.current).project(state.camera);
-              const screenX = (viewRect?.left ?? 0) + ((sharedProjected.current.x + 1) * (viewRect?.width ?? state.size.width)) / 2;
-              const t = THREE.MathUtils.clamp((screenX - (heroCopyRight + 16)) / 120, 0, 1);
-              screenOpacity = t * t * (3 - 2 * t);
-            }
-            const dimOpacity = isDimmed ? 0.35 : 1;
-            mat.opacity = THREE.MathUtils.lerp(mat.opacity, dimOpacity * screenOpacity, 0.18);
-            const trailMaterial = trailMaterialRefs.current[sat.slug];
-            if (trailMaterial) trailMaterial.opacity = screenOpacity * (isThisActive ? 0.75 : 0.22);
-          }
-
-          // Fixed 16-point ring buffer trail update along continuous path
-          if (enableTrails && !isReduced) {
-            const trail = trailBuffers[sat.slug];
-            const writeAt = trail.length < 16 ? (trail.head + trail.length) % 16 : trail.head;
-            trail.points[writeAt * 3] = x;
-            trail.points[writeAt * 3 + 1] = y;
-            trail.points[writeAt * 3 + 2] = 0;
-            if (trail.length < 16) trail.length += 1;
-            else trail.head = (trail.head + 1) % 16;
-            const geom = trailGeometries[sat.slug];
-            if (geom) {
-              const posAttr = geom.getAttribute('position') as THREE.BufferAttribute;
-              for (let pIdx = 0; pIdx < trail.length; pIdx++) {
-                const sourceAt = ((trail.head + pIdx) % 16) * 3;
-                posAttr.setXYZ(pIdx, trail.points[sourceAt], trail.points[sourceAt + 1], trail.points[sourceAt + 2]);
-              }
-              geom.setDrawRange(0, trail.length);
-              posAttr.needsUpdate = true;
-            }
-          }
-        }
+  // 9. Premium Satin Celestial PBR Satellite Body Materials
+  const satelliteMaterials = useMemo(() => {
+    const mats: Record<string, THREE.MeshPhysicalMaterial> = {};
+    PLANETARY_MOONS.forEach((moon) => {
+      const isGold = moon.id === 'architecture';
+      const isSilver = moon.id === 'analytics';
+      mats[moon.id] = new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color(moon.color),
+        metalness: isGold ? 0.78 : isSilver ? 0.72 : 0.55,
+        roughness: 0.26,
+        clearcoat: 0.25,
+        clearcoatRoughness: 0.18,
+        reflectivity: 0.82,
+        sheen: 0.18,
+        sheenColor: new THREE.Color(moon.accentColor),
+        specularColor: new THREE.Color('#D8E5E2'),
+        specularIntensity: 0.90,
+        emissive: new THREE.Color(moon.emissiveColor),
+        emissiveIntensity: 0.10,
       });
     });
+    return mats;
+  }, []);
 
-    // Expose screen projection data only for screenshot QA runs
-    // @ts-expect-error screenshot-only debug hook
-    if (typeof window !== 'undefined' && window.__sceneCanvasDebug && state.camera) {
-      const { camera, size } = state;
-      const offsetX = viewRect?.left ?? 0;
-      const offsetY = viewRect?.top ?? 0;
-      const wp = sharedWorldPos.current;
-      const sp = sharedProjected.current;
-      // @ts-expect-error screenshot-only debug hook
-      window.__sceneCanvasDebug.projectedSatellites = activeSatellites.map((sat) => {
-        const mesh = satelliteMeshRefs.current[sat.slug];
-        if (!mesh) return { slug: sat.slug, x: 0, y: 0, z: 0 };
-        mesh.getWorldPosition(wp);
-        sp.copy(wp).project(camera);
-        const screenX = offsetX + ((sp.x + 1) * (viewRect?.width ?? size.width)) / 2;
-        const screenY = offsetY + ((-sp.y + 1) * (viewRect?.height ?? size.height)) / 2;
-        return {
-          slug: sat.slug,
-          x: Math.round(screenX),
-          y: Math.round(screenY),
-          z: sp.z,
-        };
-      });
+  // Cleanup on unmount
+  useEffect(() => () => {
+    coreGeometries.forEach((g) => g.dispose());
+    glowGeometries.forEach((g) => g.dispose());
+    orbitMaterials.coreMats.forEach((m) => m.dispose());
+    orbitMaterials.glowMats.forEach((m) => m.dispose());
+    pearlMaterial.dispose();
+    photonMaterials.forEach((m) => m.dispose());
+    trailMaterials.forEach((m) => m.dispose());
+    decalGeometries.forEach((g) => g.dispose());
+    Object.values(decalMaterials).forEach((m) => m?.dispose());
+    Object.values(decalTextures).forEach((t) => t?.dispose());
+    Object.values(satelliteMaterials).forEach((m) => m?.dispose());
+  }, [
+    coreGeometries,
+    glowGeometries,
+    orbitMaterials,
+    pearlMaterial,
+    photonMaterials,
+    trailMaterials,
+    decalGeometries,
+    decalMaterials,
+    decalTextures,
+    satelliteMaterials,
+  ]);
+
+  // References for mutable material properties inside useFrame to satisfy compiler immutability rules
+  const orbitMatsRef = useRef(orbitMaterials);
+  const pearlMatRef = useRef(pearlMaterial);
+  const photonMatsRef = useRef(photonMaterials);
+
+  useEffect(() => {
+    orbitMatsRef.current = orbitMaterials;
+    pearlMatRef.current = pearlMaterial;
+    photonMatsRef.current = photonMaterials;
+  }, [orbitMaterials, pearlMaterial, photonMaterials]);
+
+  // Persistent angle accumulators
+  const moonAngles = useRef<number[]>(PLANETARY_MOONS.map((m) => m.initialPhase));
+  const moonletAngles = useRef<number[]>(MOONLETS.map((m) => m.phase));
+  const photonAngles = useRef<number[]>(PHOTON_PULSES.map((p) => p.phase));
+
+  // Frame animation: Keplerian planetary orbits & sequential unveiling
+  useFrame((state, delta) => {
+    const isReduced = getReducedMotion();
+    const speedMult = isReduced ? 0 : (heroEntrance?.speedMultiplier ?? 1.0);
+    const orbitProgresses = isReduced ? [1, 1, 1, 1, 1] : (heroEntrance?.orbitProgresses ?? [1, 1, 1, 1, 1]);
+    const satScales = heroEntrance?.satelliteScales ?? [1, 1, 1, 1];
+    const dt = Math.min(delta, 0.05);
+    const now = state.clock.getElapsedTime();
+
+    // Gentle deceleration on hover
+    const targetSpeedFactor = hoveredSlug ? 0.30 : 1.0;
+    speedFactorRef.current = THREE.MathUtils.lerp(speedFactorRef.current, targetSpeedFactor, 0.08);
+    const effectiveSpeedMult = speedMult * speedFactorRef.current;
+
+    // Sequential orbit path unveiling with calibrated visual hierarchy
+    const activeOrbitMats = orbitMatsRef.current;
+    activeOrbitMats.coreMats.forEach((coreMat, i) => {
+      const p = orbitProgresses[i] ?? 1.0;
+      const maxOp = activeOrbitMats.configs[i]?.maxCoreOp ?? 0.50;
+      coreMat.opacity = THREE.MathUtils.lerp(0.0, maxOp, p);
+      coreMat.emissiveIntensity = THREE.MathUtils.lerp(0.0, hoveredSlug ? 0.22 : 0.10, p);
+    });
+
+    activeOrbitMats.glowMats.forEach((glowMat, i) => {
+      const p = orbitProgresses[i] ?? 1.0;
+      const maxGlow = activeOrbitMats.configs[i]?.maxGlowOp ?? 0.08;
+      glowMat.opacity = THREE.MathUtils.lerp(0.0, hoveredSlug ? maxGlow * 1.5 : maxGlow, p);
+    });
+
+    const globalOrbitP = orbitProgresses[4] ?? 1.0;
+    if (pearlMatRef.current) {
+      pearlMatRef.current.opacity = THREE.MathUtils.lerp(0.0, 0.45, globalOrbitP);
     }
+    photonMatsRef.current.forEach((m, idx) => {
+      const p = orbitProgresses[idx] ?? 1.0;
+      m.opacity = THREE.MathUtils.lerp(0.0, 0.40, p);
+    });
+
+    // 1. Revolve each major satellite moon along its orbit
+    PLANETARY_MOONS.forEach((moon, idx) => {
+      const group = moonGroupRefs.current[idx];
+      if (!group) return;
+
+      if (!isReduced) {
+        moonAngles.current[idx] += dt * moon.orbitSpeed * effectiveSpeedMult;
+      }
+      const baseAngle = moonAngles.current[idx];
+      const keplerAngle = baseAngle + 0.08 * Math.sin(baseAngle);
+
+      const pos = getOrbitPoint(
+        keplerAngle,
+        moon.semiMajorA,
+        moon.semiMinorB,
+        moon.inclination,
+        moon.orbitRotation
+      );
+
+      group.position.copy(pos);
+
+      // Keep satellite oriented towards camera with subtle physical gyroscopic wobble
+      if (state.camera) {
+        group.quaternion.copy(state.camera.quaternion);
+        if (!isReduced) {
+          const wobbleX = Math.sin(now * 1.2 + idx * 1.5) * 0.025;
+          const wobbleY = Math.cos(now * 1.0 + idx * 1.8) * 0.025;
+          group.rotateX(wobbleX);
+          group.rotateY(wobbleY);
+        }
+      }
+
+      // Continuous axial spin on satellite sphere
+      const sphereMesh = sphereMeshRefs.current[idx];
+      if (sphereMesh && !isReduced) {
+        sphereMesh.rotation.y += dt * 0.25;
+      }
+
+      // Smooth hover scaling without click actions or rings
+      const isHovered = hoveredSlug === moon.slug;
+      const isActive = activeSlug === moon.slug;
+      const satScaleEnt = isReduced ? 1.0 : (satScales[idx] ?? 1.0);
+
+      let targetScaleBase = 1.0;
+      if (isHovered) {
+        targetScaleBase = 1.08; // Subtle, elegant hover scale
+      } else if (isActive) {
+        targetScaleBase = 1.05;
+      } else if (hoveredSlug) {
+        targetScaleBase = 0.96; // Subtle focus dimming
+      }
+
+      const finalTarget = targetScaleBase * satScaleEnt;
+      satScaleSmoothRef.current[idx] = THREE.MathUtils.lerp(
+        satScaleSmoothRef.current[idx],
+        finalTarget,
+        0.12
+      );
+      group.scale.setScalar(satScaleSmoothRef.current[idx]);
+
+      // Emissive modulation
+      const satMat = satelliteMaterials[moon.id];
+      if (satMat) {
+        if (isHovered) {
+          satMat.emissiveIntensity = 0.22;
+        } else if (hoveredSlug) {
+          satMat.emissiveIntensity = 0.06;
+        } else {
+          satMat.emissiveIntensity = 0.10;
+        }
+      }
+
+      // Comet wake telemetry trails
+      if (enableTrails !== false) {
+        TRAIL_OFFSETS.forEach((offset, tIdx) => {
+          const mesh = trailMeshRefs.current[idx * 3 + tIdx];
+          if (!mesh) return;
+          const trailAngle = baseAngle - offset + 0.08 * Math.sin(baseAngle - offset);
+          const trailPos = getOrbitPoint(
+            trailAngle,
+            moon.semiMajorA,
+            moon.semiMinorB,
+            moon.inclination,
+            moon.orbitRotation
+          );
+          mesh.position.copy(trailPos);
+          mesh.scale.setScalar(satScaleEnt);
+        });
+      }
+    });
+
+    // 2. Revolve small planetary moonlets
+    MOONLETS.forEach((m, idx) => {
+      const mesh = moonletMeshRefs.current[idx];
+      if (!mesh) return;
+
+      if (!isReduced) {
+        moonletAngles.current[idx] += dt * m.speed * speedMult;
+      }
+      const currentAngle = moonletAngles.current[idx];
+      const pos = getOrbitPoint(currentAngle, m.a, m.b, m.inc, m.rot);
+      mesh.position.copy(pos);
+      mesh.scale.setScalar(orbitProgresses[idx] ?? 1.0);
+    });
+
+    // 3. Revolve traveling photon pulses along orbital tracks
+    PHOTON_PULSES.forEach((p, idx) => {
+      const mesh = photonMeshRefs.current[idx];
+      if (!mesh) return;
+
+      if (!isReduced) {
+        photonAngles.current[idx] += dt * p.speed * speedMult;
+      }
+      const currentAngle = photonAngles.current[idx];
+      const pos = getOrbitPoint(currentAngle, p.a, p.b, p.inc, p.rot);
+      mesh.position.copy(pos);
+      mesh.scale.setScalar(orbitProgresses[idx] ?? 1.0);
+    });
   });
 
-  const curProgress = typeof progress === 'number' && progress > 0 ? progress : (heroProgress?.current || 0);
-
   return (
-    <group>
-      {([1, 2, 3] as RingIndex[]).map((ringId) => {
-        const cfg = RING_CONFIGS[ringId];
-        const currentActiveSat = activeSatellites.find((s) => s.slug === (clickedSlug || activeSlug));
-        const isRingActive = currentActiveSat?.ring === ringId;
-        const ringOpacity = isRingActive ? 0.65 : Math.max(0.08, 0.18 * (1 - curProgress * 0.6));
+    <group position={[-0.20, -0.05, 0]}>
+      {/* ========================================================
+          1. SEQUENTIAL 3D SAP ORBIT FILAMENTS (One orbit at a time)
+          ======================================================== */}
+      {coreGeometries.map((geom, idx) => (
+        <group key={`orbit-${idx}`}>
+          <mesh geometry={geom} material={orbitMaterials.coreMats[idx]} />
+          <mesh geometry={glowGeometries[idx]} material={orbitMaterials.glowMats[idx]} />
+        </group>
+      ))}
 
+      {/* ========================================================
+          2. SMALL REVOLVING PLANETARY MOONLETS (Luminous Pearls)
+          ======================================================== */}
+      {MOONLETS.map((m, idx) => (
+        <mesh
+          key={`moonlet-${idx}`}
+          ref={(el) => {
+            moonletMeshRefs.current[idx] = el;
+          }}
+          material={pearlMaterial}
+        >
+          <sphereGeometry args={[m.r, 24, 24]} />
+        </mesh>
+      ))}
+
+      {/* ========================================================
+          3. TRAVELING PHOTON LIGHT BEADS (Tinted with 3rd color amber on Outer Orbits)
+          ======================================================== */}
+      {PHOTON_PULSES.map((p, idx) => (
+        <mesh
+          key={`photon-${idx}`}
+          ref={(el) => {
+            photonMeshRefs.current[idx] = el;
+          }}
+          material={photonMaterials[idx]}
+        >
+          <sphereGeometry args={[0.042, 16, 16]} />
+        </mesh>
+      ))}
+
+      {/* ========================================================
+          4. SATELLITE COMET WAKE TELEMETRY TRAILS
+          ======================================================== */}
+      {enableTrails !== false &&
+        PLANETARY_MOONS.flatMap((moon, mIdx) =>
+          TRAIL_OFFSETS.map((_, tIdx) => {
+            const flatIdx = mIdx * 3 + tIdx;
+            return (
+              <mesh
+                key={`trail-${moon.id}-${tIdx}`}
+                ref={(el) => {
+                  trailMeshRefs.current[flatIdx] = el;
+                }}
+                material={trailMaterials[flatIdx]}
+              >
+                <sphereGeometry args={[TRAIL_SCALES[tIdx], 12, 12]} />
+              </mesh>
+            );
+          })
+        )}
+
+      {/* ========================================================
+          5. FOUR MAJOR SAP SATELLITES
+          Pure ceramic jewel-tone planetary spheres with laser-etched insignia.
+          No rings, no click actions, pure cinematic grace.
+          ======================================================== */}
+      {PLANETARY_MOONS.map((moon, idx) => {
         return (
           <group
-            key={`ring-${ringId}`}
+            key={moon.id}
             ref={(el) => {
-              ringGroupRefs.current[ringId] = el;
+              moonGroupRefs.current[idx] = el;
             }}
-            rotation={[cfg.tiltX, 0, cfg.tiltZ]}
-            scale={1 + curProgress * 0.25}
+            onPointerOver={(event) => {
+              event.stopPropagation();
+              setHoveredSlug(moon.slug);
+            }}
+            onPointerOut={(event) => {
+              event.stopPropagation();
+              setHoveredSlug((prev) => (prev === moon.slug ? null : prev));
+            }}
           >
-            {/* 1. Thin Ring Orbit Line (1px equivalent, dynamic opacity) */}
-            {/* @ts-expect-error R3F line JSX */}
-            <line geometry={ringGeometries[ringId]}>
-              <lineBasicMaterial
-                color={cfg.color}
-                transparent
-                opacity={ringOpacity}
-                blending={THREE.AdditiveBlending}
-              />
-            </line>
+            {/* Pristine Ceramic Clearcoat Sphere with Laser-Etched Insignia */}
+            <mesh
+              ref={(el) => {
+                sphereMeshRefs.current[idx] = el;
+              }}
+              material={satelliteMaterials[moon.id]}
+            >
+              <sphereGeometry args={[moon.radius, 56, 44]} />
 
-            {/* 2. Satellites and Trails on this ring */}
-            {ringSatellites[ringId].map((sat) => {
-              const isSelected = activeSlug === sat.slug;
-              const isHovered = hoveredSphereSlug === sat.slug;
-
-              return (
-                <group key={sat.slug}>
-                  {/* Fading trail line */}
-                  {enableTrails && trailGeometries[sat.slug] && (
-                    // @ts-expect-error R3F line JSX
-                    <line geometry={trailGeometries[sat.slug]}>
-                      <lineBasicMaterial
-                        ref={(material) => {
-                          trailMaterialRefs.current[sat.slug] = material;
-                        }}
-                        color={cfg.color}
-                        transparent
-                        opacity={isSelected ? 0.75 : 0.22}
-                        blending={THREE.AdditiveBlending}
-                      />
-                    </line>
-                  )}
-
-                  {/* Satellite Sphere Mesh */}
-                  <mesh
-                    ref={(el) => {
-                      if (el) satelliteMeshRefs.current[sat.slug] = el;
-                    }}
-                    geometry={sphereGeometry}
-                    onPointerOver={(e) => handlePointerOver(e, sat)}
-                    onPointerOut={handlePointerOut}
-                    onClick={(e) => handleClick(e, sat)}
-                  >
-                    <sprite scale={[1.8, 1.8, 1]}>
-                      <spriteMaterial
-                        map={glowTexture}
-                        color={cfg.color}
-                        transparent
-                        opacity={isSelected ? 0.45 : isHovered ? 0.32 : 0.18}
-                        blending={THREE.AdditiveBlending}
-                        depthWrite={false}
-                        toneMapped={false}
-                      />
-                    </sprite>
-                    <meshStandardMaterial
-                      color={cfg.color}
-                      metalness={0.1}
-                      roughness={0.15}
-                      emissive={cfg.color}
-                      emissiveIntensity={isSelected ? 1.0 : 0.65}
-                      transparent
-                      opacity={1}
-                    />
-                  </mesh>
-                </group>
-              );
-            })}
+              {decalGeometries[idx] && decalMaterials[moon.id] && (
+                <mesh
+                  geometry={decalGeometries[idx]}
+                  material={decalMaterials[moon.id]}
+                />
+              )}
+            </mesh>
           </group>
         );
       })}

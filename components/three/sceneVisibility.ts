@@ -20,6 +20,8 @@ function updateDebugHook() {
     }
     const previous = debugWindow.__sceneCanvasDebug ?? {};
     (window as unknown as { __sceneCanvasDebug?: object }).__sceneCanvasDebug = {
+      startPixelSampling: () => {},
+      stopPixelSampling: () => {},
       ...previous,
       getFrameloop: () => (isAnyViewVisible() ? 'always' : 'never'),
       getVisibleViews: () => Array.from(visibleViews),

@@ -51,11 +51,7 @@ export const ARCH_STEPS: ArchitectureStepInfo[] = [
     tagline: 'Decoupled core preserving continuous upgrades with in-memory execution',
     role: 'SAP S/4HANA Cloud (Public & Private) with zero modifications to base standard code',
     status: 'Clean Core Compliant',
-    metrics: [
-      { label: 'Uptime SLA', val: '99.9%' },
-      { label: 'Close Velocity', val: '+45%' },
-      { label: 'Upgrade Friction', val: 'Zero' },
-    ],
+    metrics: [],
     details: 'Decoupled standard ERP logic preserving frictionless semi-annual cloud upgrades while running instantaneous in-memory financial reconciliations on SAP S/4HANA.',
     highlightNodeIds: ['s4hana', 'hana-db', 'cloud-alm', 'signavio'],
   },
@@ -66,13 +62,9 @@ export const ARCH_STEPS: ArchitectureStepInfo[] = [
     name: 'BTP & Event Mesh',
     subtitle: 'Side-by-Side Extensibility',
     tagline: 'Asynchronous event streaming and cloud-native microservices',
-    role: 'SAP BTP, Kyma, REST/OData APIs, ChatINK SMS & SAPBlox connectors',
+    role: 'SAP BTP, Integration Suite, APIs, and ChatInk',
     status: 'Live API Fabric',
-    metrics: [
-      { label: 'Event Latency', val: '<18ms' },
-      { label: 'Active Connectors', val: '120+' },
-      { label: 'Data Sovereignty', val: 'ISO 27001' },
-    ],
+    metrics: [],
     details: 'Custom business logic runs exclusively side-by-side on SAP BTP, connecting enterprise CRMs, logistics, and proprietary tools without touching standard ERP code.',
     highlightNodeIds: ['btp-kyma', 'event-mesh', 'integration-suite', 'connectivity-proxy'],
   },
@@ -85,11 +77,7 @@ export const ARCH_STEPS: ArchitectureStepInfo[] = [
     tagline: 'Contextual generative AI copilot embedded in business workflows',
     role: 'Embedded generative AI copilot grounded in enterprise business data models',
     status: 'Cognitive Mesh Active',
-    metrics: [
-      { label: 'Inquiry Speed', val: '3.5x' },
-      { label: 'Ticket Resolution', val: '60%' },
-      { label: 'Data Leakage', val: '0.00%' },
-    ],
+    metrics: [],
     details: 'Autonomous business agents execute cross-functional workflows across S/4HANA, SuccessFactors, and CX while strictly preserving enterprise privacy and data isolation.',
     highlightNodeIds: ['joule-copilot', 'ai-hub', 'semantic-data', 'agent-mesh'],
   },
@@ -102,13 +90,9 @@ export const ARCH_STEPS: ArchitectureStepInfo[] = [
     tagline: 'Front-to-back engagement and proprietary software innovation',
     role: 'Omnichannel customer engagement and 2-way talent communication',
     status: 'Omnichannel Active',
-    metrics: [
-      { label: 'SMS Response', val: '<60s' },
-      { label: 'Ghosting Drop', val: '-45%' },
-      { label: 'First-Contact Fix', val: '+35%' },
-    ],
+    metrics: [],
     details: 'Harmonize front-office engagement with back-office supply chains and talent pipelines. ChatINK enables 2-way SMS recruitment in SAP SuccessFactors, while Emarsys and CX deliver personalized touchpoints.',
-    highlightNodeIds: ['chatink', 'emarsys', 'customer-data', 'sapblox'],
+    highlightNodeIds: ['chatink', 'emarsys', 'customer-data'],
   },
 ];
 
@@ -138,7 +122,7 @@ export const ARCH_DIAGRAM_NODES: ArchitectureDiagramNode[] = [
     y: 430,
     r: 34,
     step: 0,
-    status: '99.9% Hyperscaler SLA',
+    status: 'Cloud infrastructure',
     description: 'Columnar analytical database executing real-time financial reporting with zero batch ETL overhead.',
   },
   {
@@ -303,18 +287,6 @@ export const ARCH_DIAGRAM_NODES: ArchitectureDiagramNode[] = [
     status: 'Unified Customer 360',
     description: 'Centralized consent management and customer profile unification linking front-office touchpoints to ERP records.',
   },
-  {
-    id: 'sapblox',
-    label: 'SAPBlox Connector',
-    role: 'Cryptographic Ledger',
-    type: 'cx',
-    x: 130,
-    y: 470,
-    r: 30,
-    step: 3,
-    status: 'Tamper-Proof Audit',
-    description: 'Enterprise blockchain connector providing immutable audit verification and supply-chain provenance on SAP BTP.',
-  },
 ];
 
 export const ARCH_DIAGRAM_CONNECTIONS: ArchitectureDiagramConnection[] = [
@@ -345,6 +317,4 @@ export const ARCH_DIAGRAM_CONNECTIONS: ArchitectureDiagramConnection[] = [
   { id: 'c-chat-kyma', from: 'chatink', to: 'btp-kyma', step: 3 },
   { id: 'c-emar-cust', from: 'emarsys', to: 'customer-data', step: 3 },
   { id: 'c-cust-s4', from: 'customer-data', to: 's4hana', step: 3 },
-  { id: 'c-blox-s4', from: 'sapblox', to: 's4hana', step: 3 },
-  { id: 'c-blox-hana', from: 'sapblox', to: 'hana-db', step: 3 },
 ];

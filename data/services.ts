@@ -37,7 +37,7 @@ export const servicesData: ServiceItem[] = [
       'Clean Core extensibility via SAP BTP, safeguarding upgrades',
       'Real-time financial analytics and instantaneous reporting',
       'Unified enterprise architecture across multi-subsidiary global operations',
-      'Accelerated migration toolkits reducing downtime by up to 40%'
+      'SAP S/4HANA Cloud implementation and migration services'
     ],
     capabilities: [
       { title: 'Clean Core Strategy', desc: 'Separating business customizations from core ERP logic using SAP BTP extensions to ensure zero-downtime upgrades.' },
@@ -45,11 +45,7 @@ export const servicesData: ServiceItem[] = [
       { title: 'Embedded Analytics', desc: 'Instantaneous multi-dimensional insights directly inside operational workflows without batch ETL extraction.' },
       { title: 'Continuous Modernization', desc: 'Semi-annual release management, automated regression testing, and value realization tracking.' }
     ],
-    businessImpact: [
-      { metric: '45%', label: 'Faster Financial Closes' },
-      { metric: '30%', label: 'Total Cost of Ownership Reduction' },
-      { metric: '99.9%', label: 'Core System Availability' }
-    ],
+    businessImpact: [],
     integrationPillars: ['SAP BTP', 'SAP Signavio', 'SAP Cloud ALM', 'SAP Joule'],
     targetIndustries: ['Manufacturing', 'Healthcare', 'Automotive', 'Higher Education', 'Public Sector'],
     featured: true
@@ -67,7 +63,7 @@ export const servicesData: ServiceItem[] = [
     highlights: [
       'Grounded in SAP harmonized business data models',
       'Autonomous agent execution across CX, ERP, and HR workflows',
-      'Zero proprietary data leakage with enterprise-grade guardrails',
+      'Enterprise business AI and SAP Joule services',
       'Natural language SQL queries and automated business decision support'
     ],
     capabilities: [
@@ -76,11 +72,7 @@ export const servicesData: ServiceItem[] = [
       { title: 'CX Intelligence', desc: 'Embedded ticket summarization, email sentiment scoring, and automated field engineer dispatch guidance.' },
       { title: 'Security & Governance', desc: 'Enterprise data sovereignty, role-based context masking, and audit-logged generative AI executions.' }
     ],
-    businessImpact: [
-      { metric: '60%', label: 'Reduction in Routine Inquiry Resolution Time' },
-      { metric: '3.5x', label: 'Acceleration in Sales Proposal Generation' },
-      { metric: '100%', label: 'Enterprise Data Sovereignty Compliance' }
-    ],
+    businessImpact: [],
     integrationPillars: ['SAP S/4HANA', 'SAP CX', 'SAP SuccessFactors', 'SAP BTP Generative AI Hub'],
     targetIndustries: ['Financial Services', 'Retail & Commerce', 'Field Service', 'High Tech'],
     featured: true
@@ -107,11 +99,7 @@ export const servicesData: ServiceItem[] = [
       { title: 'Guided Selling & Insights', desc: 'Real-time AI recommendations guiding sales reps on high-probability opportunities and next-best actions.' },
       { title: 'Mobile Field Enablement', desc: 'Offline-ready mobile interfaces for on-the-road sales and field personnel with digital signatures.' }
     ],
-    businessImpact: [
-      { metric: '35%', label: 'Increase in First-Contact Resolution' },
-      { metric: '25%', label: 'Shorter Sales Deal Cycles' },
-      { metric: '40%', label: 'Boost in Customer Satisfaction Scores (CSAT)' }
-    ],
+    businessImpact: [],
     integrationPillars: ['SAP S/4HANA', 'SAP CPQ', 'SAP Customer Data Cloud', 'SAP FSM'],
     targetIndustries: ['Manufacturing & Distribution', 'Telecom', 'Energy & Utilities', 'Commercial Equipment'],
     featured: true
@@ -138,12 +126,8 @@ export const servicesData: ServiceItem[] = [
       { title: 'SAP Build Process Automation', desc: 'Robotic process automation and interactive approval workflows combining bots with human review.' },
       { title: 'Data & Analytics Fabric', desc: 'Harmonizing disparate ERP, CRM, and IoT data streams into unified analytical models.' }
     ],
-    businessImpact: [
-      { metric: '70%', label: 'Faster API Integration Deployment' },
-      { metric: '100%', label: 'Clean Core Upgrade Compatibility' },
-      { metric: '50%', label: 'Reduced Custom Code Footprint in ERP' }
-    ],
-    integrationPillars: ['SAP S/4HANA', 'ChatINK', 'SAPBlox', 'External REST/GraphQL APIs'],
+    businessImpact: [],
+    integrationPillars: ['SAP S/4HANA', 'SAP Integration Suite', 'External APIs'],
     targetIndustries: ['All Modern Enterprises', 'Logistics', 'Higher Ed', 'Government'],
     featured: true
   },
@@ -156,9 +140,9 @@ export const servicesData: ServiceItem[] = [
     categoryLabel: 'Enterprise AI & Automation',
     tagline: 'Augment human workforces with cognitive robotic process automation and self-optimizing bots.',
     description: 'Eliminate repetitive back-office friction with cognitive bots that extract unstructured invoice data, reconcile ledger accounts, and trigger automated approvals.',
-    longDescription: 'Intelligent Automation merges traditional rule-based Robotic Process Automation (RPA) with deep cognitive computer vision, optical character recognition (OCR), and machine learning decision-making. INK IT Solutions builds enterprise bot ecosystems that execute thousands of hours of high-volume transactional work with zero human error, freeing knowledge workers to focus on strategic customer engagement and creative problem solving.',
+    longDescription: 'INK IT Solutions lists automation services, including robotic process automation, as part of its enterprise technology portfolio.',
     highlights: [
-      'Unattended and attended software robots running 24/7/365',
+      'Robotic process automation and workflow services',
       'Cognitive document processing for PDF invoices, shipping bills, and receipts',
       'Automated reconciliation across bank feeds, ERP, and CRM ledgers',
       'Rapid ROI typically achieved within 4 to 6 months of deployment'
@@ -169,11 +153,7 @@ export const servicesData: ServiceItem[] = [
       { title: 'Employee Onboarding Bots', desc: 'Auto-provisioning user accounts, background check clearances, and IT hardware tickets.' },
       { title: 'Continuous Bot Monitoring', desc: 'Centralized telemetry, exception escalation, and bot health diagnostics dashboard.' }
     ],
-    businessImpact: [
-      { metric: '85%', label: 'Reduction in Manual Processing Effort' },
-      { metric: '0%', label: 'Data Entry Error Rate' },
-      { metric: '4-6 mo', label: 'Typical Breakeven Timeframe' }
-    ],
+    businessImpact: [],
     integrationPillars: ['SAP Build', 'UiPath', 'Power Automate', 'SAP S/4HANA'],
     targetIndustries: ['Finance & Accounting', 'Supply Chain & Shipping', 'Healthcare Admin', 'Insurance'],
     featured: true
@@ -200,11 +180,7 @@ export const servicesData: ServiceItem[] = [
       { title: 'Smart Asset Management', desc: 'Tracking installed base history, serial numbers, and maintenance contracts in real time.' },
       { title: 'Customer Self-Service Portal', desc: 'Enabling end customers to track technician arrival in real-time similar to modern ride-share apps.' }
     ],
-    businessImpact: [
-      { metric: '42%', label: 'Improvement in First-Time Fix Rates' },
-      { metric: '28%', label: 'Reduction in Travel Time & Fuel Costs' },
-      { metric: '300%', label: 'Faster Work Order Billing Turnaround' }
-    ],
+    businessImpact: [],
     integrationPillars: ['SAP S/4HANA', 'SAP Service Cloud', 'SAP Joule AI'],
     targetIndustries: ['Heavy Machinery', 'HVAC & Facility Management', 'Medical Devices', 'Utilities'],
     featured: true
@@ -231,11 +207,7 @@ export const servicesData: ServiceItem[] = [
       { title: 'Real-Time CDP Segmentation', desc: 'Continuous stream ingestion of customer web visits, purchases, and support tickets for predictive segmentation.' },
       { title: 'Enterprise Security Hardening', desc: 'Zero Trust architecture protecting first-party personal identifiable information (PII).' }
     ],
-    businessImpact: [
-      { metric: '100%', label: 'Regulatory Compliance Audit Pass Rate' },
-      { metric: '40%', label: 'Increase in Account Registration Conversions' },
-      { metric: '3x', label: 'Higher Engagement on Personalized Campaigns' }
-    ],
+    businessImpact: [],
     integrationPillars: ['SAP Emarsys', 'SAP Commerce Cloud', 'SAP Service Cloud'],
     targetIndustries: ['Retail & FMCG', 'Media & Entertainment', 'Financial Services', 'Government & Councils']
   },
@@ -261,11 +233,7 @@ export const servicesData: ServiceItem[] = [
       { title: 'Unified Customer Catalog Integration', desc: 'Synchronizing real-time inventory from SAP S/4HANA to prevent advertising out-of-stock items.' },
       { title: 'Loyalty Program Automation', desc: 'Managing tier status, reward points, and personalized VIP promotions.' }
     ],
-    businessImpact: [
-      { metric: '18%', label: 'Average Revenue Uplift in First Year' },
-      { metric: '30%', label: 'Reduction in Customer Churn' },
-      { metric: '5x', label: 'Faster Campaign Execution Time' }
-    ],
+    businessImpact: [],
     integrationPillars: ['SAP Commerce Cloud', 'SAP S/4HANA', 'SAP CDP'],
     targetIndustries: ['Retail & E-commerce', 'Wholesale & B2B', 'Travel & Hospitality', 'Sports & Entertainment']
   },
@@ -291,11 +259,7 @@ export const servicesData: ServiceItem[] = [
       { title: 'Performance & Goals', desc: 'Continuous alignment between individual employee deliverables and corporate strategic objectives.' },
       { title: 'Compensation & Benefits', desc: 'Transparent reward structures, merit matrices, and equity incentive modeling.' }
     ],
-    businessImpact: [
-      { metric: '50%', label: 'Shorter Time-to-Hire for Critical Roles' },
-      { metric: '90%', label: 'Digital Onboarding Completion on Day One' },
-      { metric: '35%', label: 'Improvement in Annual Employee Retention' }
-    ],
+    businessImpact: [],
     integrationPillars: ['ChatINK', 'HR Imprint', 'SAP S/4HANA Finance'],
     targetIndustries: ['Education', 'Healthcare', 'Corporate Enterprise', 'Financial Services']
   },
@@ -321,11 +285,7 @@ export const servicesData: ServiceItem[] = [
       { title: 'Automated Test Framework', desc: 'Deploying PTF scripts to reduce regression testing cycles from weeks to hours during image updates.' },
       { title: 'Hybrid Cloud Integration', desc: 'Building secure REST/SOAP APIs bridging PeopleSoft with modern cloud platforms and SAP systems.' }
     ],
-    businessImpact: [
-      { metric: '100%', label: 'Australian ATO STP2 Compliance Record' },
-      { metric: '65%', label: 'Reduction in Upgrade Testing Cycle Duration' },
-      { metric: '12+', label: 'Years of PeopleSoft CoE Leadership' }
-    ],
+    businessImpact: [],
     integrationPillars: ['PeopleSoft Fluid', 'PTF Automation', 'Oracle Cloud Infrastructure'],
     targetIndustries: ['Higher Education', 'State & Federal Government', 'Large Scale Commercial Employers'],
     featured: true
@@ -352,11 +312,7 @@ export const servicesData: ServiceItem[] = [
       { title: 'Journey Modeler', desc: 'Connecting customer experience sentiment data with operational ERP execution points.' },
       { title: 'Automated Recommendations', desc: 'AI-driven suggestions for automation opportunities that generate immediate cost savings.' }
     ],
-    businessImpact: [
-      { metric: '50%', label: 'Faster Business Transformation Scoping' },
-      { metric: '30%', label: 'Reduction in Process Cycle Times' },
-      { metric: '100%', label: 'Process Audit Visibility' }
-    ],
+    businessImpact: [],
     integrationPillars: ['SAP S/4HANA', 'SAP Cloud ALM', 'SAP Build Process Automation'],
     targetIndustries: ['Manufacturing', 'Healthcare', 'Banking & Finance', 'Utilities']
   },
@@ -382,11 +338,7 @@ export const servicesData: ServiceItem[] = [
       { title: 'Automated Test Management', desc: 'Orchestrating manual and automated test suites with instant defect logging and re-test workflows.' },
       { title: 'Service Delivery Governance', desc: 'Tracking SAP support interactions and continuous quality check recommendations in one workspace.' }
     ],
-    businessImpact: [
-      { metric: '40%', label: 'Faster Project Kickoff & Deployment' },
-      { metric: '0', label: 'Infrastructure Maintenance Cost' },
-      { metric: '90%', label: 'Faster Identification of Integration Failures' }
-    ],
+    businessImpact: [],
     integrationPillars: ['SAP S/4HANA', 'SAP BTP', 'SAP SuccessFactors', 'SAP Signavio'],
     targetIndustries: ['All Enterprises migrating to SAP Cloud']
   },
@@ -412,11 +364,7 @@ export const servicesData: ServiceItem[] = [
       { title: 'Response & Supply Planning', desc: 'Rough-cut capacity planning, production allocations, and constrained supply scheduling.' },
       { title: 'Supply Chain Control Tower', desc: 'End-to-end visibility across purchase orders, inbound shipments, and stock-out alerts.' }
     ],
-    businessImpact: [
-      { metric: '25%', label: 'Reduction in Safety Stock Carrying Costs' },
-      { metric: '30%', label: 'Improvement in Forecast Accuracy' },
-      { metric: '50%', label: 'Faster Response to Global Logistics Disruptions' }
-    ],
+    businessImpact: [],
     integrationPillars: ['SAP S/4HANA', 'SAP Ariba', 'SAP Analytics Cloud'],
     targetIndustries: ['Automotive & Manufacturing', 'Consumer Packaged Goods', 'Food & Beverage', 'Pharmaceuticals']
   },
@@ -438,15 +386,11 @@ export const servicesData: ServiceItem[] = [
     ],
     capabilities: [
       { title: 'Strategic Sourcing & Contracts', desc: 'Conducting dynamic supplier e-auctions, scoring bids, and digitizing contract lifecycles.' },
-      { title: 'Guided Buying & Catalogues', desc: 'Consumer-like purchasing portal for employees ensuring 100% adherence to procurement policies.' },
+      { title: 'Guided Buying & Catalogues', desc: 'Procurement workflows and catalogues for employee purchasing.' },
       { title: 'Contingent Workforce Management', desc: 'Managing external contractors, specialized consultants, and staff augmentation agencies via Fieldglass.' },
       { title: 'Supplier Risk Management', desc: 'Continuous monitoring of supplier financial health, environmental ratings, and sanctions compliance.' }
     ],
-    businessImpact: [
-      { metric: '12%', label: 'Average Sourcing Cost Savings' },
-      { metric: '80%', label: 'Touchless Invoice Processing Rate' },
-      { metric: '100%', label: 'Compliance Visibility on External Contractors' }
-    ],
+    businessImpact: [],
     integrationPillars: ['SAP S/4HANA', 'SAP SuccessFactors', 'SAP Business Network'],
     targetIndustries: ['Aerospace & Defense', 'Energy & Mining', 'Financial Services', 'Large Conglomerates']
   },
@@ -458,25 +402,21 @@ export const servicesData: ServiceItem[] = [
     category: 'cloud-erp',
     categoryLabel: 'SAP Cloud ERP & Clean Core',
     tagline: 'A comprehensive bundle for enterprise cloud transition: software, infrastructure, and technical managed services.',
-    description: 'Accelerate your cloud modernization journey with a single contract, guaranteed SLAs, and INK IT Solutions’ advisory integration.',
+    description: 'INK IT Solutions lists RISE with SAP advisory and integration services.',
     longDescription: 'RISE with SAP is SAP’s flagship offering designed to take the friction out of moving mission-critical ERP landscapes to the hyperscaler cloud (AWS, Azure, GCP). It bundles cloud ERP software, infrastructure, SAP BTP consumption credits, and business process intelligence into one simplified subscription. INK IT Solutions acts as your qualified partner-led integration architect, guiding you through architecture design, data migration, and post-go-live value optimization.',
     highlights: [
       'Single commercial agreement covering cloud ERP licenses and hyperscaler infrastructure',
-      'Guaranteed 99.9% uptime SLA across all critical enterprise cloud tiers',
+      'RISE with SAP advisory and integration',
       'Included SAP BTP credits and SAP Signavio process discovery starter packs',
       'Structured path away from technical debt toward modular Clean Core architecture'
     ],
     capabilities: [
       { title: 'Cloud Transformation Advisory', desc: 'Assessing custom code readiness, database sizing, and formulating hyperscaler migration roadmaps.' },
-      { title: 'Technical Migration Execution', desc: 'Selective data transfer, custom code remediation, and zero-loss cutover management.' },
-      { title: 'Application Management Services (AMS)', desc: '24/7 proactive system monitoring, performance tuning, and release update adoption.' },
+      { title: 'Technical Migration Execution', desc: 'Planning and delivery for enterprise cloud migrations.' },
+      { title: 'Application Management Services (AMS)', desc: 'Specialist application management services.' },
       { title: 'Value Engineering', desc: 'Tracking business outcomes against initial transformation business cases to guarantee ROI.' }
     ],
-    businessImpact: [
-      { metric: '30%', label: 'Lower Migration Risk & Faster Execution' },
-      { metric: '20%', label: 'Reduction in Infrastructure Operating Costs' },
-      { metric: '100%', label: 'Modern Cloud Architecture Compliance' }
-    ],
+    businessImpact: [],
     integrationPillars: ['SAP S/4HANA Cloud', 'Hyperscalers (AWS/Azure/GCP)', 'SAP BTP', 'SAP Signavio'],
     targetIndustries: ['Enterprise Transformations across all vertical sectors']
   },
@@ -502,11 +442,7 @@ export const servicesData: ServiceItem[] = [
       { title: 'Augmented Predictive Insights', desc: 'Automated natural language explanations of variance drivers and anomaly detection.' },
       { title: 'Datasphere Semantic Modeling', desc: 'Harmonizing multi-cloud data sources into business-ready semantic data models.' }
     ],
-    businessImpact: [
-      { metric: '80%', label: 'Reduction in Monthly Reporting Preparation Time' },
-      { metric: '100%', label: 'Data Consistency across Financial and Operational Reports' },
-      { metric: '2x', label: 'Faster Scenario Planning Iterations' }
-    ],
+    businessImpact: [],
     integrationPillars: ['SAP Datasphere', 'SAP S/4HANA', 'SAP SuccessFactors', 'SAP IBP'],
     targetIndustries: ['Banking & Finance', 'Higher Education', 'Retail', 'Government']
   },
@@ -517,14 +453,14 @@ export const servicesData: ServiceItem[] = [
     title: 'Ink Premium Packaged Solutions',
     category: 'people-experience',
     categoryLabel: 'People Experience & HR',
-    tagline: 'Pre-configured, SAP-qualified accelerators that reduce implementation timelines by up to 60%.',
+    tagline: 'Packaged solutions including HR Imprint.',
     description: 'Proprietary accelerators including HR Imprint, E3 CX Suite, and HR360 built to deliver rapid enterprise value at predictable fixed pricing.',
     longDescription: 'Traditional enterprise software implementations often suffer from scope creep and lengthy delivery cycles. INK IT Solutions engineered our Premium Packaged Solutions—including HR Imprint and E3 CX—to provide pre-configured, tested industry best practices out of the box. Qualified by SAP, these turnkey accelerators eliminate months of redundant configuration, ensuring predictable go-lives and immediate return on investment.',
     highlights: [
       'SAP-Qualified Partner-Packaged Solutions backed by proven methodologies',
-      'Fixed-scope, fixed-price deployment reducing budget overrun risks to zero',
+      'Packaged solution offerings for SAP customers',
       'Pre-configured Australian and regional compliance, tax, and reporting frameworks',
-      'Up to 60% faster go-live compared to ground-up custom implementations'
+      'Talk with INK IT Solutions about packaged solution scope'
     ],
     capabilities: [
       { title: 'HR Imprint Accelerator', desc: 'Pre-packaged SuccessFactors deployment with ready-to-run Australian payroll and awards engines.' },
@@ -532,11 +468,7 @@ export const servicesData: ServiceItem[] = [
       { title: 'HR360 Analytics Pack', desc: 'Pre-built executive workforce analytics dashboards tracking turnover, diversity, and talent pipelines.' },
       { title: 'Jobkeeper & STP2 Modules', desc: 'Compliance modules specifically built for Australian legislative reporting requirements.' }
     ],
-    businessImpact: [
-      { metric: '60%', label: 'Faster Implementation Timeline' },
-      { metric: 'Fixed', label: 'Predictable Investment Structure' },
-      { metric: 'Zero', label: 'Custom Architecture Risk' }
-    ],
+    businessImpact: [],
     integrationPillars: ['SAP SuccessFactors', 'SAP CX', 'PeopleSoft', 'ATO STP2'],
     targetIndustries: ['Mid-Market Enterprises', 'Local Councils', 'Higher Ed', 'Healthcare']
   },
@@ -562,11 +494,7 @@ export const servicesData: ServiceItem[] = [
       { title: 'Rates & Property Billing', desc: 'Integrated land valuation, rating models, water meter billing, and direct debit orchestration.' },
       { title: 'Council Field Inspections', desc: 'Offline mobile inspection checklists for health inspectors, building surveyors, and ranger services.' }
     ],
-    businessImpact: [
-      { metric: '70%', label: 'Shift to Online Citizen Self-Service' },
-      { metric: '45%', label: 'Faster Resolution of Municipal Service Requests' },
-      { metric: '100%', label: 'Asset Lifecycle Audit Compliance' }
-    ],
+    businessImpact: [],
     integrationPillars: ['SAP S/4HANA Public Sector', 'SAP FSM', 'SAP Customer Data Cloud'],
     targetIndustries: ['City Councils', 'Regional Shires', 'Municipal Utilities', 'Government Agencies']
   }

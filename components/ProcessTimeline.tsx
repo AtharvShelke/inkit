@@ -212,7 +212,7 @@ export function ProcessTimeline() {
             >
               <div className="flex items-center justify-between pb-4 border-b border-white/10">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#22A9A2] text-white font-mono font-bold flex items-center justify-center text-xs shadow-xs">
+                  <div className="w-8 h-8 rounded-xl bg-[#006F65] text-white font-mono font-bold flex items-center justify-center text-xs shadow-xs">
                     {PROCESS_STEPS[activeStep].number}
                   </div>
                   <div>

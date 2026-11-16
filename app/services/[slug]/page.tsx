@@ -79,7 +79,7 @@ export default async function ServiceDetailPage({
         </div>
 
         {/* Quantified Business Impact Cards */}
-        <div className="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-black/[0.06] relative z-10">
+        {service.businessImpact.length > 0 && <div className="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-black/[0.06] relative z-10">
           {service.businessImpact.map((impact, idx) => (
             <div key={idx} className="p-4 rounded-xl bg-[#f8f7f4] border border-black/[0.06]">
               <span className="text-2xl sm:text-3xl font-extrabold font-mono text-[#00a397] block">
@@ -90,7 +90,7 @@ export default async function ServiceDetailPage({
               </span>
             </div>
           ))}
-        </div>
+        </div>}
       </div>
 
       {/* Main Content & Sidebar Grid */}

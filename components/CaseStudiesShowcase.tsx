@@ -87,6 +87,8 @@ export function CaseStudiesShowcase() {
     return () => ctx.revert();
   }, []);
 
+  if (caseStudiesData.length === 0) return null;
+
   // T6: Shared-Element Route Transition via View Transitions API
   const handleCardClick = (e: React.MouseEvent, slug: string) => {
     e.preventDefault();
@@ -127,7 +129,7 @@ export function CaseStudiesShowcase() {
           variant="outline"
           className="group px-5 py-2.5 text-sm font-semibold tracking-wide shrink-0"
         >
-          <span>View All 10 Case Studies</span>
+          <span>View case studies</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </InkButton>
       </div>

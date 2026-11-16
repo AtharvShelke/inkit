@@ -11,7 +11,7 @@ export function MilestoneTimeline() {
   const [selectedTag, setSelectedTag] = useState<string>('all');
   const [expandedYear, setExpandedYear] = useState<string>(companyMilestones[companyMilestones.length - 1].year);
 
-  const tags = ['all', 'Foundation', 'Global Scale', 'SAP Partnership', 'Accreditation', 'AI Frontier'];
+  const tags = ['all', ...new Set(companyMilestones.map((milestone) => milestone.tag))];
 
   const filtered = companyMilestones.filter((m) => {
     return selectedTag === 'all' || m.tag.toLowerCase() === selectedTag.toLowerCase();
@@ -22,14 +22,14 @@ export function MilestoneTimeline() {
       <div className="text-center max-w-xl mx-auto space-y-2">
         <div className="flex justify-center">
           <Eyebrow icon={<Clock className="w-3.5 h-3.5" />}>
-            The historical evolution (2014 – 2026)
+            Company history
           </Eyebrow>
         </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-[#18181b] tracking-tight">
-          Over a Decade of Breakthrough Milestones
+          Company milestones
         </h2>
         <p className="text-xs text-slate-600">
-          From a two-person engineering desk in Melbourne to an award-winning SAP Gold Partner with 10 global delivery hubs.
+          A short timeline of milestones listed in the company’s published story.
         </p>
       </div>
 

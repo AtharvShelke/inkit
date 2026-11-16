@@ -41,13 +41,15 @@ export function InkWipe({
           ? 'cream'
           : 'canvas';
   const outgoingSceneColor =
-    from === 'forest'
-      ? 'var(--ink-forest-900)'
-      : from === 'dark'
-        ? 'var(--ink-950)'
-        : from === 'cream'
-          ? 'var(--cream-200)'
-          : 'var(--canvas)';
+    from === 'hero-split'
+      ? 'linear-gradient(108deg, #041817 0%, #041817 34%, rgba(8, 40, 38, 0.85) 44%, #cde1e6 58%, #f6fafb 72%, #ffffff 100%)'
+      : from === 'forest'
+        ? 'var(--ink-forest-900)'
+        : from === 'dark'
+          ? 'var(--ink-950)'
+          : from === 'cream'
+            ? 'var(--cream-200)'
+            : 'var(--canvas)';
 
   useEffect(() => {
     const trigger = containerRef.current;
@@ -229,7 +231,7 @@ export function InkWipe({
       aria-hidden="true"
       data-transition="T1-InkWipe"
       className={`relative w-full overflow-hidden select-none pointer-events-none -mb-[1px] ${className}`}
-      style={{ backgroundColor: outgoingSceneColor }}
+      style={{ background: outgoingSceneColor }}
     >
       <div ref={wipeRef} className="w-full will-change-transform">
         <div ref={waveTrackRef} className="w-full will-change-transform">

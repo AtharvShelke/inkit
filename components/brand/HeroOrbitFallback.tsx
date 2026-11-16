@@ -7,7 +7,7 @@ import { heroSatellites, RING_CONFIGS } from '@/components/three/heroOrbitData';
 export function HeroOrbitFallback() {
   return (
     <div
-      className="relative w-full h-full flex items-center justify-center select-none"
+      className="relative w-full h-full flex items-center justify-center lg:justify-start lg:pl-[10%] xl:pl-[14%] select-none"
       aria-label="Interactive Ink IT Fingerprint Planet & Services Satellites (Static Fallback)"
     >
       <svg
@@ -18,9 +18,9 @@ export function HeroOrbitFallback() {
         <defs>
           {/* Subtle Ambient Radial Glow */}
           <radialGradient id="fallbackPlanetGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#22A9A2" stopOpacity="0.35" />
-            <stop offset="60%" stopColor="#22A9A2" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#22A9A2" stopOpacity="0" />
+            <stop offset="0%" stopColor="#0B4942" stopOpacity="0.45" />
+            <stop offset="60%" stopColor="#073B35" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#062B27" stopOpacity="0" />
           </radialGradient>
 
           {/* Satellite Glow Filters */}

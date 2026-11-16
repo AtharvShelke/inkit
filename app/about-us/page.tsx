@@ -11,61 +11,35 @@ import { Eyebrow } from '@/components/brand/Eyebrow';
 
 export const metadata = {
   title: 'Our Story & Global Enterprise Vision | Ink IT Solutions',
-  description: 'Founded in Melbourne in 2014, Ink IT Solutions is an accredited SAP Gold Partner and ISO 27001 certified global IT consulting company.',
+  description: 'Founded in Melbourne in 2014, INK IT Solutions is an SAP Gold Partner with delivery teams across multiple regions.',
 };
 
 export default function AboutUsPage() {
   return (
-    <div className="relative min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-24 bg-transparent text-[#18181b]">
+    <div className="relative min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-24 bg-transparent text-[#18181b]">
       {/* 1. HERO HEADER */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div>
           <Eyebrow icon={<Building2 className="w-3.5 h-3.5" />}>
-            Founded in Melbourne, Australia · 2014 to 2026
+            Founded in Melbourne, Australia · 2014
           </Eyebrow>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-[#18181b] tracking-tight leading-tight">
           Our Story: Engineering Joy, Precision, and Real Enterprise Impact
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-          At INK IT Solutions, we weren’t about fancy suits or endless layers of corporate overhead. We aimed to create a workplace that felt like a second home—where engineers find authentic joy in solving hard problems and delivering undeniable enterprise value.
+          INK IT Solutions is an enterprise technology partner founded in Melbourne in 2014, with delivery teams across India, the Middle East, the United States, Malaysia, and Singapore.
         </p>
       </div>
 
       {/* 2. STATS & ACCREDITATIONS STRIP */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-2xs text-center space-y-1">
-          <span className="text-3xl sm:text-4xl font-extrabold font-mono text-[#18181b] block">
-            {trustSignals.projectsCompleted}
-          </span>
-          <span className="text-xs text-slate-600 block font-medium">
-            Enterprise Projects Delivered
-          </span>
-        </div>
-        <div className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-2xs text-center space-y-1">
-          <span className="text-3xl sm:text-4xl font-extrabold font-mono text-[#005a52] block">
-            {trustSignals.yearsInBusiness}
-          </span>
-          <span className="text-xs text-slate-600 block font-medium">
-            Years of Continuous Growth
-          </span>
-        </div>
-        <div className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-2xs text-center space-y-1">
-          <span className="text-3xl sm:text-4xl font-extrabold font-mono text-[#1976d2] block">
-            10 Hubs
-          </span>
-          <span className="text-xs text-slate-600 block font-medium">
-            Global Delivery Centers
-          </span>
-        </div>
-        <div className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-2xs text-center space-y-1">
-          <span className="text-3xl sm:text-4xl font-extrabold font-mono text-[#41704c] block">
-            ISO 27001
-          </span>
-          <span className="text-xs text-slate-600 block font-medium">
-            Certified Security &amp; Privacy
-          </span>
-        </div>
+        {trustSignals.stats.map((stat) => (
+          <div key={stat.label} className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-2xs text-center space-y-1">
+            <span className="text-3xl sm:text-4xl font-extrabold font-mono text-[#005a52] block">{stat.value}</span>
+            <span className="text-xs text-slate-600 block font-medium">{stat.label}</span>
+          </div>
+        ))}
       </div>
 
       {/* 3. SIGNATURE INTERACTIVE MILESTONE TIMELINE */}

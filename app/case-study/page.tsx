@@ -39,13 +39,28 @@ export default function CaseStudiesPage() {
     return matchesIndustry && matchesSearch;
   });
 
+  if (caseStudiesData.length === 0) {
+    return (
+      <div className="relative min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 bg-transparent text-[#18181b]">
+        <div className="text-center max-w-3xl mx-auto space-y-4">
+          <Eyebrow icon={<BarChart3 className="w-3.5 h-3.5" />}>Client stories</Eyebrow>
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#18181b] tracking-tight leading-tight">Case studies</h1>
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Public case studies are not currently available. Contact INK IT Solutions to discuss its services and experience.
+          </p>
+        </div>
+        <ConsultationSection />
+      </div>
+    );
+  }
+
   return (
-    <div className="relative min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 bg-transparent text-[#18181b]">
+    <div className="relative min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 bg-transparent text-[#18181b]">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div>
           <Eyebrow icon={<BarChart3 className="w-3.5 h-3.5" />}>
-            Verified client outcomes · Tier-1 enterprise implementations
+            Client stories
           </Eyebrow>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-[#18181b] tracking-tight leading-tight">

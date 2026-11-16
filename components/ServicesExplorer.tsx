@@ -7,7 +7,6 @@ import {
   CheckCircle2, 
   Workflow, 
   Zap,
-  Activity,
   Cpu
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -24,27 +23,34 @@ export function ServicesExplorer() {
 
   // Active item index
   const activeIndex = featured.findIndex((s) => s.slug === selectedService.slug);
+  const relatedPlatforms = selectedService.integrationPillars.slice(0, 4);
+  const diagramPoints = [
+    { cx: 40, cy: 24 },
+    { cx: 105, cy: 70 },
+    { cx: 295, cy: 70 },
+    { cx: 360, cy: 24 },
+  ];
 
   return (
     <section 
       ref={containerRef}
       id="capabilities"
-      className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
-      aria-label="Enterprise Services Suite"
+      className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24"
+      aria-label="Interactive service explorer"
     >
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div>
           <div className="mb-2">
             <Eyebrow variant="dark" icon={<Workflow className="w-4 h-4 text-teal-300" />}>
-              Signature capabilities ecosystem
+              Explore services
             </Eyebrow>
           </div>
           <MaskLines as="h2" className="font-display text-h2 font-extrabold tracking-tight text-white">
-            Architected for Mission-Critical Reliability
+            Explore enterprise services
           </MaskLines>
           <p className="text-sm sm:text-base text-slate-300 mt-1 max-w-[62ch]">
-            Inspect the live Clean Core ecosystem topology: select any enterprise practice to trace its integration bus, data packets, and verified impact metrics.
+            Select a service to see its summary and the related platforms listed for it.
           </p>
         </div>
 
@@ -53,7 +59,7 @@ export function ServicesExplorer() {
           variant="outline"
           className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-black/[0.1] text-sm font-semibold text-slate-800 hover:text-black transition-all shadow-xs shrink-0 cursor-pointer hover:border-[#007f74]"
         >
-          <span>Browse All 45 Capabilities</span>
+          <span>Browse all services</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
         </InkButton>
       </div>
@@ -69,6 +75,8 @@ export function ServicesExplorer() {
                 key={service.slug}
                 onClick={() => setSelectedService(service)}
                 onFocus={() => setSelectedService(service)}
+                aria-pressed={isSelected}
+                aria-controls="selected-service-panel"
                 className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer relative group ${
                   isSelected
                     ? 'bg-white/10 border-[#22A9A2] shadow-[0_8px_24px_-6px_rgba(34,169,162,0.25)] ring-1 ring-[#22A9A2]/40 text-white'
@@ -108,13 +116,7 @@ export function ServicesExplorer() {
                     {service.tagline}
                   </p>
 
-                  <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-white/10 text-xs font-sans">
-                    <span className="text-slate-400 font-medium">Verified Impact:</span>
-                    <span className="font-bold text-teal-300 flex items-center gap-1">
-                      <span className="font-mono">{service.businessImpact[0]?.metric}</span>
-                      <span className="font-sans font-medium text-slate-300">{service.businessImpact[0]?.label}</span>
-                    </span>
-                  </div>
+                  <div className="pt-2.5 mt-2 border-t border-white/10 text-xs font-sans text-slate-400">Explore service details</div>
                 </div>
               </button>
             );
@@ -123,92 +125,77 @@ export function ServicesExplorer() {
 
         {/* Right Column: App-like Pinned System Ecosystem Inspector */}
         <div className="lg:col-span-7 lg:sticky lg:top-24">
-          <div className="rounded-3xl bg-white/[0.04] border border-white/10 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.3)] p-6 sm:p-8 space-y-6 relative overflow-hidden backdrop-blur-md text-white">
-            {/* Top Ecosystem Telemetry Bar */}
+          <div id="selected-service-panel" aria-labelledby="selected-service-title" className="rounded-3xl bg-white/[0.04] border border-white/10 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.3)] p-6 sm:p-8 space-y-6 relative overflow-hidden backdrop-blur-md text-white">
+            {/* Selected service summary */}
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#22A9A2] animate-pulse" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#22A9A2]" />
                 <span className="text-xs font-sans font-bold tracking-wide text-white flex items-center gap-1.5">
                   <Cpu className="w-3.5 h-3.5 text-[#22A9A2]" />
-                  <span>Clean Core Hub · Active Topology</span>
+                  <span>Service {activeIndex + 1} of {featured.length} · {selectedService.title}</span>
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-sans text-teal-300 bg-teal-500/10 border border-teal-500/20 px-2.5 py-1 rounded font-semibold">
-                  Zero Core Modification
+                  <span className="text-xs font-sans text-teal-300 bg-teal-500/10 border border-teal-500/20 px-2.5 py-1 rounded font-semibold">
+                  {selectedService.categoryLabel}
                 </span>
               </div>
             </div>
 
-            {/* Central App-Like Constellation Diagram (Dynamic SVG Signal Bus) */}
+            {/* Service and platform relationship diagram */}
             <div className="p-4 rounded-2xl bg-black/40 border border-white/10 relative overflow-hidden">
               <div className="flex items-center justify-between mb-3 text-xs font-sans text-slate-300 font-bold">
-                <span>Decoupled BTP Mesh Architecture</span>
-                <span className="text-teal-300 flex items-center gap-1 font-sans">
-                  <Activity className="w-3 h-3 animate-spin" />
-                  Live Sync
-                </span>
+                <span>Related platforms</span>
+                <span className="text-slate-400 font-normal">Illustrative view</span>
               </div>
 
               {/* Ecosystem Interactive Topology Diagram */}
               <div className="relative py-3">
-                <svg className="w-full h-24 overflow-visible" viewBox="0 0 400 90" fill="none">
-                  {/* Central ERP Hub Node */}
+                <svg
+                  className="w-full h-24 overflow-visible"
+                  viewBox="0 0 400 90"
+                  fill="none"
+                  role="img"
+                  aria-label={`Related platforms for ${selectedService.title}: ${relatedPlatforms.join(', ')}`}
+                >
+                  {/* Selected service node */}
                   <circle cx="200" cy="45" r="22" fill="#22A9A2" fillOpacity="0.15" stroke="#22A9A2" strokeWidth="1.5" />
                   <circle cx="200" cy="45" r="10" fill="#22A9A2" />
-                  <text x="200" y="49" textAnchor="middle" fill="#ffffff" fontSize="8" fontFamily="monospace" fontWeight="bold">ERP</text>
 
-                  {/* Satellite Subsystem Nodes */}
-                  {[
-                    { cx: 40, cy: 25, label: 'BTP API' },
-                    { cx: 100, cy: 70, label: 'Joule AI' },
-                    { cx: 300, cy: 70, label: 'Ext Mesh' },
-                    { cx: 360, cy: 25, label: 'Cloud CX' },
-                  ].map((node, i) => {
-                    const isFocus = (activeIndex % 4) === i;
+                  {/* Platform nodes come from the selected service record. */}
+                  {relatedPlatforms.map((platform, i) => {
+                    const node = diagramPoints[i];
+                    if (!node) return null;
                     return (
-                      <g key={i}>
-                        {/* Dynamic animated connecting signal line */}
+                      <g key={platform}>
                         <line 
                           x1="200" 
                           y1="45" 
                           x2={node.cx} 
                           y2={node.cy} 
-                          stroke={isFocus ? "#22A9A2" : "rgba(255, 255, 255, 0.15)"} 
-                          strokeWidth={isFocus ? "2" : "1"}
-                          strokeDasharray={isFocus ? "4 2" : "none"}
+                          stroke="#22A9A2"
+                          strokeWidth="1.5"
                         />
                         <circle 
                           cx={node.cx} 
                           cy={node.cy} 
-                          r={isFocus ? "16" : "12"} 
-                          fill={isFocus ? "#1f3d2b" : "#111513"} 
-                          stroke={isFocus ? "#22A9A2" : "rgba(255, 255, 255, 0.2)"} 
+                          r="12"
+                          fill="#1f3d2b"
+                          stroke="#22A9A2"
                           strokeWidth="1.5"
                           className="transition-all duration-300" 
                         />
-                        <text 
-                          x={node.cx} 
-                          y={node.cy + 3} 
-                          textAnchor="middle" 
-                          fill={isFocus ? "#22A9A2" : "#94a3b8"} 
-                          fontSize="7" 
-                          fontFamily="monospace" 
-                          fontWeight="bold"
-                        >
-                          {node.label}
-                        </text>
                       </g>
                     );
                   })}
                 </svg>
               </div>
 
-              {/* Subsystem Pillars Grid */}
+              {/* Related platform list */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-white/10">
-                {selectedService.integrationPillars.map((pillar, i) => (
+                {selectedService.integrationPillars.map((pillar) => (
                   <div 
-                    key={i} 
+                    key={pillar}
                     className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-center shadow-2xs space-y-1 hover:border-[#22A9A2]/40 transition-colors"
                   >
                     <div className="w-5 h-5 mx-auto rounded-md bg-[#22A9A2]/10 text-teal-300 flex items-center justify-center">
@@ -217,9 +204,7 @@ export function ServicesExplorer() {
                     <span className="text-xs font-sans font-bold text-slate-200 block truncate">
                       {pillar}
                     </span>
-                    <span className="text-xs text-slate-400 block font-sans">
-                      Subsystem {i + 1}
-                    </span>
+                    <span className="text-xs text-slate-400 block font-sans">Listed platform</span>
                   </div>
                 ))}
               </div>
@@ -239,7 +224,7 @@ export function ServicesExplorer() {
                   <span className="text-xs font-sans font-semibold text-teal-300 block mb-1">
                     {selectedService.categoryLabel}
                   </span>
-                  <h3 className="font-display text-h3 font-extrabold text-white tracking-tight">
+                  <h3 id="selected-service-title" aria-live="polite" className="font-display text-h3 font-extrabold text-white tracking-tight">
                     {selectedService.title}
                   </h3>
                 </div>
@@ -264,7 +249,7 @@ export function ServicesExplorer() {
                 </div>
 
                 {/* Quantified Business Impact Metrics */}
-                <div className="p-4 rounded-2xl bg-teal-950/40 border border-teal-500/25 space-y-2">
+                {selectedService.businessImpact.length > 0 && <div className="p-4 rounded-2xl bg-teal-950/40 border border-teal-500/25 space-y-2">
                   <span className="text-xs font-sans font-bold text-teal-300 block">
                     Quantified client outcomes
                   </span>
@@ -280,20 +265,20 @@ export function ServicesExplorer() {
                       </div>
                     ))}
                   </div>
-                </div>
+                </div>}
               </motion.div>
             </AnimatePresence>
 
             {/* Deep Dive Action Link */}
             <div className="flex items-center justify-between pt-2 border-t border-white/10">
               <span className="text-sm text-slate-400 font-medium">
-                Production-ready Clean Core methodology
+                {selectedService.title}
               </span>
               <Link
                 href={`/services/${selectedService.slug}`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00a397] hover:bg-[#00857b] text-white text-sm font-semibold tracking-wide transition-all shadow-md shadow-teal-500/20 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#006F65] hover:bg-[#005a52] text-white text-sm font-semibold tracking-wide transition-all shadow-md shadow-teal-500/20 cursor-pointer"
               >
-                <span>Read Full Service Blueprint</span>
+                <span>View service details</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

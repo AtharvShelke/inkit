@@ -12,7 +12,6 @@ import { CaseStudiesShowcase } from '@/components/CaseStudiesShowcase';
 import { ChatInkSimulator } from '@/components/ChatInkSimulator';
 import { RoiCalculator } from '@/components/RoiCalculator';
 import { ConsultationSection } from '@/components/ConsultationSection';
-import { SceneCanvasRoot } from '@/components/three/SceneCanvasRoot';
 import { 
   Scene, 
   InkWipe,
@@ -29,8 +28,8 @@ export default function HomePage() {
           <ArchitecturalHero />
         </Scene>
 
-        {/* T1: INK WAVE WIPE (Light Canvas -> Forest 900) */}
-        <InkWipe from="light" to="forest" variant="a" id="wipe-hero-whatwedo" />
+        {/* T1: INK WAVE WIPE (Hero Split Canvas -> Forest 900) */}
+        <InkWipe from="hero-split" to="forest" variant="a" id="wipe-hero-whatwedo" />
 
         {/* ============================================================
             SCENE 2: DISCOVER WHAT WE DO (Forest Scene, Pinned Rail T3)
@@ -128,8 +127,6 @@ export default function HomePage() {
           <ConsultationSection />
         </Scene>
 
-        {/* Global Single WebGL Canvas for 3D Moments (Hero, Architecture, CTA) */}
-        <SceneCanvasRoot />
       </div>
   );
 }

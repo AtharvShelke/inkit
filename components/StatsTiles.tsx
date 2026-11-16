@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Eyebrow, FingerprintMark } from '@/components/brand';
 import { registerGsapPlugins } from '@/lib/motion';
+import { trustSignals } from '@/data/company';
 
 registerGsapPlugins();
 
@@ -16,10 +17,12 @@ interface StatItem {
 }
 
 const STATS_DATA: StatItem[] = [
-  { id: 'stat-consultants', target: 300, suffix: '', label: 'Consultants' },
-  { id: 'stat-packages', target: 30, suffix: '+', label: 'Packaged Solutions' },
-  { id: 'stat-pocs', target: 45, suffix: '', label: 'POCs Delivered' },
-  { id: 'stat-clients', target: 50, suffix: '+', label: 'Enterprise Clients' },
+  ...trustSignals.stats.map((stat, index) => ({
+    id: `stat-${index}`,
+    target: Number.parseInt(stat.value, 10),
+    suffix: stat.value.endsWith('+') ? '+' : '',
+    label: stat.label,
+  })),
 ];
 
 function useReducedMotion(): boolean {

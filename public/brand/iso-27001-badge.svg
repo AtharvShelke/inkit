@@ -8,7 +8,7 @@
     <path d="M20 24.5L22.8 27.3L28.5 21" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <!-- Text Block -->
-  <text x="68" y="27" font-family="system-ui, -apple-system, 'Geist Sans', sans-serif" font-size="11" font-weight="700" fill="#0F172A" letter-spacing="0.06em">ISO/IEC 27001:2022</text>
+  <text x="68" y="27" font-family="system-ui, -apple-system, 'Geist Sans', sans-serif" font-size="11" font-weight="700" fill="#0F172A" letter-spacing="0.06em">ISO 27001</text>
   <text x="68" y="44" font-family="system-ui, -apple-system, 'Geist Sans', sans-serif" font-size="9" font-weight="700" fill="#15803D" letter-spacing="0.1em">CERTIFIED ORGANIZATION</text>
   <text x="68" y="58" font-family="system-ui, -apple-system, 'Geist Sans', sans-serif" font-size="8" font-weight="500" fill="#64748B" letter-spacing="0.02em">Information Security Management</text>
 </svg>

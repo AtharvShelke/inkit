@@ -21,7 +21,6 @@ const TESTIMONIALS: TestimonialItem[] = [
     quote: 'We work in close partnership with the experts from SAP-INK partnership, who we’ve embedded into our continuous innovation processes. We see these experts as part of our team for SAP Service Cloud, and we all work as one with business stakeholders, partners, and on projects.',
     client: 'Bapcor',
     role: 'Digital Transformation Head',
-    logoSrc: '/brand/logos/fujitsu.png',
   },
   {
     id: 'renaissance',

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { globalOffices, OfficeLocation } from '@/data/company';
+import { CONTENT_SOURCES } from '@/data/content-sources';
 import { MapPin, Phone, Mail, Globe2, Building2, CheckCircle2, Clock } from 'lucide-react';
 import { Eyebrow } from '@/components/brand';
 
@@ -14,20 +15,20 @@ export function GlobalOfficesMap() {
         <div>
           <div className="mb-2">
             <Eyebrow icon={<Globe2 className="w-4 h-4 text-[#007f74]" />}>
-              Follow-the-sun enterprise delivery
+              Company locations
             </Eyebrow>
           </div>
           <h3 className="font-display text-h2 font-extrabold tracking-tight text-slate-900 text-balance">
-            Global Footprint &amp; Competency Hubs
+            Melbourne Headquarters
           </h3>
           <p className="text-sm sm:text-base text-slate-600 mt-1 max-w-[62ch]">
-            Headquartered in Melbourne, Australia, with regional offices and state-of-the-art delivery centers across the Asia-Pacific, Middle East, USA, and India.
+            INK IT Solutions lists its headquarters at Suite 119, 370 St Kilda Road, Melbourne, Victoria. SAP’s partner profile describes delivery teams across India, the Middle East, the United States, Malaysia, and Singapore.
           </p>
         </div>
 
         <div className="flex items-center gap-2 text-xs font-sans text-slate-600 font-medium">
           <span className="w-2 h-2 rounded-full bg-emerald-500" />
-          <span>10 Global Hubs · 24/7 Production Coverage</span>
+          <a href={CONTENT_SOURCES.sapPartnerProfile} target="_blank" rel="noreferrer" className="underline underline-offset-2">SAP partner profile</a>
         </div>
       </div>
 
@@ -128,7 +129,7 @@ export function GlobalOfficesMap() {
           <div className="pt-4 border-t border-black/[0.06] flex items-center justify-between text-sm text-slate-600">
             <span className="flex items-center gap-1.5 font-sans">
               <Clock className="w-3.5 h-3.5 text-[#00756c]" />
-              SLA Delivery Model: 24/7 Follow-the-Sun
+              Headquarters contact details
             </span>
             <a
               href={`mailto:${selectedOffice.email}?subject=Inquiry for ${selectedOffice.name}`}

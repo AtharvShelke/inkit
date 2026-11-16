@@ -21,13 +21,20 @@ export interface RingConfig {
   name: string;
 }
 
+export const HERO_ORB_SERVICE_SLUGS = {
+  sap: 'sap-s-4-hana',
+  cloud: 'sap-btp-service',
+  architecture: 'sap-signavio',
+  analytics: 'sap-analytics-cloud',
+} as const;
+
 export const RING_CONFIGS: Record<RingIndex, RingConfig> = {
   1: {
     radius: 2.6,
     tiltX: (62 * Math.PI) / 180,
     tiltZ: (10 * Math.PI) / 180,
     speed: 0.10,
-    color: '#00a397', // teal
+    color: '#0D4D45', // Deep architectural teal
     name: 'Core Platform & AI',
   },
   2: {
@@ -35,7 +42,7 @@ export const RING_CONFIGS: Record<RingIndex, RingConfig> = {
     tiltX: (-28 * Math.PI) / 180,
     tiltZ: (-8 * Math.PI) / 180,
     speed: -0.07,
-    color: '#7f95d8', // periwinkle
+    color: '#B0C0C4', // Muted silver
     name: 'Intelligence & Operations',
   },
   3: {
@@ -43,7 +50,7 @@ export const RING_CONFIGS: Record<RingIndex, RingConfig> = {
     tiltX: (14 * Math.PI) / 180,
     tiltZ: (18 * Math.PI) / 180,
     speed: 0.05,
-    color: '#f7bf6c', // amber
+    color: '#C8B282', // Champagne gold
     name: 'Experience & Ecosystem',
   },
 };
@@ -54,15 +61,15 @@ const selectedSlugsMap: Record<
   { shortName: string; icon: string; ring: RingIndex }
 > = {
   // Ring 1 (Inner: 3 core services)
-  'sap-s-4-hana': { shortName: 'S/4HANA', icon: 'Layers', ring: 1 },
-  'sap-btp-service': { shortName: 'SAP BTP', icon: 'Cloud', ring: 1 },
+  [HERO_ORB_SERVICE_SLUGS.sap]: { shortName: 'S/4HANA', icon: 'Layers', ring: 1 },
+  [HERO_ORB_SERVICE_SLUGS.cloud]: { shortName: 'SAP BTP', icon: 'Cloud', ring: 1 },
   'sap-joule-service': { shortName: 'Joule AI', icon: 'Sparkles', ring: 1 },
 
   // Ring 2 (Middle: 4 operational services)
-  'sap-signavio': { shortName: 'Signavio', icon: 'Workflow', ring: 2 },
+  [HERO_ORB_SERVICE_SLUGS.architecture]: { shortName: 'Signavio', icon: 'Workflow', ring: 2 },
   'sap-cloud-alm-service': { shortName: 'Cloud ALM', icon: 'Activity', ring: 2 },
   'intelligent-automation': { shortName: 'RPA & Agents', icon: 'Zap', ring: 2 },
-  'sap-analytics-cloud': { shortName: 'Analytics', icon: 'BarChart3', ring: 2 },
+  [HERO_ORB_SERVICE_SLUGS.analytics]: { shortName: 'Analytics', icon: 'BarChart3', ring: 2 },
 
   // Ring 3 (Outer: 5 enterprise services)
   'sap-ariba-service': { shortName: 'Ariba & Fieldglass', icon: 'ShoppingBag', ring: 3 },

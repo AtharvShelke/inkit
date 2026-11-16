@@ -4,7 +4,7 @@ import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { getReducedMotion, MOTION } from '@/lib/motion';
+import { getReducedMotion } from '@/lib/motion';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -55,6 +55,9 @@ const SCENE_COLORS: Record<string, string> = {
 };
 
 function sceneColor(theme: string): string {
+  if (theme === 'hero-split') {
+    return 'linear-gradient(108deg, #041817 0%, #041817 34%, rgba(8, 40, 38, 0.85) 44%, #cde1e6 58%, #f6fafb 72%, #ffffff 100%)';
+  }
   return SCENE_COLORS[theme] ?? 'var(--canvas)';
 }
 
@@ -183,7 +186,7 @@ export function WaveDivider({
       ref={containerRef}
       data-from={from}
       data-to={to}
-      style={{ backgroundColor: fromFill }}
+      style={{ background: fromFill }}
       className={`w-full overflow-hidden leading-none pointer-events-none select-none relative z-10 -bottom-[1px] ${
         flip ? 'rotate-180' : ''
       } ${className}`}

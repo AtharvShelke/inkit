@@ -49,19 +49,19 @@ export default function ServicesPage() {
   });
 
   return (
-    <div className="relative min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 bg-transparent text-[#18181b]">
+    <div className="relative min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 bg-transparent text-[#18181b]">
       {/* Page Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div>
           <Eyebrow icon={<Workflow className="w-3.5 h-3.5" />}>
-            Complete capability portfolio · 45 enterprise offerings
+            SAP and enterprise technology services
           </Eyebrow>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-[#18181b] tracking-tight leading-tight">
-          Enterprise Services &amp; Cloud Transformation Matrix
+          Services
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-          From Greenfield SAP S/4HANA Clean Core migrations to embedded SAP Joule generative AI and specialized PeopleSoft HCM compliance, explore our end-to-end consulting practices.
+          Explore INK IT Solutions’ SAP and enterprise technology services.
         </p>
       </div>
 
@@ -178,12 +178,7 @@ export default function ServicesPage() {
               </div>
 
               <div className="pt-5 mt-4 border-t border-black/[0.06] flex items-center justify-between relative z-10">
-                <div className="flex items-center gap-1.5 text-xs font-mono text-slate-600">
-                  <span>Impact:</span>
-                  <span className="text-[#005a52] font-bold">
-                    {service.businessImpact[0]?.metric}
-                  </span>
-                </div>
+                <div className="text-xs font-sans text-slate-600">Service details</div>
                 <Link
                   href={`/services/${service.slug}`}
                   className="text-xs font-semibold text-[#005a52] group-hover:text-[#00857b] inline-flex items-center gap-1 transition-colors cursor-pointer"

@@ -70,7 +70,7 @@ export default function TermsAndConditionsPage() {
         <section className="space-y-3">
           <h2 className="text-base font-bold text-slate-900">6. Intellectual Property Rights</h2>
           <p>
-            Upon receipt of full payment for contracted services, all custom configurations, project documentation, and bespoke deliverables created specifically for the Client shall become the property of the Client. INK IT Solutions retains all rights, title, and interest in its pre-existing proprietary software accelerators, frameworks, and tools, including ChatINK and SAPBlox.
+            Upon receipt of full payment for contracted services, all custom configurations, project documentation, and bespoke deliverables created specifically for the Client shall become the property of the Client. INK IT Solutions retains all rights, title, and interest in its pre-existing proprietary software accelerators, frameworks, and tools.
           </p>
         </section>
 

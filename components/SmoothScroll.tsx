@@ -45,7 +45,7 @@ export function SmoothScroll() {
     };
 
     gsap.ticker.add(tickerCallback);
-    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.lagSmoothing(500, 33);
 
     // Refresh ScrollTrigger after web fonts finish loading
     if (typeof document !== 'undefined' && document.fonts) {

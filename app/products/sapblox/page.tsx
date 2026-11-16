@@ -10,8 +10,8 @@ import {
 import { ContactForm } from '@/components/ContactForm';
 
 export const metadata = {
-  title: 'SAPBlox | Enterprise Blockchain Connector for SAP BTP | Ink IT Solutions',
-  description: 'Single version of truth across decentralized systems, enabling insightful business decisions powered by blockchain and SAP BTP.',
+  title: 'Product not available | INK IT Solutions',
+  description: 'This product is not currently listed by INK IT Solutions.',
 };
 
 export default function SapBloxPage() {

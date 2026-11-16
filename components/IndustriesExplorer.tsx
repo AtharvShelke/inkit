@@ -116,11 +116,11 @@ export function IndustriesExplorer() {
         </div>
 
         <InkButton
-          href="/case-study"
+          href="/services"
           variant="outline"
           className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-black/[0.1] text-sm font-semibold text-slate-800 hover:text-black transition-all shadow-xs shrink-0 cursor-pointer hover:border-[#007f74]"
         >
-          <span>View Verified Case Studies</span>
+          <span>Explore our services</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
         </InkButton>
       </div>
@@ -245,10 +245,10 @@ export function IndustriesExplorer() {
                 </div>
 
                 <Link
-                  href="/case-study"
+                  href="/services"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#007f74] hover:bg-[#006b62] text-white text-sm font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
                 >
-                  <span>Read Sector Case Studies</span>
+                  <span>Explore our services</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { usePageTransition } from '@/components/transition';
 import { 
   Search, 
   X, 
@@ -24,7 +24,7 @@ export function CommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const router = useRouter();
+  const { navigate } = usePageTransition();
 
   // Listen for Ctrl+K or Cmd+K
   useEffect(() => {
@@ -103,7 +103,7 @@ export function CommandPalette() {
   const handleSelect = (url: string) => {
     setIsOpen(false);
     setQuery('');
-    router.push(url);
+    navigate(url);
   };
 
   if (!isOpen) return null;
@@ -128,7 +128,7 @@ export function CommandPalette() {
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Search 45 capabilities, products (ChatINK, SAPBlox), case studies, offices... (or Esc to close)"
+            placeholder="Search services, products, case studies, offices... (or Esc to close)"
             className="w-full bg-transparent text-sm text-slate-900 placeholder-slate-400 focus:outline-none"
           />
           <button

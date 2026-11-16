@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { caseStudiesData, getCaseStudyBySlug } from '@/data/case-studies';
+import { getCaseStudyBySlug } from '@/data/case-studies';
 import { 
   MapPin, 
   Clock, 
@@ -13,12 +13,6 @@ import {
 import { ContactForm } from '@/components/ContactForm';
 
 export const instant = false;
-
-export function generateStaticParams() {
-  return caseStudiesData.map((study) => ({
-    slug: study.slug,
-  }));
-}
 
 export async function generateMetadata({
   params,
