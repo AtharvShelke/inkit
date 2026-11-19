@@ -1,6 +1,7 @@
 'use client';
 
 import  { useState, useEffect, useCallback, useSyncExternalStore } from 'react';
+import { usePathname } from 'next/navigation';
 import * as THREE from 'three';
 import { Canvas } from '@react-three/fiber';
 import { View, PerformanceMonitor } from '@react-three/drei';
@@ -42,8 +43,11 @@ export default function SceneCanvas() {
     setDpr(1.0);
   }, []);
 
+  const pathname = usePathname();
+
+  // If on homepage ('/'), the Imprint experience renders its own dedicated single canvas
   // If 3D is disabled (reduced motion, saveData, no WebGL) or not yet idle-mounted, render 0 canvas
-  if (!mounted || !canRender3D()) {
+  if (pathname === '/' || !mounted || !canRender3D()) {
     return null;
   }
 

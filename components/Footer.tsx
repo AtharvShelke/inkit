@@ -147,7 +147,13 @@ export function Footer() {
               />
             </div>
             <div className="h-6 w-[1px] bg-white/15" aria-hidden="true" />
-            <div className="h-8 flex items-center">
+            <a
+              href="https://www.sustainablecertification.com.au/index.php/iso-27001-information-security-management/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="ISO 27001 Certification"
+              className="h-8 flex items-center hover:opacity-80 transition-opacity"
+            >
               <Image
                 src="/brand/iso-27001-badge.svg"
                 alt="ISO 27001 certified"
@@ -155,18 +161,18 @@ export function Footer() {
                 height={32}
                 className="h-7 w-auto object-contain brightness-110"
               />
-            </div>
+            </a>
           </div>
 
           <div className="space-y-2 pt-2">
             <div className="flex items-start gap-2.5 text-slate-300">
               <MapPin className="w-4 h-4 text-[#22A9A2] shrink-0 mt-0.5" />
-              <span>Suite 119, 370 St Kilda Road, Melbourne, VIC – 3004, Australia</span>
+              <span>Suite 119, 370 St Kilda Road, Melbourne, VIC – 3004</span>
             </div>
             <div className="flex items-center gap-2.5 text-slate-300">
               <Phone className="w-4 h-4 text-[#22A9A2] shrink-0" />
-              <a href="tel:+61423297917" className="hover:text-white transition-colors">
-                +61 423 29 7917
+              <a href="tel:0423297917" className="hover:text-white transition-colors">
+                04 23297917
               </a>
             </div>
             <div className="flex items-center gap-2.5 text-slate-300">
@@ -177,10 +183,58 @@ export function Footer() {
             </div>
           </div>
 
+          {/* Social Links */}
+          <div className="flex items-center gap-4 pt-2">
+            <a
+              href="https://www.linkedin.com/company/ink-it-solutions/?originalSubdomain=in"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="text-slate-400 hover:text-[#22A9A2] transition-colors"
+            >
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.79v8.37H6.46v-8.37M7.86 6.88a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26Z" />
+              </svg>
+            </a>
+            <a
+              href="https://www.instagram.com/p/COHtKhYnnkD/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="text-slate-400 hover:text-[#22A9A2] transition-colors"
+            >
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069M12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+              </svg>
+            </a>
+            <a
+              href="https://www.youtube.com/channel/UC1lMXP3csPhCJnVyVsgC9DA"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+              className="text-slate-400 hover:text-[#22A9A2] transition-colors"
+            >
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+            </a>
+            <a
+              href="https://www.facebook.com/inkitsol/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="text-slate-400 hover:text-[#22A9A2] transition-colors"
+            >
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+          </div>
+
           {/* Newsletter Box */}
           <div className="pt-4 max-w-md">
             <span className="text-xs font-bold text-white uppercase tracking-wider block mb-2">
-              Subscribe to Enterprise Insights
+              Subscribe To Our Newsletter
             </span>
             <form onSubmit={handleNewsletterSubmit} className="flex gap-2">
               <input
@@ -344,7 +398,7 @@ export function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-white/10 py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
         <div>
-          Copyrights © 2026 INK IT SOLUTIONS Pty Ltd. All Rights Reserved.
+          © 2026 INK IT SOLUTIONS. All Rights Reserved
         </div>
         <div className="flex items-center gap-4">
           <Link href="/privacy-policy" className="hover:text-white transition-colors">
@@ -352,7 +406,7 @@ export function Footer() {
           </Link>
           <span>·</span>
           <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
-            Terms of Business
+            Terms & Conditions
           </Link>
           <span>·</span>
           <a 

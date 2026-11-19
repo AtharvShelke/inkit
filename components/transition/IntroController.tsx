@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { usePathname } from 'next/navigation';
 import gsap from 'gsap';
 import { getReducedMotion } from '@/lib/motion';
 
@@ -10,7 +9,6 @@ interface IntroControllerProps {
 }
 
 export function IntroController({ onIntroComplete }: IntroControllerProps) {
-  const pathname = usePathname();
   const hasHandledRef = useRef(false);
 
   useEffect(() => {
@@ -46,49 +44,56 @@ export function IntroController({ onIntroComplete }: IntroControllerProps) {
       return;
     }
 
-    // SCENARIO A: First visit to Homepage (/)
-    // ArchitecturalHero coordinates the master entrance sequence (Logo -> 3D SAP Ecosystem -> Content)
-    // and seamlessly transitions the initial curtain, guaranteeing zero content flash.
-    if (pathname === '/') {
-      return;
-    }
-
-    // SCENARIO B: First visit to a Deep Link (/services, /about-us, /contact-us, etc.)
-    // ArchitecturalHero is not present. Execute a refined branded entry sequence (~650ms).
+    // Branded entry sequence (~800ms) with fail-safe dismissal
     if (curtain) {
       const fpMark = curtain.querySelector('.initial-curtain-mark');
       const fpGlow = curtain.querySelector('.initial-curtain-glow');
+      const fpText = curtain.querySelector('.initial-curtain-text');
       const ridges = curtain.querySelectorAll('.initial-curtain-ridge');
 
+      let isDismissed = false;
+      const dismiss = () => {
+        if (isDismissed) return;
+        isDismissed = true;
+        if (safetyTimer) clearTimeout(safetyTimer);
+        curtain.removeEventListener('click', dismiss);
+
+        if (typeof document !== 'undefined') {
+          document.documentElement.classList.add('ink-intro-bypassed');
+          const header = document.querySelector('header');
+          if (header) gsap.set(header, { opacity: 1, y: 0 });
+        }
+        curtain.style.display = 'none';
+        curtain.remove();
+        sessionStorage.setItem('inkit_hero_intro_seen', '1');
+        sessionStorage.setItem('inkit_intro_v4_seen', '1');
+        onIntroComplete();
+      };
+
+      // Fail-safe timeout ensures the user is never stuck
+      const safetyTimer = setTimeout(dismiss, 2000);
+
+      // Instant skip on click/tap
+      curtain.addEventListener('click', dismiss, { once: true });
+
       const tl = gsap.timeline({
-        onComplete: () => {
-          if (typeof document !== 'undefined') {
-            document.documentElement.classList.add('ink-intro-bypassed');
-            const header = document.querySelector('header');
-            if (header) gsap.set(header, { opacity: 1, y: 0 });
-          }
-          curtain.style.display = 'none';
-          curtain.remove();
-          sessionStorage.setItem('inkit_hero_intro_seen', '1');
-          sessionStorage.setItem('inkit_intro_v4_seen', '1');
-          onIntroComplete();
-        },
+        onComplete: dismiss,
       });
 
       // 1. Central biometric pulse
       if (ridges.length > 0) {
         tl.to(ridges, {
           fill: '#4ef0e4',
-          duration: 0.22,
+          duration: 0.24,
           stagger: 0.008,
           ease: 'power1.out',
         }, 0);
         tl.to(ridges, {
           fill: '#22A9A2',
-          duration: 0.25,
+          duration: 0.26,
           stagger: 0.008,
           ease: 'power1.out',
-        }, 0.2);
+        }, 0.22);
       }
 
       if (fpGlow) {
@@ -100,22 +105,31 @@ export function IntroController({ onIntroComplete }: IntroControllerProps) {
         }, 0);
       }
 
-      // 2. Upward sweep & dissolve into destination page
-      tl.to(curtain, {
-        yPercent: -100,
-        opacity: 0,
-        duration: 0.55,
-        ease: 'power3.inOut',
-      }, 0.45);
+      // 2. Identity text & mark fade forward
+      if (fpText) {
+        tl.to(fpText, {
+          opacity: 0,
+          y: -10,
+          duration: 0.25,
+          ease: 'power2.in',
+        }, 0.45);
+      }
 
       if (fpMark) {
         tl.to(fpMark, {
           opacity: 0,
-          y: -20,
-          duration: 0.30,
+          scale: 1.15,
+          duration: 0.35,
           ease: 'power2.in',
         }, 0.45);
       }
+
+      // 3. Upward dissolve into destination page
+      tl.to(curtain, {
+        opacity: 0,
+        duration: 0.45,
+        ease: 'power2.inOut',
+      }, 0.50);
     } else {
       if (typeof document !== 'undefined') {
         document.documentElement.classList.add('ink-intro-bypassed');
@@ -126,7 +140,7 @@ export function IntroController({ onIntroComplete }: IntroControllerProps) {
       sessionStorage.setItem('inkit_intro_v4_seen', '1');
       onIntroComplete();
     }
-  }, [pathname, onIntroComplete]);
+  }, [onIntroComplete]);
 
   return null;
 }

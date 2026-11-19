@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { usePathname } from 'next/navigation';
 import gsap from 'gsap';
 import { getReducedMotion } from '@/lib/motion';
 import { HERO_CONFIG } from '@/lib/heroConfig';
@@ -30,6 +31,7 @@ function getFinePointerServerSnapshot(): boolean {
 }
 
 export function CustomCursor() {
+  const pathname = usePathname();
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
@@ -190,7 +192,7 @@ export function CustomCursor() {
     };
   }, [isFinePointer]);
 
-  if (!isFinePointer) return null;
+  if (pathname === '/' || !isFinePointer) return null;
 
   return (
     <div

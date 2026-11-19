@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { DecalGeometry } from 'three/examples/jsm/geometries/DecalGeometry.js';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useRouter } from 'next/navigation';
-import { Html } from '@react-three/drei';
+import { SafeHtml } from './SafeHtml';
 import { getReducedMotion } from '@/lib/motion';
 import { HERO_ORB_SERVICE_SLUGS } from './heroOrbitData';
 import { heroEntrance } from './progressRefs';
@@ -664,7 +664,7 @@ export function SatellitesOrbits({
 
             {/* Frosted Glass Tooltip shown on Hover in Scene Zone */}
             {isHovered && (
-              <Html
+              <SafeHtml
                 position={[0, moon.radius + 0.42, 0]}
                 center
                 pointerEvents="none"
@@ -687,7 +687,7 @@ export function SatellitesOrbits({
                     {moon.shortName}
                   </span>
                 </div>
-              </Html>
+              </SafeHtml>
             )}
           </group>
         );

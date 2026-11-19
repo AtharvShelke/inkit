@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -12,9 +13,11 @@ if (typeof window !== 'undefined') {
 
 export function SmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
-    if (getReducedMotion()) {
+    // No Lenis / no scroll hijack on homepage ('/') per Imprint scroll model spec
+    if (pathname === '/' || getReducedMotion()) {
       return;
     }
 
@@ -74,7 +77,7 @@ export function SmoothScroll() {
         delete (window as unknown as { lenis?: Lenis }).lenis;
       }
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

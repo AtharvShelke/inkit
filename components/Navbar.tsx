@@ -287,6 +287,9 @@ export function Navbar() {
   const isAboutActive = pathname?.startsWith('/about-us') || pathname?.startsWith('/gcc');
   const isInsightsActive = pathname?.startsWith('/blog');
 
+  // On homepage ('/'), the Imprint experience has its own .main-header in .cinematic-container
+  if (pathname === '/') return null;
+
   return (
     <header
       ref={headerRef}

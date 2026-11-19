@@ -386,7 +386,7 @@ export function WhatWeDoRail() {
   const railWrapperRef = useRef<HTMLDivElement>(null);
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
 
-  const [progress, setProgress] = useState(0);
+  const [, setProgress] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
 
   // Jump to specific capability card smoothly

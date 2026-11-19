@@ -1,13 +1,16 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { useScene } from '@/components/motion/SceneContext';
 
 export function ScrollProgress() {
+  const pathname = usePathname();
   const [scrollProgress, setScrollProgress] = useState(0);
   const { scenes, activeSceneIndex, activeSceneId } = useScene();
 
   useEffect(() => {
+    if (pathname === '/') return;
     const handleScroll = () => {
       const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
       if (totalScroll > 0) {
@@ -20,7 +23,7 @@ export function ScrollProgress() {
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
-  }, []);
+  }, [pathname]);
 
   const scrollToScene = (id: string) => {
     const el = document.getElementById(id);
@@ -28,6 +31,8 @@ export function ScrollProgress() {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   };
+
+  if (pathname === '/') return null;
 
   return (
     <>
