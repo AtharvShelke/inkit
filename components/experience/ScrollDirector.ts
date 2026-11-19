@@ -20,8 +20,9 @@ export const CHAPTER_TARGET_SCROLLS = [
   0.38,  // Chapter 3: Discover What We Do (Capabilities)
   0.65,  // Chapter 4: Premium Packaged Solutions
   0.755, // Chapter 5: Why Choose Us
-  0.86,  // Chapter 6: Proof (Stats + Testimonials)
-  0.97,  // Chapter 7: Consultation CTA
+  0.845, // Chapter 6: Proof (Stats + Testimonials)
+  0.925, // Chapter 7: Partnerships & Accreditations
+  0.985, // Chapter 8: Consultation CTA
 ];
 
 export const CHAPTER_RANGES = [
@@ -30,8 +31,9 @@ export const CHAPTER_RANGES = [
   { min: 0.31,  max: 0.58 }, // Chapter 3
   { min: 0.61,  max: 0.70 }, // Chapter 4
   { min: 0.72,  max: 0.79 }, // Chapter 5
-  { min: 0.81,  max: 0.92 }, // Chapter 6
-  { min: 0.94,  max: 1.05 }, // Chapter 7
+  { min: 0.81,  max: 0.88 }, // Chapter 6
+  { min: 0.90,  max: 0.955 }, // Chapter 7: Partnerships & Accreditations
+  { min: 0.965, max: 1.05 }, // Chapter 8: Consultation CTA
 ];
 
 export type ScrollSubscriber = (state: ScrollState) => void;

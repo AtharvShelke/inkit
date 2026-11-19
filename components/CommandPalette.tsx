@@ -88,7 +88,7 @@ export function CommandPalette() {
       title: `${o.name} (${o.city}, ${o.country})`,
       category: 'Global Office' as const,
       url: '/about-us#offices',
-      snippet: `${o.typeLabel} · ${o.address}`
+      snippet: `${o.typeLabel || o.categoryLabel} · ${o.address}`
     }))
   ];
 

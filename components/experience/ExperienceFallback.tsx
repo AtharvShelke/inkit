@@ -7,15 +7,17 @@ import { ArrowRight, Clock, Zap, TrendingUp, Users2 } from 'lucide-react';
 import { HeroOrbitFallback } from '@/components/brand/HeroOrbitFallback';
 import { CAPABILITY_FAMILIES } from '@/data/capabilityFamilies';
 import { TESTIMONIALS } from '@/data/testimonials';
+import { ClientLogoShowcase } from '@/components/brand/ClientLogoShowcase';
+import { PartnershipShowcase } from '@/components/brand/PartnershipShowcase';
 import { Header } from './Header';
 
 export function ExperienceFallback() {
   return (
-    <div className="experience-fallback reduced-motion-fallback min-h-screen bg-black text-[#F4F7FA] px-6 sm:px-12 lg:px-20 py-10 space-y-24">
+    <div className="experience-fallback reduced-motion-fallback min-h-screen bg-black text-[#F4F7FA] px-5 sm:px-12 lg:px-20 py-8 space-y-24">
       <Header />
 
       {/* Chapter 1 Hero Fallback */}
-      <section className="min-h-[80vh] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border-b border-white/10 pb-16">
+      <section className="min-h-[75vh] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border-b border-white/10 pb-16">
         <div className="lg:col-span-6 w-full h-[360px] sm:h-[480px]">
           <HeroOrbitFallback />
         </div>
@@ -23,7 +25,7 @@ export function ExperienceFallback() {
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] text-xs font-semibold tracking-wider uppercase">
             <span>Your Customers &amp; Employees Deserve Better</span>
           </div>
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
             Let’s do it Together
           </h1>
           <p className="text-base sm:text-lg text-[#CBD5E1] font-light leading-relaxed max-w-xl">
@@ -85,7 +87,7 @@ export function ExperienceFallback() {
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white">Discover What We Do</h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {CAPABILITY_FAMILIES.map((fam) => (
             <div key={fam.id} className="p-6 rounded-3xl bg-white/[0.04] border border-white/10 space-y-4">
               <div className="flex items-center gap-3">
@@ -159,18 +161,22 @@ export function ExperienceFallback() {
           <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/8 space-y-2">
             <Clock className="w-5 h-5 text-[#65DCD0]" />
             <h4 className="text-base font-bold text-white">Around the Clock Support</h4>
+            <p className="text-xs text-slate-400 font-light leading-relaxed">Continuous technical and functional operational support to safeguard critical enterprise processes.</p>
           </div>
           <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/8 space-y-2">
             <Zap className="w-5 h-5 text-[#38BDF8]" />
             <h4 className="text-base font-bold text-white">Swift Implementation</h4>
+            <p className="text-xs text-slate-400 font-light leading-relaxed">Agile implementation methodologies and pre-configured accelerators to ensure rapid time-to-value.</p>
           </div>
           <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/8 space-y-2">
             <TrendingUp className="w-5 h-5 text-[#FFB547]" />
             <h4 className="text-base font-bold text-white">ROI Driven Strategy</h4>
+            <p className="text-xs text-slate-400 font-light leading-relaxed">Measurable business outcomes focused on total cost of ownership reduction and operational efficiency.</p>
           </div>
           <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/8 space-y-2">
             <Users2 className="w-5 h-5 text-[#9B6BFF]" />
             <h4 className="text-base font-bold text-white">Customer Driven Focus</h4>
+            <p className="text-xs text-slate-400 font-light leading-relaxed">Dedicated collaborative consulting culture embedding our experts directly into client transformation teams.</p>
           </div>
         </div>
       </section>
@@ -225,6 +231,10 @@ export function ExperienceFallback() {
           </div>
         </div>
       </section>
+
+      {/* Enterprise Showcases */}
+      <ClientLogoShowcase />
+      <PartnershipShowcase />
 
       {/* Chapter 7 Consultation CTA */}
       <section className="space-y-6 max-w-2xl py-8">

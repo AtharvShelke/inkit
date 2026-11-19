@@ -97,7 +97,9 @@ export function Satellites() {
       if (!mesh) return;
 
       const incRad = (fam.orbitInclinationDeg * Math.PI) / 180;
-      const angle = (elapsed / fam.orbitPeriodSec) * Math.PI * 2 + (idx * Math.PI * 0.5);
+      // Satellites revolve along their fixed orbits: time-based orbital speed + scroll progression
+      const scrollRevolution = currentScroll * Math.PI * 2.4;
+      const angle = (elapsed / fam.orbitPeriodSec) * Math.PI * 2 + scrollRevolution + (idx * Math.PI * 0.5);
       const r = fam.orbitRadius * radialMultiplier;
 
       // Keplerian orbit in inclined plane

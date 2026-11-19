@@ -8,3 +8,6 @@ export * from './Slides';
 export * from './CinematicContainer';
 export * from './ExperienceFallback';
 export * from './ExperienceRoot';
+export * from './CinematicIntro';
+export * from './ExperienceLifecycle';
+

@@ -9,4 +9,6 @@ export { AtmosphericBackground } from './AtmosphericBackground';
 export { SpatialDivider } from './SpatialDivider';
 export { PremiumCard } from './PremiumCard';
 export { SectionHeading } from './SectionHeading';
+export { ClientLogoShowcase } from './ClientLogoShowcase';
+export { PartnershipShowcase } from './PartnershipShowcase';
 

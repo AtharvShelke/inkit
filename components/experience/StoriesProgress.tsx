@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import { scrollDirector } from './ScrollDirector';
 
-const CHAPTER_COUNT = 7;
+const CHAPTER_COUNT = 8;
 
 export function StoriesProgress() {
   const fillRefs = useRef<(HTMLDivElement | null)[]>([]);

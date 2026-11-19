@@ -119,3 +119,5 @@ export const trustSignals = {
 
 export const companyMilestones = MILESTONES;
 export const globalOffices = OFFICES;
+export type { OfficeLocation } from './offices';
+

@@ -5,6 +5,9 @@ export interface OfficeLocation {
   id: string;
   category: 'headquarters' | 'regional' | 'global' | 'nearshore' | 'offshore';
   categoryLabel: string;
+  type?: string;
+  typeLabel?: string;
+  focus?: string[];
   name: string;
   address: string;
   city: string;

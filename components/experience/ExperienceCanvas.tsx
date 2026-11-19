@@ -8,6 +8,7 @@ import { Planet } from './Planet';
 import { Satellites } from './Satellites';
 import { Motes } from './Motes';
 import { CameraController } from './CameraController';
+import { experienceLifecycle } from './ExperienceLifecycle';
 
 export function ExperienceCanvas() {
   const [dpr, setDpr] = useState<number>(() => {
@@ -52,13 +53,13 @@ export function ExperienceCanvas() {
         toneMappingExposure: 2.0,
       }}
       dpr={dpr}
-      shadows={{ type: THREE.PCFSoftShadowMap }}
+      shadows={{ type: THREE.PCFShadowMap }}
       frameloop={tabVisible ? 'always' : 'never'}
       camera={{
         fov: 50,
         near: 0.1,
         far: 100,
-        position: [0, 0.2, 3.0],
+        position: [0, 0.35, 5.2],
       }}
       onCreated={({ gl, scene }) => {
         scene.background = new THREE.Color('#000000');
@@ -71,16 +72,19 @@ export function ExperienceCanvas() {
         gl.domElement.style.width = '100vw';
         gl.domElement.style.height = '100vh';
         gl.domElement.style.zIndex = '1';
+
+        // Notify state machine that WebGL shaders, context, and scene are initialized
+        experienceLifecycle.notifyAssetsReady();
       }}
       className="fixed inset-0 pointer-events-none z-[1]"
       style={{ position: 'fixed', inset: 0, zIndex: 1, pointerEvents: 'none' }}
     >
-      {/* Lights per §7.5 */}
-      <ambientLight color="#ffffff" intensity={0.10} />
+      {/* Lights per §3.6 */}
+      <ambientLight color="#ffffff" intensity={0.12} />
 
       <spotLight
         color="#ffffff"
-        intensity={18.0}
+        intensity={16.0}
         position={[4, 6, 3]}
         angle={Math.PI / 4}
         penumbra={0.9}
@@ -93,13 +97,13 @@ export function ExperienceCanvas() {
       />
 
       {/* Cool mint rim defines the silhouette */}
-      <directionalLight color="#bff7f0" intensity={10.0} position={[-5, 3, -4]} />
+      <directionalLight color="#bff7f0" intensity={9.0} position={[-5, 3, -4]} />
 
-      {/* Faint warm kicker from below */}
-      <directionalLight color="#ffe9cc" intensity={0.8} position={[-2, -4, 2]} />
+      {/* Faint warm underside kicker from below */}
+      <directionalLight color="#ffe9cc" intensity={0.9} position={[-2, -4, 2]} />
 
-      {/* Counter-rim amber reflection from upper-right-back */}
-      <directionalLight color="#FFB547" intensity={2.0} position={[5, 4, -5]} />
+      {/* Counter-rim amber reflection from upper-right-back (SAP Gold heritage) */}
+      <directionalLight color="#FFB547" intensity={2.2} position={[5, 4, -5]} />
 
       {/* Scene Components */}
       <WaveBackdrop />

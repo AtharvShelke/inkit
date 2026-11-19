@@ -58,11 +58,11 @@ export function GlobalOfficesMap() {
                   </span>
                 </div>
                 <span className={`text-xs font-sans font-semibold px-2.5 py-1 rounded tracking-normal shrink-0 ${
-                  office.type === 'headquarters'
+                  (office.type || office.category) === 'headquarters'
                     ? 'bg-[#22A9A2]/15 text-[#65DCD0] font-bold border border-[#22A9A2]/30'
                     : 'bg-white/[0.05] text-slate-400 border border-white/5'
                 }`}>
-                  {office.type}
+                  {office.type || office.categoryLabel}
                 </span>
               </button>
             );
@@ -75,7 +75,7 @@ export function GlobalOfficesMap() {
             <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
               <div>
                 <span className="text-xs font-sans font-bold text-[#65DCD0] block mb-1">
-                  {selectedOffice.typeLabel}
+                  {selectedOffice.typeLabel || selectedOffice.categoryLabel}
                 </span>
                 <h4 className="font-display text-h3 font-bold text-[#F4F7FA] tracking-tight">
                   {selectedOffice.name}
@@ -116,7 +116,7 @@ export function GlobalOfficesMap() {
                 Regional competency &amp; practice areas
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {selectedOffice.focus.map((f, i) => (
+                {(selectedOffice.focus || ['Enterprise Delivery', 'Systems Integration']).map((f: string, i: number) => (
                   <div key={i} className="flex items-center gap-2 p-2.5 rounded-lg bg-[#0B1928] border border-white/8 text-sm text-slate-300 shadow-xs">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
                     <span>{f}</span>

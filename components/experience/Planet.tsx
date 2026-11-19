@@ -221,7 +221,7 @@ export function Planet() {
     return mat;
   }, []);
 
-  // 5. Scale / Centre logic: wrap in Group pivot, max dimension = 3.5, pivot.position.y = -0.4
+  // 5. Scale / Centre logic: wrap in Group pivot, max dimension = 2.35, pivot.position.y = -0.4
   useEffect(() => {
     if (!innerGroupRef.current) return;
     const box = new THREE.Box3().setFromObject(innerGroupRef.current);
@@ -229,7 +229,7 @@ export function Planet() {
     box.getSize(size);
     const maxDim = Math.max(size.x, size.y, size.z);
     if (maxDim > 0) {
-      const scale = 3.5 / maxDim;
+      const scale = 2.35 / maxDim;
       innerGroupRef.current.scale.setScalar(scale);
       const center = new THREE.Vector3();
       box.getCenter(center);
@@ -248,7 +248,7 @@ export function Planet() {
   }, [latLongTexture, sphereMaterial, ridgeGeometry, ridgeMaterial]);
 
   // Frame update
-  useFrame((state, delta) => {
+  useFrame((state) => {
     const elapsed = state.clock.getElapsedTime();
     uniformsRef.current.uTime.value = elapsed;
 
@@ -276,14 +276,16 @@ export function Planet() {
     }
 
     if (pivotRef.current) {
-      // Mouse tilt: smoothed mouseX * 0.25, mouseY * 0.15
-      pivotRef.current.rotation.y = mouseX * 0.25;
-      pivotRef.current.rotation.x = mouseY * 0.15;
+      // Subtle mouse tilt on the planet anchor
+      pivotRef.current.rotation.y = mouseX * 0.18;
+      pivotRef.current.rotation.x = mouseY * 0.12;
     }
 
-    // Slow idle spin about Y: 0.02 rad/s on the inner assembled planet
+    // Planet axial rotation: spins on its axis as you scroll + continuous idle spin
     if (innerGroupRef.current) {
-      innerGroupRef.current.rotation.y += delta * 0.02;
+      const scrollRotation = currentScroll * Math.PI * 3.2;
+      const idleRotation = elapsed * 0.06;
+      innerGroupRef.current.rotation.y = idleRotation + scrollRotation;
     }
   });
 
