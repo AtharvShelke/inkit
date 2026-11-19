@@ -40,29 +40,29 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'INK IT Solutions | SAP Gold Partner & Enterprise Technology',
-  description: 'INK IT Solutions is an SAP Gold Partner providing SAP, enterprise technology, and conversational AI services.',
+  title: 'Home - INKIT SOLUTIONS',
+  description:
+    'Global IT consultants, INK IT, enhance client performance through innovation, collaboration, and customer-centric solutions.',
   keywords: [
     'Ink IT Solutions',
     'SAP Gold Partner Australia',
     'SAP S/4HANA Cloud',
-    'Clean Core ERP',
-    'SAP Joule Generative AI',
+    'SAP Joule',
     'SAP Customer Experience',
-    'SAP BTP Extensions',
-    'ChatINK',
-    'ChatInk',
-    'PeopleSoft HCM CoE',
-    'Single Touch Payroll STP Phase 2',
-    'IT Consulting Melbourne'
+    'SAP BTP',
+    'Oracle Services',
+    'PeopleSoft HCM',
+    'HR Imprint',
+    'IT Consulting Melbourne',
   ],
   authors: [{ name: 'Ink IT Solutions' }],
   metadataBase: new URL('https://inkitsolutions.com.au'),
   openGraph: {
-    title: 'INK IT Solutions | SAP Gold Partner & Enterprise Technology',
-    description: 'INK IT Solutions is an SAP Gold Partner providing SAP, enterprise technology, and conversational AI services.',
+    title: 'Home - INKIT SOLUTIONS',
+    description:
+      'Global IT consultants, INK IT, enhance client performance through innovation, collaboration, and customer-centric solutions.',
     url: 'https://inkitsolutions.com.au',
-    siteName: 'Ink IT Solutions',
+    siteName: 'INKIT SOLUTIONS - Imprint your future',
     locale: 'en_AU',
     type: 'website',
   },

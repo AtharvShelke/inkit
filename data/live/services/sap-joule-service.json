@@ -1,0 +1,319 @@
+{
+  "url": "https://inkitsolutions.com.au/services/sap-joule-service",
+  "path": "/services/sap-joule-service",
+  "title": "SAP Joule AI Service - INKIT SOLUTIONS",
+  "metaDescription": "SAP Joule is SAP's generative AI assistant designed for enterprise business processes, delivering trusted insights, recommendations, and actions across SAP applications.",
+  "canonical": "https://www.inkitsolutions.com.au/services/sap-joule-service",
+  "blocks": [
+    {
+      "type": "heading-h1",
+      "text": "SAP Joule AI Service"
+    },
+    {
+      "type": "list",
+      "text": "Home | Services | SAP JOULE AI SERVICE",
+      "items": [
+        "Home",
+        "Services",
+        "SAP JOULE AI SERVICE"
+      ]
+    },
+    {
+      "type": "heading-h2",
+      "text": "What is SAP Joule?"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP Joule is SAP's generative AI assistant designed specifically for enterprise business processes. Deeply embedded across SAP solutions, Joule understands business context, enterprise data, and SAP best practices—delivering trusted insights, recommendations, and actions in natural language."
+    },
+    {
+      "type": "paragraph",
+      "text": "Unlike generic AI tools, SAP Joule is process-aware, secure, and grounded in harmonized SAP business data, making it enterprise-ready from day one."
+    },
+    {
+      "type": "list",
+      "text": "Make faster, data-driven decisions | Automate complex, cross-functional workflows | Reduce operational inefficiencies | Empower business users, consultants, and developers | Accelerate digital and AI-driven transformation",
+      "items": [
+        "Make faster, data-driven decisions",
+        "Automate complex, cross-functional workflows",
+        "Reduce operational inefficiencies",
+        "Empower business users, consultants, and developers",
+        "Accelerate digital and AI-driven transformation"
+      ]
+    },
+    {
+      "type": "list",
+      "text": "Purpose-built AI agents designed to execute critical enterprise processes and deliver measurable business outcomes. | Operate across systems, functions, and workflows—planning, reasoning, and acting to complete end-to-end processes. | Cross-functional by design: agents span systems and functions, enabling enterprises to manage complex environments. | Extensible and secure: create custom agents using Agent Builder in Joule Studio, powered by low-code tools and embedded governance.",
+      "items": [
+        "Purpose-built AI agents designed to execute critical enterprise processes and deliver measurable business outcomes.",
+        "Operate across systems, functions, and workflows—planning, reasoning, and acting to complete end-to-end processes.",
+        "Cross-functional by design: agents span systems and functions, enabling enterprises to manage complex environments.",
+        "Extensible and secure: create custom agents using Agent Builder in Joule Studio, powered by low-code tools and embedded governance."
+      ]
+    },
+    {
+      "type": "heading-h2",
+      "text": "EMPOWERING ENTERPRISES WITH INTELLIGENT AI COPILOT"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP Joule embeds AI directly into SAP applications, enabling users, consultants, and developers to access insights, automate workflows, and execute complex processes with speed and confidence."
+    },
+    {
+      "type": "paragraph",
+      "text": "With SAP Joule, AI moves beyond experimentation to become a true enterprise collaborator—working behind the scenes across systems and teams to reduce friction and elevate performance."
+    },
+    {
+      "type": "heading-h3",
+      "text": "MAKE FASTER, DATA-DRIVEN DECISIONS"
+    },
+    {
+      "type": "paragraph",
+      "text": "Leverage AI agents that reason with harmonized business data and decades of SAP process expertise to solve complex business challenges with contextual insights."
+    },
+    {
+      "type": "heading-h3",
+      "text": "AUTOMATE COMPLEX WORKFLOWS"
+    },
+    {
+      "type": "paragraph",
+      "text": "Move beyond task automation to full process transformation. Joule Agents collaborate across functions—finance, supply chain, HR, procurement—to deliver lasting business impact."
+    },
+    {
+      "type": "heading-h3",
+      "text": "REDUCE OPERATIONAL INEFFICIENCIES"
+    },
+    {
+      "type": "paragraph",
+      "text": "Eliminate siloed automation and disconnected tools. Joule Agents understand enterprise context, enabling seamless execution from start to finish."
+    },
+    {
+      "type": "heading-h3",
+      "text": "EMPOWER EVERY USER"
+    },
+    {
+      "type": "paragraph",
+      "text": "Empower business users, consultants, and developers with natural language access to insights, workflows, and actions across all SAP applications."
+    },
+    {
+      "type": "heading-h2",
+      "text": "KEY CAPABILITIES OF JOULE AGENTS"
+    },
+    {
+      "type": "paragraph",
+      "text": "INK IT Solutions helps organizations design, deploy, and extend Joule Agents to differentiate services and accelerate AI-powered transformation."
+    },
+    {
+      "type": "heading-h3",
+      "text": "OUT-OF-THE-BOX AGENTS"
+    },
+    {
+      "type": "paragraph",
+      "text": "Deploy pre-built agents across finance, supply chain, HR, and procurement to deliver immediate value."
+    },
+    {
+      "type": "heading-h3",
+      "text": "CUSTOM AGENTS, BUILT YOUR WAY"
+    },
+    {
+      "type": "paragraph",
+      "text": "Design tailored workflows using Agent Builder, enriched with contextual intelligence from SAP Knowledge Graph."
+    },
+    {
+      "type": "heading-h3",
+      "text": "INTEGRATED, NOT BOLTED ON"
+    },
+    {
+      "type": "paragraph",
+      "text": "Agents work seamlessly across SAP and third-party systems, ensuring consistent, enterprise-wide outcomes."
+    },
+    {
+      "type": "heading-h2",
+      "text": "Why INK IT Solutions for SAP Joule?"
+    },
+    {
+      "type": "paragraph",
+      "text": "At INK IT Solutions, we take a business-first, outcome-driven approach to SAP Joule adoption—identifying high-impact AI use cases and delivering measurable business outcomes."
+    },
+    {
+      "type": "list",
+      "text": "SAP-focused AI expertise | Enterprise-ready AI implementations | Deep understanding of SAP processes | Secure, governed, and scalable AI solutions | Proven delivery for real business impact",
+      "items": [
+        "SAP-focused AI expertise",
+        "Enterprise-ready AI implementations",
+        "Deep understanding of SAP processes",
+        "Secure, governed, and scalable AI solutions",
+        "Proven delivery for real business impact"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Need more info? It’s simple."
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "href": "/"
+    },
+    {
+      "text": "Careers",
+      "href": "https://careers.inkitsolutions.com.au/"
+    },
+    {
+      "text": "Contact",
+      "href": "/contact-us"
+    },
+    {
+      "text": "",
+      "href": "https://partnerfinder.sap.com/profile/0001722919"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/"
+    },
+    {
+      "text": "Services",
+      "href": "/services"
+    },
+    {
+      "text": "",
+      "href": "#"
+    },
+    {
+      "text": "info@inkitsolutions.com.au",
+      "href": "mailto:info@inkitsolutions.com.au"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/?originalSubdomain=in"
+    },
+    {
+      "text": "",
+      "href": "https://www.instagram.com/p/COHtKhYnnkD/"
+    },
+    {
+      "text": "",
+      "href": "https://www.youtube.com/channel/UC1lMXP3csPhCJnVyVsgC9DA"
+    },
+    {
+      "text": "",
+      "href": "https://www.facebook.com/inkitsol/"
+    },
+    {
+      "text": "",
+      "href": "https://www.sustainablecertification.com.au/index.php/iso-27001-information-security-management/"
+    },
+    {
+      "text": "Privacy Policy",
+      "href": "/privacy-policy"
+    },
+    {
+      "text": "Terms & Conditions",
+      "href": "/terms-and-conditions"
+    }
+  ],
+  "images": [
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/LinkedIn_icon1.93c00d6c.svg",
+      "alt": "LinkedIn",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-joule.b8e602b4.png&w=3840&q=75",
+      "alt": "joule-banner",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fapproach-img.c658f57c.png&w=640&q=75",
+      "alt": "approach",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black-logo.33fddee1.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Partner",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=https%3A%2F%2Fcareers.inkitsolutions.com.au%2Fmedia%2Fimages%2Foracle_artner1.png&w=256&q=75",
+      "alt": "Oracle Services",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    }
+  ],
+  "scrapedAt": "2026-11-19T01:25:27.737Z"
+}

@@ -12,4 +12,10 @@ export default defineConfig({
     screenshot: 'off',
     video: 'off',
   },
+  webServer: {
+    command: 'npm run dev -- -p 3001',
+    url: 'http://localhost:3001',
+    reuseExistingServer: true,
+    timeout: 120000,
+  },
 });

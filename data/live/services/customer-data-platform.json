@@ -1,0 +1,437 @@
+{
+  "url": "https://inkitsolutions.com.au/services/customer-data-platform",
+  "path": "/services/customer-data-platform",
+  "title": "Customer Data Platform - INKIT SOLUTIONS",
+  "metaDescription": "INK IT Solutions helps organizations harness the power of SAP Customer Data Platform — unifying customer data from multiple sources into real-time, consent-driven profiles to deliver hyper-personalized experiences across every touchpoint.",
+  "canonical": "https://www.inkitsolutions.com.au/services/customer-data-platform",
+  "blocks": [
+    {
+      "type": "heading-h1",
+      "text": "SAP Customer Data Platform"
+    },
+    {
+      "type": "list",
+      "text": "Home | Services | SAP Customer Data Platform",
+      "items": [
+        "Home",
+        "Services",
+        "SAP Customer Data Platform"
+      ]
+    },
+    {
+      "type": "heading-h2",
+      "text": "What is SAP Customer Data Platform?"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP Customer Data Platform (SAP CDP) is a real-time, enterprise-grade customer data platform that unifies customer data from every source — online, offline, CRM, commerce, and service — into a single, consented, and actionable customer profile."
+    },
+    {
+      "type": "paragraph",
+      "text": "Built natively within the SAP ecosystem and integrated across SAP Sales Cloud, Service Cloud, Marketing Cloud, and Commerce Cloud, SAP CDP enables organisations to resolve customer identities, manage consent, build dynamic segments, and activate personalised experiences across every channel — in real time and at scale."
+    },
+    {
+      "type": "paragraph",
+      "text": "The result: A complete, trusted view of every customer — and the ability to act on it instantly, everywhere."
+    },
+    {
+      "type": "heading-h2",
+      "text": "How SAP Customer Data Platform Works"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP CDP operates as a real-time data foundation connecting every customer touchpoint — through three core stages."
+    },
+    {
+      "type": "paragraph",
+      "text": "01"
+    },
+    {
+      "type": "paragraph",
+      "text": "Collect & Unify"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP CDP ingests customer data from every touchpoint — web, mobile, in-store, CRM, loyalty, and transactional systems — resolving identities across sources to build a single, unified customer profile for each individual."
+    },
+    {
+      "type": "paragraph",
+      "text": "02"
+    },
+    {
+      "type": "paragraph",
+      "text": "Enrich & Segment"
+    },
+    {
+      "type": "paragraph",
+      "text": "Unified profiles are enriched with behavioural signals, AI-generated propensity scores, and consent data. Marketers and CX teams create dynamic, real-time segments based on any combination of attributes — without needing SQL or IT support."
+    },
+    {
+      "type": "paragraph",
+      "text": "03"
+    },
+    {
+      "type": "paragraph",
+      "text": "Activate & Personalise"
+    },
+    {
+      "type": "paragraph",
+      "text": "Segments and profiles are activated across SAP Marketing Cloud, Sales Cloud, Service Cloud, Commerce Cloud, and third-party channels — delivering personalised, consent-driven experiences at scale and in real time."
+    },
+    {
+      "type": "heading-h2",
+      "text": "Why SAP Customer Data Platform?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Most organisations hold vast amounts of customer data — but it's scattered across CRM systems, eCommerce platforms, loyalty programmes, and service tools with no single version of the truth. The result is disconnected customer experiences, wasted marketing spend, and missed revenue opportunities. SAP CDP solves this at the data layer — before it reaches your channels."
+    },
+    {
+      "type": "paragraph",
+      "text": "Break down data silos — merge online, offline, CRM, and transactional data into one real-time customer profile."
+    },
+    {
+      "type": "paragraph",
+      "text": "Built-in consent and preference management ensures every personalisation is privacy-safe and regulation-ready."
+    },
+    {
+      "type": "paragraph",
+      "text": "Act on customer data instantly — trigger personalised experiences, offers, and journeys in the moment that matters."
+    },
+    {
+      "type": "paragraph",
+      "text": "Deep integration with SAP Sales Cloud, Service Cloud, Commerce Cloud, and Marketing Cloud — no complex middleware."
+    },
+    {
+      "type": "heading-h2",
+      "text": "Key Capabilities"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP Customer Data Platform delivers a powerful set of capabilities — purpose-built to unify customer data, protect privacy, and activate personalised experiences at enterprise scale."
+    },
+    {
+      "type": "heading-h3",
+      "text": "Unified Customer Profile"
+    },
+    {
+      "type": "paragraph",
+      "text": "Merge data from every source — online, offline, CRM, commerce, and service — into a single, real-time customer profile with full identity resolution."
+    },
+    {
+      "type": "heading-h3",
+      "text": "Consent & Preference Management"
+    },
+    {
+      "type": "paragraph",
+      "text": "Capture, store, and honour customer consent and communication preferences across all channels — ensuring GDPR, CCPA, and regional compliance at every touchpoint."
+    },
+    {
+      "type": "heading-h3",
+      "text": "Real-Time Segmentation"
+    },
+    {
+      "type": "paragraph",
+      "text": "Build dynamic audience segments based on live behavioural data, purchase history, and AI-generated scores — updated continuously as customer behaviour evolves."
+    },
+    {
+      "type": "heading-h3",
+      "text": "AI-Driven Propensity Scoring"
+    },
+    {
+      "type": "paragraph",
+      "text": "Machine learning models predict purchase intent, churn likelihood, and next-best-action recommendations — enabling proactive, targeted engagement at scale."
+    },
+    {
+      "type": "heading-h3",
+      "text": "Omnichannel Activation"
+    },
+    {
+      "type": "paragraph",
+      "text": "Push segments and insights to SAP CX applications and third-party platforms in real time — delivering consistent, personalised experiences across every customer touchpoint."
+    },
+    {
+      "type": "heading-h3",
+      "text": "Customer Journey Analytics"
+    },
+    {
+      "type": "paragraph",
+      "text": "Visualise and analyse the complete customer journey — from first touch to purchase and beyond — identifying drop-off points and optimisation opportunities across channels."
+    },
+    {
+      "type": "heading-h2",
+      "text": "Industry Trends"
+    },
+    {
+      "type": "paragraph",
+      "text": "Privacy regulations, cookie deprecation, and rising customer expectations are making first-party data unification the most critical CX investment of the decade."
+    },
+    {
+      "type": "paragraph",
+      "text": "The global Customer Data Platform market is projected to reach $19.7 billion by 2027, driven by demand for privacy-safe personalisation at scale."
+    },
+    {
+      "type": "paragraph",
+      "text": "Third-party cookie deprecation is accelerating first-party data strategies — organisations need CDPs to unify and activate their own customer data assets."
+    },
+    {
+      "type": "paragraph",
+      "text": "71% of consumers expect personalised interactions, yet most brands struggle to deliver consistently due to fragmented data across systems and channels."
+    },
+    {
+      "type": "paragraph",
+      "text": "Regulators across the EU, US, and APAC are tightening data privacy requirements — consent-led CDPs are becoming a compliance necessity, not just a marketing tool."
+    },
+    {
+      "type": "paragraph",
+      "text": "Organisations with unified customer profiles report up to 40% higher marketing ROI and significantly improved customer retention rates."
+    },
+    {
+      "type": "paragraph",
+      "text": "Industries leading CDP adoption: Retail, Financial Services, Telecommunications, Travel & Hospitality, and Consumer Goods."
+    },
+    {
+      "type": "heading-h2",
+      "text": "The INK IT Advantage for SAP Customer Data Platform"
+    },
+    {
+      "type": "paragraph",
+      "text": "INK IT Solutions is a SAP Gold Partner and SAP Partner Maturity Index Award Winner 2025 — with proven expertise delivering SAP CDP implementations that turn fragmented customer data into personalised, revenue-generating experiences."
+    },
+    {
+      "type": "list",
+      "text": "SAP CX Ecosystem ExpertiseINK has deep experience across the full SAP CX suite — ensuring SAP CDP is connected and activated across Sales, Service, Marketing, and Commerce Cloud for a truly unified customer experience. | Data Strategy FirstWe begin with a customer data audit and identity resolution strategy — ensuring your CDP is built on clean, trustworthy data from the start. | Privacy & Compliance by DesignOur implementations embed consent management and data governance from day one — ensuring your CDP is compliant with GDPR, CCPA, and regional regulations.",
+      "items": [
+        "SAP CX Ecosystem ExpertiseINK has deep experience across the full SAP CX suite — ensuring SAP CDP is connected and activated across Sales, Service, Marketing, and Commerce Cloud for a truly unified customer experience.",
+        "Data Strategy FirstWe begin with a customer data audit and identity resolution strategy — ensuring your CDP is built on clean, trustworthy data from the start.",
+        "Privacy & Compliance by DesignOur implementations embed consent management and data governance from day one — ensuring your CDP is compliant with GDPR, CCPA, and regional regulations."
+      ]
+    },
+    {
+      "type": "heading-h2",
+      "text": "Frequently Asked Questions"
+    },
+    {
+      "type": "paragraph",
+      "text": "What is the difference between SAP Customer Data Platform and a standard CRM?"
+    },
+    {
+      "type": "paragraph",
+      "text": "+"
+    },
+    {
+      "type": "paragraph",
+      "text": "A CRM manages interactions and relationships with known customers. SAP CDP goes further — it unifies data from every touchpoint including anonymous behaviour, resolves identities, builds real-time profiles, and activates that data across all channels for personalisation. CDP is the data foundation that makes CRM and marketing tools significantly more effective."
+    },
+    {
+      "type": "paragraph",
+      "text": "How does SAP CDP handle data privacy and consent?"
+    },
+    {
+      "type": "paragraph",
+      "text": "+"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP CDP has built-in consent and preference management — capturing and honouring customer consent across all channels in real time. Every activation checks consent status before data is used, ensuring full compliance with GDPR, CCPA, and other regional privacy regulations."
+    },
+    {
+      "type": "paragraph",
+      "text": "Can SAP CDP integrate with non-SAP systems and channels?"
+    },
+    {
+      "type": "paragraph",
+      "text": "+"
+    },
+    {
+      "type": "paragraph",
+      "text": "Yes — SAP CDP supports integration with a wide range of third-party systems including Google Ads, Meta, Adobe, Salesforce, and other martech and advertising platforms via open APIs and pre-built connectors, in addition to native SAP CX integrations."
+    },
+    {
+      "type": "paragraph",
+      "text": "How quickly can we see value from SAP Customer Data Platform?"
+    },
+    {
+      "type": "paragraph",
+      "text": "+"
+    },
+    {
+      "type": "paragraph",
+      "text": "With INK's phased approach, organisations typically see value within 8–12 weeks of go-live — starting with high-impact use cases such as abandoned cart recovery, churn prevention, or loyalty segmentation before expanding to broader personalisation programmes."
+    },
+    {
+      "type": "paragraph",
+      "text": "Need more info? It’s simple."
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "href": "/"
+    },
+    {
+      "text": "Careers",
+      "href": "https://careers.inkitsolutions.com.au/"
+    },
+    {
+      "text": "Contact",
+      "href": "/contact-us"
+    },
+    {
+      "text": "",
+      "href": "https://partnerfinder.sap.com/profile/0001722919"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/"
+    },
+    {
+      "text": "Services",
+      "href": "/services"
+    },
+    {
+      "text": "",
+      "href": "#"
+    },
+    {
+      "text": "info@inkitsolutions.com.au",
+      "href": "mailto:info@inkitsolutions.com.au"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/?originalSubdomain=in"
+    },
+    {
+      "text": "",
+      "href": "https://www.instagram.com/p/COHtKhYnnkD/"
+    },
+    {
+      "text": "",
+      "href": "https://www.youtube.com/channel/UC1lMXP3csPhCJnVyVsgC9DA"
+    },
+    {
+      "text": "",
+      "href": "https://www.facebook.com/inkitsol/"
+    },
+    {
+      "text": "",
+      "href": "https://www.sustainablecertification.com.au/index.php/iso-27001-information-security-management/"
+    },
+    {
+      "text": "Privacy Policy",
+      "href": "/privacy-policy"
+    },
+    {
+      "text": "Terms & Conditions",
+      "href": "/terms-and-conditions"
+    }
+  ],
+  "images": [
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/LinkedIn_icon1.93c00d6c.svg",
+      "alt": "LinkedIn",
+      "skip": false
+    },
+    {
+      "src": "/cdp-what.png",
+      "alt": "What is SAP Customer Data Platform",
+      "skip": false
+    },
+    {
+      "src": "/cdp-why.png",
+      "alt": "Why SAP Customer Data Platform",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fapproach-img.c658f57c.png&w=640&q=75",
+      "alt": "INK IT Approach",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black-logo.33fddee1.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Partner",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=https%3A%2F%2Fcareers.inkitsolutions.com.au%2Fmedia%2Fimages%2Foracle_artner1.png&w=256&q=75",
+      "alt": "Oracle Services",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    }
+  ],
+  "scrapedAt": "2026-11-19T01:25:24.671Z"
+}

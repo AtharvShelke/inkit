@@ -1,0 +1,446 @@
+{
+  "url": "https://inkitsolutions.com.au/services/sap-hr-imprint",
+  "path": "/services/sap-hr-imprint",
+  "title": "",
+  "blocks": [
+    {
+      "type": "heading-h1",
+      "text": "HR Imprint – SAP Qualified Partner-Packaged Solution"
+    },
+    {
+      "type": "list",
+      "text": "Home | Services | HR IMPRINT",
+      "items": [
+        "Home",
+        "Services",
+        "HR IMPRINT"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "What is HR Imprint?"
+    },
+    {
+      "type": "paragraph",
+      "text": "HR Imprint by INK IT Solutions is a Rapid Deployment Solution for SAP SuccessFactors — a modern, SAP AI enabled HRIS designed to automate Hire-to-Retire processes and streamline core HR, compliance, and talent management within a single platform."
+    },
+    {
+      "type": "paragraph",
+      "text": "HR Imprint combines industry best practices with SuccessFactors to deliver an accelerated implementation solution. It comes with pre-configured processes, clear delivery principles, and ready-to-use test scripts, user guides making implementation faster and simpler."
+    },
+    {
+      "type": "paragraph",
+      "text": "Automate Hire-to-Retire processes and streamline core HR, compliance, and talent management - all in one platform."
+    },
+    {
+      "type": "paragraph",
+      "text": "Why HR Imprint?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Most HR transformations take 12–18 months, run over budget, and struggle with adoption. HR Imprint changes that — go live in just 14 weeks with quality and confidence built in."
+    },
+    {
+      "type": "paragraph",
+      "text": "Pre-built configuration to automate Hire-to-Retire processes"
+    },
+    {
+      "type": "paragraph",
+      "text": "Industry best practices with ready-to-use test scripts and guides"
+    },
+    {
+      "type": "paragraph",
+      "text": "Minimise cost and risk"
+    },
+    {
+      "type": "paragraph",
+      "text": "Built for growth — add modules and capabilities as your organisation evolves"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP Joule embedded — your foundation is ready for tomorrow's workforce analytics"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Challenges HR Imprint Solves"
+    },
+    {
+      "type": "paragraph",
+      "text": "Designed to simplify and accelerate SAP SuccessFactors implementation for HR teams facing real-world complexity."
+    },
+    {
+      "type": "paragraph",
+      "text": "FRAGMENTED HR SYSTEMS"
+    },
+    {
+      "type": "paragraph",
+      "text": "Disconnected employee journeys caused by siloed HR tools — creating inconsistent and poor experiences across the workforce."
+    },
+    {
+      "type": "paragraph",
+      "text": "NON-SCALABLE SOLUTIONS"
+    },
+    {
+      "type": "paragraph",
+      "text": "Legacy systems that can't grow with your business, leading to slow time-to-value and missed opportunities."
+    },
+    {
+      "type": "paragraph",
+      "text": "HIGH CAPITAL EXPENDITURE"
+    },
+    {
+      "type": "paragraph",
+      "text": "Significant upfront costs with limited executive support make traditional HR transformation difficult to justify."
+    },
+    {
+      "type": "paragraph",
+      "text": "COMPLEX DATA MANAGEMENT"
+    },
+    {
+      "type": "paragraph",
+      "text": "HR teams forced to manage tools rather than people, losing focus on what matters most — your workforce."
+    },
+    {
+      "type": "paragraph",
+      "text": "Delivering Value Across the Hire-to-Retire Journey"
+    },
+    {
+      "type": "paragraph",
+      "text": "HR Imprint covers the complete employee lifecycle — from recruitment and onboarding through performance, learning, compensation, and succession — all underpinned by SAP SuccessFactors Employee Central as the single source of truth."
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP Modules — Implemented in HR Imprint"
+    },
+    {
+      "type": "paragraph",
+      "text": "Future Scope: Learning, Compensation, Succession, Employee Central Payroll"
+    },
+    {
+      "type": "paragraph",
+      "text": "Enablers & Accelerators"
+    },
+    {
+      "type": "paragraph",
+      "text": "HR Imprint is powered by two layers — Enablers that make implementation possible, and Accelerators that speed it up."
+    },
+    {
+      "type": "paragraph",
+      "text": "Enabler"
+    },
+    {
+      "type": "paragraph",
+      "text": "Implementation Package"
+    },
+    {
+      "type": "paragraph",
+      "text": "Complete package with pre-delivered best practices, tools, and content."
+    },
+    {
+      "type": "paragraph",
+      "text": "Enabler"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pre-defined Milestones"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pre-defined milestones and deliverables for consistent, governed delivery."
+    },
+    {
+      "type": "paragraph",
+      "text": "Enabler"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ready Documentation"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pre-filled requirement documents, training material, and user guides."
+    },
+    {
+      "type": "paragraph",
+      "text": "Accelerator"
+    },
+    {
+      "type": "paragraph",
+      "text": "Testing Tools"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ready-to-access testing tool and guided test scripts via SAP Cloud ALM."
+    },
+    {
+      "type": "paragraph",
+      "text": "Accelerator"
+    },
+    {
+      "type": "paragraph",
+      "text": "AI-Enabled Solution"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP Joule for SuccessFactors embedded — intelligent HR from day one."
+    },
+    {
+      "type": "paragraph",
+      "text": "Accelerator"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ready-to-Use Analytics"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pre-built reports and dashboards for immediate workforce visibility."
+    },
+    {
+      "type": "paragraph",
+      "text": "HR Imprint Features"
+    },
+    {
+      "type": "paragraph",
+      "text": "HR Imprint delivers a comprehensive set of pre-configured features — purpose-built to streamline HR operations across the entire Hire-to-Retire journey."
+    },
+    {
+      "type": "paragraph",
+      "text": "The INK IT Advantage"
+    },
+    {
+      "type": "paragraph",
+      "text": "INK IT Solutions is a SAP Gold Partner and SAP Partner Maturity Index Award Winner 2025 — with 350+ resources, 80% certified consultants, and a global presence across 6 countries with an Australian HQ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Customer-First Approach"
+    },
+    {
+      "type": "paragraph",
+      "text": "Relationship driven, delivery focused — we adapt to your needs without bureaucracy."
+    },
+    {
+      "type": "paragraph",
+      "text": "Agile Delivery via SAP Activate"
+    },
+    {
+      "type": "paragraph",
+      "text": "Structured, agile framework aligned with SAP best practices for consistent, risk-free delivery."
+    },
+    {
+      "type": "paragraph",
+      "text": "Expert-Led Implementation"
+    },
+    {
+      "type": "paragraph",
+      "text": "80% certified consultants with proven capabilities across SAP SuccessFactors modules."
+    },
+    {
+      "type": "paragraph",
+      "text": "Focused on Adoption & ROI"
+    },
+    {
+      "type": "paragraph",
+      "text": "We measure success by your outcomes — user adoption, measurable business value, and long-term ROI."
+    },
+    {
+      "type": "paragraph",
+      "text": "Ready to Accelerate Your HR Transformation?"
+    },
+    {
+      "type": "paragraph",
+      "text": "HR Imprint by INK IT Solutions — Automate. Standardise. Evolve."
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "href": "/"
+    },
+    {
+      "text": "Careers",
+      "href": "https://careers.inkitsolutions.com.au/"
+    },
+    {
+      "text": "Contact",
+      "href": "/contact-us"
+    },
+    {
+      "text": "",
+      "href": "https://partnerfinder.sap.com/profile/0001722919"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/"
+    },
+    {
+      "text": "Services",
+      "href": "/services"
+    },
+    {
+      "text": "",
+      "href": "#"
+    },
+    {
+      "text": "info@inkitsolutions.com.au",
+      "href": "mailto:info@inkitsolutions.com.au"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/?originalSubdomain=in"
+    },
+    {
+      "text": "",
+      "href": "https://www.instagram.com/p/COHtKhYnnkD/"
+    },
+    {
+      "text": "",
+      "href": "https://www.youtube.com/channel/UC1lMXP3csPhCJnVyVsgC9DA"
+    },
+    {
+      "text": "",
+      "href": "https://www.facebook.com/inkitsol/"
+    },
+    {
+      "text": "",
+      "href": "https://www.sustainablecertification.com.au/index.php/iso-27001-information-security-management/"
+    },
+    {
+      "text": "Privacy Policy",
+      "href": "/privacy-policy"
+    },
+    {
+      "text": "Terms & Conditions",
+      "href": "/terms-and-conditions"
+    }
+  ],
+  "images": [
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/LinkedIn_icon1.93c00d6c.svg",
+      "alt": "LinkedIn",
+      "skip": false
+    },
+    {
+      "src": "/people.png",
+      "alt": "HR Professionals",
+      "skip": false
+    },
+    {
+      "src": "/why_hr_imprint.png",
+      "alt": "Why HR Imprint",
+      "skip": false
+    },
+    {
+      "src": "/feature_employee_central.jpg",
+      "alt": "Employee Central",
+      "skip": false
+    },
+    {
+      "src": "/feature_recruitment.jpg",
+      "alt": "Recruitment Management",
+      "skip": false
+    },
+    {
+      "src": "/feature_onboarding.jpg",
+      "alt": "Onboarding",
+      "skip": false
+    },
+    {
+      "src": "/feature_performance.jpg",
+      "alt": "Performance & Goal Management",
+      "skip": false
+    },
+    {
+      "src": "/The_INK_IT_Advantage.png",
+      "alt": "The INK IT Advantage",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black-logo.33fddee1.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Partner",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=https%3A%2F%2Fcareers.inkitsolutions.com.au%2Fmedia%2Fimages%2Foracle_artner1.png&w=256&q=75",
+      "alt": "Oracle Services",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    }
+  ],
+  "scrapedAt": "2026-11-19T01:25:27.312Z"
+}

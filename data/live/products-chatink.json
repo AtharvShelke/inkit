@@ -1,0 +1,260 @@
+{
+  "url": "https://inkitsolutions.com.au/products/chatink",
+  "path": "/products/chatink",
+  "title": "ChatINK - INKIT SOLUTIONS",
+  "metaDescription": "ChatINK bridges a critical gap in recruitment by streamlining two-way communication between recruiters and candidates. With real-time messaging, automated reminders, and centralised communication, it accelerates hiring, cuts costs, and boosts candidate satisfaction.",
+  "canonical": "https://www.inkitsolutions.com.au/products/chatink/",
+  "blocks": [
+    {
+      "type": "heading-h1",
+      "text": "ChatINK"
+    },
+    {
+      "type": "list",
+      "text": "Home | Products | ChatINK",
+      "items": [
+        "Home",
+        "Products",
+        "ChatINK"
+      ]
+    },
+    {
+      "type": "heading-h2",
+      "text": "DOUBLE THE DIALOGUE, DOUBLE THE TALENT"
+    },
+    {
+      "type": "paragraph",
+      "text": "Revolutionize Recruitment with BTP's Bi-Directional API for SuccessFactors Recruitment Management 2Way Messaging."
+    },
+    {
+      "type": "heading-h2",
+      "text": "Enhancing the Recruitment Experience"
+    },
+    {
+      "type": "heading-h3",
+      "text": "Engage candidates with timely prompts until the offer."
+    },
+    {
+      "type": "heading-h3",
+      "text": "Receive quick responses; 1 in 3 check texts within a minute."
+    },
+    {
+      "type": "heading-h3",
+      "text": "Use a multichannel approach to direct candidates to key emails."
+    },
+    {
+      "type": "heading-h3",
+      "text": "Cut down on interview no-shows with scheduling reminders."
+    },
+    {
+      "type": "heading-h3",
+      "text": "Keep clients effortlessly updated throughout the process."
+    },
+    {
+      "type": "heading-h2",
+      "text": "Business Impact"
+    },
+    {
+      "type": "list",
+      "text": "Centralize and streamline all text message interactions within your organization. | Increase efficiency with quick responses, minimizing time spent chasing candidates. | Operationally efficienct, quick onboarding & early realisation of value resulting in savings | Boost job closure rates by accelerating the application process.",
+      "items": [
+        "Centralize and streamline all text message interactions within your organization.",
+        "Increase efficiency with quick responses, minimizing time spent chasing candidates.",
+        "Operationally efficienct, quick onboarding & early realisation of value resulting in savings",
+        "Boost job closure rates by accelerating the application process."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Need more info? It’s simple."
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "href": "/"
+    },
+    {
+      "text": "Careers",
+      "href": "https://careers.inkitsolutions.com.au/"
+    },
+    {
+      "text": "Contact",
+      "href": "/contact-us"
+    },
+    {
+      "text": "",
+      "href": "https://partnerfinder.sap.com/profile/0001722919"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/"
+    },
+    {
+      "text": "Products",
+      "href": "/products"
+    },
+    {
+      "text": "",
+      "href": "https://store.sap.com/dcp/en/product/display-2002001759_live_v1/chatink"
+    },
+    {
+      "text": "Download ChatINK Brochure",
+      "href": "/media/ChatINK_OnePager.pdf"
+    },
+    {
+      "text": "",
+      "href": "#"
+    },
+    {
+      "text": "info@inkitsolutions.com.au",
+      "href": "mailto:info@inkitsolutions.com.au"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/?originalSubdomain=in"
+    },
+    {
+      "text": "",
+      "href": "https://www.instagram.com/p/COHtKhYnnkD/"
+    },
+    {
+      "text": "",
+      "href": "https://www.youtube.com/channel/UC1lMXP3csPhCJnVyVsgC9DA"
+    },
+    {
+      "text": "",
+      "href": "https://www.facebook.com/inkitsol/"
+    },
+    {
+      "text": "",
+      "href": "https://www.sustainablecertification.com.au/index.php/iso-27001-information-security-management/"
+    },
+    {
+      "text": "Privacy Policy",
+      "href": "/privacy-policy"
+    },
+    {
+      "text": "Terms & Conditions",
+      "href": "/terms-and-conditions"
+    }
+  ],
+  "images": [
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/LinkedIn_icon1.93c00d6c.svg",
+      "alt": "LinkedIn",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fchatink_banner.ce6537f0.png&w=3840&q=75",
+      "alt": "sap-banner",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fchatink_2ways.31eec29a.png&w=828&q=75",
+      "alt": "ChatInk 2ways messaging",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FAvailable-on-SAP-Store-Black-BG-Wallet.db8ece92.png&w=828&q=75",
+      "alt": "Available on SAP Store Wallet",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fdocuments.e0f72f35.png&w=48&q=75",
+      "alt": "document",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fapproach-img.c658f57c.png&w=640&q=75",
+      "alt": "user-service-icon",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black-logo.33fddee1.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Partner",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=https%3A%2F%2Fcareers.inkitsolutions.com.au%2Fmedia%2Fimages%2Foracle_artner1.png&w=256&q=75",
+      "alt": "Oracle Services",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    }
+  ],
+  "scrapedAt": "2026-11-19T01:25:32.190Z"
+}

@@ -1,0 +1,1122 @@
+{
+  "url": "https://inkitsolutions.com.au/services",
+  "path": "/services",
+  "title": "Services - INKIT SOLUTIONS",
+  "metaDescription": "INK Services As the world continues to embrace urbanisation, major cities are taking the next step toward establishing sustainable development while also meeting commercial revenue targets. Cities are transforming into livable communities as a result of innovative digital technologies. Our INK Services assists your administration in taking the next step toward",
+  "canonical": "https://www.inkitsolutions.com.au/services",
+  "blocks": [
+    {
+      "type": "heading-h2",
+      "text": "Discover What We Do"
+    },
+    {
+      "type": "paragraph",
+      "text": "Application lifecycle management for SAP implementations"
+    },
+    {
+      "type": "paragraph",
+      "text": "Process intelligence for transformation and improvement"
+    },
+    {
+      "type": "paragraph",
+      "text": "Manage external workforce and services procurement"
+    },
+    {
+      "type": "paragraph",
+      "text": "Improve sourcing, procurement, and supplier collaboration"
+    },
+    {
+      "type": "paragraph",
+      "text": "Connect supply chain planning across demand and supply"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ink-built SAP qualified packaged solution for HR transformation"
+    },
+    {
+      "type": "paragraph",
+      "text": "Enterprise AI copilot embedded across SAP solutions"
+    },
+    {
+      "type": "paragraph",
+      "text": "Streamline order capture, orchestration, fulfilment, and service"
+    },
+    {
+      "type": "paragraph",
+      "text": "One stop simplified eCommerce solution"
+    },
+    {
+      "type": "paragraph",
+      "text": "Modern sales automation for connected customer experiences"
+    },
+    {
+      "type": "paragraph",
+      "text": "Simplify complex quoting, pricing, approvals, and proposals"
+    },
+    {
+      "type": "paragraph",
+      "text": "Unify customer interactions across sales, service, and experience"
+    },
+    {
+      "type": "paragraph",
+      "text": "Connect customer data for trusted, personalised engagement"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use SAP AI to improve customer experience workflows"
+    },
+    {
+      "type": "paragraph",
+      "text": "Deliver responsive service experiences across every channel"
+    },
+    {
+      "type": "paragraph",
+      "text": "Extend service management practices across the enterprise"
+    },
+    {
+      "type": "paragraph",
+      "text": "Simplify field work processes and service revenue"
+    },
+    {
+      "type": "paragraph",
+      "text": "Unify SAP and third-party data for trusted analytics"
+    },
+    {
+      "type": "paragraph",
+      "text": "Plan, analyse, and act with connected enterprise insights"
+    },
+    {
+      "type": "paragraph",
+      "text": "Optimise SAP ECC while planning a path to S/4HANA"
+    },
+    {
+      "type": "paragraph",
+      "text": "Resource planning, integration, implementation, and migration"
+    },
+    {
+      "type": "paragraph",
+      "text": "Deliver business faster, better, and to high standards"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cloud human capital management for modern workforces"
+    },
+    {
+      "type": "paragraph",
+      "text": "Dedicated PeopleSoft Centre of Excellence services"
+    },
+    {
+      "type": "paragraph",
+      "text": "Build, integrate, and automate with SAP's innovation platform"
+    },
+    {
+      "type": "paragraph",
+      "text": "Application lifecycle management for SAP implementations"
+    },
+    {
+      "type": "paragraph",
+      "text": "Process intelligence for transformation and improvement"
+    },
+    {
+      "type": "paragraph",
+      "text": "Manage external workforce and services procurement"
+    },
+    {
+      "type": "paragraph",
+      "text": "Improve sourcing, procurement, and supplier collaboration"
+    },
+    {
+      "type": "paragraph",
+      "text": "Connect supply chain planning across demand and supply"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ink-built SAP qualified packaged solution for HR transformation"
+    },
+    {
+      "type": "paragraph",
+      "text": "Enterprise AI copilot embedded across SAP solutions"
+    },
+    {
+      "type": "paragraph",
+      "text": "Streamline order capture, orchestration, fulfilment, and service"
+    },
+    {
+      "type": "paragraph",
+      "text": "One stop simplified eCommerce solution"
+    },
+    {
+      "type": "paragraph",
+      "text": "Modern sales automation for connected customer experiences"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ink-built SAP qualified packaged solution for HR transformation"
+    },
+    {
+      "type": "paragraph",
+      "text": "Enterprise AI copilot embedded across SAP solutions"
+    },
+    {
+      "type": "paragraph",
+      "text": "Streamline order capture, orchestration, fulfilment, and service"
+    },
+    {
+      "type": "paragraph",
+      "text": "One stop simplified eCommerce solution"
+    },
+    {
+      "type": "paragraph",
+      "text": "Modern sales automation for connected customer experiences"
+    },
+    {
+      "type": "paragraph",
+      "text": "Simplify complex quoting, pricing, approvals, and proposals"
+    },
+    {
+      "type": "paragraph",
+      "text": "Unify customer interactions across sales, service, and experience"
+    },
+    {
+      "type": "paragraph",
+      "text": "Connect customer data for trusted, personalised engagement"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use SAP AI to improve customer experience workflows"
+    },
+    {
+      "type": "paragraph",
+      "text": "Deliver responsive service experiences across every channel"
+    },
+    {
+      "type": "paragraph",
+      "text": "Extend service management practices across the enterprise"
+    },
+    {
+      "type": "paragraph",
+      "text": "Simplify field work processes and service revenue"
+    },
+    {
+      "type": "paragraph",
+      "text": "Unify SAP and third-party data for trusted analytics"
+    },
+    {
+      "type": "paragraph",
+      "text": "Plan, analyse, and act with connected enterprise insights"
+    },
+    {
+      "type": "paragraph",
+      "text": "Optimise SAP ECC while planning a path to S/4HANA"
+    },
+    {
+      "type": "paragraph",
+      "text": "Resource planning, integration, implementation, and migration"
+    },
+    {
+      "type": "paragraph",
+      "text": "Deliver business faster, better, and to high standards"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cloud human capital management for modern workforces"
+    },
+    {
+      "type": "paragraph",
+      "text": "Dedicated PeopleSoft Centre of Excellence services"
+    },
+    {
+      "type": "paragraph",
+      "text": "Build, integrate, and automate with SAP's innovation platform"
+    },
+    {
+      "type": "paragraph",
+      "text": "Application lifecycle management for SAP implementations"
+    },
+    {
+      "type": "paragraph",
+      "text": "Process intelligence for transformation and improvement"
+    },
+    {
+      "type": "paragraph",
+      "text": "Manage external workforce and services procurement"
+    },
+    {
+      "type": "paragraph",
+      "text": "Improve sourcing, procurement, and supplier collaboration"
+    },
+    {
+      "type": "paragraph",
+      "text": "Connect supply chain planning across demand and supply"
+    },
+    {
+      "type": "heading-h2",
+      "text": "PREMIUM PACKAGED SOLUTIONS"
+    },
+    {
+      "type": "paragraph",
+      "text": "Our packaged solutions are certified, innovative solutions which not only allow customers to have a simple, cost effective answer to their problem but also helps them collaborate effectively with their respective employees and clients."
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "href": "/"
+    },
+    {
+      "text": "Careers",
+      "href": "https://careers.inkitsolutions.com.au/"
+    },
+    {
+      "text": "Contact",
+      "href": "/contact-us"
+    },
+    {
+      "text": "",
+      "href": "https://partnerfinder.sap.com/profile/0001722919"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/"
+    },
+    {
+      "text": ".css-t1nuxs{margin:0;font-family:\"Roboto\",\"Helvetica\",\"Arial\",sans-serif;font-weight:400;font-size:1.5rem;line-height:1.334;letter-spacing:0em;margin-bottom:0.35em;}SAP Cloud ALM.css-9l3uo3{margin:0;font-family:\"Roboto\",\"Helvetica\",\"Arial\",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;}Application lifecycle management for SAP implementations",
+      "href": "/services/sap-cloud-alm-service"
+    },
+    {
+      "text": "SAP SignavioProcess intelligence for transformation and improvement",
+      "href": "/services/sap-signavio"
+    },
+    {
+      "text": "SAP FieldglassManage external workforce and services procurement",
+      "href": "/services/sap-fieldglass"
+    },
+    {
+      "text": "SAP AribaImprove sourcing, procurement, and supplier collaboration",
+      "href": "/services/sap-ariba-service"
+    },
+    {
+      "text": "SAP Integrated Business PlanningConnect supply chain planning across demand and supply",
+      "href": "/services/sap-ibp"
+    },
+    {
+      "text": "HR ImprintInk-built SAP qualified packaged solution for HR transformation",
+      "href": "/services/sap-hr-imprint"
+    },
+    {
+      "text": "SAP JouleEnterprise AI copilot embedded across SAP solutions",
+      "href": "/services/sap-joule-service"
+    },
+    {
+      "text": "SAP Order Management ServicesStreamline order capture, orchestration, fulfilment, and service",
+      "href": "/services/order-management-service"
+    },
+    {
+      "text": "SAP Commerce CloudOne stop simplified eCommerce solution",
+      "href": "/services/sap-commerce-cloud"
+    },
+    {
+      "text": "SAP Sales CloudModern sales automation for connected customer experiences",
+      "href": "/services/sap-sales-service-cloud"
+    },
+    {
+      "text": "SAP CPQSimplify complex quoting, pricing, approvals, and proposals",
+      "href": "/services/sap-cpq"
+    },
+    {
+      "text": "SAP Customer Engagement PlatformUnify customer interactions across sales, service, and experience",
+      "href": "/services/sap-customer-engagement"
+    },
+    {
+      "text": "SAP Customer Data PlatformConnect customer data for trusted, personalised engagement",
+      "href": "/services/customer-data-platform"
+    },
+    {
+      "text": "SAP Business AI for CXUse SAP AI to improve customer experience workflows",
+      "href": "/services/sap-business-ai-cx"
+    },
+    {
+      "text": "SAP Enterprise Service ManagementExtend service management practices across the enterprise",
+      "href": "/services/sap-esm"
+    },
+    {
+      "text": "SAP Field Service ManagementSimplify field work processes and service revenue",
+      "href": "/services/sap-fsm"
+    },
+    {
+      "text": "SAP Business Data CloudUnify SAP and third-party data for trusted analytics",
+      "href": "/services/sap-bdc"
+    },
+    {
+      "text": "SAP Analytics CloudPlan, analyse, and act with connected enterprise insights",
+      "href": "/services/sap-analytics-cloud"
+    },
+    {
+      "text": "SAP ECCOptimise SAP ECC while planning a path to S/4HANA",
+      "href": "/services/sap-ecc"
+    },
+    {
+      "text": "SAP S/4HANA Cloud Public/PrivateResource planning, integration, implementation, and migration",
+      "href": "/services/sap-s-4-hana"
+    },
+    {
+      "text": "Oracle E-Business SuiteDeliver business faster, better, and to high standards",
+      "href": "/services/oracle-services"
+    },
+    {
+      "text": "SAP SuccessFactors HCMCloud human capital management for modern workforces",
+      "href": "/services/successfactors"
+    },
+    {
+      "text": "Oracle PeopleSoft HCM & CampusDedicated PeopleSoft Centre of Excellence services",
+      "href": "/services/peoplesoft"
+    },
+    {
+      "text": "SAP BTPBuild, integrate, and automate with SAP's innovation platform",
+      "href": "/services/sap-btp-service"
+    },
+    {
+      "text": "View all",
+      "href": "/services/premium-packaged-solutions"
+    },
+    {
+      "text": "",
+      "href": "#"
+    },
+    {
+      "text": "info@inkitsolutions.com.au",
+      "href": "mailto:info@inkitsolutions.com.au"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/?originalSubdomain=in"
+    },
+    {
+      "text": "",
+      "href": "https://www.instagram.com/p/COHtKhYnnkD/"
+    },
+    {
+      "text": "",
+      "href": "https://www.youtube.com/channel/UC1lMXP3csPhCJnVyVsgC9DA"
+    },
+    {
+      "text": "",
+      "href": "https://www.facebook.com/inkitsol/"
+    },
+    {
+      "text": "",
+      "href": "https://www.sustainablecertification.com.au/index.php/iso-27001-information-security-management/"
+    },
+    {
+      "text": "Privacy Policy",
+      "href": "/privacy-policy"
+    },
+    {
+      "text": "Terms & Conditions",
+      "href": "/terms-and-conditions"
+    }
+  ],
+  "images": [
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/LinkedIn_icon1.93c00d6c.svg",
+      "alt": "LinkedIn",
+      "skip": false
+    },
+    {
+      "src": "[FILTERED_BANNED_ASSET: /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fbanned_char.a774794f.webp&w=640&q=75]",
+      "alt": "moscot",
+      "skip": true
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-thirteen.12b8e3c7.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-thirteen-h.bf74dbdf.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-thirteen.12b8e3c7.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-thirteen-h.bf74dbdf.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen.c17015ea.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen-h.3bad8225.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen.c17015ea.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen-h.3bad8225.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen.c17015ea.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen-h.3bad8225.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-three.b3933764.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-three-h.3b860e0b.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-nine.3cad3daa.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-nine-h.bc263c1a.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-one.5d5a8866.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-one-h.ea1b256f.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-two.29a34832.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-two-h.4f8932b1.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-one.5d5a8866.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-one-h.ea1b256f.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-ten.25c4f261.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-ten-h.f27356fb.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-seven.09b152a1.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-seven-h.ba4d9bf9.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-seven.09b152a1.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-seven-h.ba4d9bf9.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-nine.3cad3daa.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-nine-h.bc263c1a.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-one.5d5a8866.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-one-h.ea1b256f.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-twelve.6d29b23b.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-twelve-h.dd70c28b.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-twelve.6d29b23b.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-twelve-h.dd70c28b.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-seven.09b152a1.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-seven-h.ba4d9bf9.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-seven.09b152a1.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-seven-h.ba4d9bf9.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-four.d038c4fd.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-four-h.ffd1e334.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-four.d038c4fd.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-four-h.ffd1e334.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-fifteen.e852e80e.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-fifteen-h.3c3091f4.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-three.b3933764.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-three-h.3b860e0b.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-eigth.d4391a01.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-eigth-h.5ec90845.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-ten.25c4f261.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-ten-h.f27356fb.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-thirteen.12b8e3c7.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-thirteen-h.bf74dbdf.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-thirteen.12b8e3c7.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-thirteen-h.bf74dbdf.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen.c17015ea.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen-h.3bad8225.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen.c17015ea.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen-h.3bad8225.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen.c17015ea.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen-h.3bad8225.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-three.b3933764.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-three-h.3b860e0b.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-nine.3cad3daa.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-nine-h.bc263c1a.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-one.5d5a8866.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-one-h.ea1b256f.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-two.29a34832.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-two-h.4f8932b1.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-one.5d5a8866.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-one-h.ea1b256f.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-three.b3933764.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-three-h.3b860e0b.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-nine.3cad3daa.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-nine-h.bc263c1a.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-one.5d5a8866.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-one-h.ea1b256f.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-two.29a34832.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-two-h.4f8932b1.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-one.5d5a8866.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-one-h.ea1b256f.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-ten.25c4f261.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-ten-h.f27356fb.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-seven.09b152a1.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-seven-h.ba4d9bf9.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-seven.09b152a1.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-seven-h.ba4d9bf9.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-nine.3cad3daa.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-nine-h.bc263c1a.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-one.5d5a8866.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-one-h.ea1b256f.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-twelve.6d29b23b.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-twelve-h.dd70c28b.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-twelve.6d29b23b.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-twelve-h.dd70c28b.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-seven.09b152a1.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-seven-h.ba4d9bf9.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-seven.09b152a1.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-seven-h.ba4d9bf9.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-four.d038c4fd.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-four-h.ffd1e334.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-four.d038c4fd.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-four-h.ffd1e334.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-fifteen.e852e80e.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-fifteen-h.3c3091f4.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-three.b3933764.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-three-h.3b860e0b.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-eigth.d4391a01.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-eigth-h.5ec90845.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-ten.25c4f261.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-ten-h.f27356fb.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-thirteen.12b8e3c7.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-thirteen-h.bf74dbdf.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-thirteen.12b8e3c7.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-thirteen-h.bf74dbdf.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen.c17015ea.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen-h.3bad8225.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen.c17015ea.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen-h.3bad8225.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen.c17015ea.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcard-sixteen-h.3bad8225.png&w=256&q=75",
+      "alt": "card",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black-logo.33fddee1.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Partner",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=https%3A%2F%2Fcareers.inkitsolutions.com.au%2Fmedia%2Fimages%2Foracle_artner1.png&w=256&q=75",
+      "alt": "Oracle Services",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    }
+  ],
+  "scrapedAt": "2026-11-19T01:25:23.585Z"
+}

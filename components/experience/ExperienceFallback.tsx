@@ -65,6 +65,15 @@ export function ExperienceFallback() {
         <p className="text-base sm:text-lg text-[#CBD5E1] font-light leading-relaxed">
           We are a global IT consulting company that specialises in cutting-edge cloud and enterprise applications with a primary focus on SAP solutions. Established in 2014, we offer end-to-end Customer and People experiences through our SAP solutions, seamlessly integrating with other platforms.
         </p>
+        <div className="pt-2">
+          <Link
+            href="/our-story"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#21C9BE] hover:underline"
+          >
+            <span>Read our story</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
       </section>
 
       {/* Chapter 3 Capabilities */}
@@ -110,10 +119,23 @@ export function ExperienceFallback() {
           Our packaged solutions are certified, innovative solutions which not only allow customers to have a simple, cost effective answer to their problem but also helps them collaborate effectively with their respective employees and clients.
         </p>
         <div className="flex flex-wrap gap-3 pt-2">
-          {['ChatINK', 'SAPBlox', 'E3 CX Cloud', 'HR Imprint'].map((p) => (
-            <span key={p} className="px-4 py-2 rounded-xl bg-white/[0.06] border border-white/12 text-xs font-semibold text-white">
-              {p}
-            </span>
+          {[
+            {
+              name: 'PeopleSoft Pre-built Tools',
+              href: '/services/premium-packaged-solutions/peoplesoft-test-framework',
+            },
+            {
+              name: 'HR Imprint',
+              href: '/services/premium-packaged-solutions/hr-imprint',
+            },
+          ].map((p) => (
+            <Link
+              key={p.name}
+              href={p.href}
+              className="px-4 py-2 rounded-xl bg-white/[0.06] border border-white/12 text-xs font-semibold text-white hover:text-[#65DCD0] transition-colors"
+            >
+              {p.name}
+            </Link>
           ))}
         </div>
         <div>

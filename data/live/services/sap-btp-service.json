@@ -1,0 +1,305 @@
+{
+  "url": "https://inkitsolutions.com.au/services/sap-btp-service",
+  "path": "/services/sap-btp-service",
+  "title": "SAP BTP - INKIT SOLUTIONS",
+  "metaDescription": "SAP Business Technology Platform helps organizations build apps, integrate systems, automate processes, and use AI without modifying the SAP core.",
+  "canonical": "https://www.inkitsolutions.com.au/services/sap-btp-service",
+  "blocks": [
+    {
+      "type": "heading-h1",
+      "text": "SAP BTP"
+    },
+    {
+      "type": "list",
+      "text": "Home | Services | SAP BTP",
+      "items": [
+        "Home",
+        "Services",
+        "SAP BTP"
+      ]
+    },
+    {
+      "type": "heading-h2",
+      "text": "What is SAP BTP (Business Technology Platform)?"
+    },
+    {
+      "type": "paragraph",
+      "text": "INK IT Solutions helps organizations unlock the full potential of their SAP landscape using SAP Business Technology Platform (SAP BTP). SAP BTP allows businesses to build new applications, integrate systems, automate processes, and use AI—without disturbing the core SAP system."
+    },
+    {
+      "type": "paragraph",
+      "text": "It is the foundation that enables innovation while keeping SAP clean, stable, and future-ready."
+    },
+    {
+      "type": "heading-h2",
+      "text": "SAP BTP – The Innovation Layer of SAP"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP BTP is a cloud platform that sits on top of your SAP systems. It provides tools and services to extend functionality, connect applications, and introduce intelligence into everyday business processes."
+    },
+    {
+      "type": "paragraph",
+      "text": "With SAP BTP, businesses can respond faster to change, customize workflows, and integrate new technologies—while SAP continues to handle core business operations reliably."
+    },
+    {
+      "type": "heading-h2",
+      "text": "Powering Business Innovation Without Core Modifications"
+    },
+    {
+      "type": "paragraph",
+      "text": "One of the biggest advantages of SAP BTP is that it follows the clean core approach. Custom applications, automations, and integrations are built outside the core ERP, ensuring:"
+    },
+    {
+      "type": "list",
+      "text": "Stable and upgrade-friendly SAP systems | Lower long-term maintenance cost | Faster adoption of new SAP innovations",
+      "items": [
+        "Stable and upgrade-friendly SAP systems",
+        "Lower long-term maintenance cost",
+        "Faster adoption of new SAP innovations"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "This makes SAP BTP ideal for organizations moving to SAP S/4HANA or RISE with SAP."
+    },
+    {
+      "type": "heading-h2",
+      "text": "KEY CAPABILITIES OF SAP BTP"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP BTP provides a comprehensive set of tools and services to help businesses innovate, integrate, and automate across their enterprise landscape."
+    },
+    {
+      "type": "heading-h3",
+      "text": "Application Development & Extensions"
+    },
+    {
+      "type": "paragraph",
+      "text": "Create custom applications and SAP Fiori apps that match your business needs. From simple approval apps to complex business solutions, SAP BTP supports both low-code and full-code development."
+    },
+    {
+      "type": "heading-h3",
+      "text": "System Integration"
+    },
+    {
+      "type": "paragraph",
+      "text": "Seamlessly connect SAP with non-SAP systems, cloud platforms, and on-premise applications. SAP BTP enables smooth data exchange using APIs, events, and standard connectors."
+    },
+    {
+      "type": "heading-h3",
+      "text": "Process Automation"
+    },
+    {
+      "type": "paragraph",
+      "text": "Automate repetitive and manual tasks across departments. Build intelligent workflows that combine business rules, approvals, and automation to improve speed and accuracy."
+    },
+    {
+      "type": "heading-h3",
+      "text": "Data, Analytics & Insights"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bring data together from multiple sources and create real-time dashboards, reports, and predictive insights that support better decision-making."
+    },
+    {
+      "type": "heading-h3",
+      "text": "AI & Intelligent Technologies"
+    },
+    {
+      "type": "paragraph",
+      "text": "Leverage embedded AI capabilities such as SAP Joule, Document AI, and machine learning services to enhance business processes with intelligence and automation."
+    },
+    {
+      "type": "heading-h2",
+      "text": "INK IT SOLUTIONS – SAP BTP SERVICES"
+    },
+    {
+      "type": "paragraph",
+      "text": "INK IT Solutions delivers end-to-end SAP BTP services tailored to your business goals. Our experienced team helps you design, build, and run SAP BTP solutions that drive real outcomes."
+    },
+    {
+      "type": "list",
+      "text": "SAP BTP strategy and architecture design | Platform setup and configuration | Custom application and extension development | SAP and third-party system integration | Workflow and process automation | AI and analytics enablement | Ongoing support and optimisation",
+      "items": [
+        "SAP BTP strategy and architecture design",
+        "Platform setup and configuration",
+        "Custom application and extension development",
+        "SAP and third-party system integration",
+        "Workflow and process automation",
+        "AI and analytics enablement",
+        "Ongoing support and optimisation"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Need more info? It’s simple."
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "href": "/"
+    },
+    {
+      "text": "Careers",
+      "href": "https://careers.inkitsolutions.com.au/"
+    },
+    {
+      "text": "Contact",
+      "href": "/contact-us"
+    },
+    {
+      "text": "",
+      "href": "https://partnerfinder.sap.com/profile/0001722919"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/"
+    },
+    {
+      "text": "Services",
+      "href": "/services"
+    },
+    {
+      "text": "",
+      "href": "#"
+    },
+    {
+      "text": "info@inkitsolutions.com.au",
+      "href": "mailto:info@inkitsolutions.com.au"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/?originalSubdomain=in"
+    },
+    {
+      "text": "",
+      "href": "https://www.instagram.com/p/COHtKhYnnkD/"
+    },
+    {
+      "text": "",
+      "href": "https://www.youtube.com/channel/UC1lMXP3csPhCJnVyVsgC9DA"
+    },
+    {
+      "text": "",
+      "href": "https://www.facebook.com/inkitsol/"
+    },
+    {
+      "text": "",
+      "href": "https://www.sustainablecertification.com.au/index.php/iso-27001-information-security-management/"
+    },
+    {
+      "text": "Privacy Policy",
+      "href": "/privacy-policy"
+    },
+    {
+      "text": "Terms & Conditions",
+      "href": "/terms-and-conditions"
+    }
+  ],
+  "images": [
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/LinkedIn_icon1.93c00d6c.svg",
+      "alt": "LinkedIn",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-banner-img.e10c3ba2.png&w=3840&q=75",
+      "alt": "sap-btp-banner",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fapproach-img.c658f57c.png&w=640&q=75",
+      "alt": "approach",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black-logo.33fddee1.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Partner",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=https%3A%2F%2Fcareers.inkitsolutions.com.au%2Fmedia%2Fimages%2Foracle_artner1.png&w=256&q=75",
+      "alt": "Oracle Services",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    }
+  ],
+  "scrapedAt": "2026-11-19T01:25:26.025Z"
+}

@@ -73,14 +73,14 @@ export function Header() {
         aria-label="Experience Navigation"
         className="hidden md:flex items-center gap-6"
       >
-        <a
-          href="#offerings"
+        <Link
+          href="/services"
           onClick={handleOfferingsClick}
           className="relative text-[12px] uppercase tracking-[2px] font-medium text-white transition-colors duration-200 group py-1"
         >
           <span>Our offerings</span>
           <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#22A9A2] transition-all duration-300 group-hover:w-full" />
-        </a>
+        </Link>
 
         <span className="w-[3px] h-[3px] rounded-full bg-white/20" aria-hidden="true" />
 
@@ -94,14 +94,14 @@ export function Header() {
 
         <span className="w-[3px] h-[3px] rounded-full bg-white/20" aria-hidden="true" />
 
-        <a
-          href="#story"
+        <Link
+          href="/our-story"
           onClick={handleStoryClick}
           className="relative text-[12px] uppercase tracking-[2px] font-medium text-white transition-colors duration-200 group py-1"
         >
           <span>Our story</span>
           <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#22A9A2] transition-all duration-300 group-hover:w-full" />
-        </a>
+        </Link>
 
         <span className="w-[3px] h-[3px] rounded-full bg-white/20" aria-hidden="true" />
 
@@ -182,8 +182,8 @@ export function Header() {
       {mobileOpen && (
         <div className="fixed inset-0 top-[70px] bg-black/95 backdrop-blur-2xl z-50 p-6 flex flex-col justify-between md:hidden">
           <nav className="flex flex-col gap-6 py-6">
-            <a
-              href="#offerings"
+            <Link
+              href="/services"
               onClick={(e) => {
                 handleOfferingsClick(e);
                 setMobileOpen(false);
@@ -191,7 +191,7 @@ export function Header() {
               className="text-lg uppercase tracking-[2px] font-semibold text-white hover:text-[#22A9A2] transition-colors"
             >
               Our offerings
-            </a>
+            </Link>
             <Link
               href="/blog"
               onClick={() => setMobileOpen(false)}
@@ -199,8 +199,8 @@ export function Header() {
             >
               Media
             </Link>
-            <a
-              href="#story"
+            <Link
+              href="/our-story"
               onClick={(e) => {
                 handleStoryClick(e);
                 setMobileOpen(false);
@@ -208,7 +208,7 @@ export function Header() {
               className="text-lg uppercase tracking-[2px] font-semibold text-white hover:text-[#22A9A2] transition-colors"
             >
               Our story
-            </a>
+            </Link>
             <Link
               href="/gcc"
               onClick={() => setMobileOpen(false)}

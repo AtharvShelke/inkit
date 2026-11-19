@@ -1,0 +1,621 @@
+{
+  "url": "https://inkitsolutions.com.au/services/sap-fsm",
+  "path": "/services/sap-fsm",
+  "title": "Sap Field Service Management - INKIT SOLUTIONS",
+  "metaDescription": "360°View of your customers, products, tickets and employees-8%Service costs25%Reduced recovery costs SAP Field Service Management The I-know-how-to-fix-this-moment. Make it a core moment.Field Service plays a key role in many companies worldwide, therefore they rely on Field Service Management Software. With SAP Field Service Management your work processes are simplified and your company profits from a higher",
+  "canonical": "https://www.inkitsolutions.com.au/services/sap-fsm",
+  "blocks": [
+    {
+      "type": "heading-h1",
+      "text": "SAP Field Service Management"
+    },
+    {
+      "type": "list",
+      "text": "Home | Services | SAP Field Service Management",
+      "items": [
+        "Home",
+        "Services",
+        "SAP Field Service Management"
+      ]
+    },
+    {
+      "type": "heading-h2",
+      "text": "SAP Field Service Management"
+    },
+    {
+      "type": "paragraph",
+      "text": "Field Service plays a key role in many companies worldwide, therefore they rely on Field Service Management Software. With SAP Field Service Management​ your work processes are simplified and your company profits from a higher revenue, faster invoicing and increased customer satisfaction."
+    },
+    {
+      "type": "paragraph",
+      "text": "View of your customers, products, tickets and employees"
+    },
+    {
+      "type": "paragraph",
+      "text": "Service costs"
+    },
+    {
+      "type": "paragraph",
+      "text": "Reduced recovery costs"
+    },
+    {
+      "type": "heading-h2",
+      "text": "All-in-one Field Service Software"
+    },
+    {
+      "type": "paragraph",
+      "text": "Coresystems (now SAP Field Service) has pioneered “Crowd Service” – which allows customers to leverage an Uber-like platform to find available field service technicians in real-time."
+    },
+    {
+      "type": "paragraph",
+      "text": "Delivering exceptional service is tougher today than it’s ever been. With analytics you can make your service more efficient, effective, and more closely aligned with your customers’ needs."
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP Field Service Self-Service Portal is a knowledge base and customer portal all in one. With the easy-to-use code scanner function, your customers can quickly access product or equipment information or initiate service calls in a more efficient manner."
+    },
+    {
+      "type": "paragraph",
+      "text": "Customer satisfaction begins with employee expertise. With Knowledge Management, you can ensure that your employees have the insight and information necessary to deliver high-quality service in any situation."
+    },
+    {
+      "type": "paragraph",
+      "text": "Great service means being in the right place at the right time. With Workforce Management Material you can link parts to warehouses in real-time, so your field service technicians have a better chance of getting it right the first time. You can also track service vehicles for improved resource management and response times."
+    },
+    {
+      "type": "paragraph",
+      "text": "Great field service no longer revolves around reacting to a failure. With our intuitive technology and enhanced processes, you can proactively manage field resources, and be better prepared to resolve your customer issues in advance of failures."
+    },
+    {
+      "type": "paragraph",
+      "text": "Customers demand a level of service which is difficult to execute in paper form. Mobile technology has transformed the way in which organisations operate in the field in this age of the empowered customer."
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP Field Service is delivered in the cloud as a SaaS application, yet offers seamless offline functionality in all mobile applications. Best of all, our ecosystem comes ready for 3rd party integrations with our powerful API."
+    },
+    {
+      "type": "paragraph",
+      "text": "Understanding security, GDPR and personal data definition is critical for business compliance. SAP Field Service will take any action necessary to ensure that we handle customer data in compliance with applicable law."
+    },
+    {
+      "type": "heading-h3",
+      "text": "Crowd Service"
+    },
+    {
+      "type": "paragraph",
+      "text": "Innovative and human-powered field service with Crowd Service"
+    },
+    {
+      "type": "list",
+      "text": "Expand your workforce with a crowd of experts | Provide real-time service | Customise your crowd platform | Crowdsource the best talents",
+      "items": [
+        "Expand your workforce with a crowd of experts",
+        "Provide real-time service",
+        "Customise your crowd platform",
+        "Crowdsource the best talents"
+      ]
+    },
+    {
+      "type": "heading-h3",
+      "text": "FIELD SERVICE ANALYTICS"
+    },
+    {
+      "type": "paragraph",
+      "text": "Next Generation Service Leadership"
+    },
+    {
+      "type": "list",
+      "text": "Measure your field service metrics in real-time | Use dynamic data to gain key insight | Customise your dashboard and reports with drag-and-drop designer | Real-time printing using cloud solution",
+      "items": [
+        "Measure your field service metrics in real-time",
+        "Use dynamic data to gain key insight",
+        "Customise your dashboard and reports with drag-and-drop designer",
+        "Real-time printing using cloud solution"
+      ]
+    },
+    {
+      "type": "heading-h3",
+      "text": "Customer Self-Service"
+    },
+    {
+      "type": "paragraph",
+      "text": "With our self-service solution"
+    },
+    {
+      "type": "list",
+      "text": "Stay open for business 24/7 | Enhance the customer self-service experience | Integrate your entire installed base to the internet without IoT | Keep the overview and access your data in your self-service portal | Keep your customers satisfied with real-time eta and notifications",
+      "items": [
+        "Stay open for business 24/7",
+        "Enhance the customer self-service experience",
+        "Integrate your entire installed base to the internet without IoT",
+        "Keep the overview and access your data in your self-service portal",
+        "Keep your customers satisfied with real-time eta and notifications"
+      ]
+    },
+    {
+      "type": "heading-h3",
+      "text": "Knowledge Management"
+    },
+    {
+      "type": "paragraph",
+      "text": "Knowledge is the key to success for any business."
+    },
+    {
+      "type": "list",
+      "text": "Fuel productivity and quality service with knowledge management | Use dynamic checklists to empower your service technicians | Ensure service excellence and efficiency through shared knowledge | Capitalise on knowledge accumulated by field service technicians",
+      "items": [
+        "Fuel productivity and quality service with knowledge management",
+        "Use dynamic checklists to empower your service technicians",
+        "Ensure service excellence and efficiency through shared knowledge",
+        "Capitalise on knowledge accumulated by field service technicians"
+      ]
+    },
+    {
+      "type": "heading-h3",
+      "text": "Mobile Field Service"
+    },
+    {
+      "type": "paragraph",
+      "text": "Connect the field to customers, peers, & rest of your company"
+    },
+    {
+      "type": "list",
+      "text": "Let our mobile field service apps drive your service operations | Boost employee satisfaction with our technician-designed solution | Offer your customers the best service performance regardless of connectivity | Establish a culture of safety in field service | Get paid in real time via chip, magstripe, or NFC",
+      "items": [
+        "Let our mobile field service apps drive your service operations",
+        "Boost employee satisfaction with our technician-designed solution",
+        "Offer your customers the best service performance regardless of connectivity",
+        "Establish a culture of safety in field service",
+        "Get paid in real time via chip, magstripe, or NFC"
+      ]
+    },
+    {
+      "type": "heading-h3",
+      "text": "Workforce Scheduling"
+    },
+    {
+      "type": "paragraph",
+      "text": "Get the right people to the right place, on time, with the parts they need."
+    },
+    {
+      "type": "list",
+      "text": "Right engineer + right parts + right job = best results | Take the stress out of scheduling with total visibility | Skill management for advanced workforce scheduling | Increase your return on investment by +15% with artificial intelligence | Use gantt charts to plan and manage complex services and installations",
+      "items": [
+        "Right engineer + right parts + right job = best results",
+        "Take the stress out of scheduling with total visibility",
+        "Skill management for advanced workforce scheduling",
+        "Increase your return on investment by +15% with artificial intelligence",
+        "Use gantt charts to plan and manage complex services and installations"
+      ]
+    },
+    {
+      "type": "heading-h3",
+      "text": "Work Order"
+    },
+    {
+      "type": "paragraph",
+      "text": "Increase your productivity"
+    },
+    {
+      "type": "list",
+      "text": "Accelerate your end-to-end work order lifecycle | Improve job performance with enhanced inventory visibility | Fulfill your SLAs and set aside reserved materials | Integrate inventory management into your erp system",
+      "items": [
+        "Accelerate your end-to-end work order lifecycle",
+        "Improve job performance with enhanced inventory visibility",
+        "Fulfill your SLAs and set aside reserved materials",
+        "Integrate inventory management into your erp system"
+      ]
+    },
+    {
+      "type": "heading-h3",
+      "text": "Integrations"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ensuring the seamless flow of information and communications"
+    },
+    {
+      "type": "list",
+      "text": "FSM boosts efficiency with an ERP integration even for complex organisations | T flexible integration strategy | Connect to IoT platforms and create your ecosystem! | Configure and Customise FSM with data management",
+      "items": [
+        "FSM boosts efficiency with an ERP integration even for complex organisations",
+        "T flexible integration strategy",
+        "Connect to IoT platforms and create your ecosystem!",
+        "Configure and Customise FSM with data management"
+      ]
+    },
+    {
+      "type": "heading-h2",
+      "text": "INK IT Field Service Management Package"
+    },
+    {
+      "type": "paragraph",
+      "text": "We have years of experience with a variety of diverse clients adopting the approach. With this experience, we can give your business a quick and seamless implementation of the SAP Field Service Management licenses."
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP FSM PRODUCT"
+    },
+    {
+      "type": "heading-h3",
+      "text": "STANDARD FSM"
+    },
+    {
+      "type": "paragraph",
+      "text": "(6 WEEKs)"
+    },
+    {
+      "type": "list",
+      "text": "Solution Scoping | Best practice mapping | FSM Planning & Dispatching | FSM Field Service Mobility | FSM Customer Self-Service | FSM Customer Self-Service | Reports | Master Data Management | Train the Trainer (KeyUser) | Go-Live",
+      "items": [
+        "Solution Scoping",
+        "Best practice mapping",
+        "FSM Planning & Dispatching",
+        "FSM Field Service Mobility",
+        "FSM Customer Self-Service",
+        "FSM Customer Self-Service",
+        "Reports",
+        "Master Data Management",
+        "Train the Trainer (KeyUser)",
+        "Go-Live"
+      ]
+    },
+    {
+      "type": "heading-h3",
+      "text": "INTEGRATED FSM"
+    },
+    {
+      "type": "paragraph",
+      "text": "(10 WEEKs)"
+    },
+    {
+      "type": "list",
+      "text": "2-week Dedicated Design & Discovery Workshop | SAP Field Service Management Cloud Connector installation | ERP / Helpdesk Ticketing Integration | ERP/ Helpdesk Ticketing Integration using BTP Integration Suite to connect to SAP | SAP S4/ECC <--> Service cloud <--> FSM | FSM ----> Business One",
+      "items": [
+        "2-week Dedicated Design & Discovery Workshop",
+        "SAP Field Service Management Cloud Connector installation",
+        "ERP / Helpdesk Ticketing Integration",
+        "ERP/ Helpdesk Ticketing Integration using BTP Integration Suite to connect to SAP",
+        "SAP S4/ECC <--> Service cloud <--> FSM",
+        "FSM ----> Business One"
+      ]
+    },
+    {
+      "type": "list",
+      "text": "All costs are in AUD exc GST | Price includes both license and implementation costs | SAP Integration Suite Prerequisite additional license available. | All models will provide level 1 Support | Both packages require minimum 10 users & 3-year contract",
+      "items": [
+        "All costs are in AUD exc GST",
+        "Price includes both license and implementation costs",
+        "SAP Integration Suite Prerequisite additional license available.",
+        "All models will provide level 1 Support",
+        "Both packages require minimum 10 users & 3-year contract"
+      ]
+    },
+    {
+      "type": "heading-h2",
+      "text": "How SAP FSM can help you?"
+    },
+    {
+      "type": "paragraph",
+      "text": "With SAP Field Service Management you can solve all your field service problems for your technicians, your service agents, your management and your customers!"
+    },
+    {
+      "type": "paragraph",
+      "text": "Below are some white papers to guide you through the ideal service process for machine manufacturers, medical industry & energy industry, thereby showing you how field service automation software can help you improve every step of the way. It provides data on the Best-in-Class industries and tips to streamline your field service, make your customers happy, and make your business stand out from your competitors."
+    },
+    {
+      "type": "paragraph",
+      "text": "The papers will also offer tips, data points, and potential solutions that INK IT Solutions Field Service Software specialises in to help power solutions providers better utilise technology to deliver outstanding field service."
+    },
+    {
+      "type": "paragraph",
+      "text": "Need more info? It’s simple."
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "href": "/"
+    },
+    {
+      "text": "Careers",
+      "href": "https://careers.inkitsolutions.com.au/"
+    },
+    {
+      "text": "Contact",
+      "href": "/contact-us"
+    },
+    {
+      "text": "",
+      "href": "https://partnerfinder.sap.com/profile/0001722919"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/"
+    },
+    {
+      "text": "Services",
+      "href": "/services"
+    },
+    {
+      "text": "How Maximise Your Business With SAP FSM",
+      "href": "/Maximise-Your-Business-with-SAP-Field-Service-Management-INK-IT.pdf"
+    },
+    {
+      "text": "Download INKIT Solutions Field Service Brochure",
+      "href": "/INK-IT-Field-Service-Management-SAP-Qualified-Partner-Packaged-Solution.pdf"
+    },
+    {
+      "text": "WP-Machine-Industry-EN",
+      "href": "/WP-Machine-Industry-EN.pdf"
+    },
+    {
+      "text": "WP-Medical-Industry-EN",
+      "href": "/WP-Medical-Industry-EN.pdf"
+    },
+    {
+      "text": "WP-Energy-Industry-EN",
+      "href": "/WP-Energy-Industry-EN.pdf"
+    },
+    {
+      "text": "",
+      "href": "#"
+    },
+    {
+      "text": "info@inkitsolutions.com.au",
+      "href": "mailto:info@inkitsolutions.com.au"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/?originalSubdomain=in"
+    },
+    {
+      "text": "",
+      "href": "https://www.instagram.com/p/COHtKhYnnkD/"
+    },
+    {
+      "text": "",
+      "href": "https://www.youtube.com/channel/UC1lMXP3csPhCJnVyVsgC9DA"
+    },
+    {
+      "text": "",
+      "href": "https://www.facebook.com/inkitsol/"
+    },
+    {
+      "text": "",
+      "href": "https://www.sustainablecertification.com.au/index.php/iso-27001-information-security-management/"
+    },
+    {
+      "text": "Privacy Policy",
+      "href": "/privacy-policy"
+    },
+    {
+      "text": "Terms & Conditions",
+      "href": "/terms-and-conditions"
+    }
+  ],
+  "images": [
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/LinkedIn_icon1.93c00d6c.svg",
+      "alt": "LinkedIn",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fmanagement-banner.037f0076.png&w=3840&q=75",
+      "alt": "managementbanner",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/down-icon.a9e062de.svg",
+      "alt": "down",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/down-icon.a9e062de.svg",
+      "alt": "down",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/down-icon.a9e062de.svg",
+      "alt": "down",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/down-icon.a9e062de.svg",
+      "alt": "down",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/down-icon.a9e062de.svg",
+      "alt": "down",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/down-icon.a9e062de.svg",
+      "alt": "down",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/down-icon.a9e062de.svg",
+      "alt": "down",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/down-icon.a9e062de.svg",
+      "alt": "down",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/down-icon.a9e062de.svg",
+      "alt": "down",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcrowd-icon.399cf908.png&w=96&q=75",
+      "alt": "crowd",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fanalytics-icon.55819d3b.png&w=96&q=75",
+      "alt": "analytic",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcustomer-service.86038ba2.png&w=96&q=75",
+      "alt": "customer",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fknowledge-icon.e4cba63a.png&w=96&q=75",
+      "alt": "knowledge",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fmobile-service.3f1e6576.png&w=96&q=75",
+      "alt": "mobileservice",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcalendar.ef43bf7d.png&w=96&q=75",
+      "alt": "calendar",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fwork.f37a74d8.png&w=96&q=75",
+      "alt": "work",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ferp.a3935c3e.png&w=96&q=75",
+      "alt": "erp",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-qualified.cf62dc7f.png&w=384&q=75",
+      "alt": "sapqualified",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/play-btn.01c20950.svg",
+      "alt": "play",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fdocuments.e0f72f35.png&w=48&q=75",
+      "alt": "document",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fdocuments.e0f72f35.png&w=48&q=75",
+      "alt": "document",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fapproach-img.c658f57c.png&w=640&q=75",
+      "alt": "img",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fdocuments.e0f72f35.png&w=48&q=75",
+      "alt": "document",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fdocuments.e0f72f35.png&w=48&q=75",
+      "alt": "document",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fdocuments.e0f72f35.png&w=48&q=75",
+      "alt": "document",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black-logo.33fddee1.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Partner",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=https%3A%2F%2Fcareers.inkitsolutions.com.au%2Fmedia%2Fimages%2Foracle_artner1.png&w=256&q=75",
+      "alt": "Oracle Services",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    }
+  ],
+  "scrapedAt": "2026-11-19T01:25:25.388Z"
+}

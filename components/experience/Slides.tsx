@@ -107,7 +107,7 @@ export function Slides() {
         }`}
       >
         <div className="w-full flex justify-end">
-          <div className="w-full lg:w-[56%] space-y-6 pointer-events-auto bg-[#050B17]/60 backdrop-blur-md p-6 sm:p-10 rounded-3xl border border-white/5 shadow-2xl">
+          <div className="w-full lg:w-[56%] space-y-6 pointer-events-auto bg-[radial-gradient(ellipse_at_center,_rgba(5,11,23,0.25)_0%,_transparent_75%)] p-6 sm:p-10 rounded-3xl">
             {/* Eyebrow */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] text-xs font-semibold tracking-wider uppercase">
               <span>Your Customers &amp; Employees Deserve Better</span>
@@ -168,7 +168,7 @@ export function Slides() {
           Layout: Staggered columns
           ============================================================ */}
       <section
-        id="slide-ch2-clean-core"
+        id="slide-ch2-welcome"
         aria-label="Chapter 2: INK IT SOLUTIONS"
         className={`slide chapter-2 absolute inset-0 pointer-events-none transition-opacity duration-700 ease-out flex flex-col justify-end pb-[12vh] px-6 sm:px-14 lg:px-20 ${
           activeChapter === 1 ? 'active opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
@@ -190,7 +190,7 @@ export function Slides() {
             </p>
             <div className="pt-2">
               <Link
-                href="/about-us"
+                href="/our-story"
                 data-cursor="VIEW"
                 className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#21C9BE] hover:underline"
               >
@@ -291,19 +291,23 @@ export function Slides() {
             Our packaged solutions are certified, innovative solutions which not only allow customers to have a simple, cost effective answer to their problem but also helps them collaborate effectively with their respective employees and clients.
           </p>
 
-          {/* Real Confirmed Product Chips */}
-          <div className="flex flex-wrap gap-2.5 pt-2">
+          {/* Two Real Confirmed Product Tiles per §2.3 */}
+          <div className="flex flex-wrap gap-3 pt-2">
             {[
-              { name: 'ChatINK', href: '/products/chatink' },
-              { name: 'SAPBlox', href: '/products/sapblox' },
-              { name: 'E3 CX Cloud', href: '/services/premium-packaged-solutions' },
-              { name: 'HR Imprint', href: '/services/sap-hr-imprint' },
+              {
+                name: 'PeopleSoft Pre-built Tools',
+                href: '/services/premium-packaged-solutions/peoplesoft-test-framework',
+              },
+              {
+                name: 'HR Imprint',
+                href: '/services/premium-packaged-solutions/hr-imprint',
+              },
             ].map((p) => (
               <Link
                 key={p.name}
                 href={p.href}
                 data-cursor="VIEW"
-                className="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-xs font-semibold text-white hover:text-[#65DCD0] transition-colors"
+                className="px-5 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-xs font-semibold text-white hover:text-[#65DCD0] transition-colors"
               >
                 {p.name}
               </Link>

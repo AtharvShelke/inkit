@@ -1,0 +1,388 @@
+{
+  "url": "https://inkitsolutions.com.au/services/sap-customer-engagement",
+  "path": "/services/sap-customer-engagement",
+  "title": "SAP Customer Engagement - INKIT SOLUTIONS",
+  "metaDescription": "INK IT Solutions helps organizations build meaningful, lasting customer relationships with SAP Customer Engagement — delivering personalized, omnichannel experiences across SAP Sales Cloud, SAP Service Cloud, SAP Marketing Cloud, and SAP Commerce Cloud. Engage customers at every touchpoint with AI-driven insights, seamless interactions, and connected CX processes.",
+  "canonical": "https://www.inkitsolutions.com.au/services/sap-customer-engagement",
+  "blocks": [
+    {
+      "type": "heading-h1",
+      "text": "SAP Customer Engagement"
+    },
+    {
+      "type": "list",
+      "text": "Home | Services | SAP Customer Engagement",
+      "items": [
+        "Home",
+        "Services",
+        "SAP Customer Engagement"
+      ]
+    },
+    {
+      "type": "heading-h2",
+      "text": "What is SAP Customer Engagement?"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP Customer Engagement — built on SAP Sales Cloud and SAP Service Cloud — is a cloud-based CRM that empowers sales and service teams to deliver personalised, connected customer experiences at every touchpoint."
+    },
+    {
+      "type": "paragraph",
+      "text": "It integrates natively with SAP S/4HANA and the broader SAP CX suite — giving every customer-facing team a single, consistent, intelligent view of the customer from first contact through long-term service."
+    },
+    {
+      "type": "heading-h2",
+      "text": "How SAP Customer Engagement Works"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP Customer Engagement operates across two interconnected clouds — working together to give your organisation a unified, end-to-end view of every customer relationship."
+    },
+    {
+      "type": "paragraph",
+      "text": "01"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP Sales Cloud"
+    },
+    {
+      "type": "paragraph",
+      "text": "Manages the entire sales journey — leads are captured and scored, opportunities tracked and prioritised with AI insights, and reps guided to the next best action from first contact to closed deal."
+    },
+    {
+      "type": "paragraph",
+      "text": "02"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP Service Cloud"
+    },
+    {
+      "type": "paragraph",
+      "text": "Manages post-sale customer interactions — tickets are raised, routed, and resolved across all channels with SLA tracking, knowledge base access, and self-service portals keeping resolution times low."
+    },
+    {
+      "type": "heading-h2",
+      "text": "Why SAP Customer Engagement?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Disconnected sales and service teams create friction — for customers and for your business. Missed follow-ups, inconsistent service, and no shared visibility across the customer journey all translate into lost revenue and loyalty. SAP Customer Engagement brings your teams together on one intelligent platform."
+    },
+    {
+      "type": "paragraph",
+      "text": "Every team sees the same complete customer picture — across sales, service, and transaction history"
+    },
+    {
+      "type": "paragraph",
+      "text": "AI-powered insights help reps focus on the right deals at the right time"
+    },
+    {
+      "type": "paragraph",
+      "text": "Service agents resolve issues with full customer context and integrated knowledge access"
+    },
+    {
+      "type": "paragraph",
+      "text": "Consistent experience delivered across email, phone, chat, and self-service portals"
+    },
+    {
+      "type": "paragraph",
+      "text": "Natively connected to SAP ERP — eliminating data silos across your enterprise"
+    },
+    {
+      "type": "heading-h2",
+      "text": "Key Capabilities"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP Customer Engagement delivers a comprehensive set of capabilities — purpose-built to unify your sales and service operations and elevate every customer interaction."
+    },
+    {
+      "type": "heading-h3",
+      "text": "360° Customer View"
+    },
+    {
+      "type": "paragraph",
+      "text": "A complete picture of every customer — across sales, service, and transaction history — available to every team member in real time."
+    },
+    {
+      "type": "heading-h3",
+      "text": "AI-Powered Sales Insights"
+    },
+    {
+      "type": "paragraph",
+      "text": "Intelligent deal prioritisation, next-best-action recommendations, and pipeline analytics that help reps focus on the deals most likely to close."
+    },
+    {
+      "type": "heading-h3",
+      "text": "Omnichannel Service Management"
+    },
+    {
+      "type": "paragraph",
+      "text": "Manage service interactions across email, phone, chat, and self-service portals — with consistent SLA tracking and escalation workflows."
+    },
+    {
+      "type": "heading-h3",
+      "text": "Ticket & Knowledge Management"
+    },
+    {
+      "type": "paragraph",
+      "text": "Centralised ticket management with integrated knowledge bases — empowering agents to resolve faster and customers to self-serve."
+    },
+    {
+      "type": "heading-h3",
+      "text": "Field Service Optimisation"
+    },
+    {
+      "type": "paragraph",
+      "text": "Schedule, dispatch, and track field service resources with intelligent planning tools — reducing response times and improving first-visit resolution."
+    },
+    {
+      "type": "heading-h3",
+      "text": "SAP S/4HANA Integration"
+    },
+    {
+      "type": "paragraph",
+      "text": "Native integration with SAP's ERP backbone — ensuring sales orders, contracts, and service records sync without manual effort."
+    },
+    {
+      "type": "heading-h2",
+      "text": "The INK IT Advantage"
+    },
+    {
+      "type": "paragraph",
+      "text": "INK IT Solutions is a SAP Gold Partner and SAP Partner Maturity Index Award Winner 2025 — with deep expertise delivering SAP Customer Engagement implementations that drive measurable CX outcomes."
+    },
+    {
+      "type": "list",
+      "text": "Customer-First ApproachWe align Sales & Service Cloud to your customer journey, not just your system requirements. | Full SAP CX ExpertiseCapability across the complete SAP CX portfolio: Commerce, Sales, Service, Marketing, and CDP. | Accelerated DeliveryPre-built industry templates and integrated demo environments reduce go-live timelines. | Expert-Led Implementation80% certified consultants with deep SAP CRM and CX delivery experience. | Focused on AdoptionWe ensure your teams are confident and productive from day one.",
+      "items": [
+        "Customer-First ApproachWe align Sales & Service Cloud to your customer journey, not just your system requirements.",
+        "Full SAP CX ExpertiseCapability across the complete SAP CX portfolio: Commerce, Sales, Service, Marketing, and CDP.",
+        "Accelerated DeliveryPre-built industry templates and integrated demo environments reduce go-live timelines.",
+        "Expert-Led Implementation80% certified consultants with deep SAP CRM and CX delivery experience.",
+        "Focused on AdoptionWe ensure your teams are confident and productive from day one."
+      ]
+    },
+    {
+      "type": "heading-h2",
+      "text": "Frequently Asked Questions"
+    },
+    {
+      "type": "paragraph",
+      "text": "What is the difference between SAP Sales Cloud and SAP Service Cloud?"
+    },
+    {
+      "type": "paragraph",
+      "text": "+"
+    },
+    {
+      "type": "paragraph",
+      "text": "SAP Sales Cloud manages the sales process — leads, opportunities, and pipelines. SAP Service Cloud manages post-sale support — tickets, SLAs, and agent workflows. Both work best together as part of the SAP Customer Engagement suite."
+    },
+    {
+      "type": "paragraph",
+      "text": "Does SAP Customer Engagement integrate with SAP S/4HANA?"
+    },
+    {
+      "type": "paragraph",
+      "text": "+"
+    },
+    {
+      "type": "paragraph",
+      "text": "Yes — native integration ensures sales orders, customer master data, and service records sync seamlessly between CRM and ERP."
+    },
+    {
+      "type": "paragraph",
+      "text": "Can we implement just Sales Cloud or Service Cloud to start?"
+    },
+    {
+      "type": "paragraph",
+      "text": "+"
+    },
+    {
+      "type": "paragraph",
+      "text": "Absolutely. INK delivers modular implementations — start with one and expand as your business grows."
+    },
+    {
+      "type": "paragraph",
+      "text": "Need more info? It’s simple."
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "href": "/"
+    },
+    {
+      "text": "Careers",
+      "href": "https://careers.inkitsolutions.com.au/"
+    },
+    {
+      "text": "Contact",
+      "href": "/contact-us"
+    },
+    {
+      "text": "",
+      "href": "https://partnerfinder.sap.com/profile/0001722919"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/"
+    },
+    {
+      "text": "Services",
+      "href": "/services"
+    },
+    {
+      "text": "",
+      "href": "#"
+    },
+    {
+      "text": "info@inkitsolutions.com.au",
+      "href": "mailto:info@inkitsolutions.com.au"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/?originalSubdomain=in"
+    },
+    {
+      "text": "",
+      "href": "https://www.instagram.com/p/COHtKhYnnkD/"
+    },
+    {
+      "text": "",
+      "href": "https://www.youtube.com/channel/UC1lMXP3csPhCJnVyVsgC9DA"
+    },
+    {
+      "text": "",
+      "href": "https://www.facebook.com/inkitsol/"
+    },
+    {
+      "text": "",
+      "href": "https://www.sustainablecertification.com.au/index.php/iso-27001-information-security-management/"
+    },
+    {
+      "text": "Privacy Policy",
+      "href": "/privacy-policy"
+    },
+    {
+      "text": "Terms & Conditions",
+      "href": "/terms-and-conditions"
+    }
+  ],
+  "images": [
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/LinkedIn_icon1.93c00d6c.svg",
+      "alt": "LinkedIn",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-banner-img.e10c3ba2.png&w=3840&q=75",
+      "alt": "SAP Customer Engagement Banner",
+      "skip": false
+    },
+    {
+      "src": "/what-customer.png",
+      "alt": "SAP CPQ Visual",
+      "skip": false
+    },
+    {
+      "src": "/why-customer.png",
+      "alt": "Why SAP CPQ",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fapproach-img.c658f57c.png&w=640&q=75",
+      "alt": "INK IT Approach",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black-logo.33fddee1.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Partner",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=https%3A%2F%2Fcareers.inkitsolutions.com.au%2Fmedia%2Fimages%2Foracle_artner1.png&w=256&q=75",
+      "alt": "Oracle Services",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    }
+  ],
+  "scrapedAt": "2026-11-19T01:25:24.453Z"
+}

@@ -1,0 +1,295 @@
+{
+  "url": "https://inkitsolutions.com.au/services/premium-packaged-solutions/peoplesoft-test-framework",
+  "path": "/services/premium-packaged-solutions/peoplesoft-test-framework",
+  "title": "Peoplesoft Pre Built Tools - INKIT SOLUTIONS",
+  "metaDescription": "PeopleSoft Pre-Built Tools PeopleSoft Test Framework PeopleSoft Test Framework is a great tool to run the same test repeatedly. It is easy to change variables to use the same test scenario with different test cases. For example, if I wanted to create an asset with different asset profiles, it is simply a matter of copying",
+  "canonical": "https://www.inkitsolutions.com.au/services/premium-packaged-solutions/peoplesoft-test-framework",
+  "blocks": [
+    {
+      "type": "heading-h1",
+      "text": "PEOPLESOFT - PRE-BUILT TOOLS"
+    },
+    {
+      "type": "list",
+      "text": "Home | Services | PREMIUM PACKAGE | PEOPLESOFT - PRE-BUILT TOOLS",
+      "items": [
+        "Home",
+        "Services",
+        "PREMIUM PACKAGE",
+        "PEOPLESOFT - PRE-BUILT TOOLS"
+      ]
+    },
+    {
+      "type": "heading-h2",
+      "text": "PeopleSoft Pre-Built Tools"
+    },
+    {
+      "type": "paragraph",
+      "text": "INKIT Solutions is committed to enhance PeopleSoft HCM to find solutions to the most common business problems. Why waste hours of your precious time in manual activities to still ending up with human errors. Our Consultants have built a number of pre-built tools to support you in moving from transactional to transformational activities."
+    },
+    {
+      "type": "paragraph",
+      "text": "Allows users to execute more tests with greater accuracy in less time."
+    },
+    {
+      "type": "paragraph",
+      "text": "PeopleSoft Test Framework is a great tool to run the same test repeatedly. It is easy to change variables to use the same test scenario with different test cases. For example, if I wanted to create an asset with different asset profiles, It is simply a matter of copying the test case and then changing the profile and re-running the scenario."
+    },
+    {
+      "type": "paragraph",
+      "text": "Since PTF is upgraded with PUM releases and major upgrades, PTF will automatically be adjusted for changes that have occurred in the PeopleSoft structure for delivered functionality. The biggest benefit is the ability to identify issues with customizations and other objects that are not part of the upgrade; PTF will identify functions where changes need to be made."
+    },
+    {
+      "type": "paragraph",
+      "text": "There are optimization tools that are built-in to PTF to adjust for changes in upgrades. These tools make PTF more efficient and make the whole user experience more rewarding. Learn more about INKIT Solutions PTF offering."
+    },
+    {
+      "type": "list",
+      "text": "Checking for failures. | Running end-to-end tests | Performing regression test for SIT (System Integration Test) and UAT (User Acceptance Test) | Training",
+      "items": [
+        "Checking for failures.",
+        "Running end-to-end tests",
+        "Performing regression test for SIT (System Integration Test) and UAT (User Acceptance Test)",
+        "Training"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Avoid rework of correcting STP data and sending an update event to the ATO."
+    },
+    {
+      "type": "paragraph",
+      "text": "This tool helps Reconciliation of STP for a full tax year with final event indicator. This is a three-way matching that involves checking STP data with payroll (payslip data) and also with YTD accumulator values."
+    },
+    {
+      "type": "paragraph",
+      "text": "INKIT has developed a solution for EOFY reconciliation which will identify the issues with STP and generate the reconciliation reports for most of the STP/Payment summary categories components. The reconciliation report includes incorrect STP values, correct values for each employee, pay entity, pay group and balance group combination. This solution also has the automated process to self-fixing the incorrect STP values. Customer don’t have to run the legacy payment summary process to reconcile the STP."
+    },
+    {
+      "type": "paragraph",
+      "text": "With INKIT’s reconciliation tool, PeopleSoft customers will avoid rework of correcting STP data and sending an update event to the ATO. Employers are responsible to send accurate payroll data to the ATO which is a compliance requirement and with our solution we can help them achieve that."
+    },
+    {
+      "type": "paragraph",
+      "text": "Clear indication of leave movements and seamlessly be posted to GL via the existing GL interfaces."
+    },
+    {
+      "type": "paragraph",
+      "text": "Leave liability is normally a manual or semi-automated process in most of the organisations that will not give an organization a clear indication on leave movements i.e. leave take/accruals, on pay rate increase, employee transfer and terminations etc."
+    },
+    {
+      "type": "paragraph",
+      "text": "Our solution gives an organization a clear indication of leave movements that will also seamlessly be posted to GL via the existing GL interface"
+    },
+    {
+      "type": "paragraph",
+      "text": "Proven approach to change the pin numbers of elements."
+    },
+    {
+      "type": "paragraph",
+      "text": "Customers who have upgraded from 9.2(8.9,9, 9.1) to 9.2 might have an issue in changing the GP pin number of the PS delivered and custom elements in-line with the Oracle standard (which was introduced after 9.1) because of the its complexity, therefore they might have decided to keep the old fashion pin numbers that would further lead to an issue on applying PUM image, patches etc which is an ongoing issue."
+    },
+    {
+      "type": "paragraph",
+      "text": "We have a proven approach to change the pin numbers of elements."
+    },
+    {
+      "type": "paragraph",
+      "text": "Avoid manual intervention in each pay period."
+    },
+    {
+      "type": "paragraph",
+      "text": "Some of the deductions (Union, child support, overpayment recovery etc) will normally be assigned at the element assignment by payee page. It will work well for ongoing employees. However, with the casual employees where an organization have multiple casual jobs for an employee, the deduction needs to be assigned against all the jobs (in the element assignment) and also need manual intervention in each pay period."
+    },
+    {
+      "type": "paragraph",
+      "text": "Our solution assigns deduction only at the primary job that will automatically be resolved against other jobs that may have enough money in that period."
+    },
+    {
+      "type": "paragraph",
+      "text": "Automatically reinstate some of the leave balances, seniority date etc. on rehire."
+    },
+    {
+      "type": "paragraph",
+      "text": "Automation of termination processing including various tax calculations, leave out payments, clear out leave balances etc, Also, reinstate some of the leave balances (like sick leave), seniority date etc on rehire where the employee was rehired within certain period."
+    },
+    {
+      "type": "paragraph",
+      "text": "Need more info? It’s simple."
+    }
+  ],
+  "links": [
+    {
+      "text": "",
+      "href": "/"
+    },
+    {
+      "text": "Careers",
+      "href": "https://careers.inkitsolutions.com.au/"
+    },
+    {
+      "text": "Contact",
+      "href": "/contact-us"
+    },
+    {
+      "text": "",
+      "href": "https://partnerfinder.sap.com/profile/0001722919"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/"
+    },
+    {
+      "text": "Services",
+      "href": "/services"
+    },
+    {
+      "text": "PREMIUM PACKAGE",
+      "href": "/services/premium-packaged-solutions"
+    },
+    {
+      "text": "",
+      "href": "#"
+    },
+    {
+      "text": "info@inkitsolutions.com.au",
+      "href": "mailto:info@inkitsolutions.com.au"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/company/ink-it-solutions/?originalSubdomain=in"
+    },
+    {
+      "text": "",
+      "href": "https://www.instagram.com/p/COHtKhYnnkD/"
+    },
+    {
+      "text": "",
+      "href": "https://www.youtube.com/channel/UC1lMXP3csPhCJnVyVsgC9DA"
+    },
+    {
+      "text": "",
+      "href": "https://www.facebook.com/inkitsol/"
+    },
+    {
+      "text": "",
+      "href": "https://www.sustainablecertification.com.au/index.php/iso-27001-information-security-management/"
+    },
+    {
+      "text": "Privacy Policy",
+      "href": "/privacy-policy"
+    },
+    {
+      "text": "Terms & Conditions",
+      "href": "/terms-and-conditions"
+    }
+  ],
+  "images": [
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/black_logo.242ecdc7.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/white-logo.b6fab088.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/LinkedIn_icon1.93c00d6c.svg",
+      "alt": "LinkedIn",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpre-built-banner.e6651fae.png&w=3840&q=75",
+      "alt": "peoplesoftbanner",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fmobile-img.597783c2.png&w=640&q=75",
+      "alt": "mobile",
+      "skip": false
+    },
+    {
+      "src": "[FILTERED_BANNED_ASSET: /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fbanned_char-icon.78680edc.png&w=384&q=75]",
+      "alt": "banned_char",
+      "skip": true
+    },
+    {
+      "src": "/_next/static/media/black-logo.33fddee1.svg",
+      "alt": "logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsap-gold-logo.d153fab6.png&w=256&q=75",
+      "alt": "SAP Partner",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=https%3A%2F%2Fcareers.inkitsolutions.com.au%2Fmedia%2Fimages%2Foracle_artner1.png&w=256&q=75",
+      "alt": "Oracle Services",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/location.45375d85.svg",
+      "alt": "location",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/email.131437cb.svg",
+      "alt": "email",
+      "skip": false
+    },
+    {
+      "src": "/_next/static/media/phone.efa5d70f.svg",
+      "alt": "phone",
+      "skip": false
+    },
+    {
+      "src": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FISO.5f6ef0d6.png&w=256&q=75",
+      "alt": "ISO Logo",
+      "skip": false
+    }
+  ],
+  "scrapedAt": "2026-11-19T01:25:29.322Z"
+}
