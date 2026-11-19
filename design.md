@@ -441,7 +441,7 @@ PHASE A (0–700ms)      PHASE B (700–1600ms)    PHASE C (1600–2400ms)   PHA
 - **Top Horizontal Rule:** Fixed at `top: 70px`, `1px` hairline (`rgba(255, 255, 255, 0.12)`).
 - **5 Vertical Hairlines:** Distributed across viewport with `justify-content: space-between`.
 - **Scroll-Drifting Dots:** 2 dots per hairline (6px diameter, glow `0 0 4px rgba(255,255,255,0.15)`). 1 in 4 dots tinted `#22A9A2`.
-- **Stories Progress Bar (`StoriesProgress.tsx`):** Anchored to the 5th vertical line. Displays a column of 7 dashes ($2\text{px} \times 40\text{px}$), filling proportionally per active chapter.
+- **Stories Progress Bar (`StoriesProgress.tsx`):** Anchored to the 5th vertical line. Displays a column of 8 dashes ($2\text{px} \times 40\text{px}$), filling proportionally per active chapter.
 
 ### 6.4 Dual-Ring Custom Cursor (`Cursor.tsx`)
 - **Inner Dot:** 6px solid `#ffffff`, snaps immediately to pointer coordinates.
@@ -609,9 +609,9 @@ components/experience/
 ├── Planet.tsx                 # 16-ridge extruded ceramic-glass fingerprint planet core
 ├── Satellites.tsx             # 4 inclined Keplerian capability satellites with point lights
 ├── ScrollDirector.ts          # 0.025 inertia scroll engine & chapter range state machine
-├── Slides.tsx                 # 7 chapter slides with synchronized capability tabs & quote carousel
+├── Slides.tsx                 # 8 chapter slides with synchronized capability tabs, partnerships & quote carousel
 ├── SplitTitle.tsx             # Word-wrapped fluid clamp per-character blur-up headings
-├── StoriesProgress.tsx        # 7-dash vertical progress indicator
+├── StoriesProgress.tsx        # 8-dash vertical progress indicator
 ├── WaveBackdrop.tsx           # Camera-local quad running GLSL liquid sine-ridge shader
 ├── index.ts                   # Experience module barrel exports
 data/
