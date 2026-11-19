@@ -118,11 +118,11 @@ export function ClientLogoWall() {
         style={{
           opacity,
           transform: isHovered ? 'scale(1.08)' : 'scale(1)',
-          borderColor: isHovered ? '#007f74' : logo.ringColor,
+          borderColor: isHovered ? '#22A9A2' : 'rgba(255, 255, 255, 0.12)',
           transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease',
         }}
-        className={`shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white border-2 shadow-xs flex items-center justify-center p-3 relative cursor-pointer select-none outline-hidden ${
-          isHovered ? 'ring-4 ring-[#007f74]/20 shadow-md' : 'shadow-2xs'
+        className={`shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white/[0.06] backdrop-blur-md border border-white/12 flex items-center justify-center p-3 relative cursor-pointer select-none outline-hidden ${
+          isHovered ? 'ring-4 ring-[#22A9A2]/30 shadow-[0_0_24px_rgba(34,169,162,0.35)] bg-white/[0.12]' : 'shadow-[0_4px_16px_rgba(0,0,0,0.4)]'
         }`}
       >
         <Image
@@ -131,7 +131,7 @@ export function ClientLogoWall() {
           width={88}
           height={48}
           sizes="88px"
-          className="object-contain max-h-11 sm:max-h-12 max-w-[80%] filter drop-shadow-2xs pointer-events-none"
+          className="object-contain max-h-11 sm:max-h-12 max-w-[80%] filter brightness-110 drop-shadow-2xs pointer-events-none"
           style={{ width: 'auto', height: 'auto' }}
         />
       </div>

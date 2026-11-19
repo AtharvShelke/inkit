@@ -74,11 +74,17 @@ export function RoiCalculator() {
   const finalHours = isReducedMotion ? targetHours : displayHours;
 
   return (
-    <div className="relative rounded-3xl bg-[#021c17] border border-white/10 p-6 sm:p-10 lg:p-12 text-white shadow-2xl select-none">
+    <div className="relative rounded-3xl bg-[#0B1928]/90 border border-white/10 p-6 sm:p-10 lg:p-12 text-white shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)] select-none backdrop-blur-2xl overflow-hidden">
+      {/* Top rim highlight */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none"
+      />
+
       {/* Top Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
         <div className="space-y-2">
-          <Eyebrow variant="forest" icon={<Calculator className="w-3.5 h-3.5 text-teal-300" />}>
+          <Eyebrow variant="dark" icon={<Calculator className="w-3.5 h-3.5 text-teal-300" />}>
             Financial impact model
           </Eyebrow>
           <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white text-balance">
@@ -175,7 +181,7 @@ export function RoiCalculator() {
 
         {/* Results Column (No Nested Cards) */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#042821] to-[#011410] border border-[#22A9A2]/30 space-y-6">
+          <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#0B1928] to-[#081426] border border-[#22A9A2]/30 shadow-[0_0_24px_rgba(34,169,162,0.12)] space-y-6">
             <div aria-live="polite" aria-atomic="true">
               <span className="text-xs font-sans text-slate-300 uppercase tracking-wider block">
                 Estimated Annual Net Savings

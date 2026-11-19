@@ -2,7 +2,8 @@
 
 import { getReducedMotion } from '@/lib/motion';
 
-const visibleViews = new Set<string>();
+// Hero view is visible by default on initial page load (top of viewport)
+const visibleViews = new Set<string>(['hero']);
 let isDocumentHidden = typeof document !== 'undefined' ? document.hidden : false;
 const listeners = new Set<() => void>();
 
@@ -41,7 +42,12 @@ if (typeof window !== 'undefined') {
 }
 
 export function setViewVisible(id: string, isVisible: boolean) {
-  if (isVisible) {
+  const isAtHero =
+    id === 'hero' &&
+    typeof window !== 'undefined' &&
+    window.scrollY < window.innerHeight * 1.5;
+
+  if (isVisible || isAtHero) {
     visibleViews.add(id);
   } else {
     visibleViews.delete(id);

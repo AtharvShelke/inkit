@@ -294,8 +294,10 @@ export function Navbar() {
     >
       <nav
         aria-label="Main Navigation"
-        className={`container-ink pointer-events-auto rounded-full bg-white/80 backdrop-blur-xl border border-black/[0.08] elevation-l3 flex items-center justify-between transition-all duration-300 ${
-          isCompacted ? 'h-14 shadow-md' : 'h-14 lg:h-16 shadow-lg'
+        className={`container-ink pointer-events-auto rounded-full backdrop-blur-2xl border transition-all duration-300 flex items-center justify-between ${
+          isCompacted
+            ? 'h-14 bg-[#030712]/92 border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.50)]'
+            : 'h-14 lg:h-16 bg-[#030712]/80 border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.36)]'
         }`}
       >
         {/* Left: Official brand logo */}
@@ -304,7 +306,7 @@ export function Navbar() {
           className="flex items-center gap-2.5 py-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-full"
         >
           <Image
-            src="/brand/logo.svg"
+            src="/brand/logo-white.svg"
             alt="Ink IT Solutions"
             width={178}
             height={43}
@@ -326,7 +328,7 @@ export function Navbar() {
               onClick={() => setServicesOpen(!servicesOpen)}
               onFocus={() => setServicesOpen(true)}
               className={`relative flex items-center gap-1 px-3.5 py-2 text-[15px] font-sans font-medium whitespace-nowrap rounded-full transition-colors min-h-[44px] ${
-                isServicesActive ? 'text-teal-600' : 'text-slate-700 hover:text-[#18181b]'
+                isServicesActive ? 'text-[#38E8DB]' : 'text-slate-300 hover:text-white'
               }`}
               aria-expanded={servicesOpen}
               aria-haspopup="true"
@@ -334,19 +336,19 @@ export function Navbar() {
               <span>Services</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  servicesOpen ? 'rotate-180 text-teal-600' : 'text-slate-400'
+                  servicesOpen ? 'rotate-180 text-[#38E8DB]' : 'text-slate-400'
                 }`}
               />
               {isServicesActive && (
                 <motion.div
                   layoutId="navbar-active-indicator"
-                  className="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-teal-500 rounded-full"
+                  className="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-[#22A9A2] rounded-full shadow-[0_0_8px_rgba(34,169,162,0.6)]"
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
               )}
             </button>
 
-            {/* Services 2-Column Mega Menu */}
+            {/* Services 2-Column Mega Menu (Dark Frosted Glass) */}
             <AnimatePresence>
               {servicesOpen && (
                 <motion.div
@@ -354,7 +356,7 @@ export function Navbar() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 6, scale: 0.98 }}
                   transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute top-full left-0 mt-2 w-[560px] max-w-[90vw] p-3 rounded-3xl bg-white border border-black/[0.08] shadow-[0_20px_48px_-12px_rgba(0,0,0,0.15)] backdrop-blur-2xl grid grid-cols-2 gap-2 z-50"
+                  className="absolute top-full left-0 mt-2 w-[560px] max-w-[90vw] p-3 rounded-3xl bg-[#0B1928]/95 border border-[#94becd]/20 shadow-[0_20px_48px_-12px_rgba(0,0,0,0.70)] backdrop-blur-2xl grid grid-cols-2 gap-2 z-50 text-white"
                   role="menu"
                   aria-label="Services Mega Menu"
                 >
@@ -364,16 +366,16 @@ export function Navbar() {
                         key={item.href}
                         href={item.href}
                         role="menuitem"
-                        className="flex items-start gap-3 p-2.5 rounded-2xl hover:bg-black/[0.03] transition-colors group"
+                        className="flex items-start gap-3 p-2.5 rounded-2xl hover:bg-white/5 transition-colors group"
                       >
                         <div className={`p-2 rounded-xl shrink-0 ${item.color}`}>
                           <item.icon className="w-4 h-4" />
                         </div>
                         <div>
-                          <div className="text-xs font-semibold text-[#18181b] group-hover:text-teal-600 transition-colors">
+                          <div className="text-xs font-semibold text-[#F4F7F6] group-hover:text-[#38E8DB] transition-colors">
                             {item.title}
                           </div>
-                          <div className="text-xs text-slate-500 leading-tight mt-0.5">
+                          <div className="text-xs text-slate-400 leading-tight mt-0.5">
                             {item.desc}
                           </div>
                         </div>
@@ -388,16 +390,16 @@ export function Navbar() {
                           key={item.href}
                           href={item.href}
                           role="menuitem"
-                          className="flex items-start gap-3 p-2.5 rounded-2xl hover:bg-black/[0.03] transition-colors group"
+                          className="flex items-start gap-3 p-2.5 rounded-2xl hover:bg-white/5 transition-colors group"
                         >
                           <div className={`p-2 rounded-xl shrink-0 ${item.color}`}>
                             <item.icon className="w-4 h-4" />
                           </div>
                           <div>
-                            <div className="text-xs font-semibold text-[#18181b] group-hover:text-teal-600 transition-colors">
+                            <div className="text-xs font-semibold text-[#F4F7F6] group-hover:text-[#38E8DB] transition-colors">
                               {item.title}
                             </div>
-                            <div className="text-xs text-slate-500 leading-tight mt-0.5">
+                            <div className="text-xs text-slate-400 leading-tight mt-0.5">
                               {item.desc}
                             </div>
                           </div>
@@ -408,17 +410,17 @@ export function Navbar() {
                     <Link
                       href="/services"
                       role="menuitem"
-                      className="flex items-center justify-between p-3 rounded-2xl bg-teal-50 hover:bg-teal-100/70 border border-teal-200/50 transition-colors group"
+                      className="flex items-center justify-between p-3 rounded-2xl bg-[#08302A]/80 hover:bg-[#0A3D35] border border-[#22A9A2]/30 transition-colors group"
                     >
                       <div>
-                        <span className="text-xs font-bold text-teal-700 block">
+                        <span className="text-xs font-bold text-[#38E8DB] block">
                           Explore services
                         </span>
-                        <span className="text-xs text-teal-700 block">
+                        <span className="text-xs text-slate-300 block">
                           Full enterprise cloud matrix
                         </span>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-teal-600 group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight className="w-4 h-4 text-[#38E8DB] group-hover:translate-x-1 transition-transform" />
                     </Link>
                   </div>
                 </motion.div>
@@ -430,14 +432,14 @@ export function Navbar() {
           <Link
             href="/products"
             className={`relative px-3.5 py-2 text-[15px] font-sans font-medium whitespace-nowrap rounded-full transition-colors min-h-[44px] flex items-center ${
-              isProductsActive ? 'text-teal-600' : 'text-slate-700 hover:text-[#18181b]'
+              isProductsActive ? 'text-[#38E8DB]' : 'text-slate-300 hover:text-white'
             }`}
           >
             <span>Products</span>
             {isProductsActive && (
               <motion.div
                 layoutId="navbar-active-indicator"
-                className="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-teal-500 rounded-full"
+                className="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-[#22A9A2] rounded-full shadow-[0_0_8px_rgba(34,169,162,0.6)]"
                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
               />
             )}
@@ -447,14 +449,14 @@ export function Navbar() {
           <Link
             href="/case-study"
             className={`relative px-3.5 py-2 text-[15px] font-sans font-medium whitespace-nowrap rounded-full transition-colors min-h-[44px] flex items-center ${
-              isCasesActive ? 'text-teal-600' : 'text-slate-700 hover:text-[#18181b]'
+              isCasesActive ? 'text-[#38E8DB]' : 'text-slate-300 hover:text-white'
             }`}
           >
             <span>Case studies</span>
             {isCasesActive && (
               <motion.div
                 layoutId="navbar-active-indicator"
-                className="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-teal-500 rounded-full"
+                className="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-[#22A9A2] rounded-full shadow-[0_0_8px_rgba(34,169,162,0.6)]"
                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
               />
             )}
@@ -470,7 +472,7 @@ export function Navbar() {
               onClick={() => setAboutOpen(!aboutOpen)}
               onFocus={() => setAboutOpen(true)}
               className={`relative flex items-center gap-1 px-3.5 py-2 text-[15px] font-sans font-medium whitespace-nowrap rounded-full transition-colors min-h-[44px] ${
-                isAboutActive ? 'text-teal-600' : 'text-slate-700 hover:text-[#18181b]'
+                isAboutActive ? 'text-[#38E8DB]' : 'text-slate-300 hover:text-white'
               }`}
               aria-expanded={aboutOpen}
               aria-haspopup="true"
@@ -478,19 +480,19 @@ export function Navbar() {
               <span>About</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  aboutOpen ? 'rotate-180 text-teal-600' : 'text-slate-400'
+                  aboutOpen ? 'rotate-180 text-[#38E8DB]' : 'text-slate-400'
                 }`}
               />
               {isAboutActive && (
                 <motion.div
                   layoutId="navbar-active-indicator"
-                  className="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-teal-500 rounded-full"
+                  className="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-[#22A9A2] rounded-full shadow-[0_0_8px_rgba(34,169,162,0.6)]"
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
               )}
             </button>
 
-            {/* About Dropdown with GCC Hub */}
+            {/* About Dropdown with GCC Hub (Dark Frosted Glass) */}
             <AnimatePresence>
               {aboutOpen && (
                 <motion.div
@@ -498,23 +500,23 @@ export function Navbar() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 6, scale: 0.98 }}
                   transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute top-full left-0 mt-2 w-64 p-2.5 rounded-3xl bg-white border border-black/[0.08] shadow-[0_20px_48px_-12px_rgba(0,0,0,0.15)] backdrop-blur-2xl space-y-1 z-50"
+                  className="absolute top-full left-0 mt-2 w-64 p-2.5 rounded-3xl bg-[#0B1928]/95 border border-[#94becd]/20 shadow-[0_20px_48px_-12px_rgba(0,0,0,0.70)] backdrop-blur-2xl space-y-1 z-50 text-white"
                   role="menu"
                   aria-label="About Menu"
                 >
                   <Link
                     href="/about-us"
                     role="menuitem"
-                    className="flex items-center gap-2.5 p-2.5 rounded-2xl hover:bg-black/[0.03] transition-colors group"
+                    className="flex items-center gap-2.5 p-2.5 rounded-2xl hover:bg-white/5 transition-colors group"
                   >
-                    <div className="p-2 rounded-xl bg-teal-500/10 text-teal-600">
+                    <div className="p-2 rounded-xl bg-teal-500/10 text-[#38E8DB]">
                       <Building2 className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-xs font-semibold text-[#18181b] group-hover:text-teal-600 transition-colors">
+                      <div className="text-xs font-semibold text-[#F4F7F6] group-hover:text-[#38E8DB] transition-colors">
                         About us
                       </div>
-                      <div className="text-xs text-slate-500">
+                      <div className="text-xs text-slate-400">
                         Heritage &amp; leadership
                       </div>
                     </div>
@@ -523,16 +525,16 @@ export function Navbar() {
                   <Link
                     href="/gcc"
                     role="menuitem"
-                    className="flex items-center gap-2.5 p-2.5 rounded-2xl hover:bg-black/[0.03] transition-colors group"
+                    className="flex items-center gap-2.5 p-2.5 rounded-2xl hover:bg-white/5 transition-colors group"
                   >
-                    <div className="p-2 rounded-xl bg-forest-700/10 text-forest-700">
+                    <div className="p-2 rounded-xl bg-forest-700/20 text-[#38E8DB]">
                       <Globe2 className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-xs font-semibold text-[#18181b] group-hover:text-teal-600 transition-colors">
+                      <div className="text-xs font-semibold text-[#F4F7F6] group-hover:text-[#38E8DB] transition-colors">
                         GCC Hub
                       </div>
-                      <div className="text-xs text-slate-500">
+                      <div className="text-xs text-slate-400">
                         Global delivery competency
                       </div>
                     </div>
@@ -546,35 +548,35 @@ export function Navbar() {
           <Link
             href="/blog"
             className={`relative px-3.5 py-2 text-[15px] font-sans font-medium whitespace-nowrap rounded-full transition-colors min-h-[44px] flex items-center ${
-              isInsightsActive ? 'text-teal-600' : 'text-slate-700 hover:text-[#18181b]'
+              isInsightsActive ? 'text-[#38E8DB]' : 'text-slate-300 hover:text-white'
             }`}
           >
             <span>Insights</span>
             {isInsightsActive && (
               <motion.div
                 layoutId="navbar-active-indicator"
-                className="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-teal-500 rounded-full"
+                className="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-[#22A9A2] rounded-full shadow-[0_0_8px_rgba(34,169,162,0.6)]"
                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
               />
             )}
           </Link>
         </div>
 
-        {/* Right: Search + Get in touch CTA + SAP Gold Partner Badge (≥1280px) */}
+        {/* Right: Search + Get in touch CTA + Mobile Menu */}
         <div className="flex items-center gap-2 sm:gap-3">
           {/* Search Button with Tooltip (⌘K) */}
           <div className="relative group">
             <button
               onClick={handleSearchClick}
               data-cursor="Open"
-              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-slate-700 hover:text-[#18181b] hover:bg-black/[0.05] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
               aria-label="Search site (⌘K)"
             >
               <Search className="w-4 h-4" />
             </button>
             <div
               role="tooltip"
-              className="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 bg-slate-900 text-white text-xs font-sans rounded-lg shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity whitespace-nowrap z-50 flex items-center gap-1.5"
+              className="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 bg-slate-900 border border-white/10 text-white text-xs font-sans rounded-lg shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity whitespace-nowrap z-50 flex items-center gap-1.5"
             >
               <span>Search</span>
               <kbd className="px-1.5 py-0.5 bg-white/20 rounded text-xs font-mono">⌘K</kbd>
@@ -588,17 +590,17 @@ export function Navbar() {
             onMouseMove={handleMagneticMove}
             onMouseLeave={handleMagneticLeave}
             onPointerDown={handlePointerDown}
-            className="hidden sm:inline-flex relative overflow-hidden items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#007f74] hover:bg-[#006e64] text-white font-sans font-medium text-sm whitespace-nowrap shadow-xs transition-colors min-h-[44px] group will-change-transform"
+            className="hidden sm:inline-flex relative overflow-hidden items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-sans font-bold text-sm whitespace-nowrap shadow-[0_0_20px_rgba(34,169,162,0.35)] border-t border-white/20 transition-all duration-300 hover:shadow-[0_0_30px_rgba(34,169,162,0.50)] min-h-[44px] group will-change-transform"
           >
             {/* Ink ripple expansion from click point */}
             {ripples.map((ripple) => (
               <span
                 key={ripple.id}
-                className="absolute pointer-events-none rounded-full bg-forest-900/35 animate-ink-ripple"
+                className="absolute pointer-events-none rounded-full bg-black/25 animate-ink-ripple"
                 style={{ left: ripple.x, top: ripple.y }}
               />
             ))}
-            <span className="relative z-10">Get in touch</span>
+            <span className="relative z-10 font-bold tracking-wide">Get in touch</span>
             <ArrowRight className="w-4 h-4 relative z-10 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
 
@@ -606,7 +608,7 @@ export function Navbar() {
           <button
             ref={hamburgerButtonRef}
             onClick={() => setMobileMenuOpen(true)}
-            className="lg:hidden w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-slate-700 hover:text-[#18181b] hover:bg-black/[0.05] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+            className="lg:hidden w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
             aria-label="Open mobile navigation menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -626,36 +628,33 @@ export function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="fixed inset-0 z-50 bg-[#fcfbf9] pointer-events-auto flex flex-col justify-between p-6 sm:p-8"
+                className="fixed inset-0 z-50 bg-[#050B17]/98 backdrop-blur-3xl pointer-events-auto flex flex-col justify-between p-6 sm:p-8 text-[#F4F7FA]"
                 role="dialog"
                 aria-modal="true"
                 aria-label="Mobile Navigation Menu"
               >
                 {/* Sheet Header */}
-                <div className="flex items-center justify-between border-b border-black/10 pb-4">
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
                   <Link
                     href="/"
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center gap-2.5"
                   >
-                    <div
-                      aria-hidden="true"
-                      className="relative flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-[#00857b] to-[#1976d2] p-[1.5px] shadow-2xs"
-                    >
-                      <div className="w-full h-full bg-[#18181b] rounded-[9.5px] flex items-center justify-center font-bold text-xs tracking-tighter text-white">
-                        <span className="text-[#38d4c7]">IN</span>
-                        <span className="text-white">K</span>
-                      </div>
-                    </div>
-                    <span className="font-display font-bold text-lg tracking-tight text-[#18181b]">
-                      Ink IT Solutions
-                    </span>
+                    <Image
+                      src="/brand/logo-white.svg"
+                      alt="Ink IT Solutions"
+                      width={150}
+                      height={36}
+                      priority
+                      unoptimized
+                      className="h-8 w-auto object-contain"
+                    />
                   </Link>
 
                   <button
                     ref={closeButtonRef}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-slate-700 hover:text-[#18181b] hover:bg-black/[0.05] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                    className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
                     aria-label="Close navigation menu"
                   >
                     <X className="w-6 h-6" />
@@ -697,32 +696,32 @@ export function Navbar() {
                       <Link
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center justify-between py-3 px-4 rounded-2xl text-xl font-display font-bold text-[#18181b] hover:bg-teal-50 hover:text-teal-600 transition-colors min-h-[44px]"
+                        className="flex items-center justify-between py-3 px-4 rounded-2xl text-xl font-display font-bold text-[#F4F7FA] hover:bg-[#102432] hover:text-[#65DCD0] transition-colors min-h-[44px]"
                       >
                         <span>{item.label}</span>
-                        <ArrowRight className="w-5 h-5 text-slate-300" />
+                        <ArrowRight className="w-5 h-5 text-slate-400" />
                       </Link>
                     </motion.div>
                   ))}
                 </motion.nav>
 
                 {/* Sheet Footer with Search & Get in Touch CTA */}
-                <div className="border-t border-black/10 pt-6 space-y-4">
+                <div className="border-t border-white/10 pt-6 space-y-4">
                   <button
                     onClick={() => {
                       setMobileMenuOpen(false);
                       handleSearchClick();
                     }}
-                    className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full border border-black/10 text-sm font-medium text-slate-700 hover:bg-black/[0.04] transition-colors min-h-[44px]"
+                    className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full border border-white/10 text-sm font-medium text-slate-300 hover:bg-white/5 transition-colors min-h-[44px]"
                   >
-                    <Search className="w-4 h-4 text-teal-600" />
+                    <Search className="w-4 h-4 text-[#22A9A2]" />
                     <span>Search (⌘K)</span>
                   </button>
 
                   <Link
                     href="/contact-us"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#007f74] hover:bg-[#006e64] text-white font-medium text-base shadow-sm transition-colors min-h-[44px]"
+                    className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-bold text-base shadow-[0_0_20px_rgba(34,169,162,0.35)] transition-colors min-h-[44px]"
                   >
                     <span>Get in touch</span>
                     <ArrowRight className="w-4 h-4" />

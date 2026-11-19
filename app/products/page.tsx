@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { ConsultationSection } from '@/components/ConsultationSection';
 import { LiquidRippleCanvas } from '@/components/LiquidRippleCanvas';
+import { AtmosphericBackground } from '@/components/brand';
 
 export const metadata = {
   title: 'Proprietary Enterprise Products | Ink IT Solutions',
@@ -16,63 +17,65 @@ export const metadata = {
 
 export default function ProductsPage() {
   return (
-    <div className="relative min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-20 bg-transparent text-[#18181b]">
+    <div className="relative min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-20 bg-transparent text-[#F4F7FA]">
+      <AtmosphericBackground variant="subtle" />
+
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-4">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#007f74]/10 border border-[#007f74]/30 text-[#005a52] text-xs font-mono font-semibold">
-          <Cpu className="w-3.5 h-3.5" />
+      <div className="text-center max-w-3xl mx-auto space-y-4 relative z-10">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] text-xs font-mono font-semibold">
+          <Cpu className="w-3.5 h-3.5 text-[#22A9A2]" />
           <span>INK IT Solutions product</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-[#18181b] tracking-tight leading-tight">
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-[#F4F7FA] tracking-tight leading-tight">
           Products
         </h1>
-        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+        <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
           ChatInk is listed in SAP’s partner profile as a two-way conversational AI app for SAP SuccessFactors.
         </p>
       </div>
 
       {/* Featured Products Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 relative z-10">
         {productsData.map((prod) => (
           <div
             key={prod.id}
-            className="p-8 sm:p-10 rounded-3xl bg-white border border-black/[0.08] hover:border-[#00a397]/40 transition-all flex flex-col justify-between group shadow-2xs relative overflow-hidden"
+            className="p-8 sm:p-10 rounded-3xl bg-[#0B1928]/85 border border-[#94becd]/15 hover:border-[#22A9A2]/40 backdrop-blur-xl transition-all flex flex-col justify-between group shadow-xl hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative overflow-hidden"
           >
-            <LiquidRippleCanvas color="#00a397" />
+            <LiquidRippleCanvas color="#22A9A2" />
             <div className="space-y-6 relative z-10">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-[#007f74]/10 border border-[#007f74]/30 text-[#005a52]">
+                <span className="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0]">
                   {prod.badge}
                 </span>
                 {prod.sapStoreCertified && (
-                  <span className="text-xs font-mono font-semibold text-emerald-800 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded flex items-center gap-1">
-                    <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                  <span className="text-xs font-mono font-semibold text-[#65DCD0] bg-[#22A9A2]/10 border border-[#22A9A2]/30 px-2.5 py-0.5 rounded flex items-center gap-1">
+                    <ShieldCheck className="w-3 h-3 text-[#22A9A2]" />
                     Official SAP Store App
                   </span>
                 )}
               </div>
 
               <div>
-                <span className="text-xs font-mono text-slate-600 uppercase tracking-widest block font-medium">
+                <span className="text-xs font-mono text-slate-400 uppercase tracking-widest block font-medium">
                   {prod.tagline}
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 group-hover:text-[#005a52] transition-colors mt-1">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#F4F7FA] group-hover:text-[#65DCD0] transition-colors mt-1">
                   {prod.name}
                 </h2>
               </div>
 
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm text-slate-300 leading-relaxed">
                 {prod.summary}
               </p>
 
               {/* Key Metrics Grid */}
               {prod.heroMetrics.length > 0 && <div className="grid grid-cols-2 gap-3 py-2">
                 {prod.heroMetrics.slice(0, 2).map((metric, i) => (
-                  <div key={i} className="p-3.5 rounded-xl bg-[#f8f7f4] border border-black/[0.06]">
-                    <span className="text-xl font-bold font-mono text-[#005a52] block">
+                  <div key={i} className="p-3.5 rounded-xl bg-[#050B17]/60 border border-white/8">
+                    <span className="text-xl font-bold font-mono text-[#65DCD0] block">
                       {metric.value}
                     </span>
-                    <span className="text-xs text-slate-600 mt-0.5 block font-medium">
+                    <span className="text-xs text-slate-300 mt-0.5 block font-medium">
                       {metric.label}
                     </span>
                   </div>
@@ -80,23 +83,23 @@ export default function ProductsPage() {
               </div>}
 
               {/* Highlights */}
-              {prod.keyPillars.length > 0 && <div className="space-y-2 pt-2 border-t border-black/[0.06]">
+              {prod.keyPillars.length > 0 && <div className="space-y-2 pt-2 border-t border-white/8">
                 {prod.keyPillars.slice(0, 3).map((pillar, i) => (
-                  <div key={i} className="flex items-start gap-2.5 text-xs text-slate-700">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#005a52] shrink-0 mt-0.5" />
+                  <div key={i} className="flex items-start gap-2.5 text-xs text-slate-300">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#22A9A2] shrink-0 mt-0.5" />
                     <span><strong>{pillar.title}</strong>: {pillar.description}</span>
                   </div>
                 ))}
               </div>}
             </div>
 
-            <div className="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between relative z-10">
-              <span className="text-xs text-slate-600 font-mono">
+            <div className="pt-6 mt-6 border-t border-white/8 flex items-center justify-between relative z-10">
+              <span className="text-xs text-slate-400 font-mono">
                 Listed by SAP
               </span>
               <Link
                 href={prod.id === 'chatink' ? '/products/chatink' : '/products/sapblox'}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#007f74] hover:bg-[#00635a] text-white text-xs font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] text-xs font-bold tracking-wide transition-all shadow-[0_0_20px_rgba(34,169,162,0.3)] cursor-pointer"
               >
                 <span>Learn more</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -106,7 +109,9 @@ export default function ProductsPage() {
         ))}
       </div>
 
-      <ConsultationSection />
+      <div className="relative z-10">
+        <ConsultationSection />
+      </div>
     </div>
   );
 }

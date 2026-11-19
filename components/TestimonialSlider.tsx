@@ -191,10 +191,10 @@ export function TestimonialSlider() {
     >
       {/* Eyebrow & Title */}
       <div className="text-center max-w-2xl mx-auto space-y-2">
-        <Eyebrow className="justify-center" textColor="text-teal-800">
+        <Eyebrow className="justify-center" variant="dark">
           The inside scoop
         </Eyebrow>
-        <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 tracking-tight text-balance">
+        <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-[#F4F7FA] tracking-tight text-balance">
           Hear It Directly From Our Clients
         </h2>
       </div>
@@ -205,41 +205,47 @@ export function TestimonialSlider() {
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="rounded-3xl bg-[#fdfbf7] border border-black/[0.08] p-6 sm:p-10 lg:p-12 shadow-sm relative overflow-hidden transition-all duration-300"
+          className="rounded-3xl bg-[#0B1928]/85 backdrop-blur-xl border border-white/[0.08] p-6 sm:p-10 lg:p-12 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)] relative overflow-hidden transition-all duration-300 text-white"
         >
-          <Quote className="w-10 h-10 sm:w-12 sm:h-12 text-[#22A9A2]/30 mb-4" />
+          {/* Top rim highlight */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none"
+          />
+
+          <Quote className="w-10 h-10 sm:w-12 sm:h-12 text-[#22A9A2]/40 mb-4" />
 
           {/* Testimonial Headline */}
-          <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mb-3 tracking-tight">
+          <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-3 tracking-tight">
             “{current.quoteTitle}”
           </h3>
 
           {/* Quote Body in Display Font */}
-          <p className="font-sans text-base sm:text-lg text-slate-700 leading-relaxed max-w-[62ch]">
+          <p className="font-sans text-base sm:text-lg text-slate-300 leading-relaxed max-w-[62ch]">
             {current.quote}
           </p>
 
           {/* Client Footer with Logo & Role */}
-          <div className="mt-8 pt-6 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-4">
+          <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
               {current.logoSrc && (
-                <div className="w-12 h-12 rounded-full bg-white border border-black/[0.08] p-1.5 flex items-center justify-center shrink-0 shadow-2xs">
+                <div className="w-12 h-12 rounded-full bg-white/[0.08] border border-white/10 p-1.5 flex items-center justify-center shrink-0 shadow-sm">
                   <Image
                     src={current.logoSrc}
                     alt={current.client}
                     width={36}
                     height={24}
                     sizes="36px"
-                    className="object-contain max-h-7 max-w-[80%]"
+                    className="object-contain max-h-7 max-w-[80%] filter brightness-110"
                     style={{ width: 'auto', height: 'auto' }}
                   />
                 </div>
               )}
               <div>
-                <h4 className="font-sans font-bold text-slate-900 text-sm sm:text-base">
+                <h4 className="font-sans font-bold text-white text-sm sm:text-base">
                   {current.client}
                 </h4>
-                <p className="font-sans text-xs sm:text-sm text-slate-600">
+                <p className="font-sans text-xs sm:text-sm text-slate-400">
                   {current.role}
                 </p>
               </div>
@@ -250,14 +256,14 @@ export function TestimonialSlider() {
               <button
                 onClick={prevSlide}
                 aria-label="Previous testimonial"
-                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white border border-black/[0.1] text-slate-700 hover:text-[#007f74] hover:border-[#007f74] flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white hover:text-teal-300 hover:border-teal-400/50 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-95"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={nextSlide}
                 aria-label="Next testimonial"
-                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white border border-black/[0.1] text-slate-700 hover:text-[#007f74] hover:border-[#007f74] flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white hover:text-teal-300 hover:border-teal-400/50 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-95"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -284,10 +290,10 @@ export function TestimonialSlider() {
               className="p-2 flex items-center justify-center min-w-[44px] min-h-[44px] cursor-pointer"
             >
               <span
-                className={`block h-2.5 rounded-full transition-all duration-300 ${
+                className={`block h-2 rounded-full transition-all duration-300 ${
                   isActive 
-                    ? 'w-8 bg-[#007f74]' 
-                    : 'w-2.5 bg-black/[0.15] hover:bg-black/[0.3]'
+                    ? 'w-8 bg-[#22A9A2] shadow-[0_0_8px_rgba(34,169,162,0.8)]' 
+                    : 'w-2 bg-white/20 hover:bg-white/40'
                 }`}
               />
             </button>

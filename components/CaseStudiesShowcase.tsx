@@ -113,13 +113,13 @@ export function CaseStudiesShowcase() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
         <div className="space-y-2">
-          <Eyebrow icon={<BarChart3 className="w-3.5 h-3.5 text-[#007f74]" />}>
+          <Eyebrow variant="dark" icon={<BarChart3 className="w-3.5 h-3.5 text-teal-300" />}>
             Verified enterprise dossiers
           </Eyebrow>
-          <MaskLines as="h2" className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 text-balance">
+          <MaskLines as="h2" className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#F4F7FA] text-balance">
             Proven Transformation Dossiers
           </MaskLines>
-          <p className="text-sm sm:text-base text-slate-600 font-sans leading-relaxed max-w-[62ch]">
+          <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-[62ch]">
             Real implementations delivered for leading universities, healthcare networks, and industrial manufacturers with velocity-reactive depth planes.
           </p>
         </div>
@@ -141,51 +141,57 @@ export function CaseStudiesShowcase() {
             key={study.slug}
             data-cursor="View"
             onClick={(e) => handleCardClick(e, study.slug)}
-            className="case-editorial-card card-hover group relative rounded-3xl bg-white border border-black/[0.08] p-7 sm:p-8 flex flex-col justify-between shadow-xs cursor-pointer will-change-transform overflow-hidden"
+            className="case-editorial-card card-hover group relative rounded-3xl bg-[#0B1928]/85 backdrop-blur-xl border border-white/[0.08] hover:border-[#22A9A2]/40 p-7 sm:p-8 flex flex-col justify-between shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6)] hover:shadow-[0_16px_48px_-10px_rgba(0,0,0,0.7),0_0_24px_rgba(34,169,162,0.15)] cursor-pointer will-change-transform overflow-hidden text-white transition-all duration-300"
           >
+            {/* Top rim highlight */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none"
+            />
+
             {/* T7 Background Layer: Ambient Glow & Sector Aura */}
             <div 
               aria-hidden="true"
-              className="layer-bg absolute -top-12 -right-12 w-44 h-44 rounded-full bg-gradient-to-br from-[#22A9A2]/15 via-transparent to-transparent pointer-events-none will-change-transform"
+              className="layer-bg absolute -top-12 -right-12 w-44 h-44 rounded-full bg-gradient-to-br from-[#22A9A2]/20 via-transparent to-transparent pointer-events-none will-change-transform"
             />
 
             {/* Main Editorial Body (Layer 2: Base) */}
             <div className="relative z-10 space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#007f74]">
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-500/15 border border-teal-500/25 text-teal-300">
                     {study.industry}
                   </span>
-                  <span className="text-xs font-semibold text-slate-800 font-sans">
+                  <span className="text-xs font-semibold text-slate-300 font-sans">
                     {study.client}
                   </span>
                 </div>
-                <span className="text-xs font-mono text-slate-500 font-semibold">
+                <span className="text-xs font-mono text-slate-400 font-semibold">
                   CASE 0{idx + 1}
                 </span>
               </div>
 
               <h3 
                 style={{ viewTransitionName: `study-title-${study.slug}` }}
-                className="font-display text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-[#007f74] transition-colors leading-snug"
+                className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-teal-200 transition-colors leading-snug"
               >
                 {study.title}
               </h3>
 
-              <p className="font-sans text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <p className="font-sans text-xs sm:text-sm text-slate-300 leading-relaxed">
                 {study.summary}
               </p>
             </div>
 
             {/* T7 Foreground Layer: Quantified Outcome Metrics & Action (Layer 3: +12 yPercent) */}
-            <div className="layer-fg relative z-10 mt-8 pt-6 border-t border-black/[0.06] space-y-5 will-change-transform">
+            <div className="layer-fg relative z-10 mt-8 pt-6 border-t border-white/10 space-y-5 will-change-transform">
               <div className="grid grid-cols-2 gap-3">
                 {study.results.slice(0, 2).map((res, rIdx) => (
                   <div key={rIdx} className="space-y-0.5">
-                    <span className="font-display text-xl sm:text-2xl font-extrabold text-[#007f74] block">
+                    <span className="font-display text-xl sm:text-2xl font-extrabold text-[#22A9A2] block">
                       {res.metric}
                     </span>
-                    <span className="font-sans text-[12px] text-slate-600 leading-tight block">
+                    <span className="font-sans text-[12px] text-slate-300 leading-tight block">
                       {res.label}
                     </span>
                   </div>
@@ -193,7 +199,7 @@ export function CaseStudiesShowcase() {
               </div>
 
               {/* Action Trigger */}
-              <div className="flex items-center justify-between text-xs font-bold text-[#007f74] group-hover:text-[#005f57] pt-2">
+              <div className="flex items-center justify-between text-xs font-bold text-teal-300 group-hover:text-teal-100 pt-2">
                 <span className="flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   Read Full Architecture Blueprint

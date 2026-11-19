@@ -10,6 +10,7 @@ import {
   Cpu
 } from 'lucide-react';
 import { ContactForm } from '@/components/ContactForm';
+import { AtmosphericBackground } from '@/components/brand';
 
 export const instant = false;
 
@@ -48,44 +49,46 @@ export default async function ServiceDetailPage({
   }
 
   return (
-    <div className="relative min-h-screen py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 bg-transparent text-[#18181b]">
+    <div className="relative min-h-screen py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 bg-transparent text-[#F4F7FA]">
+      <AtmosphericBackground variant="subtle" />
+
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500 font-mono">
-        <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
+      <nav aria-label="Breadcrumb" className="relative z-10 flex items-center gap-2 text-xs text-slate-400 font-mono">
+        <Link href="/" className="hover:text-white transition-colors">Home</Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <Link href="/services" className="hover:text-slate-900 transition-colors">Services</Link>
+        <Link href="/services" className="hover:text-white transition-colors">Services</Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-[#00a397] font-semibold truncate">{service.title}</span>
+        <span className="text-[#65DCD0] font-semibold truncate">{service.title}</span>
       </nav>
 
       {/* Hero Header */}
-      <div className="relative rounded-3xl bg-gradient-to-br from-[#f8fcfb] via-[#ffffff] to-[#f4f8f6] border border-black/[0.08] p-8 sm:p-12 lg:p-14 shadow-[0_20px_50px_-15px_rgba(0,163,151,0.1)] overflow-hidden space-y-6">
+      <div className="relative z-10 rounded-3xl bg-[#0B1928]/90 border border-[#94becd]/15 p-8 sm:p-12 lg:p-14 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl overflow-hidden space-y-6">
         <div className="ambient-glow-teal -top-20 -right-20 opacity-20" />
         <div className="ambient-glow-blue -bottom-20 -left-20 opacity-15" />
 
         <div className="space-y-4 max-w-4xl relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00a397]/10 border border-[#00a397]/20 text-[#00a397] text-xs font-mono font-semibold">
-            <Workflow className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/25 text-[#65DCD0] text-xs font-mono font-semibold">
+            <Workflow className="w-3.5 h-3.5 text-[#22A9A2]" />
             <span>{service.categoryLabel}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#18181b] tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#F4F7FA] tracking-tight leading-tight">
             {service.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+          <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
             {service.tagline}
           </p>
         </div>
 
         {/* Quantified Business Impact Cards */}
-        {service.businessImpact.length > 0 && <div className="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-black/[0.06] relative z-10">
+        {service.businessImpact.length > 0 && <div className="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-white/[0.08] relative z-10">
           {service.businessImpact.map((impact, idx) => (
-            <div key={idx} className="p-4 rounded-xl bg-[#f8f7f4] border border-black/[0.06]">
-              <span className="text-2xl sm:text-3xl font-extrabold font-mono text-[#00a397] block">
+            <div key={idx} className="p-4 rounded-xl bg-[#050B17]/60 border border-white/8">
+              <span className="text-2xl sm:text-3xl font-extrabold font-mono text-[#65DCD0] block">
                 {impact.metric}
               </span>
-              <span className="text-xs text-slate-600 mt-1 block font-medium">
+              <span className="text-xs text-slate-300 mt-1 block font-medium">
                 {impact.label}
               </span>
             </div>
@@ -94,35 +97,35 @@ export default async function ServiceDetailPage({
       </div>
 
       {/* Main Content & Sidebar Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Left Detailed Overview */}
         <div className="lg:col-span-7 space-y-10">
           {/* Executive Overview */}
           <div className="space-y-4">
-            <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] tracking-tight">
-              Executive Overview & Architecture Strategy
+            <h2 className="text-xl sm:text-2xl font-bold text-[#F4F7FA] tracking-tight">
+              Executive Overview &amp; Architecture Strategy
             </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-slate-300 leading-relaxed">
               {service.longDescription}
             </p>
           </div>
 
           {/* Core Capabilities Breakdown */}
           <div className="space-y-4">
-            <h3 className="text-lg font-bold text-[#18181b] tracking-tight">
+            <h3 className="text-lg font-bold text-[#F4F7FA] tracking-tight">
               Enterprise Delivery Capabilities
             </h3>
             <div className="grid grid-cols-1 gap-4">
               {service.capabilities.map((cap, i) => (
                 <div
                   key={i}
-                  className="p-5 rounded-2xl bg-white border border-black/[0.08] hover:border-[#00a397]/30 shadow-2xs transition-all space-y-2"
+                  className="p-5 rounded-2xl bg-[#0B1928]/80 border border-white/8 hover:border-[#22A9A2]/40 shadow-xl transition-all space-y-2 backdrop-blur-md"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#00a397]" />
-                    <h4 className="text-sm font-bold text-slate-900">{cap.title}</h4>
+                    <span className="w-2 h-2 rounded-full bg-[#22A9A2]" />
+                    <h4 className="text-sm font-bold text-[#F4F7FA]">{cap.title}</h4>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed pl-4">
+                  <p className="text-xs text-slate-300 leading-relaxed pl-4">
                     {cap.desc}
                   </p>
                 </div>
@@ -132,13 +135,13 @@ export default async function ServiceDetailPage({
 
           {/* Strategic Highlights */}
           <div className="space-y-4">
-            <h3 className="text-lg font-bold text-[#18181b] tracking-tight">
+            <h3 className="text-lg font-bold text-[#F4F7FA] tracking-tight">
               Key Architectural Advantages
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {service.highlights.map((h, i) => (
-                <div key={i} className="flex items-start gap-2.5 p-3.5 rounded-xl bg-white border border-black/[0.06] shadow-2xs text-xs text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-[#00a397] shrink-0 mt-0.5" />
+                <div key={i} className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#0B1928]/80 border border-white/8 shadow-xl text-xs text-slate-300 backdrop-blur-md">
+                  <CheckCircle2 className="w-4 h-4 text-[#22A9A2] shrink-0 mt-0.5" />
                   <span>{h}</span>
                 </div>
               ))}
@@ -146,27 +149,27 @@ export default async function ServiceDetailPage({
           </div>
 
           {/* Target Industries & Ecosystem */}
-          <div className="p-6 rounded-2xl bg-[#f8f7f4] border border-black/[0.08] space-y-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-900 uppercase tracking-wider">
-              <Building2 className="w-4 h-4 text-[#00a397]" />
+          <div className="p-6 rounded-2xl bg-[#0B1928]/80 border border-white/8 space-y-4 backdrop-blur-md">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#F4F7FA] uppercase tracking-wider">
+              <Building2 className="w-4 h-4 text-[#22A9A2]" />
               <span>Target Vertical Sectors</span>
             </div>
             <div className="flex flex-wrap gap-2">
               {service.targetIndustries.map((ind, i) => (
-                <span key={i} className="px-3 py-1 rounded-lg bg-white border border-black/[0.08] text-xs font-medium text-slate-700 shadow-2xs">
+                <span key={i} className="px-3 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-xs font-medium text-slate-300">
                   {ind}
                 </span>
               ))}
             </div>
 
-            <div className="pt-4 border-t border-black/[0.06]">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">
-                <Cpu className="w-4 h-4 text-[#1976d2]" />
+            <div className="pt-4 border-t border-white/[0.08]">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#F4F7FA] uppercase tracking-wider mb-2">
+                <Cpu className="w-4 h-4 text-[#65DCD0]" />
                 <span>Interconnected Technology Fabric</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {service.integrationPillars.map((pillar, i) => (
-                  <span key={i} className="px-3 py-1 rounded-lg bg-[#00a397]/10 border border-[#00a397]/20 text-xs text-[#00a397] font-mono font-semibold">
+                  <span key={i} className="px-3 py-1 rounded-lg bg-[#22A9A2]/10 border border-[#22A9A2]/25 text-xs text-[#65DCD0] font-mono font-semibold">
                     {pillar}
                   </span>
                 ))}

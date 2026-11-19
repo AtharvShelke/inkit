@@ -38,12 +38,14 @@ export default function HeroOrbit({ progress, activeSlug = null, onClickSatellit
 
   // IntersectionObserver to signal when hero view is visible
   useEffect(() => {
+    setViewVisible('hero', true);
     const el = containerRef.current;
     if (!el) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setViewVisible('hero', entry.isIntersecting);
+        const isNearTop = typeof window !== 'undefined' && window.scrollY < window.innerHeight * 1.5;
+        setViewVisible('hero', entry.isIntersecting || isNearTop);
       },
       { threshold: 0.05 }
     );
@@ -54,7 +56,7 @@ export default function HeroOrbit({ progress, activeSlug = null, onClickSatellit
       observer.disconnect();
       setViewVisible('hero', false);
     };
-  }, [mounted]);
+  }, []);
 
   const shouldRender3D = mounted && canRender3D();
 

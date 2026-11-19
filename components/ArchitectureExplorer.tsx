@@ -9,7 +9,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { Scene, MaskLines } from '@/components/motion';
-import { Eyebrow, FingerprintMark, FINGERPRINT_RIDGES } from '@/components/brand';
+import { Eyebrow, FingerprintMark, FINGERPRINT_RIDGES, AtmosphericBackground } from '@/components/brand';
 import { registerGsapPlugins } from '@/lib/motion';
 import { setArchitectureProgress } from '@/components/three/progressRefs';
 import { canRender3D } from '@/components/three/sceneVisibility';
@@ -177,6 +177,7 @@ export function ArchitectureExplorer() {
         ref={containerRef} 
         className={isMobile || isReducedMotion ? 'relative py-12 lg:py-16' : 'relative h-[400dvh]'}
       >
+        <AtmosphericBackground variant="default" />
         {/* Pinned Desktop Viewport */}
         <div 
           ref={pinRef}

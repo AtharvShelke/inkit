@@ -79,21 +79,21 @@ export function FingerprintRidgeArt({ containerTrigger }: { containerTrigger?: R
       className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0"
       aria-hidden="true"
     >
-      {/* Soft ambient radial forest mint glow */}
+      {/* Soft ambient radial spatial teal glow */}
       <div
         ref={glowRef}
         suppressHydrationWarning
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] lg:w-[900px] h-[700px] lg:h-[900px] rounded-full opacity-20 pointer-events-none blur-3xl will-change-transform"
         style={{
-          backgroundImage: 'radial-gradient(circle, rgba(34, 169, 162, 0.35) 0%, rgba(91, 154, 111, 0.12) 50%, transparent 75%)',
+          backgroundImage: 'radial-gradient(circle, rgba(34, 169, 162, 0.25) 0%, rgba(9, 20, 38, 0.12) 50%, transparent 75%)',
         }}
       />
 
-      {/* Authentic 16-ridge Ink IT fingerprint watermark */}
+      {/* Authentic 16-ridge Ink IT fingerprint watermark - refined restrained optical detail */}
       <svg
         ref={markRef}
         viewBox="2 0 42 43"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] sm:w-[680px] lg:w-[820px] xl:w-[920px] h-auto max-w-none opacity-[0.14] will-change-transform"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] sm:w-[600px] lg:w-[720px] xl:w-[800px] h-auto max-w-none opacity-[0.045] will-change-transform pointer-events-none"
         fill="#22A9A2"
         xmlns="http://www.w3.org/2000/svg"
       >

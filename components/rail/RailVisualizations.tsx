@@ -244,7 +244,7 @@ function AribaVisualizer({ isHovered, accent }: { isHovered: boolean; accent: Vi
 // ─────────────────────────────────────────────────────────────────────────────
 // 4. SAP Integration Suite (BTP): iFlow & Decoupled Event Mesh Architecture
 // ─────────────────────────────────────────────────────────────────────────────
-function BtpVisualizer({ isHovered, accent }: { isHovered: boolean; accent: VisualizerProps['accent'] }) {
+function BtpVisualizer({ isHovered, accent: _accent }: { isHovered: boolean; accent: VisualizerProps['accent'] }) {
   return (
     <svg viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full select-none">
       {/* Header Context Bar */}
@@ -410,7 +410,7 @@ function S4HanaVisualizer({ isHovered, accent }: { isHovered: boolean; accent: V
 // ─────────────────────────────────────────────────────────────────────────────
 // 6. SAP Joule & Business AI: Copilot Reasoning & Semantic Data Fabric Grounding
 // ─────────────────────────────────────────────────────────────────────────────
-function JouleVisualizer({ isHovered, accent }: { isHovered: boolean; accent: VisualizerProps['accent'] }) {
+function JouleVisualizer({ isHovered, accent: _accent }: { isHovered: boolean; accent: VisualizerProps['accent'] }) {
   return (
     <svg viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full select-none">
       {/* Header Context Bar */}
@@ -632,7 +632,7 @@ function FsmVisualizer({ isHovered, accent }: { isHovered: boolean; accent: Visu
 // ─────────────────────────────────────────────────────────────────────────────
 // 9. SAP Integrated Business Planning (IBP): S&OP Demand-Supply Balancing
 // ─────────────────────────────────────────────────────────────────────────────
-function IbpVisualizer({ isHovered, accent }: { isHovered: boolean; accent: VisualizerProps['accent'] }) {
+function IbpVisualizer({ isHovered: _isHovered, accent: _accent }: { isHovered: boolean; accent: VisualizerProps['accent'] }) {
   return (
     <svg viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full select-none">
       {/* Header Context Bar */}

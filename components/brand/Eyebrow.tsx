@@ -22,29 +22,29 @@ export function Eyebrow({
   className = '',
   dotColor,
   textColor,
-  variant = 'light',
+  variant = 'dark',
   icon,
   as: Component = 'div',
 }: EyebrowProps) {
   const resolvedTextColor = textColor || (
-    variant === 'dark' || variant === 'forest' 
-      ? 'text-teal-300' 
-      : 'text-teal-800'
+    variant === 'light' 
+      ? 'text-teal-200' 
+      : 'text-teal-300'
   );
 
   const resolvedDotColor = dotColor || (
-    variant === 'dark' || variant === 'forest'
-      ? 'bg-teal-400'
-      : 'bg-[#00a397]'
+    variant === 'light'
+      ? 'bg-[#22A9A2]'
+      : 'bg-[#22A9A2]'
   );
 
   return (
     <Component
       className={`inline-flex items-center gap-2 text-[13px] font-sans font-semibold tracking-wide ${resolvedTextColor} ${className}`}
     >
-      <span className={`w-2 h-2 rounded-full shrink-0 ${resolvedDotColor}`} aria-hidden="true" />
+      <span className={`w-2 h-2 rounded-full shrink-0 shadow-[0_0_8px_rgba(34,169,162,0.8)] ${resolvedDotColor}`} aria-hidden="true" />
       {icon && (
-        <span className="shrink-0 flex items-center" aria-hidden="true">
+        <span className="shrink-0 flex items-center text-teal-300" aria-hidden="true">
           {icon}
         </span>
       )}

@@ -94,39 +94,45 @@ export function StatsTiles() {
     <div ref={containerRef} className="space-y-8">
       {/* Section Eyebrow */}
       <div className="text-center max-w-2xl mx-auto space-y-2">
-        <Eyebrow className="justify-center" textColor="text-teal-800">
+        <Eyebrow className="justify-center" variant="dark">
           Proof of value solutions
         </Eyebrow>
-        <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 tracking-tight text-balance">
+        <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-[#F4F7FA] tracking-tight text-balance">
           Proven Enterprise Scale &amp; Delivery
         </h2>
       </div>
 
-      {/* 4 Cream Tiles Grid */}
+      {/* 4 Spatial Midnight Tiles Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {STATS_DATA.map((stat, idx) => (
           <div
             key={stat.id}
-            className="group relative rounded-3xl bg-[#fdfbf7] border border-black/[0.08] p-7 sm:p-8 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-1"
+            className="group relative rounded-3xl bg-[#0B1928]/85 backdrop-blur-xl border border-white/[0.08] hover:border-[#22A9A2]/40 p-7 sm:p-8 overflow-hidden shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] hover:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.6),0_0_20px_rgba(34,169,162,0.15)] transition-all duration-300 hover:-translate-y-1"
           >
+            {/* Directional Top Rim Highlight */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none"
+            />
+
             {/* Watermark Fingerprint Ridge Art in Top-Right Corner */}
             <div 
               aria-hidden="true"
               className="absolute -top-2 -right-2 w-16 h-16 pointer-events-none opacity-20 group-hover:opacity-40 transition-all duration-500 group-hover:scale-110"
             >
-              <FingerprintMark size={56} />
+              <FingerprintMark size={56} glow={true} />
             </div>
 
             {/* Decorative Subtle Corner Aura */}
-            <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-[#22A9A2]/10 to-transparent rounded-bl-full pointer-events-none" />
+            <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-[#22A9A2]/15 to-transparent rounded-bl-full pointer-events-none" />
 
             {/* Count-up Metric Display (T5) */}
             <div className="relative pt-2">
-              <span className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#004d40] tracking-tight block">
+              <span className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#F4F7FA] tracking-tight block">
                 {displayedCounts[idx]}
                 <span className="text-[#22A9A2]">{stat.suffix}</span>
               </span>
-              <p className="font-sans text-sm sm:text-base font-semibold text-slate-700 mt-2">
+              <p className="font-sans text-sm sm:text-base font-semibold text-slate-300 mt-2">
                 {stat.label}
               </p>
             </div>

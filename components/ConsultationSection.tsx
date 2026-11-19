@@ -126,44 +126,55 @@ export function ConsultationSection() {
       ))}
 
       {/* Main Glass Card */}
-      <div className="relative z-10 rounded-3xl bg-white border border-black/[0.08] p-8 sm:p-12 lg:p-16 shadow-xl overflow-hidden text-center max-w-4xl mx-auto space-y-8">
+      <div className="relative z-10 rounded-3xl bg-[#0B1928]/90 backdrop-blur-2xl border border-white/10 p-8 sm:p-12 lg:p-16 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)] overflow-hidden text-center max-w-4xl mx-auto space-y-8 text-white">
+        {/* Top rim highlight */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none"
+        />
+
+        {/* Ambient Volumetric Focal Aura */}
+        <div
+          aria-hidden="true"
+          className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-[#22A9A2]/20 blur-3xl pointer-events-none"
+        />
         
         {/* Fingerprint Mark Centerpiece / 3D CtaConvergence View */}
-        <div className="relative inline-flex items-center justify-center w-36 h-36 sm:w-44 sm:h-44 mx-auto">
+        <div className="relative inline-flex items-center justify-center w-36 h-36 sm:w-44 sm:h-44 mx-auto z-10">
           <CtaConvergence isHovered={isCtaHovered} />
         </div>
 
         {/* Big H2 Headline per spec */}
-        <div className="space-y-4">
-          <Eyebrow className="justify-center" textColor="text-teal-800">
+        <div className="space-y-4 relative z-10">
+          <Eyebrow className="justify-center" variant="dark">
             Strategic client advisory
           </Eyebrow>
-          <MaskLines as="h2" className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight text-balance">
+          <MaskLines as="h2" className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#F4F7FA] leading-tight text-balance">
             Experience Premium and Personalised Consultations
           </MaskLines>
-          <p className="text-base sm:text-lg text-slate-600 font-sans leading-relaxed max-w-[58ch] mx-auto">
+          <p className="text-base sm:text-lg text-slate-300 font-sans leading-relaxed max-w-[58ch] mx-auto">
             Meet directly with our Senior Enterprise Architects in Melbourne, Adelaide, or via our Global Delivery Centers to evaluate Clean Core readiness, AI roadmap feasibility, and migration blueprints.
           </p>
         </div>
 
         {/* Trust Badges Row */}
-        <div className="flex flex-wrap items-center justify-center gap-6 pt-2 text-xs font-semibold text-slate-700">
+        <div className="flex flex-wrap items-center justify-center gap-6 pt-2 text-xs font-semibold text-slate-300 relative z-10">
           <span className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#007f74]" />
+            <CheckCircle2 className="w-4 h-4 text-[#22A9A2]" />
             Direct Access to Senior Enterprise Architects
           </span>
           <span className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#007f74]" />
+            <ShieldCheck className="w-4 h-4 text-[#22A9A2]" />
             Zero-Obligation Transition Assessment
           </span>
           <span className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-[#007f74]" />
+            <Clock className="w-4 h-4 text-[#22A9A2]" />
             Rapid 48-Hour Consultation Scheduling
           </span>
         </div>
 
         {/* Primary InkButton CTA */}
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10">
           <div onMouseEnter={handleButtonMouseEnter} onMouseLeave={handleButtonMouseLeave}>
             <InkButton
               href="/contact-us"
@@ -179,7 +190,7 @@ export function ConsultationSection() {
             <InkButton
               href="/services"
               variant="outline"
-              className="px-6 py-4 text-base font-semibold tracking-wide border-black/[0.1] text-slate-800 hover:bg-slate-50"
+              className="px-6 py-4 text-base font-semibold tracking-wide text-white hover:bg-white/10"
             >
               <span>Explore all services</span>
             </InkButton>

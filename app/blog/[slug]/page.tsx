@@ -9,6 +9,7 @@ import {
   ChevronRight, 
   User 
 } from 'lucide-react';
+import { AtmosphericBackground } from '@/components/brand';
 
 export const instant = false;
 
@@ -51,53 +52,55 @@ export default async function BlogPostDetailPage({
     .slice(0, 2);
 
   return (
-    <div className="relative min-h-screen py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-12 bg-transparent text-[#18181b]">
+    <div className="relative min-h-screen py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-12 bg-transparent text-[#F4F7FA]">
+      <AtmosphericBackground variant="subtle" />
+
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500 font-mono">
-        <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
+      <nav aria-label="Breadcrumb" className="relative z-10 flex items-center gap-2 text-xs text-slate-400 font-mono">
+        <Link href="/" className="hover:text-white transition-colors">Home</Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <Link href="/blog" className="hover:text-slate-900 transition-colors">Insights</Link>
+        <Link href="/blog" className="hover:text-white transition-colors">Insights</Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-[#00a397] font-semibold truncate">{post.title}</span>
+        <span className="text-[#65DCD0] font-semibold truncate">{post.title}</span>
       </nav>
 
       {/* Article Header */}
-      <header className="space-y-6">
+      <header className="relative z-10 space-y-6">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#00a397] px-3 py-1 rounded-full bg-[#00a397]/10 border border-[#00a397]/20">
+          <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#65DCD0] px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30">
             {post.category}
           </span>
-          <span className="text-xs font-mono text-slate-500 flex items-center gap-1.5 font-medium">
-            <Calendar className="w-3.5 h-3.5 text-slate-400" />
+          <span className="text-xs font-mono text-slate-400 flex items-center gap-1.5 font-medium">
+            <Calendar className="w-3.5 h-3.5 text-[#22A9A2]" />
             {post.date}
           </span>
-          <span className="text-xs font-mono text-slate-500 flex items-center gap-1.5 font-medium">
-            <Clock className="w-3.5 h-3.5 text-slate-400" />
+          <span className="text-xs font-mono text-slate-400 flex items-center gap-1.5 font-medium">
+            <Clock className="w-3.5 h-3.5 text-[#22A9A2]" />
             {post.readTime}
           </span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-[#18181b] tracking-tight leading-tight">
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-[#F4F7FA] tracking-tight leading-tight">
           {post.title}
         </h1>
 
-        <div className="flex items-center gap-3 pt-2 pb-6 border-b border-black/[0.08] text-xs text-slate-500">
-          <div className="w-8 h-8 rounded-full bg-[#00a397]/10 border border-[#00a397]/20 flex items-center justify-center text-[#00a397] font-bold">
+        <div className="flex items-center gap-3 pt-2 pb-6 border-b border-white/8 text-xs text-slate-400">
+          <div className="w-8 h-8 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 flex items-center justify-center text-[#65DCD0] font-bold">
             <User className="w-4 h-4" />
           </div>
           <div>
-            <span className="text-slate-900 font-semibold block">{post.author}</span>
-            <span className="text-slate-500 text-[11px]">INK IT Solutions Advisory</span>
+            <span className="text-[#F4F7FA] font-semibold block">{post.author}</span>
+            <span className="text-slate-400 text-[11px]">INK IT Solutions Advisory</span>
           </div>
         </div>
       </header>
 
       {/* Article Body */}
-      <article className="max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-6">
+      <article className="relative z-10 max-w-none text-slate-300 text-sm sm:text-base leading-relaxed space-y-6">
         {post.content.split('\n\n').map((paragraph, idx) => {
           if (paragraph.startsWith('### ')) {
             return (
-              <h3 key={idx} className="text-xl sm:text-2xl font-bold text-slate-900 pt-4 tracking-tight">
+              <h3 key={idx} className="text-xl sm:text-2xl font-bold text-[#F4F7FA] pt-4 tracking-tight">
                 {paragraph.replace('### ', '')}
               </h3>
             );
@@ -105,7 +108,7 @@ export default async function BlogPostDetailPage({
           if (paragraph.startsWith('- ')) {
             const listItems = paragraph.split('\n- ');
             return (
-              <ul key={idx} className="list-disc pl-5 space-y-1.5 text-slate-700">
+              <ul key={idx} className="list-disc pl-5 space-y-1.5 text-slate-300">
                 {listItems.map((li, i) => (
                   <li key={i}>{li.replace(/^- /, '')}</li>
                 ))}
@@ -121,21 +124,21 @@ export default async function BlogPostDetailPage({
       </article>
 
       {/* Tags */}
-      <div className="pt-8 border-t border-black/[0.08] flex flex-wrap items-center gap-2">
-        <span className="text-xs text-slate-500 flex items-center gap-1.5 mr-2 font-medium">
-          <Tag className="w-3.5 h-3.5 text-[#00a397]" />
+      <div className="relative z-10 pt-8 border-t border-white/8 flex flex-wrap items-center gap-2">
+        <span className="text-xs text-slate-400 flex items-center gap-1.5 mr-2 font-medium">
+          <Tag className="w-3.5 h-3.5 text-[#22A9A2]" />
           <span>Tags:</span>
         </span>
         {post.tags.map((t, idx) => (
-          <span key={idx} className="px-3 py-1 rounded-lg bg-white border border-black/[0.08] text-xs text-slate-700 font-mono shadow-2xs">
+          <span key={idx} className="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/8 text-xs text-slate-300 font-mono shadow-xs">
             #{t}
           </span>
         ))}
       </div>
 
       {/* Related Insights Grid */}
-      <div className="pt-12 border-t border-black/[0.08] space-y-6">
-        <h3 className="text-xl font-bold text-[#18181b] tracking-tight">
+      <div className="relative z-10 pt-12 border-t border-white/8 space-y-6">
+        <h3 className="text-xl font-bold text-[#F4F7FA] tracking-tight">
           Related Industry Perspectives
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -143,15 +146,15 @@ export default async function BlogPostDetailPage({
             <Link
               key={rel.slug}
               href={`/blog/${rel.slug}`}
-              className="p-5 rounded-2xl bg-white border border-black/[0.08] hover:border-[#00a397]/40 shadow-2xs transition-all space-y-2 group"
+              className="p-5 rounded-2xl bg-[#0B1928]/80 border border-white/8 hover:border-[#22A9A2]/40 shadow-xl backdrop-blur-md transition-all space-y-2 group"
             >
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#00a397] font-semibold">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#65DCD0] font-semibold">
                 {rel.category}
               </span>
-              <h4 className="text-sm font-bold text-slate-900 group-hover:text-[#00a397] transition-colors">
+              <h4 className="text-sm font-bold text-[#F4F7FA] group-hover:text-[#65DCD0] transition-colors">
                 {rel.title}
               </h4>
-              <p className="text-xs text-slate-600 line-clamp-2">
+              <p className="text-xs text-slate-400 line-clamp-2">
                 {rel.summary}
               </p>
             </Link>

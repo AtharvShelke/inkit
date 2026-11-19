@@ -1,18 +1,18 @@
 'use client';
 
-import  { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Play, X, CheckCircle2 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-import { getReducedMotion, GSAP_EASE, MOTION } from '@/lib/motion';
-import { setHeroProgress, setHeroEntrance } from '@/components/three/heroProgress';
+import { getReducedMotion } from '@/lib/motion';
+import { setHeroProgress, setHeroEntrance, onHero3DReady } from '@/components/three/heroProgress';
 import { HeroStats } from '@/components/hero/HeroStats';
 import { HeroScrollIndicator } from '@/components/hero/HeroScrollIndicator';
 import { usePageTransition } from '@/components/transition';
+import { HERO_CONFIG } from '@/lib/heroConfig';
 
 const HeroOrbit = dynamic(() => import('@/components/three/HeroOrbit'), {
   ssr: false,
@@ -28,8 +28,7 @@ export function ArchitecturalHero() {
   const visualRef = useRef<HTMLDivElement>(null);
   const bgGridRef = useRef<HTMLDivElement>(null);
   const bgGlowRef = useRef<HTMLDivElement>(null);
-  const bgCurvesRef = useRef<HTMLDivElement>(null);
-  const splitBgRef = useRef<HTMLDivElement>(null);
+  const galacticRef = useRef<HTMLDivElement>(null);
 
   const [storyModalOpen, setStoryModalOpen] = useState(false);
   const [showSkipIntro, setShowSkipIntro] = useState(false);
@@ -39,13 +38,12 @@ export function ArchitecturalHero() {
   const secondaryCtaRef = useRef<HTMLButtonElement>(null);
   const skipEntranceRef = useRef<(() => void) | null>(null);
 
-  // GSAP Master Opening Entrance Sequence & ScrollTrigger
-  useGSAP(
-    () => {
-      if (!containerRef.current) return;
+  // GSAP Master Opening Entrance Sequence & ScrollTrigger (~2.4s total, buttery smooth)
+  useEffect(() => {
+    let removeEntranceListeners: (() => void) | null = null;
+    let removePointerListeners: (() => void) | null = null;
 
-      let removeEntranceListeners: (() => void) | null = null;
-      let removePointerListeners: (() => void) | null = null;
+    const ctx = gsap.context(() => {
 
       const isReduced = getReducedMotion();
       const isScreenshot =
@@ -53,7 +51,7 @@ export function ArchitecturalHero() {
         ((window as unknown as { __SCREENSHOT?: string }).__SCREENSHOT === '1' ||
           process.env.NEXT_PUBLIC_SCREENSHOT === '1');
       const isPlaywright =
-        typeof navigator !== 'undefined' && (navigator.webdriver === true);
+        typeof navigator !== 'undefined' && navigator.webdriver === true;
       const isReload =
         typeof window !== 'undefined' &&
         ((window.performance?.getEntriesByType?.('navigation')?.[0] as PerformanceNavigationTiming)?.type === 'reload' ||
@@ -99,18 +97,15 @@ export function ArchitecturalHero() {
           fpScale: 1,
           fpEmergence: 1,
           orbitProgress: 1,
-          orbitProgresses: [1, 1, 1, 1, 1],
-          satScales: [1, 1, 1, 1],
+          orbitProgresses: [1, 1, 1],
+          satScales: [1, 1, 1],
           cameraDistance: 16.5,
           cameraAngle: 0,
           sceneGroupZ: isMobileNow ? -1.8 : -2.8,
         });
-        gsap.set(['.hero-bg-glow', '.hero-bg-grid', '.hero-bg-curves'], { opacity: 1 });
+        gsap.set(['.hero-bg-glow', '.hero-bg-grid', '.hero-bg-galactic'], { opacity: 1 });
+        gsap.set('.hero-bg-galactic-ray', { scaleX: 1, opacity: 1 });
         gsap.set('#hero-visual', { scale: 1, opacity: 1 });
-        gsap.set('.hero-split-surface', {
-          clipPath: 'polygon(0% 0, 100% 0, 100% 100%, 0% 100%)',
-          opacity: 1,
-        });
         gsap.set(
           [
             '.hero-badge-pill',
@@ -122,14 +117,18 @@ export function ArchitecturalHero() {
             '.hero-stats',
             '.hero-scroll-indicator',
           ],
-          { opacity: 1, y: 0, yPercent: 0, scale: 1 }
+          { opacity: 1, y: 0, yPercent: 0, scale: 1, filter: 'blur(0px)' }
         );
         if (primaryCtaRef.current) gsap.set(primaryCtaRef.current, { opacity: 1, y: 0, scale: 1 });
         if (secondaryCtaRef.current) gsap.set(secondaryCtaRef.current, { opacity: 1, y: 0, scale: 1 });
       };
 
       // Instant bypass for prefers-reduced-motion, Playwright test runner, or returning session visitors
-      if (isReduced || isScreenshot || isPlaywright || hasSeenIntro) {
+      const shouldBypass =
+        !forceIntro &&
+        (isReduced || isScreenshot || isPlaywright || hasSeenIntro);
+
+      if (shouldBypass) {
         applySettledState();
       } else {
         setShowSkipIntro(true);
@@ -140,27 +139,25 @@ export function ArchitecturalHero() {
         const entranceProxy = {
           settle: 0,
           speed: 2.2,
-          fpScale: 1.04,
-          fpEmergence: 0,
+          fpScale: 0.30,
+          fpEmergence: 1.0,
           orbit0: 0,
           orbit1: 0,
           orbit2: 0,
-          orbit3: 0,
-          orbit4: 0,
           sat0: 0,
           sat1: 0,
           sat2: 0,
           sat3: 0,
-          cameraDistance: 11.5,
-          cameraAngle: 0.08,
-          sceneGroupZ: 0,
+          cameraDistance: 15.0,
+          cameraAngle: 0.0,
+          sceneGroupZ: targetGroupZ,
         };
 
         const update3D = () => {
           setHeroEntrance(
             entranceProxy.settle,
             entranceProxy.speed,
-            entranceProxy.settle >= 0.99 && entranceProxy.orbit3 >= 0.99,
+            entranceProxy.settle >= 0.99 && entranceProxy.orbit2 >= 0.99,
             {
               fpScale: entranceProxy.fpScale,
               fpEmergence: entranceProxy.fpEmergence,
@@ -168,8 +165,6 @@ export function ArchitecturalHero() {
                 entranceProxy.orbit0,
                 entranceProxy.orbit1,
                 entranceProxy.orbit2,
-                entranceProxy.orbit3,
-                entranceProxy.orbit4,
               ],
               satScales: [
                 entranceProxy.sat0,
@@ -187,11 +182,6 @@ export function ArchitecturalHero() {
         // Initialize 3D entrance state
         update3D();
 
-        // 1. Initial full-screen deep emerald-black environment
-        gsap.set('.hero-split-surface', {
-          clipPath: 'polygon(100% 0, 100% 0, 100% 100%, 100% 100%)',
-          opacity: 0,
-        });
         gsap.set('#hero-visual', { scale: 1, opacity: 1 });
         const headerEl = typeof document !== 'undefined' ? document.querySelector('header') : null;
         if (headerEl) {
@@ -207,16 +197,25 @@ export function ArchitecturalHero() {
           ],
           { opacity: 0 }
         );
-        gsap.set('.hero-h1-inner', { yPercent: 110 });
-        gsap.set('.hero-badge-pill', { y: 14, scale: 0.95 });
-        gsap.set(['.hero-subcopy', '.hero-ctas'], { y: 16 });
-        gsap.set('.hero-bottom-bar', { y: 14 });
+        gsap.set('.hero-h1-inner', { y: 24, filter: 'blur(8px)' });
+        gsap.set('.hero-badge-pill', { y: 12, scale: 0.96 });
+        gsap.set(['.hero-subcopy', '.hero-ctas'], { y: 14 });
+        gsap.set('.hero-bottom-bar', { y: 12 });
         gsap.set('.hero-bg-glow', { opacity: 0.35 });
-        gsap.set(['.hero-bg-curves', '.hero-bg-grid'], { opacity: 0.25 });
-        if (primaryCtaRef.current) gsap.set(primaryCtaRef.current, { opacity: 0, y: 16, scale: 0.92 });
-        if (secondaryCtaRef.current) gsap.set(secondaryCtaRef.current, { opacity: 0, y: 16, scale: 0.92 });
+        gsap.set('.hero-bg-grid', { opacity: 0.20 });
+        gsap.set('.hero-bg-galactic', { opacity: 0 });
+        gsap.set('.hero-bg-galactic-ray', { scaleX: 0.35, opacity: 0, transformOrigin: '35% 50%' });
+        if (primaryCtaRef.current) gsap.set(primaryCtaRef.current, { opacity: 0, y: 14, scale: 0.95 });
+        if (secondaryCtaRef.current) gsap.set(secondaryCtaRef.current, { opacity: 0, y: 14, scale: 0.95 });
+
+        let activeTimeline: gsap.core.Timeline | null = null;
+        let hasStartedEntrance = false;
+        let entranceTimer: ReturnType<typeof setTimeout> | null = null;
+        let watchdogTimer: ReturnType<typeof setTimeout> | null = null;
 
         const finishEntrance = () => {
+          if (entranceTimer) clearTimeout(entranceTimer);
+          if (watchdogTimer) clearTimeout(watchdogTimer);
           applySettledState(true);
           sessionStorage.setItem('inkit_intro_v4_seen', '1');
           sessionStorage.setItem('inkit_hero_intro_seen', '1');
@@ -225,240 +224,254 @@ export function ArchitecturalHero() {
           removeEntranceListeners?.();
         };
 
-        // Master entrance sequence:
-        // Initial lightweight animation runs via compositor-accelerated CSS keyframes on the curtain (2.2s).
-        // The heavy 3D & editorial reveal runs for exactly 5.0 seconds, then finishes automatically.
-        const tl = gsap.timeline({
-          defaults: { ease: GSAP_EASE.smooth },
-          delay: 2.2,
-          onComplete: finishEntrance,
+        const startEntrance = () => {
+          if (hasStartedEntrance) return;
+          hasStartedEntrance = true;
+
+          if (typeof window !== 'undefined') {
+            (window as unknown as { __heroEntranceActive?: boolean }).__heroEntranceActive = true;
+          }
+
+          // =============================================================
+          // MASTER CINEMATIC FLUID TIMELINE (~0.95s, fast, fluid, zero pause)
+          // 0.00s: Cross-fade from pulsating curtain to live 3D planet in center
+          // 0.02s: Central planet swells (0.30 -> 1.0)
+          // 0.08s-0.24s: Orbit rings form & satellites ignite around the enlarging planet
+          // 0.28s: Planetary system glides smoothly to left anchor (-4.6)
+          // 0.38s: Badges float in on the right
+          // 0.42s: 3-line headline reveals line-by-line with blur-to-focus
+          // 0.58s: Subcopy & CTAs glide up
+          // 0.65s: Floating navbar & bottom metrics bar fade in
+          // 0.85s: Skip intro control fades out
+          // 0.95s: Settled
+          // =============================================================
+          const tl = gsap.timeline({
+            defaults: { ease: 'power3.out' },
+            onComplete: finishEntrance,
+          });
+          activeTimeline = tl;
+
+          // 1. Fluid Cross-Fade & Expansion of Curtain into Live 3D Scene
+          const curtain = typeof document !== 'undefined' ? document.getElementById('ink-initial-curtain') : null;
+          if (curtain) {
+            tl.to(
+              ['.initial-curtain-text', '.initial-curtain-flare', '.initial-curtain-flare-beam'],
+              { opacity: 0, duration: 0.20, ease: 'power2.out' },
+              0.0
+            );
+            tl.to(
+              '.initial-curtain-mark',
+              { scale: 1.30, opacity: 0, duration: 0.35, ease: 'power2.inOut' },
+              0.02
+            );
+            tl.to(
+              curtain,
+              {
+                opacity: 0,
+                duration: 0.35,
+                ease: 'power2.inOut',
+                onComplete: () => {
+                  curtain.style.display = 'none';
+                  curtain.remove();
+                },
+              },
+              0.05
+            );
+          }
+
+          // 2. Planet Enlargement in Center (Logo swells & expands from 0.30 -> 1.0)
+          tl.to(
+            entranceProxy,
+            {
+              fpScale: 1.0,
+              duration: 0.45,
+              ease: 'power2.out',
+              onUpdate: update3D,
+            },
+            0.02
+          );
+
+          // 3. Rings Form Around the Enlarging Planet & Satellites Emerge
+          tl.to(
+            entranceProxy,
+            {
+              orbit0: 1.0,
+              sat0: 1.0,
+              duration: 0.38,
+              ease: 'back.out(1.15)',
+              onUpdate: update3D,
+            },
+            0.08
+          );
+
+          tl.to(
+            entranceProxy,
+            {
+              orbit1: 1.0,
+              sat1: 1.0,
+              duration: 0.38,
+              ease: 'back.out(1.15)',
+              onUpdate: update3D,
+            },
+            0.15
+          );
+
+          tl.to(
+            entranceProxy,
+            {
+              orbit2: 1.0,
+              sat2: 1.0,
+              sat3: 1.0,
+              duration: 0.38,
+              ease: 'back.out(1.15)',
+              onUpdate: update3D,
+            },
+            0.22
+          );
+
+          // 4. Takes Its Place at the Left of the Hero
+          tl.to(
+            entranceProxy,
+            {
+              settle: 1.0,
+              cameraDistance: 16.5,
+              cameraAngle: 0.0,
+              sceneGroupZ: targetGroupZ,
+              speed: 1.0,
+              duration: 0.58,
+              ease: 'power3.inOut',
+              onUpdate: update3D,
+            },
+            0.26
+          );
+
+          // Space elements in motion behind (depth parallax & galactic horizon)
+          tl.to(
+            '.hero-bg-glow',
+            { opacity: 0.90, duration: 0.65, ease: 'sine.inOut' },
+            0.28
+          );
+          tl.to(
+            '.hero-bg-grid',
+            { opacity: 0.35, duration: 0.65, ease: 'sine.inOut' },
+            0.32
+          );
+          tl.to(
+            '.hero-bg-galactic',
+            { opacity: 1, duration: 0.75, ease: 'sine.inOut' },
+            0.26
+          );
+          tl.to(
+            '.hero-bg-galactic-ray',
+            { scaleX: 1, opacity: 1, duration: 0.70, ease: 'power2.out' },
+            0.26
+          );
+
+          // 5. Right-side Editorial Column Materialization (Appears smoothly after planet moves to left)
+          tl.to(
+            '.hero-badge-pill',
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.35,
+              stagger: 0.05,
+              ease: 'power2.out',
+            },
+            0.56
+          );
+
+          tl.to(
+            '.hero-h1-inner',
+            {
+              y: 0,
+              opacity: 1,
+              filter: 'blur(0px)',
+              duration: 0.45,
+              stagger: 0.07,
+              ease: 'power3.out',
+            },
+            0.62
+          );
+
+          tl.to(
+            ['.hero-subcopy', '.hero-ctas'],
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.38,
+              stagger: 0.06,
+              ease: 'power2.out',
+            },
+            0.75
+          );
+          if (primaryCtaRef.current) {
+            tl.to(
+              primaryCtaRef.current,
+              { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'power2.out' },
+              0.78
+            );
+          }
+          if (secondaryCtaRef.current) {
+            tl.to(
+              secondaryCtaRef.current,
+              { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'power2.out' },
+              0.82
+            );
+          }
+
+          if (headerEl) {
+            tl.to(
+              headerEl,
+              { opacity: 1, y: 0, duration: 0.40, ease: 'power2.out' },
+              0.82
+            );
+          }
+
+          tl.to(
+            ['.hero-bottom-bar', '.hero-stats', '.hero-scroll-indicator'],
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.38,
+              ease: 'power2.out',
+            },
+            0.88
+          );
+
+          const skipBtn = typeof document !== 'undefined' ? document.querySelector('.hero-skip-intro') : null;
+          if (skipBtn) {
+            tl.to(
+              skipBtn,
+              { opacity: 0, duration: 0.20, ease: 'power2.out' },
+              0.95
+            );
+          }
+        };
+
+        // Smooth transition on 3D ready: curtain stays pulsing until 3D has compiled & rendered frame 1
+        const unbind3D = onHero3DReady(() => {
+          if (entranceTimer) clearTimeout(entranceTimer);
+          startEntrance();
         });
 
-        // =============================================================
-        // 5-SECOND NEXT ANIMATION SEQUENCE (0.0s – 5.0s)
-        // 1. Curtain dissolves into WebGL 3D space & core emerges (0.0s – 0.8s)
-        // =============================================================
-        const curtain = typeof document !== 'undefined' ? document.getElementById('ink-initial-curtain') : null;
-        if (curtain) {
-          tl.to(
-            curtain,
-            {
-              opacity: 0,
-              duration: 0.75,
-              ease: 'power2.inOut',
-              onComplete: () => {
-                curtain.style.display = 'none';
-                curtain.remove();
-              },
-            },
-            0.0
-          );
-        }
+        // Fail-safe fallback only in case 3D/WebGL fails to initialize on older devices (3000ms)
+        entranceTimer = setTimeout(() => {
+          startEntrance();
+        }, 3000);
 
-        // 3D Planet Core Emergence (Seamless handover into 3D extruded jade core)
-        tl.to(
-          entranceProxy,
-          {
-            fpEmergence: 1.0,
-            fpScale: 1.15,
-            duration: 1.0,
-            ease: 'power2.inOut',
-            onUpdate: update3D,
-          },
-          0.0
-        );
+        // Fail-safe watchdog: guarantees 100% settled and interactive after 4500ms max
+        watchdogTimer = setTimeout(() => {
+          finishEntrance();
+        }, 4500);
 
-        tl.to(
-          '.hero-bg-glow',
-          { opacity: 0.85, duration: 0.8, ease: 'sine.inOut' },
-          0.2
-        );
-        tl.to(
-          ['.hero-bg-curves', '.hero-bg-grid'],
-          { opacity: 0.65, duration: 0.8, ease: 'sine.inOut' },
-          0.4
-        );
-
-        // =============================================================
-        // 2. Camera Pullback & Sequential Orbital Unfurling (0.4s – 2.4s)
-        // =============================================================
-        tl.to(
-          entranceProxy,
-          {
-            cameraDistance: 16.5,
-            cameraAngle: 0.0,
-            duration: 1.6,
-            ease: 'power3.inOut',
-            onUpdate: update3D,
-          },
-          0.4
-        );
-
-        // Orbit 1: Core SAP Platform (SAP S/4HANA Clean Core ERP)
-        tl.to(
-          entranceProxy,
-          {
-            orbit0: 1.0,
-            sat0: 1.0,
-            duration: 0.65,
-            ease: 'back.out(1.2)',
-            onUpdate: update3D,
-          },
-          0.7
-        );
-
-        // Orbit 2: Cloud Extensibility (SAP BTP Cloud)
-        tl.to(
-          entranceProxy,
-          {
-            orbit1: 1.0,
-            sat1: 1.0,
-            duration: 0.65,
-            ease: 'back.out(1.2)',
-            onUpdate: update3D,
-          },
-          1.1
-        );
-
-        // Orbit 3: Enterprise Intelligence (SAP Analytics Cloud & Joule AI)
-        tl.to(
-          entranceProxy,
-          {
-            orbit2: 1.0,
-            sat2: 1.0,
-            duration: 0.65,
-            ease: 'back.out(1.2)',
-            onUpdate: update3D,
-          },
-          1.5
-        );
-
-        // Orbit 4: Process Architecture & Governance (Signavio — Solar Amber)
-        tl.to(
-          entranceProxy,
-          {
-            orbit3: 1.0,
-            orbit4: 1.0,
-            sat3: 1.0,
-            speed: 1.0,
-            duration: 0.65,
-            ease: 'back.out(1.2)',
-            onUpdate: update3D,
-          },
-          1.9
-        );
-
-        // =============================================================
-        // 3. Architectural Settle & Push Behind (2.2s – 3.4s)
-        // Planet & orbits glide into left column and push deeper into Z-depth
-        // =============================================================
-        tl.to(
-          entranceProxy,
-          {
-            settle: 1.0,
-            fpScale: 1.0,
-            sceneGroupZ: targetGroupZ,
-            duration: 1.2,
-            ease: 'power3.inOut',
-            onUpdate: update3D,
-          },
-          2.2
-        );
-
-        tl.to(
-          '.hero-split-surface',
-          {
-            clipPath: 'polygon(0% 0, 100% 0, 100% 100%, 0% 100%)',
-            opacity: 1,
-            duration: 1.1,
-            ease: 'power3.inOut',
-          },
-          2.3
-        );
-
-        tl.to(
-          ['.hero-bg-glow', '.hero-bg-curves'],
-          { opacity: 1, duration: 0.8, ease: 'power2.out' },
-          2.6
-        );
-
-        // =============================================================
-        // 4. Editorial Content Reveal (3.2s – 4.7s)
-        // Badges -> Headline -> Tagline -> CTAs -> Metrics
-        // (Navigation appears after animation is complete via finishEntrance)
-        // =============================================================
-        tl.to(
-          '.hero-badge-pill',
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.45,
-            stagger: 0.08,
-            ease: 'power2.out',
-          },
-          3.2
-        );
-
-        tl.to(
-          '.hero-h1-inner',
-          {
-            yPercent: 0,
-            opacity: 1,
-            duration: 0.60,
-            stagger: 0.10,
-            ease: 'power3.out',
-          },
-          3.4
-        );
-
-        tl.fromTo(
-          '.hero-h1-highlight',
-          { filter: 'drop-shadow(0 0 14px rgba(8, 121, 108, 0.35))' },
-          { filter: 'drop-shadow(0 0 0px rgba(8, 121, 108, 0))', duration: 0.65, ease: 'power2.out' },
-          3.7
-        );
-
-        tl.to(
-          '.hero-subcopy',
-          { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' },
-          3.7
-        );
-
-        tl.to(
-          '.hero-ctas',
-          { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' },
-          3.9
-        );
-
-        if (primaryCtaRef.current) {
-          tl.to(
-            primaryCtaRef.current,
-            { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'back.out(1.2)' },
-            3.9
-          );
-        }
-
-        if (secondaryCtaRef.current) {
-          tl.to(
-            secondaryCtaRef.current,
-            { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'back.out(1.2)' },
-            4.0
-          );
-        }
-
-        tl.to(
-          ['.hero-bottom-bar', '.hero-scroll-indicator'],
-          { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' },
-          4.2
-        );
-
-        // Anchor timeline duration to exactly 5.0 seconds
-        tl.set({}, {}, 5.0);
-
-        // Smooth skip transition
         skipEntranceRef.current = () => {
-          tl.progress(1);
+          if (entranceTimer) clearTimeout(entranceTimer);
+          if (watchdogTimer) clearTimeout(watchdogTimer);
+          unbind3D();
+          if (activeTimeline) {
+            activeTimeline.progress(1);
+          }
           finishEntrance();
         };
 
@@ -473,13 +486,11 @@ export function ArchitecturalHero() {
         };
 
         window.addEventListener('wheel', skipEntrance, { passive: true, once: true });
-        window.addEventListener('scroll', skipEntrance, { passive: true, once: true });
         window.addEventListener('touchmove', skipEntrance, { passive: true, once: true });
         window.addEventListener('keydown', handleKey);
 
         removeEntranceListeners = () => {
           window.removeEventListener('wheel', skipEntrance);
-          window.removeEventListener('scroll', skipEntrance);
           window.removeEventListener('touchmove', skipEntrance);
           window.removeEventListener('keydown', handleKey);
         };
@@ -490,7 +501,7 @@ export function ArchitecturalHero() {
         trigger: containerRef.current,
         start: 'top top',
         end: 'bottom top',
-        scrub: 1,
+        scrub: 0.8,
         onUpdate: (self) => {
           if (self.progress > 0.01) {
             skipEntranceRef.current?.();
@@ -498,25 +509,24 @@ export function ArchitecturalHero() {
           setHeroProgress(self.progress);
           const p = self.progress;
           if (bgGridRef.current) gsap.set(bgGridRef.current, { y: p * -30 });
-          if (bgGlowRef.current) gsap.set(bgGlowRef.current, { y: p * -50 });
-          if (bgCurvesRef.current) gsap.set(bgCurvesRef.current, { y: p * -40 });
+          if (bgGlowRef.current) gsap.set(bgGlowRef.current, { y: p * -45 });
+          if (galacticRef.current) gsap.set(galacticRef.current, { y: p * -22 });
         },
       });
 
-      // Pointer Parallax (60fps quickTo)
+      // Pointer Parallax with Damped Spring / Lerp
       if (
         typeof window !== 'undefined' &&
         window.matchMedia('(pointer: fine)').matches &&
         bgGridRef.current &&
-        bgGlowRef.current &&
-        bgCurvesRef.current
+        bgGlowRef.current
       ) {
-        const gridX = gsap.quickTo(bgGridRef.current, 'x', { duration: MOTION.durations.deliberate, ease: GSAP_EASE.smooth });
-        const gridY = gsap.quickTo(bgGridRef.current, 'y', { duration: MOTION.durations.deliberate, ease: GSAP_EASE.smooth });
-        const glowX = gsap.quickTo(bgGlowRef.current, 'x', { duration: MOTION.durations.scene, ease: GSAP_EASE.smooth });
-        const glowY = gsap.quickTo(bgGlowRef.current, 'y', { duration: MOTION.durations.scene, ease: GSAP_EASE.smooth });
-        const curvesX = gsap.quickTo(bgCurvesRef.current, 'x', { duration: MOTION.durations.grand, ease: GSAP_EASE.smooth });
-        const curvesY = gsap.quickTo(bgCurvesRef.current, 'y', { duration: MOTION.durations.grand, ease: GSAP_EASE.smooth });
+        const gridX = gsap.quickTo(bgGridRef.current, 'x', { duration: HERO_CONFIG.motion.durations.deliberate, ease: 'power2.out' });
+        const gridY = gsap.quickTo(bgGridRef.current, 'y', { duration: HERO_CONFIG.motion.durations.deliberate, ease: 'power2.out' });
+        const glowX = gsap.quickTo(bgGlowRef.current, 'x', { duration: HERO_CONFIG.motion.durations.scene, ease: 'power2.out' });
+        const glowY = gsap.quickTo(bgGlowRef.current, 'y', { duration: HERO_CONFIG.motion.durations.scene, ease: 'power2.out' });
+        const galX = galacticRef.current ? gsap.quickTo(galacticRef.current, 'x', { duration: HERO_CONFIG.motion.durations.scene, ease: 'power2.out' }) : null;
+        const galY = galacticRef.current ? gsap.quickTo(galacticRef.current, 'y', { duration: HERO_CONFIG.motion.durations.scene, ease: 'power2.out' }) : null;
 
         const onPointerMove = (e: PointerEvent) => {
           if (!containerRef.current) return;
@@ -526,10 +536,10 @@ export function ArchitecturalHero() {
 
           gridX(relX * 12);
           gridY(relY * 12);
-          glowX(relX * 32);
-          glowY(relY * 32);
-          curvesX(relX * 18);
-          curvesY(relY * 18);
+          glowX(relX * 28);
+          glowY(relY * 28);
+          galX?.(relX * 18);
+          galY?.(relY * 18);
         };
 
         const onPointerLeave = () => {
@@ -537,26 +547,30 @@ export function ArchitecturalHero() {
           gridY(0);
           glowX(0);
           glowY(0);
-          curvesX(0);
-          curvesY(0);
+          galX?.(0);
+          galY?.(0);
         };
 
         const el = containerRef.current;
-        el.addEventListener('pointermove', onPointerMove, { passive: true });
-        el.addEventListener('pointerleave', onPointerLeave, { passive: true });
+        if (el) {
+          el.addEventListener('pointermove', onPointerMove, { passive: true });
+          el.addEventListener('pointerleave', onPointerLeave, { passive: true });
+        }
 
-        // Apple-grade Magnetic Button Attraction Physics for Primary & Secondary CTAs
+        // Magnetic Attraction Physics for Primary & Secondary CTAs (max 6px pull)
         const magneticCleanups: (() => void)[] = [];
-        const setupMagnetic = (btn: HTMLElement | null, factor = 0.22) => {
+        const setupMagnetic = (btn: HTMLElement | null, maxPull = 6) => {
           if (!btn) return;
-          const xTo = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power2.out' });
-          const yTo = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power2.out' });
+          const xTo = gsap.quickTo(btn, 'x', { duration: 0.32, ease: 'power2.out' });
+          const yTo = gsap.quickTo(btn, 'y', { duration: 0.32, ease: 'power2.out' });
           const onMove = (ev: MouseEvent) => {
             const b = btn.getBoundingClientRect();
             const dx = ev.clientX - (b.left + b.width / 2);
             const dy = ev.clientY - (b.top + b.height / 2);
-            xTo(dx * factor);
-            yTo(dy * factor);
+            const clampedX = Math.max(-maxPull, Math.min(maxPull, dx * 0.18));
+            const clampedY = Math.max(-maxPull, Math.min(maxPull, dy * 0.18));
+            xTo(clampedX);
+            yTo(clampedY);
           };
           const onLeave = () => {
             xTo(0);
@@ -570,289 +584,282 @@ export function ArchitecturalHero() {
           });
         };
 
-        setupMagnetic(primaryCtaRef.current, 0.20);
-        setupMagnetic(secondaryCtaRef.current, 0.18);
+        setupMagnetic(primaryCtaRef.current, HERO_CONFIG.motion.magneticPull);
+        setupMagnetic(secondaryCtaRef.current, HERO_CONFIG.motion.magneticPull);
 
         removePointerListeners = () => {
-          el.removeEventListener('pointermove', onPointerMove);
-          el.removeEventListener('pointerleave', onPointerLeave);
+          if (el) {
+            el.removeEventListener('pointermove', onPointerMove);
+            el.removeEventListener('pointerleave', onPointerLeave);
+          }
           magneticCleanups.forEach((fn) => fn());
         };
       }
 
-      return () => {
-        removeEntranceListeners?.();
-        removePointerListeners?.();
-      };
-    },
-    { scope: containerRef }
-  );
+    });
+
+    return () => {
+      ctx.revert();
+      removeEntranceListeners?.();
+      removePointerListeners?.();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <section
       ref={containerRef}
       id="hero"
       aria-label="Enterprise Architecture Introduction"
-      className="relative h-[100svh] min-h-[660px] max-h-[1080px] w-full flex flex-col justify-between text-[#111A20] overflow-hidden pt-28 sm:pt-32 lg:pt-32 xl:pt-36 pb-3 sm:pb-5"
-      style={{
-        backgroundColor: '#062B27',
-        backgroundImage:
-          'radial-gradient(ellipse 90% 80% at 20% 50%, #073B35 0%, #062B27 50%, #041E1B 100%), radial-gradient(ellipse 55% 65% at 25% 48%, rgba(11, 73, 66, 0.45) 0%, rgba(20, 90, 80, 0.20) 45%, transparent 75%)',
-        boxShadow: 'inset 0 0 120px rgba(4, 26, 23, 0.45)',
-      }}
+      className="relative h-[100svh] min-h-[660px] max-h-[1080px] w-full flex flex-col justify-between text-[#F4F7F6] overflow-hidden pt-20 sm:pt-24 lg:pt-20 xl:pt-24 pb-3 sm:pb-4 bg-transparent"
     >
       {/* ============================================================
-          LUMINOUS SPLIT HALF BACKGROUND (Right Column Surface)
-          Atmospheric illumination layer bridging seamlessly into the 3D space.
-          Uses layered radial gradients and soft volumetric light diffusion.
+          ATMOSPHERIC ENVIRONMENT & SPATIAL VOLUMETRIC BACKGROUND
+          - Midnight navy (#050B17) & deep blue (#091426) spatial atmosphere
+          - Controlled transitions between deep navy, dark teal (#063C43) and restrained indigo (#28204B)
+          - Multi-layered depth with zero harsh gradient circles or neon bloom
+          - Fine SVG dither/grain overlay to eliminate banding
           ============================================================ */}
       <div
-        ref={splitBgRef}
-        className="hero-split-surface absolute inset-0 pointer-events-none z-[1] overflow-hidden will-change-[clip-path,opacity]"
-        style={{
-          background:
-            'radial-gradient(ellipse 75% 90% at 88% 44%, #FAFCFB 0%, #F7F8F5 32%, #F1F5F3 48%, rgba(221, 233, 231, 0.94) 64%, rgba(200, 220, 213, 0.70) 75%, rgba(165, 195, 184, 0.40) 84%, transparent 96%), radial-gradient(ellipse 65% 80% at 68% 48%, rgba(200, 220, 213, 0.35) 0%, rgba(165, 195, 184, 0.22) 38%, rgba(20, 90, 80, 0.14) 62%, transparent 85%)',
-          transform: 'translateZ(0)',
-        }}
-        aria-hidden="true"
-      >
-        {/* Controlled ambient light diffusion bleed into the spatial transition region */}
-        <div
-          className="absolute inset-y-0 left-[20%] lg:left-[30%] w-[45vw] pointer-events-none opacity-50"
-          style={{
-            background:
-              'radial-gradient(ellipse 55% 80% at 60% 50%, rgba(221, 233, 231, 0.35) 0%, rgba(200, 220, 213, 0.20) 40%, rgba(165, 195, 184, 0.10) 65%, transparent 85%)',
-          }}
-        />
-      </div>
-
-      {/* ============================================================
-          ATMOSPHERIC ENVIRONMENT & VOLUMETRIC BACKGROUND DEPTH
-          - Deep forest to midnight emerald atmospheric depth behind 3D fingerprint
-          - Luminous warm porcelain & soft ivory right zone for editorial typography
-          - Precision hairline celestial trajectories and delicate datum coordinates
-          ============================================================ */}
-      <div
+        id="hero-bg"
         className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0"
         aria-hidden="true"
+        style={{
+          backgroundColor: '#050B17',
+          backgroundImage:
+            'radial-gradient(140% 110% at 28% 46%, #09192C 0%, #071726 32%, #050E1C 62%, #030712 100%)',
+        }}
       >
-        {/* Layer 1: Atmospheric depth field & volumetric light diffusion */}
+        {/* Layer 1: Atmospheric spatial gradients (Teal core near planet + Restrained indigo in cosmic depth + Warm amber partner echo) */}
         <div
           ref={bgGlowRef}
           className="hero-bg-glow absolute inset-0 pointer-events-none will-change-transform"
           style={{
             background:
-              'radial-gradient(ellipse 65% 75% at 24% 48%, rgba(6, 43, 39, 0.92) 0%, rgba(7, 59, 53, 0.72) 35%, rgba(11, 73, 66, 0.35) 60%, transparent 82%), radial-gradient(ellipse 70% 80% at 85% 36%, rgba(250, 252, 251, 0.96) 0%, rgba(241, 245, 243, 0.65) 45%, rgba(221, 233, 231, 0.25) 68%, transparent 88%)',
+              'radial-gradient(110% 85% at 28% 50%, rgba(10, 82, 92, 0.28) 0%, rgba(6, 60, 67, 0.14) 42%, transparent 72%), ' +
+              'radial-gradient(120% 90% at 84% 20%, rgba(40, 32, 75, 0.24) 0%, rgba(20, 16, 46, 0.10) 48%, transparent 76%), ' +
+              'radial-gradient(90% 70% at 52% 82%, rgba(6, 60, 67, 0.16) 0%, rgba(5, 11, 23, 0.06) 52%, transparent 80%), ' +
+              'radial-gradient(70% 50% at 76% 68%, rgba(255, 181, 71, 0.045) 0%, transparent 65%)',
           }}
         />
 
-        {/* Layer 1b: Atmospheric depth pocket directly behind Fingerprint Core */}
+        {/* Layer 2: Celestial Horizon Depth Backing (Seamlessly anchors 3D Volumetric Horizon Sheet) */}
         <div
-          className="absolute top-[6%] left-[2%] w-[min(58vw,780px)] h-[88%] pointer-events-none select-none z-[1]"
-          style={{
-            background:
-              'radial-gradient(ellipse 55% 55% at 46% 50%, rgba(6, 43, 39, 0.95) 0%, rgba(7, 59, 53, 0.82) 35%, rgba(11, 73, 66, 0.45) 60%, rgba(20, 90, 80, 0.15) 78%, transparent 100%)',
-          }}
-          aria-hidden="true"
-        />
-
-        {/* Layer 1c: Atmospheric Volumetric Light Scattering Cone */}
-        <div
-          className="absolute -top-[20%] right-[5%] w-[85vw] h-[95vh] pointer-events-none select-none z-[1] opacity-65"
-          style={{
-            background:
-              'radial-gradient(ellipse 65% 55% at 78% 28%, rgba(250, 252, 251, 0.88) 0%, rgba(241, 245, 243, 0.50) 35%, rgba(221, 233, 231, 0.20) 60%, transparent 80%)',
-          }}
-          aria-hidden="true"
-        />
-
-        {/* Layer 2: Precision hairline celestial trajectory splines */}
-        <div
-          ref={bgCurvesRef}
-          className="hero-bg-curves absolute inset-0 pointer-events-none will-change-transform"
+          ref={galacticRef}
+          className="hero-bg-galactic absolute inset-x-0 top-0 bottom-0 pointer-events-none will-change-transform overflow-hidden"
         >
-          <svg
-            className="w-full h-full"
-            viewBox="0 0 1440 900"
-            fill="none"
-            preserveAspectRatio="none"
-          >
-            <defs>
-              <linearGradient id="celestialArcGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#C8B282" stopOpacity="0.30" />
-                <stop offset="50%" stopColor="#D9C59A" stopOpacity="0.22" />
-                <stop offset="100%" stopColor="#A5C3B8" stopOpacity="0.04" />
-              </linearGradient>
-              <linearGradient id="celestialArcSilver" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#DDE9E7" stopOpacity="0.25" />
-                <stop offset="45%" stopColor="#A5C3B8" stopOpacity="0.18" />
-                <stop offset="100%" stopColor="#0B4942" stopOpacity="0.02" />
-              </linearGradient>
-            </defs>
-            {/* Extremely delicate, ultra-thin celestial trajectory splines */}
-            <path
-              d="M -120 780 C 140 600, 420 540, 720 620 C 960 680, 1200 800, 1480 880"
-              stroke="url(#celestialArcGold)"
-              strokeWidth="0.8"
-              fill="none"
-            />
-            <path
-              d="M -160 880 C 100 720, 380 660, 680 720 C 940 780, 1220 860, 1500 920"
-              stroke="url(#celestialArcSilver)"
-              strokeWidth="0.6"
-              fill="none"
-            />
-          </svg>
+          {/* Galactic Disc Gaseous Belt (Continuous Across Entire Hero Width) */}
+          <div
+            className="hero-bg-galactic-dust absolute inset-x-0 h-[320px] pointer-events-none will-change-transform opacity-70"
+            style={{
+              top: `${HERO_CONFIG.galacticHorizon.yPercent}%`,
+              transform: 'translateY(-50%)',
+              background:
+                'radial-gradient(ellipse 95% 65% at 48% 50%, rgba(10, 82, 92, 0.26) 0%, rgba(40, 32, 75, 0.14) 44%, rgba(9, 20, 38, 0.06) 75%, transparent 100%)',
+              filter: 'blur(42px)',
+            }}
+          />
+
+          {/* Central Dark Rift / Dust Filament (Subtle Interstellar Dust Band) */}
+          <div
+            className="absolute inset-x-0 h-[18px] pointer-events-none opacity-30 mix-blend-multiply"
+            style={{
+              top: `${HERO_CONFIG.galacticHorizon.yPercent}%`,
+              transform: 'translateY(-50%)',
+              background:
+                'linear-gradient(90deg, transparent 0%, rgba(5, 11, 23, 0.40) 15%, rgba(5, 11, 23, 0.70) 45%, rgba(5, 11, 23, 0.70) 55%, rgba(5, 11, 23, 0.40) 85%, transparent 100%)',
+              filter: 'blur(4px)',
+            }}
+          />
+
+          {/* Anamorphic Horizontal Horizon Core Ray (Razor-Thin 1.5px Optical Anchor, Zero Neon Bloom) */}
+          <div
+            className="hero-bg-galactic-ray absolute inset-x-0 h-[1.5px] pointer-events-none will-change-transform z-10"
+            style={{
+              top: `${HERO_CONFIG.galacticHorizon.yPercent}%`,
+              transform: 'translateY(-50%)',
+              background:
+                'linear-gradient(90deg, transparent 0%, rgba(40, 198, 192, 0.12) 12%, rgba(66, 217, 204, 0.38) 28%, rgba(220, 232, 240, 0.72) 48%, #ffffff 50%, rgba(220, 232, 240, 0.72) 52%, rgba(66, 217, 204, 0.38) 72%, rgba(40, 198, 192, 0.12) 88%, transparent 100%)',
+              boxShadow:
+                '0 0 10px rgba(66, 217, 204, 0.40), 0 0 24px rgba(6, 60, 67, 0.30)',
+            }}
+          />
+
+          {/* Soft Atmospheric Horizon Dispersion Glow (Restrained Falloff) */}
+          <div
+            className="absolute inset-x-0 h-[120px] pointer-events-none opacity-65"
+            style={{
+              top: `${HERO_CONFIG.galacticHorizon.yPercent}%`,
+              transform: 'translateY(-50%)',
+              background:
+                'linear-gradient(90deg, transparent 0%, rgba(6, 60, 67, 0.10) 16%, rgba(40, 198, 192, 0.22) 42%, rgba(220, 232, 240, 0.38) 50%, rgba(40, 198, 192, 0.22) 58%, rgba(6, 60, 67, 0.10) 84%, transparent 100%)',
+              filter: 'blur(20px)',
+            }}
+          />
         </div>
 
-        {/* Layer 3: Precision scientific datum coordinate grid */}
+        {/* Layer 3: Ultra-delicate precision datum grid with corner crosshairs */}
         <div
           ref={bgGridRef}
-          className="hero-bg-grid absolute inset-0 pointer-events-none will-change-transform opacity-60"
+          className="hero-bg-grid absolute inset-0 pointer-events-none will-change-transform opacity-30"
         >
           <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <pattern id="datum-grid" width="160" height="160" patternUnits="userSpaceOnUse">
-                <path d="M 160 0 L 0 0 0 160" fill="none" stroke="rgba(165, 195, 184, 0.08)" strokeWidth="0.5" />
-                <circle cx="0" cy="0" r="1" fill="rgba(165, 195, 184, 0.22)" />
+              <pattern id="space-grid" width="160" height="160" patternUnits="userSpaceOnUse">
+                <path d="M 160 0 L 0 0 0 160" fill="none" stroke="rgba(255, 255, 255, 0.04)" strokeWidth="0.5" />
+                <circle cx="0" cy="0" r="0.9" fill="rgba(34, 169, 162, 0.30)" />
+                <path d="M -4 0 L 4 0 M 0 -4 L 0 4" stroke="rgba(40, 198, 192, 0.20)" strokeWidth="0.5" />
               </pattern>
             </defs>
-            <rect width="100%" height="100%" fill="url(#datum-grid)" />
+            <rect width="100%" height="100%" fill="url(#space-grid)" />
           </svg>
         </div>
 
-        {/* Layer 4: Deep contrasting plinth backing & soft teal horizon mist */}
+        {/* Layer 4: Faint film grain / dither texture to eliminate gradient banding */}
         <div
-          className="absolute -bottom-[15%] -left-[10%] w-[min(56vw,720px)] aspect-square rounded-full pointer-events-none select-none z-[1] opacity-75"
+          className="absolute inset-0 pointer-events-none select-none z-[1] opacity-20 mix-blend-overlay"
           style={{
-            background:
-              'radial-gradient(ellipse 65% 55% at 50% 40%, rgba(6, 43, 39, 0.95) 0%, rgba(7, 59, 53, 0.60) 35%, rgba(11, 73, 66, 0.20) 60%, transparent 80%)',
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.5'/%3E%3C/svg%3E")`,
           }}
-          aria-hidden="true"
         />
       </div>
 
       {/* ============================================================
           3D VIEWPORT LAYER (Full-bleed across the entire hero background)
           Hosts Drei scoped View - Fingerprint sculpture, sweeping planetary
-          orbits, traveling photons, silk waves, and stardust field.
+          orbits, traveling photons, and stardust field.
+          Remount Order #0: Scene Canvas at z-index 0
           ============================================================ */}
       <div
         id="hero-visual"
         ref={visualRef}
-        className="absolute inset-0 w-full h-full pointer-events-auto z-10 overflow-hidden"
+        className="absolute inset-0 w-full h-full pointer-events-auto z-0 overflow-hidden"
       >
         <HeroOrbit />
       </div>
 
       {/* ============================================================
-          MAIN VIEWPORT CONTENT (Split Grid Composition on top of 3D Scene)
-          Left: Transparent spatial anchor for 3D Fingerprint Planet
-          Right: Compact editorial typography, official partner badges, CTAs
+          MAIN VIEWPORT CONTENT (Responsive Grid, max-w-[1280px])
+          Desktop (>=1280): Left 50% planet anchor / Right 50% headline
+          Tablet (768-1279): Planet scales to ~85% above, headline below
+          Mobile (<768): Planet centered in upper ~40vh, headline below, CTAs stacked
+          Remount Order #2: Content at z-index 2 (crisply above 3D scene & scrim)
           ============================================================ */}
-      <div className="relative z-20 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 flex-1 flex flex-col justify-center my-auto min-h-0 pointer-events-none">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-4 xl:gap-8 items-center flex-1 my-auto">
+      <div className="relative z-[2] w-full max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 flex-1 flex flex-col justify-center my-auto min-h-0 pointer-events-none">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-6 xl:gap-8 items-center w-full my-auto">
 
-          {/* LEFT COLUMN (Cols 1–6 / 1–7): Transparent spatial anchor */}
+          {/* TOP / LEFT: Transparent spatial anchor for 3D Planet */}
           <div
             id="hero-core-anchor"
-            className="lg:col-span-6 xl:col-span-7 flex items-center justify-center relative order-2 lg:order-1 h-[420px] sm:h-[500px] lg:h-[580px] xl:h-[660px] w-full pointer-events-none"
+            className="xl:col-span-6 flex items-center justify-center relative order-1 h-[230px] sm:h-[300px] xl:h-[540px] w-full pointer-events-none"
           >
-            {/* Transparent spatial anchor preserves layout and provides bounding box for QA pixel tests */}
+            {/* Transparent spatial anchor preserves layout and bounds 3D planet */}
           </div>
 
-          {/* RIGHT COLUMN (Cols 7–12 / 8–12): Premium Compact Editorial Typography */}
-          <div className="lg:col-span-6 xl:col-span-5 flex flex-col justify-center z-20 order-1 lg:order-2 pl-0 lg:pl-6 xl:pl-8 pt-4 sm:pt-6 lg:pt-8 space-y-3 sm:space-y-4 pointer-events-auto">
+          {/* BOTTOM / RIGHT: Editorial Typography Block (with soft dark gradient scrim) */}
+          <div className="xl:col-span-6 flex flex-col justify-center z-[2] order-2 pl-0 xl:pl-6 my-auto pointer-events-auto relative">
+            {/* Ultra-soft feathered radial scrim behind headline with zero visible box borders */}
+            <div
+              className="absolute -inset-x-24 -inset-y-20 z-[1] pointer-events-none"
+              style={{
+                opacity: HERO_CONFIG.layoutZones.scrimOpacity,
+                background:
+                  'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(3, 7, 18, 0.45) 0%, rgba(3, 7, 18, 0.18) 40%, transparent 70%)',
+                filter: 'blur(48px)',
+              }}
+              aria-hidden="true"
+            />
 
-            {/* Main Editorial Hero Content */}
-            <div className="flex flex-col text-left">
-              {/* Eyebrow: Luxury Enterprise Architecture & Verified Partner badges */}
+            <div className="flex flex-col text-left relative z-[2]">
+              {/* Reading Order #1: Trust badges (single quiet row, smaller dark pills) */}
               <div className="hero-eyebrow flex flex-wrap items-center gap-2 sm:gap-2.5 mb-3 sm:mb-4 select-none">
-                {/* SAP Gold Partner Pill (Refined Champagne Gold Accent) */}
-                <div className="hero-badge-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-amber-200/60 shadow-[0_2px_8px_rgba(16,27,46,0.04)]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#d97706]/90" />
+                {/* SAP Gold Partner Pill */}
+                <div className="hero-badge-pill shrink-0 inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.05] backdrop-blur-md border border-white/10 hover:border-white/20 transition-colors shadow-[0_2px_10px_rgba(0,0,0,0.25)]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#f59e0b]" />
                   <Image
                     src="/brand/sap-gold-logo.png"
                     alt="SAP Gold Partner"
-                    width={36}
-                    height={20}
-                    className="h-4 sm:h-4.5 w-auto object-contain"
+                    width={34}
+                    height={18}
+                    className="h-3.5 w-auto object-contain brightness-110"
                   />
-                  <span className="text-xs font-sans font-medium tracking-wide text-[#182A3F]">
+                  <span className="text-[11px] font-sans font-medium tracking-wide text-slate-300">
                     Gold Partner
                   </span>
                 </div>
 
                 {/* Oracle Partner Pill */}
-                <div className="hero-badge-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-slate-200/70 shadow-[0_2px_8px_rgba(16,27,46,0.04)]">
+                <div className="hero-badge-pill shrink-0 inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.05] backdrop-blur-md border border-white/10 hover:border-white/20 transition-colors shadow-[0_2px_10px_rgba(0,0,0,0.25)]">
                   <Image
                     src="/brand/oracle-partner-logo.png"
                     alt="Oracle Partner"
-                    width={44}
-                    height={16}
-                    className="h-3 sm:h-3.5 w-auto object-contain"
+                    width={40}
+                    height={14}
+                    className="h-3 w-auto object-contain brightness-110"
                   />
-                  <span className="text-xs font-sans font-medium tracking-wide text-[#182A3F]">
+                  <span className="text-[11px] font-sans font-medium tracking-wide text-slate-300">
                     Partner
                   </span>
                 </div>
 
                 {/* ISO 27001 Pill */}
-                <div className="hero-badge-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-slate-200/70 shadow-[0_2px_8px_rgba(16,27,46,0.04)]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#08796C]" />
-                  <span className="text-xs font-sans font-medium tracking-wider text-[#182A3F]">
+                <div className="hero-badge-pill shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.05] backdrop-blur-md border border-white/10 hover:border-white/20 transition-colors shadow-[0_2px_10px_rgba(0,0,0,0.25)]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2]" />
+                  <span className="text-[11px] font-sans font-medium tracking-wider text-slate-300">
                     ISO 27001
                   </span>
                 </div>
               </div>
 
-              {/* H1 Headline: Luxury Apple-grade editorial display typography (Compact) */}
-              <h1 className="hero-h1 text-[2.2rem] sm:text-[2.85rem] lg:text-[3.25rem] xl:text-[3.75rem] font-display tracking-[-0.032em] leading-[1.08] text-balance">
+              {/* Reading Order #2: Headline in exactly 3 lines: Your customers / and employees / deserve better. */}
+              <h1 className="hero-h1 text-[clamp(2.35rem,4.4vw,4.75rem)] font-display tracking-[-0.03em] leading-[1.04] font-semibold text-balance">
                 <span className="hero-h1-mask block overflow-hidden">
-                  <span className="hero-h1-inner block font-semibold text-[#101B2E]">
+                  <span className="hero-h1-inner block font-semibold text-[#F4F7F6]">
                     Your customers
                   </span>
                 </span>
                 <span className="hero-h1-mask block overflow-hidden mt-0.5">
-                  <span className="hero-h1-inner block font-semibold text-[#182A3F]">
+                  <span className="hero-h1-inner block font-semibold text-[#F4F7F6]">
                     and employees
                   </span>
                 </span>
                 <span className="hero-h1-mask block overflow-hidden mt-0.5">
-                  <span className="hero-h1-inner hero-h1-highlight block font-semibold text-[#08796C]">
+                  <span className="hero-h1-inner hero-h1-highlight block font-semibold text-[#22A9A2]">
                     deserve better.
                   </span>
                 </span>
               </h1>
 
-              {/* Supporting Editorial Subtitle */}
-              <p className="hero-subcopy text-lg sm:text-xl lg:text-[1.3rem] font-normal text-[#344C60] mt-3.5 sm:mt-4 font-display tracking-[-0.012em] leading-relaxed">
+              {/* Reading Order #3: Subline in ~65% opacity */}
+              <p className="hero-subcopy text-sm sm:text-base lg:text-[1.125rem] font-medium text-slate-300/70 mt-3 sm:mt-4 font-display tracking-[-0.01em] leading-relaxed max-w-[28ch]">
                 Let&apos;s do it together.
               </p>
 
-              {/* Dual CTA Buttons */}
-              <div className="hero-ctas flex flex-wrap items-center gap-4 sm:gap-5 mt-5 sm:mt-6">
-                {/* Primary CTA: Apple-style polished emerald pill with magnetic hover */}
+              {/* Reading Order #4: CTAs (Full-width stacked on mobile, inline on desktop) */}
+              <div className="hero-ctas flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mt-5 sm:mt-6">
+                {/* Primary CTA: Solid emerald with inner highlight, soft glow, and light sweep */}
                 <Link
                   ref={primaryCtaRef}
                   href="#capabilities"
-                  className="group relative inline-flex items-center gap-3 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#08796C] hover:bg-[#06695F] text-white text-xs sm:text-sm font-medium tracking-wide shadow-[0_6px_20px_rgba(8,121,108,0.22)] border-t border-white/20 transition-all duration-300 hover:shadow-[0_10px_26px_rgba(8,121,108,0.30)] hover:-translate-y-0.5 active:translate-y-0 will-change-transform"
+                  className="group relative inline-flex items-center justify-center gap-3 h-12 sm:h-14 px-7 sm:px-8 rounded-full bg-[#22A9A2] hover:bg-[#1C8F89] text-white text-xs sm:text-sm font-semibold tracking-wide shadow-[0_0_24px_rgba(34,169,162,0.30)] hover:shadow-[0_0_32px_rgba(34,169,162,0.48)] border-t border-white/25 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030712] will-change-transform"
                 >
-                  <span>Explore our offerings</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                  <span className="relative z-10">Explore our offerings</span>
+                  <ArrowRight className="w-4 h-4 relative z-10 transition-transform duration-200 group-hover:translate-x-1" />
+                  {/* Subtle animated light sweep on hover */}
+                  <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform ease-in-out pointer-events-none" />
                 </Link>
 
-                {/* Secondary CTA: Frosted glassmorphism watch story with magnetic hover */}
+                {/* Secondary CTA: Ghost 'Watch story' with circular play icon and thin border */}
                 <button
                   ref={secondaryCtaRef}
                   type="button"
                   onClick={() => setStoryModalOpen(true)}
-                  className="group inline-flex items-center gap-3 text-xs sm:text-sm font-medium text-[#182A3F] hover:text-[#08796C] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 rounded-full py-1.5 px-3 hover:bg-white/60 will-change-transform"
+                  className="group inline-flex items-center justify-center gap-3 h-12 sm:h-14 px-5 sm:px-6 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-[#F4F7F6] hover:text-white border border-white/12 hover:border-[#22A9A2]/60 shadow-[0_0_20px_rgba(255,255,255,0.03)] hover:shadow-[0_0_24px_rgba(34,169,162,0.18)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030712] will-change-transform"
                 >
-                  <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-200/80 group-hover:border-[#08796C] bg-white/90 backdrop-blur-sm flex items-center justify-center transition-all duration-300 group-hover:scale-105 shadow-[0_2px_8px_rgba(16,27,46,0.04)]">
-                    <Play className="w-3.5 h-3.5 fill-[#182A3F] text-[#182A3F] group-hover:fill-[#08796C] group-hover:text-[#08796C] transition-colors translate-x-0.5" />
+                  <span className="w-8 h-8 rounded-full border border-white/20 group-hover:border-[#22A9A2] bg-white/10 flex items-center justify-center transition-all duration-300 group-hover:scale-105">
+                    <Play className="w-3 h-3 fill-current text-[#F4F7F6] group-hover:text-[#22A9A2] transition-colors translate-x-0.5" />
                   </span>
-                  <span className="font-medium tracking-wide">Watch story</span>
+                  <span className="text-xs sm:text-sm font-medium tracking-wide">Watch story</span>
                 </button>
               </div>
             </div>
@@ -862,22 +869,20 @@ export function ArchitecturalHero() {
       </div>
 
       {/* ============================================================
-          BOTTOM SECTION BAR: Scroll Indicator (Left) & Stats (Right)
+          Reading Order #5: BOTTOM SECTION BAR
+          Scroll Indicator (Left) & Stats (Right)
+          Borderless row with hairline dividers, no gray frosted slab
+          Remount Order #2: Content at z-index 2
           ============================================================ */}
-      <div
-        className="hero-bottom-bar relative z-20 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 pt-2.5 sm:pt-3 border-t"
-        style={{
-          borderImage:
-            'linear-gradient(to right, rgba(11, 73, 66, 0.25) 0%, rgba(165, 195, 184, 0.35) 40%, rgba(221, 233, 231, 0.50) 80%, rgba(247, 248, 245, 0.65) 100%) 1',
-        }}
-      >
-        {/* Bottom-Left: Scroll to explore */}
-        <HeroScrollIndicator />
+      <div className="relative z-[2] w-full max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-10 pb-3 sm:pb-4 pointer-events-auto">
+        <div className="hero-bottom-bar w-full flex flex-col sm:flex-row items-center sm:items-baseline justify-between gap-5 sm:gap-6 pt-3 border-none bg-transparent">
+          {/* Bottom-Left: Scroll to explore */}
+          <HeroScrollIndicator />
 
-        {/* Bottom-Right: 3 Company Key Metrics */}
-        <HeroStats />
+          {/* Bottom-Right: 3 Company Key Metrics */}
+          <HeroStats />
+        </div>
       </div>
-
 
       {/* ============================================================
           INTERACTIVE BRAND STORY MODAL (Watch story CTA)
@@ -887,50 +892,50 @@ export function ArchitecturalHero() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="story-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-xl animate-in fade-in duration-200"
         >
-          <div className="relative w-full max-w-2xl rounded-2xl bg-white border border-slate-100 p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 duration-200 text-slate-900">
+          <div className="relative w-full max-w-2xl rounded-2xl bg-[#031815] border border-white/15 p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 duration-200 text-[#F4F7F6]">
             {/* Close Button */}
             <button
               onClick={() => setStoryModalOpen(false)}
               aria-label="Close story preview"
-              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors text-slate-600 hover:text-slate-900"
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors text-slate-300 hover:text-white"
             >
               <X className="w-4 h-4" />
             </button>
 
             {/* Modal Content */}
             <div className="inline-flex items-center gap-2 mb-2">
-              <span className="w-2 h-2 rounded-full bg-[#14B8A6]" />
-              <span className="text-xs font-mono uppercase font-semibold text-slate-500">
+              <span className="w-2 h-2 rounded-full bg-[#22A9A2]" />
+              <span className="text-xs font-mono uppercase font-semibold text-[#38e8db]">
                 Ink IT Solutions Dossier
               </span>
             </div>
 
-            <h3 id="story-modal-title" className="text-2xl font-bold tracking-tight text-slate-900">
+            <h3 id="story-modal-title" className="text-2xl font-bold tracking-tight text-[#F4F7F6]">
               Transforming Enterprise Architecture with Precision
             </h3>
 
-            <p className="text-sm text-slate-600 leading-relaxed mt-3">
+            <p className="text-sm text-slate-300/80 leading-relaxed mt-3">
               Founded in Melbourne in 2014, INK IT Solutions is an SAP Gold Partner with delivery teams across India, the Middle East, the United States, Malaysia, and Singapore. Its published services include SAP S/4HANA, SAP CX, SAP SuccessFactors, SAP BTP, and enterprise application support.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 pt-6 border-t border-slate-100">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 pt-6 border-t border-white/10">
               <div className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#08796C] shrink-0 mt-0.5" />
-                <span className="text-xs text-slate-700 font-medium">
+                <CheckCircle2 className="w-4 h-4 text-[#22A9A2] shrink-0 mt-0.5" />
+                <span className="text-xs text-slate-200 font-medium">
                   SAP Gold Partner Certified Delivery
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#08796C] shrink-0 mt-0.5" />
-                <span className="text-xs text-slate-700 font-medium">
+                <CheckCircle2 className="w-4 h-4 text-[#22A9A2] shrink-0 mt-0.5" />
+                <span className="text-xs text-slate-200 font-medium">
                   ISO 27001 certified
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#08796C] shrink-0 mt-0.5" />
-                <span className="text-xs text-slate-700 font-medium">
+                <CheckCircle2 className="w-4 h-4 text-[#22A9A2] shrink-0 mt-0.5" />
+                <span className="text-xs text-slate-200 font-medium">
                   Clean Core Architectural Protocol
                 </span>
               </div>
@@ -939,14 +944,14 @@ export function ArchitecturalHero() {
             <div className="mt-8 flex justify-end gap-3">
               <button
                 onClick={() => setStoryModalOpen(false)}
-                className="px-5 py-2.5 rounded-full border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                className="px-5 py-2.5 rounded-full border border-white/15 text-xs font-semibold text-slate-300 hover:bg-white/10 transition-colors"
               >
                 Close
               </button>
               <Link
                 href="/about-us"
                 onClick={() => setStoryModalOpen(false)}
-                className="px-5 py-2.5 rounded-full bg-[#08796C] hover:bg-[#06695F] text-xs font-semibold text-white transition-colors"
+                className="px-5 py-2.5 rounded-full bg-[#22A9A2] hover:bg-[#1C8F89] text-xs font-semibold text-white transition-colors"
               >
                 Read full overview
               </Link>
@@ -956,31 +961,19 @@ export function ArchitecturalHero() {
       )}
 
       {/* ============================================================
-          ACCESSIBLE SKIP INTRO CONTROL & REPLAY INTRO
+          SKIP INTRO CONTROL
+          Anchored in upper right below header during first entrance.
+          Floating "Replay intro" removed to eliminate UI clutter.
           ============================================================ */}
-      {showSkipIntro ? (
+      {showSkipIntro && (
         <button
           type="button"
           onClick={() => skipEntranceRef.current?.()}
           aria-label="Skip introduction animation"
-          className="hero-skip-intro absolute bottom-5 right-5 sm:bottom-6 sm:right-6 z-30 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/60 hover:bg-slate-900/85 text-slate-300 hover:text-white border border-white/15 hover:border-white/35 backdrop-blur-md text-[11px] font-mono tracking-wider uppercase transition-all duration-200 pointer-events-auto shadow-xl group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+          className="hero-skip-intro absolute top-20 sm:top-24 right-6 sm:right-10 lg:right-12 z-30 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#030712]/80 hover:bg-[#050B1A] text-slate-300 hover:text-white border border-white/15 hover:border-white/35 backdrop-blur-md text-[11px] font-mono tracking-wider uppercase transition-all duration-200 pointer-events-auto shadow-xl group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2]"
         >
           <span>Skip Intro</span>
           <span className="text-[9px] px-1.5 py-0.5 rounded bg-white/10 text-slate-400 group-hover:text-white font-mono">Esc</span>
-        </button>
-      ) : (
-        <button
-          type="button"
-          onClick={() => {
-            sessionStorage.removeItem('inkit_intro_v4_seen');
-            sessionStorage.removeItem('inkit_hero_intro_seen');
-            window.location.search = '?intro=1';
-          }}
-          aria-label="Replay cinematic introduction"
-          className="hero-replay-intro absolute bottom-5 right-5 sm:bottom-6 sm:right-6 z-30 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/40 hover:bg-slate-900/70 text-slate-400 hover:text-teal-200 border border-white/10 hover:border-teal-400/30 backdrop-blur-md text-[10px] font-mono tracking-wider uppercase transition-all duration-200 pointer-events-auto opacity-50 hover:opacity-100 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
-        >
-          <Play className="w-2.5 h-2.5 fill-current" />
-          <span>Replay Intro</span>
         </button>
       )}
     </section>

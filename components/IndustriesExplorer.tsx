@@ -103,14 +103,14 @@ export function IndustriesExplorer() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div>
           <div className="mb-2">
-            <Eyebrow variant="light" icon={<Building2 className="w-4 h-4 text-[#007f74]" />}>
+            <Eyebrow variant="dark" icon={<Building2 className="w-4 h-4 text-[#22A9A2]" />}>
               Specialized industry domains
             </Eyebrow>
           </div>
-          <MaskLines as="h2" className="font-display text-h2 font-extrabold tracking-tight text-slate-900">
+          <MaskLines as="h2" className="font-display text-h2 font-extrabold tracking-tight text-[#F4F7FA]">
             Architected for Rigorous Sector Demands
           </MaskLines>
-          <p className="text-sm sm:text-base text-slate-600 mt-1 max-w-[62ch]">
+          <p className="text-sm sm:text-base text-slate-300 mt-1 max-w-[62ch]">
             Each sector faces unique regulatory compliance, asset density, and uptime constraints. Hover or tap to expand domain-specific architectures with liquid organic distortion.
           </p>
         </div>
@@ -118,7 +118,7 @@ export function IndustriesExplorer() {
         <InkButton
           href="/services"
           variant="outline"
-          className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-black/[0.1] text-sm font-semibold text-slate-800 hover:text-black transition-all shadow-xs shrink-0 cursor-pointer hover:border-[#007f74]"
+          className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/12 text-sm font-semibold text-slate-200 hover:text-white transition-all shadow-xs shrink-0 cursor-pointer hover:border-[#22A9A2]/50 hover:bg-[#22A9A2]/10"
         >
           <span>Explore our services</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -139,8 +139,8 @@ export function IndustriesExplorer() {
                 onMouseEnter={() => setActiveId(ind.id)}
                 className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 flex items-center justify-between cursor-pointer relative overflow-hidden group ${
                   isSelected
-                    ? 'bg-white border-[#007f74] shadow-[0_8px_24px_-6px_rgba(0,127,116,0.18)] ring-1 ring-[#007f74]/30'
-                    : 'bg-white border-black/[0.08] hover:border-black/20'
+                    ? 'bg-[#102432] border-[#22A9A2]/60 shadow-[0_0_25px_rgba(34,169,162,0.18)] ring-1 ring-[#22A9A2]/40'
+                    : 'bg-[#0B1928]/80 border-white/[0.08] hover:border-[#22A9A2]/30 hover:bg-[#0B1928]'
                 }`}
               >
                 {/* Subtle liquid ripple layer on hover */}
@@ -148,23 +148,23 @@ export function IndustriesExplorer() {
 
                 <div className="flex items-center gap-3 relative z-10">
                   <div className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors ${
-                    isSelected ? 'bg-[#007f74] text-white shadow-xs' : 'bg-black/[0.05] text-slate-700'
+                    isSelected ? 'bg-[#22A9A2] text-[#050B17] font-bold shadow-xs' : 'bg-white/[0.06] text-[#65DCD0]'
                   }`}>
                     <IndIcon className="w-4 h-4" />
                   </div>
                   <div>
                     <h3 className={`font-display text-h3 font-bold transition-colors ${
-                      isSelected ? 'text-[#00756c]' : 'text-slate-800'
+                      isSelected ? 'text-[#F4F7FA]' : 'text-slate-200 group-hover:text-white'
                     }`}>
                       {ind.name}
                     </h3>
-                    <span className="text-xs text-slate-600 font-sans block">
+                    <span className="text-xs text-slate-400 font-sans block">
                       Client: {ind.representativeClient.split(',')[0]}
                     </span>
                   </div>
                 </div>
 
-                <div className={`w-2 h-2 rounded-full relative z-10 transition-colors ${isSelected ? 'bg-[#007f74] ring-4 ring-[#007f74]/20' : 'bg-slate-300'}`} />
+                <div className={`w-2 h-2 rounded-full relative z-10 transition-colors ${isSelected ? 'bg-[#22A9A2] ring-4 ring-[#22A9A2]/25' : 'bg-slate-700'}`} />
               </button>
             );
           })}
@@ -179,50 +179,50 @@ export function IndustriesExplorer() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: MOTION.durations.base, ease: MOTION.easings.expressive }}
-              className="h-full rounded-3xl bg-white border border-black/[0.08] shadow-[0_16px_40px_-10px_rgba(0,0,0,0.06)] p-6 sm:p-8 flex flex-col justify-between space-y-6 relative overflow-hidden"
+              className="h-full rounded-3xl bg-[#0B1928]/90 border border-[#94becd]/15 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl p-6 sm:p-8 flex flex-col justify-between space-y-6 relative overflow-hidden"
             >
               {/* Liquid distortion canvas layer */}
               <LiquidRippleCanvas color={current.color} />
 
               <div className="space-y-6 relative z-10">
-                <div className="flex items-center justify-between pb-4 border-b border-black/[0.06]">
+                <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-teal-50 text-teal-800 flex items-center justify-center shadow-xs border border-teal-200">
+                    <div className="w-10 h-10 rounded-2xl bg-[#22A9A2]/15 text-[#65DCD0] flex items-center justify-center shadow-xs border border-[#22A9A2]/30">
                       <Icon className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="text-xs font-sans text-teal-700 font-semibold block">
+                      <span className="text-xs font-sans text-[#65DCD0] font-semibold block">
                         Industry architecture profile
                       </span>
-                      <h3 className="font-display text-h3 font-bold text-slate-900">
+                      <h3 className="font-display text-h3 font-bold text-[#F4F7FA]">
                         {current.name}
                       </h3>
                     </div>
                   </div>
 
-                  <span className="text-xs font-sans font-medium text-slate-700 px-3 py-1 rounded-full bg-[#f5f4f0] border border-black/[0.05]">
+                  <span className="text-xs font-sans font-medium text-slate-300 px-3 py-1 rounded-full bg-white/[0.06] border border-white/[0.08]">
                     Representative: {current.representativeClient}
                   </span>
                 </div>
 
                 <div className="space-y-2">
-                  <span className="text-xs font-sans font-bold tracking-wide text-slate-800">
+                  <span className="text-xs font-sans font-bold tracking-wide text-slate-200">
                     Core challenge &amp; transformation
                   </span>
-                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-[62ch]">
+                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-[62ch]">
                     {current.challengeSolved}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#f8f7f4] border border-black/[0.06] space-y-3">
-                  <span className="text-xs font-sans font-bold tracking-wide text-slate-800 block">
+                <div className="p-4 rounded-2xl bg-[#050B17]/60 border border-white/[0.08] space-y-3">
+                  <span className="text-xs font-sans font-bold tracking-wide text-slate-300 block">
                     Architectural stacks deployed
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {current.architecturePillars.map((pillar, i) => (
                       <span 
                         key={i} 
-                        className="px-3 py-1.5 rounded-xl bg-white border border-black/[0.06] text-xs font-sans font-medium text-slate-800 shadow-2xs hover:border-[#007f74]/40 transition-colors"
+                        className="px-3 py-1.5 rounded-xl bg-[#142D38]/80 border border-[#22A9A2]/20 text-xs font-sans font-medium text-[#65DCD0] shadow-2xs hover:border-[#22A9A2]/50 transition-colors"
                       >
                         {pillar}
                       </span>
@@ -231,22 +231,22 @@ export function IndustriesExplorer() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#f0f9f8] border border-[#007f74]/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
+              <div className="p-4 rounded-2xl bg-[#142D38]/60 border border-[#22A9A2]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
                 <div>
-                  <span className="text-xs font-sans font-bold text-teal-700 block">
+                  <span className="text-xs font-sans font-bold text-[#65DCD0] block">
                     Quantified domain benchmark
                   </span>
-                  <span className="text-2xl font-extrabold font-mono text-teal-800">
+                  <span className="text-2xl font-extrabold font-mono text-[#F4F7FA]">
                     {current.kpi.metric}
                   </span>
-                  <span className="text-xs sm:text-sm text-slate-600 block mt-0.5">
+                  <span className="text-xs sm:text-sm text-slate-300 block mt-0.5">
                     {current.kpi.label}
                   </span>
                 </div>
 
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#007f74] hover:bg-[#006b62] text-white text-sm font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] text-sm font-bold tracking-wide transition-all shadow-[0_0_20px_rgba(34,169,162,0.3)] cursor-pointer"
                 >
                   <span>Explore our services</span>
                   <ArrowRight className="w-3.5 h-3.5" />

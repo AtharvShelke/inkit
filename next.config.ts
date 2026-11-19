@@ -7,7 +7,7 @@ const withBundleAnalyzer = bundleAnalyzer({
 
 const nextConfig: NextConfig = {
   /* config options here */
-  ...(process.env.SCREENSHOT === '1' ? { devIndicators: false } : {}),
+  devIndicators: false,
   images: {
     formats: ['image/avif', 'image/webp'],
   },

@@ -20,6 +20,48 @@ export const ctaHoverState = {
   isHovered: false,
 };
 
+type ReadyCallback = () => void;
+const hero3DReadyListeners = new Set<ReadyCallback>();
+export const hero3DReadyState = {
+  isReady: false,
+};
+
+export function notifyHero3DReady() {
+  if (typeof window !== 'undefined') {
+    (window as unknown as { __inkHero3DReady?: boolean }).__inkHero3DReady = true;
+    window.dispatchEvent(new CustomEvent('ink:hero3d:ready'));
+  }
+  if (hero3DReadyState.isReady) return;
+  hero3DReadyState.isReady = true;
+  hero3DReadyListeners.forEach((fn) => {
+    try {
+      fn();
+    } catch {}
+  });
+}
+
+export function onHero3DReady(cb: ReadyCallback): () => void {
+  if (typeof window !== 'undefined' && (window as unknown as { __inkHero3DReady?: boolean }).__inkHero3DReady) {
+    cb();
+    return () => {};
+  }
+  if (hero3DReadyState.isReady) {
+    cb();
+    return () => {};
+  }
+  hero3DReadyListeners.add(cb);
+  const winHandler = () => cb();
+  if (typeof window !== 'undefined') {
+    window.addEventListener('ink:hero3d:ready', winHandler, { once: true });
+  }
+  return () => {
+    hero3DReadyListeners.delete(cb);
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('ink:hero3d:ready', winHandler);
+    }
+  };
+}
+
 /**
  * Opening entrance sequence state for Hero scene
  * Controls translation from screen center [0,0,0] to column anchor [groupOffsetX, groupOffsetY, sceneGroupZ]
@@ -31,8 +73,8 @@ export const heroEntrance = {
   fingerprintScale: 1, // scale multiplier for fingerprint
   fingerprintEmergence: 1, // 0 = dark/unlit, 1 = fully illuminated
   orbitProgress: 1, // global orbit visibility (fallback)
-  orbitProgresses: [1, 1, 1, 1, 1] as [number, number, number, number, number], // individual 5 orbits unveiling
-  satelliteScales: [1, 1, 1, 1] as [number, number, number, number], // scale of each of the 4 satellites
+  orbitProgresses: [1, 1, 1, 1, 1] as number[], // individual orbits unveiling
+  satelliteScales: [1, 1, 1, 1] as number[], // scale of satellites
   cameraDistance: 16.5, // camera distance in Z (macro 10.5 -> epic pullback to 16.5)
   cameraAngle: 0, // subtle cinematic camera angle in radians
   sceneGroupZ: -2.8, // pushes the entire planet and orbits back into background depth
@@ -47,8 +89,8 @@ export function setHeroEntrance(
     fpScale?: number;
     fpEmergence?: number;
     orbitProgress?: number;
-    orbitProgresses?: [number, number, number, number, number];
-    satScales?: [number, number, number, number];
+    orbitProgresses?: number[];
+    satScales?: number[];
     cameraDistance?: number;
     cameraAngle?: number;
     sceneGroupZ?: number;

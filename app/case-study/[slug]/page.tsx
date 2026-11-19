@@ -11,6 +11,7 @@ import {
   Workflow 
 } from 'lucide-react';
 import { ContactForm } from '@/components/ContactForm';
+import { AtmosphericBackground } from '@/components/brand';
 
 export const instant = false;
 
@@ -43,57 +44,59 @@ export default async function CaseStudyDetailPage({
   }
 
   return (
-    <div className="relative min-h-screen py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 bg-transparent text-[#18181b]">
+    <div className="relative min-h-screen py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 bg-transparent text-[#F4F7FA]">
+      <AtmosphericBackground variant="subtle" />
+
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500 font-mono">
-        <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
+      <nav aria-label="Breadcrumb" className="relative z-10 flex items-center gap-2 text-xs text-slate-400 font-mono">
+        <Link href="/" className="hover:text-white transition-colors">Home</Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <Link href="/case-study" className="hover:text-slate-900 transition-colors">Case Studies</Link>
+        <Link href="/case-study" className="hover:text-white transition-colors">Case Studies</Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-[#00a397] font-semibold truncate">{study.client}</span>
+        <span className="text-[#65DCD0] font-semibold truncate">{study.client}</span>
       </nav>
 
       {/* Hero Header */}
-      <div className="relative rounded-3xl bg-gradient-to-br from-[#f8fcfb] via-[#ffffff] to-[#f4f8f6] border border-black/[0.08] p-8 sm:p-12 lg:p-14 shadow-[0_20px_50px_-15px_rgba(0,163,151,0.1)] overflow-hidden space-y-6">
+      <div className="relative z-10 rounded-3xl bg-[#0B1928]/90 border border-[#94becd]/15 p-8 sm:p-12 lg:p-14 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl overflow-hidden space-y-6">
         <div className="ambient-glow-teal -top-20 -right-20 opacity-20" />
         <div className="ambient-glow-blue -bottom-20 -left-20 opacity-15" />
 
         <div className="space-y-4 max-w-4xl relative z-10">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#00a397] px-3 py-1 rounded-full bg-[#00a397]/10 border border-[#00a397]/20">
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#65DCD0] px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30">
               {study.industry}
             </span>
-            <span className="text-xs font-mono text-slate-500 flex items-center gap-1.5 font-medium">
-              <MapPin className="w-3.5 h-3.5 text-slate-400" />
+            <span className="text-xs font-mono text-slate-400 flex items-center gap-1.5 font-medium">
+              <MapPin className="w-3.5 h-3.5 text-[#22A9A2]" />
               {study.location}
             </span>
-            <span className="text-xs font-mono text-slate-500 flex items-center gap-1.5 font-medium">
-              <Clock className="w-3.5 h-3.5 text-slate-400" />
+            <span className="text-xs font-mono text-slate-400 flex items-center gap-1.5 font-medium">
+              <Clock className="w-3.5 h-3.5 text-[#22A9A2]" />
               {study.duration}
             </span>
           </div>
 
-          <span className="text-xs font-bold text-slate-500 uppercase tracking-widest block">
+          <span className="text-xs font-bold text-[#65DCD0] uppercase tracking-widest block font-mono">
             {study.client} · Transformation Blueprint
           </span>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#18181b] tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#F4F7FA] tracking-tight leading-tight">
             {study.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+          <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
             {study.tagline}
           </p>
         </div>
 
         {/* Quantified Outcomes Banner */}
-        <div className="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-black/[0.06] relative z-10">
+        <div className="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-white/8 relative z-10">
           {study.results.map((r, i) => (
-            <div key={i} className="p-4 rounded-xl bg-[#f8f7f4] border border-black/[0.06] text-center sm:text-left">
-              <span className="text-2xl sm:text-3xl font-extrabold font-mono text-[#00a397] block">
+            <div key={i} className="p-4 rounded-xl bg-[#050B17]/60 border border-white/8 text-center sm:text-left">
+              <span className="text-2xl sm:text-3xl font-extrabold font-mono text-[#65DCD0] block">
                 {r.metric}
               </span>
-              <span className="text-xs text-slate-600 mt-1 block font-medium">
+              <span className="text-xs text-slate-300 mt-1 block font-medium">
                 {r.label}
               </span>
             </div>
@@ -102,53 +105,53 @@ export default async function CaseStudyDetailPage({
       </div>
 
       {/* Narrative Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Left: Challenge, Solution, Tech Stack */}
         <div className="lg:col-span-7 space-y-10">
           {/* Executive Summary */}
           <div className="space-y-3">
-            <h2 className="text-xl sm:text-2xl font-bold text-[#18181b] tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#F4F7FA] tracking-tight">
               Executive Context
             </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-slate-300 leading-relaxed">
               {study.summary}
             </p>
           </div>
 
           {/* The Challenge */}
-          <div className="p-6 rounded-2xl bg-white border border-rose-500/20 shadow-2xs space-y-3">
-            <div className="flex items-center gap-2 text-rose-600 text-xs font-mono font-semibold uppercase tracking-wider">
-              <span className="w-2 h-2 rounded-full bg-rose-500" />
+          <div className="p-6 rounded-2xl bg-[#0B1928]/80 border border-rose-500/30 shadow-xl space-y-3 backdrop-blur-md">
+            <div className="flex items-center gap-2 text-rose-400 text-xs font-mono font-semibold uppercase tracking-wider">
+              <span className="w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_8px_#fb7185]" />
               <span>The Operational Bottleneck</span>
             </div>
-            <h3 className="text-lg font-bold text-slate-900">The Challenge</h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <h3 className="text-lg font-bold text-[#F4F7FA]">The Challenge</h3>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
               {study.challenge}
             </p>
           </div>
 
           {/* The Solution */}
-          <div className="p-6 rounded-2xl bg-white border border-[#00a397]/30 shadow-2xs space-y-3">
-            <div className="flex items-center gap-2 text-[#00a397] text-xs font-mono font-semibold uppercase tracking-wider">
-              <Workflow className="w-4 h-4 text-[#00a397]" />
+          <div className="p-6 rounded-2xl bg-[#0B1928]/80 border border-[#22A9A2]/40 shadow-xl space-y-3 backdrop-blur-md">
+            <div className="flex items-center gap-2 text-[#65DCD0] text-xs font-mono font-semibold uppercase tracking-wider">
+              <Workflow className="w-4 h-4 text-[#22A9A2]" />
               <span>Architectural Delivery</span>
             </div>
-            <h3 className="text-lg font-bold text-slate-900">The Solution Strategy</h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <h3 className="text-lg font-bold text-[#F4F7FA]">The Solution Strategy</h3>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
               {study.solution}
             </p>
           </div>
 
           {/* Technology Stack Grid */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-900 uppercase tracking-wider">
-              <Cpu className="w-4 h-4 text-[#1976d2]" />
-              <span>Technologies & Platforms Deployed</span>
+            <div className="flex items-center gap-2 text-xs font-bold text-[#F4F7FA] uppercase tracking-wider">
+              <Cpu className="w-4 h-4 text-[#65DCD0]" />
+              <span>Technologies &amp; Platforms Deployed</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {study.technologies.map((tech, idx) => (
-                <div key={idx} className="flex items-center gap-2.5 p-3.5 rounded-xl bg-white border border-black/[0.06] shadow-2xs text-xs text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-[#00a397] shrink-0" />
+                <div key={idx} className="flex items-center gap-2.5 p-3.5 rounded-xl bg-[#0B1928]/80 border border-white/8 shadow-xl text-xs text-slate-300 backdrop-blur-md">
+                  <CheckCircle2 className="w-4 h-4 text-[#22A9A2] shrink-0" />
                   <span>{tech}</span>
                 </div>
               ))}

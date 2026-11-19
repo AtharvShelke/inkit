@@ -99,21 +99,19 @@ export function InkButton({
 
   const variantClasses = {
     primary:
-      'bg-[#007f74] hover:bg-[#006b62] text-white shadow-[0_4px_16px_rgba(0,127,116,0.25)] border border-[#007f74]/20',
+      'bg-[#22A9A2] hover:bg-[#1C8F89] text-white shadow-[0_0_24px_rgba(34,169,162,0.30)] hover:shadow-[0_0_32px_rgba(34,169,162,0.48)] border-t border-white/25',
     secondary:
-      'bg-slate-900 hover:bg-slate-800 text-white shadow-md border border-slate-700/50',
+      'bg-white/[0.04] hover:bg-white/[0.08] text-[#F4F7F6] border border-white/12 hover:border-[#22A9A2]/60 shadow-[0_0_20px_rgba(255,255,255,0.03)] backdrop-blur-md',
     outline:
-      'bg-transparent hover:bg-black/[0.04] text-slate-800 border border-black/20 hover:border-[#007f74]',
+      'bg-transparent hover:bg-white/[0.06] text-[#F4F7FA] border border-white/15 hover:border-[#22A9A2]/60 shadow-xs backdrop-blur-md',
     ghost:
-      'bg-transparent hover:bg-black/[0.05] text-slate-700 hover:text-slate-900',
+      'bg-transparent hover:bg-white/[0.06] text-slate-300 hover:text-white',
   }[variant];
 
   const rippleColor =
     variant === 'primary'
-      ? 'bg-[#00524a]'
-      : variant === 'outline' || variant === 'ghost'
-      ? 'bg-[#007f74]/20'
-      : 'bg-white/30';
+      ? 'bg-[#1C8F89]'
+      : 'bg-[#22A9A2]/30';
 
   const content = (
     <>

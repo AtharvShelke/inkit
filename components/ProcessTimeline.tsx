@@ -134,14 +134,14 @@ export function ProcessTimeline() {
           {/* SVG Vertical Bus Line that draws on scroll */}
           <div className="absolute left-2.5 top-6 bottom-6 w-1 pointer-events-none">
             <svg className="w-full h-full overflow-visible" preserveAspectRatio="none">
-              <line x1="2" y1="0" x2="2" y2="100%" stroke="rgba(24, 24, 27, 0.08)" strokeWidth="2" />
+              <line x1="2" y1="0" x2="2" y2="100%" stroke="rgba(255, 255, 255, 0.1)" strokeWidth="2" />
               <line
                 ref={pathLineRef}
                 x1="2"
                 y1="0"
                 x2="2"
                 y2="100%"
-                stroke="#00a397"
+                stroke="#22A9A2"
                 strokeWidth="2.5"
                 strokeDasharray="400"
                 strokeDashoffset="400"
@@ -157,8 +157,8 @@ export function ProcessTimeline() {
                 onClick={() => setActiveStep(idx)}
                 className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer relative ${
                   isActive
-                    ? 'bg-white/10 border-[#22A9A2] shadow-[0_8px_24px_-6px_rgba(34,169,162,0.25)] ring-1 ring-[#22A9A2]/40 text-white'
-                    : 'bg-white/[0.04] border-white/10 hover:border-white/20 text-slate-300 hover:text-white'
+                    ? 'bg-[#0B1928] border-[#22A9A2] shadow-[0_8px_24px_-6px_rgba(34,169,162,0.25)] ring-1 ring-[#22A9A2]/40 text-white'
+                    : 'bg-[#0B1928]/60 border-white/[0.08] hover:border-white/20 text-slate-300 hover:text-white'
                 }`}
               >
                 {/* Node Tick Circle */}
@@ -208,11 +208,17 @@ export function ProcessTimeline() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: MOTION.durations.base, ease: MOTION.easings.smooth }}
-              className="rounded-3xl bg-white/[0.04] border border-white/10 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.3)] p-6 sm:p-8 space-y-6 backdrop-blur-md text-white"
+              className="rounded-3xl bg-[#0B1928]/90 border border-white/10 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)] p-6 sm:p-8 space-y-6 backdrop-blur-2xl text-white relative overflow-hidden"
             >
+              {/* Top rim highlight */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none"
+              />
+
               <div className="flex items-center justify-between pb-4 border-b border-white/10">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#006F65] text-white font-mono font-bold flex items-center justify-center text-xs shadow-xs">
+                  <div className="w-8 h-8 rounded-xl bg-[#22A9A2] text-white font-mono font-bold flex items-center justify-center text-xs shadow-[0_0_12px_rgba(34,169,162,0.4)]">
                     {PROCESS_STEPS[activeStep].number}
                   </div>
                   <div>

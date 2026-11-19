@@ -51,7 +51,7 @@ export default function SceneCanvas() {
     <div
       id="scene-canvas-container"
       aria-hidden="true"
-      className="fixed inset-0 w-full h-full pointer-events-none z-10 overflow-hidden"
+      className="fixed inset-0 w-full h-full pointer-events-none z-0 overflow-hidden"
       style={{ pointerEvents: 'none' }}
     >
       <Canvas

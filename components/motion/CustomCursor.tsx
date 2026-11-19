@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import gsap from 'gsap';
 import { getReducedMotion } from '@/lib/motion';
+import { HERO_CONFIG } from '@/lib/heroConfig';
 
 function subscribeFinePointer(callback: () => void) {
   if (typeof window === 'undefined') return () => {};
@@ -36,6 +37,7 @@ export function CustomCursor() {
   const [cursorLabel, setCursorLabel] = useState<string | null>(null);
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [isHidden, setIsHidden] = useState<boolean>(false);
+  const [hasMoved, setHasMoved] = useState<boolean>(false);
 
   const isFinePointer = useSyncExternalStore(
     subscribeFinePointer,
@@ -60,11 +62,40 @@ export function CustomCursor() {
     const ringY = gsap.quickTo(ring, 'y', { duration: 0.2, ease: 'power3.out' });
 
     let hasRevealed = false;
+    let isZoneBlocked = false;
 
     const onMouseMove = (e: MouseEvent) => {
-      if (!hasRevealed) {
-        gsap.to([dot, ring], { opacity: 1, duration: 0.2 });
-        hasRevealed = true;
+      // In hero section, check layout zone:
+      // Fade out to 0 opacity when x > layoutZones.maskFadeStart (0.52)
+      const heroEl = document.getElementById('hero');
+      let shouldHideInZone = false;
+
+      if (heroEl) {
+        const heroRect = heroEl.getBoundingClientRect();
+        const inHeroVertically = e.clientY >= heroRect.top && e.clientY <= heroRect.bottom;
+        if (inHeroVertically) {
+          const normX = e.clientX / window.innerWidth;
+          if (normX > HERO_CONFIG.layoutZones.maskFadeStart) {
+            shouldHideInZone = true;
+          }
+        }
+      }
+
+      if (shouldHideInZone) {
+        if (!isZoneBlocked) {
+          isZoneBlocked = true;
+          gsap.to([dot, ring], { opacity: 0, duration: 0.15, overwrite: 'auto' });
+        }
+      } else {
+        if (isZoneBlocked) {
+          isZoneBlocked = false;
+          gsap.to([dot, ring], { opacity: 1, duration: 0.2, overwrite: 'auto' });
+        }
+        if (!hasRevealed) {
+          gsap.to([dot, ring], { opacity: 1, duration: 0.2, overwrite: 'auto' });
+          hasRevealed = true;
+          setHasMoved(true);
+        }
       }
 
       dotX(e.clientX);
@@ -87,9 +118,22 @@ export function CustomCursor() {
         setCursorLabel(null);
         return;
       }
+
+      // 2. In hero editorial block or text/CTAs in content zone, hide custom cursor completely
+      const heroContentBlock = target.closest(
+        '#hero .xl\\:col-span-6:nth-child(2), #hero .hero-bottom-bar, #hero h1, #hero p, #hero a, #hero button'
+      );
+      if (heroContentBlock) {
+        setIsHidden(true);
+        setIsHovered(false);
+        setCursorLabel(null);
+        gsap.to([dot, ring], { opacity: 0, duration: 0.15, overwrite: 'auto' });
+        return;
+      }
+
       setIsHidden(false);
 
-      // 2. Interactive link / button / card detection -> Expand ring to 56px
+      // 3. Interactive link / button / card detection -> Expand ring to 56px
       const interactive = target.closest<HTMLElement>(
         'a, button, [role="button"], input[type="submit"], input[type="button"], .cursor-pointer, .card-hover, .case-editorial-card'
       );
@@ -151,14 +195,14 @@ export function CustomCursor() {
   return (
     <div
       id="custom-cursor-container"
-      className="pointer-events-none fixed inset-0 z-[99999] overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-[3] overflow-hidden"
       aria-hidden="true"
     >
       {/* 10px Teal Dot */}
       <div
         ref={dotRef}
         className={`fixed top-0 left-0 w-[10px] h-[10px] rounded-full bg-[#00a397] pointer-events-none transition-opacity duration-200 ${
-          isHidden ? 'opacity-0' : isHovered ? 'opacity-30' : 'opacity-100'
+          !hasMoved || isHidden ? 'opacity-0' : isHovered ? 'opacity-30' : 'opacity-100'
         }`}
       />
 
@@ -166,7 +210,7 @@ export function CustomCursor() {
       <div
         ref={ringRef}
         className={`fixed top-0 left-0 rounded-full border pointer-events-none flex items-center justify-center transition-all duration-200 ease-out ${
-          isHidden ? 'opacity-0 scale-50' : 'opacity-100'
+          !hasMoved || isHidden ? 'opacity-0 scale-50' : 'opacity-100'
         } ${
           isHovered
             ? 'w-[56px] h-[56px] border-[#00a397] bg-[#00a397]/15 backdrop-blur-[1px] shadow-sm'

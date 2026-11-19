@@ -58,28 +58,28 @@ export function ContactForm({ defaultService }: ContactFormProps) {
   };
 
   return (
-    <div className="rounded-3xl bg-white border border-black/[0.08] p-6 sm:p-8 shadow-[0_15px_45px_-10px_rgba(0,0,0,0.05)]">
+    <div className="rounded-3xl bg-[#0B1928]/90 border border-[#94becd]/15 p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl">
       <div className="mb-2">
-        <Eyebrow icon={<Sparkles className="w-4 h-4 text-[#007f74]" />}>
+        <Eyebrow variant="dark" icon={<Sparkles className="w-4 h-4 text-[#22A9A2]" />}>
           Executive enterprise advisory
         </Eyebrow>
       </div>
-      <h3 className="text-xl font-extrabold text-slate-900 tracking-tight mb-6">
+      <h3 className="text-xl font-extrabold text-[#F4F7FA] tracking-tight mb-6">
         Initiate a Confidential Project Consultation
       </h3>
 
       {status === 'success' ? (
-        <div className="p-6 rounded-2xl bg-[#f0f7f5] border border-[#007f74]/30 text-slate-800 space-y-3 animate-in fade-in">
-          <div className="flex items-center gap-2 font-bold text-slate-900">
-            <CheckCircle2 className="w-5 h-5 text-[#007f74]" />
+        <div className="p-6 rounded-2xl bg-[#142D38]/80 border border-[#22A9A2]/40 text-slate-200 space-y-3 animate-in fade-in">
+          <div className="flex items-center gap-2 font-bold text-[#F4F7FA]">
+            <CheckCircle2 className="w-5 h-5 text-[#22A9A2]" />
             <span>Consultation Request Confirmed</span>
           </div>
-          <p className="text-xs leading-relaxed text-slate-600">
+          <p className="text-xs leading-relaxed text-slate-300">
             {feedback} A Managing Enterprise Architect from our Melbourne headquarters or nearest regional hub will reach out within 24 business hours.
           </p>
           <button
             onClick={() => setStatus('idle')}
-            className="text-xs font-bold text-[#007f74] hover:underline pt-2 inline-block cursor-pointer"
+            className="text-xs font-bold text-[#22A9A2] hover:text-[#65DCD0] hover:underline pt-2 inline-block cursor-pointer"
           >
             Submit Another Request →
           </button>
@@ -88,8 +88,8 @@ export function ContactForm({ defaultService }: ContactFormProps) {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label htmlFor="contact-name" className="text-xs font-bold text-slate-700">
-                Full Name <span className="text-rose-500">*</span>
+              <label htmlFor="contact-name" className="text-xs font-bold text-slate-300">
+                Full Name <span className="text-[#22A9A2]">*</span>
               </label>
               <input
                 id="contact-name"
@@ -98,13 +98,13 @@ export function ContactForm({ defaultService }: ContactFormProps) {
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="e.g. David Harrison"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#f8f9fa] border border-black/10 text-slate-900 placeholder-slate-400 text-xs focus:outline-none focus:border-[#00a397] focus:ring-1 focus:ring-[#00a397] transition-all"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#050B17]/80 border border-white/10 text-[#F4F7FA] placeholder-slate-500 text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="contact-email" className="text-xs font-bold text-slate-700">
-                Work Email <span className="text-rose-500">*</span>
+              <label htmlFor="contact-email" className="text-xs font-bold text-slate-300">
+                Work Email <span className="text-[#22A9A2]">*</span>
               </label>
               <input
                 id="contact-email"
@@ -113,44 +113,44 @@ export function ContactForm({ defaultService }: ContactFormProps) {
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="david.harrison@enterprise.com"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#f8f9fa] border border-black/10 text-slate-900 placeholder-slate-400 text-xs focus:outline-none focus:border-[#00a397] focus:ring-1 focus:ring-[#00a397] transition-all"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#050B17]/80 border border-white/10 text-[#F4F7FA] placeholder-slate-500 text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label htmlFor="contact-company" className="text-xs font-bold text-slate-700">Company / Enterprise</label>
+              <label htmlFor="contact-company" className="text-xs font-bold text-slate-300">Company / Enterprise</label>
               <input
                 id="contact-company"
                 type="text"
                 value={formData.company}
                 onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                 placeholder="e.g. Global Logistics Ltd"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#f8f9fa] border border-black/10 text-slate-900 placeholder-slate-400 text-xs focus:outline-none focus:border-[#00a397] focus:ring-1 focus:ring-[#00a397] transition-all"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#050B17]/80 border border-white/10 text-[#F4F7FA] placeholder-slate-500 text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="contact-phone" className="text-xs font-bold text-slate-700">Direct Phone Number</label>
+              <label htmlFor="contact-phone" className="text-xs font-bold text-slate-300">Direct Phone Number</label>
               <input
                 id="contact-phone"
                 type="tel"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 placeholder="+61 400 000 000"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#f8f9fa] border border-black/10 text-slate-900 placeholder-slate-400 text-xs focus:outline-none focus:border-[#00a397] focus:ring-1 focus:ring-[#00a397] transition-all"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#050B17]/80 border border-white/10 text-[#F4F7FA] placeholder-slate-500 text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
               />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="contact-service" className="text-xs font-bold text-slate-700">Capability of Interest</label>
+            <label htmlFor="contact-service" className="text-xs font-bold text-slate-300">Capability of Interest</label>
             <select
               id="contact-service"
               value={formData.serviceOfInterest}
               onChange={(e) => setFormData({ ...formData, serviceOfInterest: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#f8f9fa] border border-black/10 text-slate-900 text-xs focus:outline-none focus:border-[#00a397] focus:ring-1 focus:ring-[#00a397] transition-all cursor-pointer"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#050B17]/90 border border-white/10 text-[#F4F7FA] text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all cursor-pointer"
             >
               <option value="SAP S/4HANA Cloud (Clean Core)">SAP S/4HANA Cloud (Clean Core Migration)</option>
               <option value="SAP Joule & Enterprise AI">SAP Joule &amp; Enterprise AI Copilot</option>
@@ -162,8 +162,8 @@ export function ContactForm({ defaultService }: ContactFormProps) {
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="contact-message" className="text-xs font-bold text-slate-700">
-              Project Context / Transformation Scope <span className="text-rose-500">*</span>
+            <label htmlFor="contact-message" className="text-xs font-bold text-slate-300">
+              Project Context / Transformation Scope <span className="text-[#22A9A2]">*</span>
             </label>
             <textarea
               id="contact-message"
@@ -172,12 +172,12 @@ export function ContactForm({ defaultService }: ContactFormProps) {
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               placeholder="Outline your existing landscape, upgrade deadlines, or specific consulting objectives..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#f8f9fa] border border-black/10 text-slate-900 placeholder-slate-400 text-xs focus:outline-none focus:border-[#00a397] focus:ring-1 focus:ring-[#00a397] transition-all"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#050B17]/80 border border-white/10 text-[#F4F7FA] placeholder-slate-500 text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
             />
           </div>
 
           {status === 'error' && (
-            <div className="flex items-center gap-2 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+            <div className="flex items-center gap-2 p-3 rounded-xl bg-rose-950/40 border border-rose-800/50 text-rose-300 text-xs">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{feedback}</span>
             </div>
@@ -186,7 +186,7 @@ export function ContactForm({ defaultService }: ContactFormProps) {
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="group w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#007f74] hover:bg-[#00635a] text-white font-semibold text-xs tracking-wider uppercase transition-all shadow-[0_4px_16px_rgba(0,127,116,0.25)] hover:shadow-[0_8px_24px_rgba(0,127,116,0.35)] cursor-pointer disabled:opacity-50"
+            className="group w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-bold text-xs tracking-wider uppercase transition-all shadow-[0_0_20px_rgba(34,169,162,0.3)] hover:shadow-[0_0_30px_rgba(34,169,162,0.5)] cursor-pointer disabled:opacity-50"
           >
             <span>{status === 'loading' ? 'Transmitting Details...' : 'Send Confidential Advisory Request'}</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

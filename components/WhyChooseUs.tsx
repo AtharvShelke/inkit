@@ -120,24 +120,24 @@ export function WhyChooseUs() {
       {/* Editorial Header */}
       <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-12 sm:mb-16">
         <div className="flex items-start gap-4 sm:gap-6">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-teal-50 border border-teal-500/20 flex items-center justify-center shrink-0 shadow-sm mt-1">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center shrink-0 shadow-lg shadow-teal-500/5 mt-1">
             <FingerprintMark size={48} glow={true} />
           </div>
           <div>
             <div className="mb-2">
-              <Eyebrow>Enterprise modernization pedigree</Eyebrow>
+              <Eyebrow variant="dark">Enterprise modernization pedigree</Eyebrow>
             </div>
-            <MaskLines as="h2" className="font-display text-h2 font-extrabold text-slate-900 tracking-tight text-balance">
+            <MaskLines as="h2" className="font-display text-h2 font-extrabold text-white tracking-tight text-balance">
               Why choose us
             </MaskLines>
-            <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-[62ch]">
+            <p className="text-sm sm:text-base text-slate-300 mt-2 max-w-[62ch]">
               We fuse deep SAP and cloud architectural rigor with boutique agility, ensuring every digital investment delivers immediate, quantifiable enterprise value.
             </p>
           </div>
         </div>
 
-        <div className="hidden lg:flex items-center gap-2 self-end text-xs font-mono text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full border border-black/[0.06]">
-          <span className="w-2 h-2 rounded-full bg-[#00a397]" />
+        <div className="hidden lg:flex items-center gap-2 self-end text-xs font-mono text-slate-300 bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+          <span className="w-2 h-2 rounded-full bg-[#22A9A2] shadow-[0_0_8px_rgba(34,169,162,0.8)]" />
           <span>4 ARCHITECTURAL PILLARS</span>
         </div>
       </div>
@@ -148,9 +148,15 @@ export function WhyChooseUs() {
         className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
       >
         {/* Lead Featured Tile (Cols 1-5): Around the clock support with delivery centers */}
-        <div className="why-tile lg:col-span-5 group relative p-8 rounded-[24px] bg-white border border-black/[0.08] shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden cursor-default min-h-[380px]">
+        <div className="why-tile lg:col-span-5 group relative p-8 rounded-[24px] bg-[#0B1928]/85 backdrop-blur-xl border border-white/[0.08] hover:border-[#22A9A2]/40 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6)] hover:shadow-[0_16px_48px_-10px_rgba(0,0,0,0.7),0_0_24px_rgba(34,169,162,0.15)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden cursor-default min-h-[380px]">
+          {/* Subtle Directional Top Rim Light */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none"
+          />
+
           {/* Organic Animated Blob Accent in Card Background */}
-          <div className="absolute -right-12 -bottom-12 pointer-events-none opacity-25 group-hover:opacity-40 group-hover:scale-125 transition-all duration-500 will-change-transform">
+          <div className="absolute -right-12 -bottom-12 pointer-events-none opacity-20 group-hover:opacity-35 group-hover:scale-125 transition-all duration-500 will-change-transform">
             <Blob
               color={leadTile.color}
               shape={leadTile.shape}
@@ -163,51 +169,51 @@ export function WhyChooseUs() {
           <div className="relative z-10 space-y-5">
             <div className="flex items-center justify-between">
               <div
-                className="w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:rotate-2"
+                className="w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:rotate-2"
                 style={{ backgroundColor: leadTile.accentHex }}
               >
                 <LeadIcon className="w-7 h-7 stroke-[2.2]" />
               </div>
-              <span className="text-xs font-sans font-semibold tracking-normal px-3 py-1 rounded-full bg-coral-50 text-coral-700 border border-coral-200">
+              <span className="text-xs font-sans font-semibold tracking-normal px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10">
                 {leadTile.tag}
               </span>
             </div>
 
-            <h3 className="font-display text-2xl font-bold text-slate-900 group-hover:text-teal-900 transition-colors">
+            <h3 className="font-display text-2xl font-bold text-white group-hover:text-teal-200 transition-colors">
               {leadTile.title}
             </h3>
 
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-slate-300 leading-relaxed">
               {leadTile.description}
             </p>
 
             {/* Global Follow-The-Sun GDC Hubs */}
-            <div className="pt-3 grid grid-cols-2 gap-2 text-xs font-sans text-slate-500 border-t border-black/[0.06]">
+            <div className="pt-3 grid grid-cols-2 gap-2 text-xs font-sans text-slate-300 border-t border-white/10">
               <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="w-2 h-2 rounded-full bg-teal-400" />
                 <span>Melbourne (HQ)</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="w-2 h-2 rounded-full bg-teal-400" />
                 <span>Dubai (EMEA)</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="w-2 h-2 rounded-full bg-teal-400" />
                 <span>Houston (Americas)</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="w-2 h-2 rounded-full bg-teal-400" />
                 <span>Bengaluru (GDC)</span>
               </div>
             </div>
           </div>
 
-          <div className="relative z-10 pt-4 mt-6 border-t border-black/[0.05] flex items-center justify-between text-xs font-semibold text-slate-700">
+          <div className="relative z-10 pt-4 mt-6 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-slate-300">
             <span className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: leadTile.accentHex }} />
               <span>{leadTile.stat}</span>
             </span>
-            <span className="text-coral-600 font-mono">100% SOURCED</span>
+            <span className="text-teal-300 font-mono">100% SOURCED</span>
           </div>
         </div>
 
@@ -218,10 +224,16 @@ export function WhyChooseUs() {
             return (
               <div
                 key={idx}
-                className="why-tile group relative p-7 rounded-[22px] bg-white border border-black/[0.08] shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col lg:flex-row lg:items-center justify-between gap-6 overflow-hidden cursor-default"
+                className="why-tile group relative p-7 rounded-[22px] bg-[#0B1928]/80 backdrop-blur-xl border border-white/[0.08] hover:border-[#22A9A2]/40 shadow-[0_10px_32px_-10px_rgba(0,0,0,0.5)] hover:shadow-[0_14px_40px_-10px_rgba(0,0,0,0.6),0_0_20px_rgba(34,169,162,0.12)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col lg:flex-row lg:items-center justify-between gap-6 overflow-hidden cursor-default"
               >
+                {/* Subtle Directional Top Rim Light */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none"
+                />
+
                 {/* Organic Animated Blob Accent in Card Background */}
-                <div className="absolute -right-10 -bottom-10 pointer-events-none opacity-20 group-hover:opacity-35 group-hover:scale-125 transition-all duration-500 will-change-transform">
+                <div className="absolute -right-10 -bottom-10 pointer-events-none opacity-15 group-hover:opacity-30 group-hover:scale-125 transition-all duration-500 will-change-transform">
                   <Blob
                     color={tile.color}
                     shape={tile.shape}
@@ -241,23 +253,23 @@ export function WhyChooseUs() {
 
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-sans font-semibold tracking-normal px-2.5 py-0.5 rounded bg-black/[0.04] text-slate-600">
+                      <span className="text-xs font-sans font-semibold tracking-normal px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">
                         {tile.tag}
                       </span>
                     </div>
 
-                    <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900 group-hover:text-teal-900 transition-colors">
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-white group-hover:text-teal-200 transition-colors">
                       {tile.title}
                     </h3>
 
-                    <p className="text-sm text-slate-600 leading-relaxed max-w-[54ch]">
+                    <p className="text-sm text-slate-300 leading-relaxed max-w-[54ch]">
                       {tile.description}
                     </p>
                   </div>
                 </div>
 
-                <div className="relative z-10 shrink-0 self-start lg:self-center pt-3 lg:pt-0 border-t lg:border-t-0 lg:border-l border-black/[0.06] lg:pl-6 text-xs font-semibold text-slate-600">
-                  <div className="flex items-center gap-1.5 font-mono text-slate-700">
+                <div className="relative z-10 shrink-0 self-start lg:self-center pt-3 lg:pt-0 border-t lg:border-t-0 lg:border-l border-white/10 lg:pl-6 text-xs font-semibold text-slate-300">
+                  <div className="flex items-center gap-1.5 font-mono text-slate-300">
                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: tile.accentHex }} />
                     <span>{tile.stat}</span>
                   </div>

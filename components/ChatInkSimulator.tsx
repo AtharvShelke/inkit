@@ -70,11 +70,17 @@ export function ChatInkSimulator() {
   };
 
   return (
-    <div className="relative rounded-3xl bg-[#021c17] border border-white/10 p-6 sm:p-10 lg:p-12 text-white shadow-2xl select-none">
+    <div className="relative rounded-3xl bg-[#0B1928]/90 border border-white/10 p-6 sm:p-10 lg:p-12 text-white shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)] select-none backdrop-blur-2xl overflow-hidden">
+      {/* Top rim highlight */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none"
+      />
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Left Explanation Column (No Nested Cards) */}
         <div className="lg:col-span-6 space-y-6">
-          <Eyebrow variant="forest" icon={<Sparkles className="w-3.5 h-3.5 text-teal-300" />}>
+          <Eyebrow variant="dark" icon={<Sparkles className="w-3.5 h-3.5 text-teal-300" />}>
             Proprietary innovation · SAP store certified
           </Eyebrow>
 
@@ -111,7 +117,7 @@ export function ChatInkSimulator() {
 
         {/* Right Interactive Simulator (No Nested Cards) */}
         <div className="lg:col-span-6">
-          <div className="rounded-2xl bg-[#011410] border border-white/10 overflow-hidden shadow-xl flex flex-col h-[440px]">
+          <div className="rounded-2xl bg-[#050B17] border border-white/15 overflow-hidden shadow-2xl flex flex-col h-[440px]">
             {/* Phone Screen Header */}
             <div className="px-5 py-3.5 bg-white/[0.04] border-b border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -138,7 +144,7 @@ export function ChatInkSimulator() {
                   <div
                     className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl ${
                       m.sender === 'candidate'
-                        ? 'bg-[#00635a] text-white rounded-br-xs'
+                        ? 'bg-[#22A9A2] text-white shadow-[0_0_12px_rgba(34,169,162,0.3)] rounded-br-xs'
                         : 'bg-white/10 text-slate-100 rounded-bl-xs'
                     }`}
                   >

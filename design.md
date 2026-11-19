@@ -1,43 +1,23 @@
-# Ink IT Solutions — Design System v3.0 ("Fingerprint Futurism")
+# Ink IT Solutions — Comprehensive Design System & Implementation Architecture ("DESIGN.md")
 
-> **Document Status:** Authoritative Design System Specification & Source of Truth (v3.0 Production)  
-> **Supersedes:** v2.0 ("Playful Futurism") and v1.0 ("Sterile SaaS")  
+> **Document Status:** Authoritative Design System Specification & Complete Implementation Dossier (v4.3 Production)  
+> **Design Codename:** "Fingerprint Futurism" / "Spatial Midnight Elevation"  
+> **Source of Truth:** Production codebase (`app/`, `components/`, `lib/`, `data/`, `public/brand/`)  
 > **Core Concept:** "Ink meets Architecture" — Organic brand warmth synthesized with enterprise cloud precision.  
 > **Tech Stack:** Next.js (App Router) · React 19 / TypeScript · Tailwind CSS · GSAP (ScrollTrigger) · Lenis Smooth Scroll · Motion (`motion/react`) · React Three Fiber + Drei (`View`, `PerspectiveCamera`, `PerformanceMonitor`) · Three.js `SVGLoader`.  
-> **Banned Elements:** No mascots, characters, disembodied limbs, or Rive/Lottie character files across any scene, loader, or asset.  
+> **Brand Protagonist:** 16-Ridge Ink IT Fingerprint Mark (`#22A9A2`, `/public/brand/ink-fingerprint-mark.svg`).  
+> **Compliance & Guardrails:** WCAG 2.2 AA (0 Critical, 0 Serious Violations) · ISO/IEC 27001:2022 ISMS · Absolute Mascot & Character Ban.  
 
 ---
 
-## 0. Audit & Evolution Log
+## 1. Executive Summary & Design System Identity
 
-### 0.1 Why Earlier Iterations Failed
-| # | Architectural Flaw in v1 / v2 | Impact & User Consequence | Remediation in v3.0 |
-|---|---|---|---|
-| 1 | **Brand Identity Stripped** | Mascots felt juvenile; removing blobs, waves, and green bands produced a sterile SaaS template. | Banned mascots permanently. Restored authentic organic ink language: 16-ridge fingerprint protagonist, multi-layer waves, and morphing blobs. |
-| 2 | **Broken Hero Composition** | Clipped 3D crystal, orphaned headline words, CTAs forced below the fold at 1440×900. | Rebuilt as split 12-column grid (`ArchitecturalHero.tsx`). H1, subcopy, dual CTAs, and trust row guaranteed above fold at 1440×900, 1920×1080, and 390×844. |
-| 3 | **Hero-Only 3D Canvas** | 3D was confined to the hero, creating an abrupt visual drop-off on scroll. | Built single shared global canvas (`SceneCanvas.tsx`) hosting Drei scoped `<View>`s across Scenes 1, 4, and 8 with 0 context leaks. |
-| 4 | **The "Mono Micro-Label" Epidemic** | Tiny uppercase monospace tags applied indiscriminately to headings, eyebrows, and buttons. | Enacted strict **"Mono Diet"**: monospace strictly reserved for verified technical metrics and coordinates. Sizing hard-capped at ≥ 12px. |
-| 5 | **Nested Card Clutter** | Cards nested inside cards created visual noise and broke accessibility tree hierarchy. | Zero nested cards rule: all surfaces use flat L1/L2 elevation with clear padding and 1px hairline borders (`rgba(24, 24, 27, 0.08)`). |
-| 6 | **Unverified Metrics & Hallucinations** | Speculative claims ("100% Clean Core", "<18ms latency", "10 hubs") created legal and client trust risks. | Every statistic, badge, client quote, and service verified against live Australian operations and enterprise case dossiers. |
-| 7 | **Drei View Scissor & Canvas Smear** | Scissored per-view rendering caused uncleared background buildup and black core rendering. | Implemented `CanvasFrameClear` priority-0 full-frame clear and custom `gl.render` scissored viewport clear. |
-| 8 | **WCAG 2.2 AA Contrast Failures** | Default brand teal (`#00a397`) failed the 4.5:1 text contrast ratio on light canvas backgrounds. | Standardized accessible text tokens (`#007f74` at 4.6:1 and `#005a52` at 7.5:1), achieving 0 axe-core violations across all routes. |
+The Ink IT Solutions platform redesign embodies **"Fingerprint Futurism"** — a synthesis of enterprise cloud architecture and organic brand warmth under the organizing concept of **"Ink meets Architecture"**:
 
-### 0.2 Major Milestones in v3.0 Implementation
-- **R1-1 (Mascot Purge):** Removed all character assets (`animal-mascot.svg`, `mascot-hand.svg`), banned `/mascot|rive/i` via ESLint, and established `qa/no-mascot.spec.ts`.
-- **R1-2 & R1-3 (Motion Guard & Context Fixes):** Repaired WebGL context leak, established `qa/motion-health.spec.ts`, and verified Lenis ↔ ScrollTrigger synchronization.
-- **R2 (Shared Canvas Clearing Breakthrough):** Resolved Drei View scissor clearing limitation via `CanvasFrameClear.tsx` and custom renderer patch in `SceneCanvas.tsx`.
-- **Phase 10–13 (Scene Assembly & Fluid Polish):** Assembled all 8 scenes, `FingerprintRidgeArt.tsx`, `TactileServiceCard` 3D tilt, and `KineticAboutOverview.tsx`.
-- **Phase 14 (Performance & Accessibility Audit):** Achieved 94/100 Lighthouse desktop score, sub-2.5s mobile LCP, decoupled 3D bundle via `requestIdleCallback`, and verified 0 critical/serious axe-core violations.
-
----
-
-## 1. Design Philosophy: "Fingerprint Futurism"
-
-### 1.1 "Ink meets Architecture", Made Literal
-The visual language operates on the deliberate collision between organic fluidity and technical engineering:
-- **Ink (Organic Warmth):** Represents the human touch, consultative empathy, and custom craftsmanship. Rendered via fluid multi-layer wave dividers (`WaveDivider.tsx`), organic morphing SVG blobs (`Blob.tsx`), circular expanding ink portals (`BlobPortal.tsx`), and the authentic 16-ridge biological fingerprint mark.
-- **Architecture (Enterprise Rigor):** Represents SAP Clean Core precision, ISO 27001 governance, and mission-critical cloud stability. Rendered via a strict 12-column structural grid, hairline borders (`1px solid rgba(24, 24, 27, 0.08)`), crisp directional lighting (315° elevation model), and constrained data typography.
-- **The Design Contract:** Every viewport must juxtapose **one organic element** with **one architectural element** to maintain equilibrium.
+- **"Ink" (Organic Warmth):** Organic morphing shapes, multi-layered liquid wave dividers, circular ink-bleed portals, and the signature 16-ridge biological fingerprint mark.
+- **"Architecture" (Enterprise Rigor):** Strict 12-column structural grid, hairline borders (`1px solid rgba(255, 255, 255, 0.08)` / `border-subtle`), constrained typography, orbital paths, and monospace notation reserved exclusively for verified metrics.
+- **The Fingerprint as Protagonist:** The 16-ridge Ink IT fingerprint mark is the hero celestial body. In 3D space, it serves as the central "planet core", with enterprise capabilities (SAP S/4HANA, Joule AI, BTP Cloud, Analytics) orbiting as physical satellites. In 2D space, it appears as watermarks, corner aura badges, and section anchors.
+- **Anti-Gimmick Guarantee:** Cartoon characters, mascots, floating disembodied limbs, and playful animation presets (`juggle`, `celebrate`, `present`, `think`) are permanently banned across all components, lint rules, and test suites.
 
 ```
        ORGANIC ("Ink")                          ARCHITECTURAL ("Structure")
@@ -50,462 +30,418 @@ The visual language operates on the deliberate collision between organic fluidit
                  │                                            │
                  └───────────────────────┬────────────────────┘
                                          ▼
-                             "FINGERPRINT FUTURISM"
-                 Enterprise Rigor · Human Pedigree · High Immersion
+                        "FINGERPRINT FUTURISM" (v4.3)
+                 Spatial Midnight · Enterprise Rigor · High Immersion
 ```
 
-### 1.2 The Fingerprint as Protagonist
-The Ink IT 16-ridge fingerprint mark (`/public/brand/ink-fingerprint-mark.svg`) is the central celestial protagonist:
-- **In 3D Space:** Serves as the central extruded planet core (`FingerprintPlanet`), around which verified enterprise services orbit as physical satellites in Scene 1, rewires as an enterprise hub in Scene 4b, and converges back into the core in Scene 8.
-- **In 2D Space:** Acts as a large faint 3-layer parallax background art behind the services rail (`FingerprintRidgeArt.tsx`), watermark corner stamps on proof tiles (`StatsTiles.tsx`), and visual anchors in section headers.
-
-### 1.3 Core Axioms
-1. **One Focal Point per Viewport:** No competing visual hierarchies; each scene has one primary anchor.
-2. **Scenes, Not Sections:** 8 distinct thematic scenes alternating deliberately between light canvas, deep forest green, dark enterprise 950, and warm cream.
-3. **Colour is Earned:** Deep forest green and brand teal carry enterprise pedigree; coral, amber, plum, and periwinkle appear strictly in controlled micro-dosages (maximum 3 accent hues per viewport).
-4. **Motion Has Meaning:** Animations only reveal structure, demonstrate causality, or respond to pointer intention.
-5. **Content Integrity:** Zero placeholder text, fake statistics, or invented metrics. All data originates from verified repository records.
+### 1.1 Evolution Log: How the Architecture Matured
+| Stage | Architectural Flaw in Prior Versions | Remediation in v4.3 Implementation |
+|---|---|---|
+| **v1.0 (Sterile SaaS)** | Stripped brand identity down to generic white cards and corporate blue buttons. Felt like an unbranded template. | Established the 16-ridge fingerprint mark as the celestial protagonist. Introduced organic ink language and liquid wave dividers. |
+| **v2.0 (Playful Futurism)** | Over-corrected with cartoon characters, floating mascot limbs, and busy decorative clutter that undermined enterprise credibility. | Enacted permanent mascot ban enforced via ESLint `no-restricted-imports` and `qa/no-mascot.spec.ts`. Restored enterprise gravitas. |
+| **v3.0 (Fingerprint Futurism Baseline)** | Introduced the 3D fingerprint core, but mixed light cream surfaces with dark 3D canvases, causing visual jarring and scissor smear. | Solved Drei View scissor clearing limitation via priority-0 transparent frame clearing (`CanvasFrameClear.tsx`) and single canvas hosting. |
+| **v4.x (Spatial Midnight Elevation)** | Light cream bands broke cinematic flow; 3D core was obscured behind headline text on desktop viewports. | Elevated the entire platform to a cohesive **Spatial Midnight** environment (`#050B17`). Implemented screen-space content protection zones, cinematic volumetric lighting, and saturated satellite orbits (`lib/heroConfig.ts`). |
 
 ---
 
-## 2. Color System & Design Tokens
+## 2. Design Philosophy: "Ink meets Architecture"
 
-### 2.1 Brand Core Tokens (`app/globals.css` & `lib/tokens.ts`)
-```css
-:root {
-  /* Brand Core */
-  --ink-logo-teal:      #22A9A2;   /* Exact fingerprint SVG fill and 3D extruded core */
-  --ink-forest-900:     #1f3d2b;   /* Deepest forest green scene background */
-  --ink-forest-700:     #3f7a55;   /* Mid-tone accent bands and container fills */
-  --ink-forest-500:     #5b9a6f;   /* Middle wave divider layer */
-  --ink-mint-200:       #cfe6d3;   /* Light wave tint and hero ambient 3D glow */
-  --ink-teal-500:       #00a397;   /* Interactive brand teal (buttons, cursor ring) */
-  --ink-teal-600:       #00857b;   /* Primary hover states and dark-on-light heading accent */
-  --ink-teal-100:       #e6f6f4;   /* Subtle badge fills and wave back layer */
+### 2.1 The Two Polarities
+The visual language operates on the deliberate collision between organic fluidity and technical engineering:
+1. **Ink (Organic Fluidity & Craft):** Represents the consultative human touch, deep architecture empathy, and bespoke software delivery. Manifests through:
+   - Fluid 3-layer wave boundary dividers (`WaveDivider.tsx`).
+   - Morphing SVG ambient blobs (`Blob.tsx`).
+   - Circular ink-bleed route transitions (`BlobPortal.tsx`).
+   - The 16-ridge biological fingerprint mark (`FingerprintMark.tsx`, `FingerprintRidgeArt.tsx`).
+2. **Architecture (Enterprise Rigor & Precision):** Represents SAP Clean Core precision, ISO 27001 governance, and mission-critical cloud stability. Manifests through:
+   - Strict 12-column structural grid (`1280px` maximum content width).
+   - Razor hairline borders (`1px solid rgba(255, 255, 255, 0.08)`).
+   - Directional elevation lighting (315° elevation model with spatial bloom).
+   - Constrained monospace telemetry diet (`GeistMono`).
 
-  /* Controlled Accents (Max 3 per Viewport) */
-  --ink-coral-500:      #ee6f6c;   /* Around-the-clock support badge / outer orbit ring */
-  --ink-amber-400:      #f7bf6c;   /* Swift implementation badge / CX nodes */
-  --ink-periwinkle-400: #7f95d8;   /* Middle orbit ring / SAP BTP nodes */
-  --ink-plum-700:       #4b3f8f;   /* ROI-driven strategy badge / Joule AI nodes */
-
-  /* Neutrals & Surfaces */
-  --canvas:             #fcfbf9;   /* Warm off-white primary light canvas */
-  --cream-100:          #f5f4f0;   /* Secondary surface and footer background */
-  --cream-200:          #ebe8df;   /* Scene 5 verified proof background (#f7f5f0) */
-  --ink-950:            #111513;   /* Near-black dark surface with green undertones */
-
-  /* Text Tiers */
-  --text-strong:        #18181b;   /* High-contrast headings and body on light */
-  --text-body:          #3f4a44;   /* Secondary explanatory copy */
-  --text-muted:         #6b7770;   /* Supporting metadata, timestamps, disabled indicators */
-}
-```
-
-### 2.2 Accessible Contrast Overrides (WCAG 2.2 AA Compliance)
-To satisfy the mandatory 4.5:1 text contrast threshold on light surfaces (`#fcfbf9` and `#ffffff`), the following accessible overrides are strictly applied:
-- **Primary Teal Foreground Copy:** `#007f74` (contrast ratio **4.6:1** against white).
-- **High-Emphasis Teal Headings & Eyebrows:** `#005a52` (contrast ratio **7.5:1** against white).
-- **Dark Mode White Text:** Pure `#ffffff` and `#e2e8f0` against `--ink-forest-900` and `--ink-950`.
-
-### 2.3 Scene Thematic Mapping
-| Scene | Target Section | Surface Token | Text Token | Boundary Transition |
-|---|---|---|---|---|
-| **Scene 1** | Architectural Hero | `--canvas` (`#fcfbf9`) | `--text-strong` (`#18181b`) | Initial Viewport (Top) |
-| **Scene 2** | Discover What We Do | `--ink-forest-900` (`#1f3d2b`) | `#ffffff` | **T1** Ink Wave Wipe (Variant A) |
-| **Scene 3** | Why Choose Us | `--canvas` (`#fcfbf9`) | `--text-strong` (`#18181b`) | **T1** Ink Wave Wipe (Variant B) |
-| **Scene 4a**| Kinetic Philosophy Overview | Deep Forest (`#142b1e`) | `#ffffff` | **T2** BlobPortal (Circle Clip-Path) |
-| **Scene 4b**| Flagship Architecture Explorer| `--ink-950` (`#111513`) | `#ffffff` | **T1** Ink Wave Wipe (Variant C) |
-| **Scene 4c**| Capabilities & Process Timeline| `--ink-950` (`#111513`) | `#ffffff` | Continuous Dark Floor |
-| **Scene 5** | Verified Enterprise Proof | `--cream-200` (`#f7f5f0`) | `--text-strong` (`#18181b`) | **T1** Ink Wave Wipe (Variant C) |
-| **Scene 6** | Transformation Dossiers | `--canvas` (`#fcfbf9`) | `--text-strong` (`#18181b`) | **T1** Ink Wave Wipe (Variant A) |
-| **Scene 7** | ROI Calculator & ChatINK | Deep Forest (`#021814`) | `#ffffff` | **T1** Ink Wave Wipe (Variant B) |
-| **Scene 8** | Consultation & Master Footer | `--canvas` → `--cream-100` | `--text-strong` / `#ffffff`| **T1** Ink Wave Wipe (Variant C) |
-
-### 2.4 Elevation & Light Model (Directional Light at 315°)
-- **L0 (Canvas Floor):** `background: var(--canvas); border: transparent; box-shadow: none;`
-- **L1 (Base Cards):** `border: 1px solid rgba(24, 24, 27, 0.08); box-shadow: 0 1px 3px rgba(0,0,0,0.02), 0 4px 12px rgba(0,0,0,0.03);`
-- **L2 (Interactive Hover Lift):** `transform: translateY(-4px); border-color: rgba(0, 163, 151, 0.35); box-shadow: 0 8px 24px -6px rgba(0, 163, 151, 0.16), 0 2px 6px -1px rgba(0, 0, 0, 0.04);`
-- **L3 (Floating Overlay / Nav Pill):** `backdrop-filter: blur(16px); background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(24, 24, 27, 0.1); box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.12);`
-- **Rule:** Strict prohibition of nested cards (no card placed inside another card).
+### 2.2 The 16-Ridge Fingerprint Protagonist
+The Ink IT fingerprint mark (`/public/brand/ink-fingerprint-mark.svg`) contains exactly 16 discrete biometric ridges (`ridge-00` through `ridge-15`):
+- **Official Brand Fill:** `#22A9A2` (True Brand Teal).
+- **3D Planet Core (`FingerprintPlanet` in `FingerprintCore.tsx`):** The 16 SVG path vectors are parsed via Three.js `SVGLoader`, extruded with bevel segments, curved over a convex parabolic dome, and rendered with custom ceramic-glass `MeshPhysicalMaterial`.
+- **2D Parallax Artwork (`FingerprintRidgeArt.tsx`):** Serves as a 3-layer parallax background art behind the services rail and section backdrops with opacity varying from 0.04 to 0.12.
+- **Micro-Watermarks (`StatsTiles.tsx` & `PremiumCard.tsx`):** Positioned in tile corners as authentic proof marks of engineering craftsmanship.
 
 ---
 
-## 3. Typography & Hierarchy
+## 3. Color System & Design Tokens
 
-### 3.1 Type Families
-1. **Display Headings:** `Bricolage_Grotesque` (`--font-display`, variable weights 700–800).
-   - Modern, geometric, sharp grotesque with high organic warmth.
-   - Required attribute: `text-wrap: balance` to prevent orphan words and awkward line wrapping.
-2. **Body & Interface:** `Geist Sans` (`--font-sans`, weights 400, 500, 600).
-   - High legibility neo-grotesque engineered for technical UI, navigation, and paragraphs.
-   - Paragraph width hard-capped at `max-w-[62ch]`.
-3. **Data Monospace:** `Geist Mono` (`--font-mono`, weight 600).
-   - Reserved strictly for real numerical data, telemetry, and coordinates.
+Design tokens are declared in `app/globals.css` and mapped to Tailwind CSS utilities via the `@theme inline` block and `lib/heroConfig.ts`.
 
-### 3.2 Fluid Scale Tokens
-| Token | Sizing Rule | Weight | Line Height | Tracking | Application |
+### 3.1 Master Spatial Midnight Palette
+| Token Variable | Hex / Value | Architectural Role & Application |
+|---|---|---|
+| `--space-midnight` | `#050B17` | Global environment base, deep void backdrop, body background |
+| `--space-navy` | `#081426` | Deep atmospheric navy, hero radial center, section gradient floor |
+| `--space-surface` | `#0B1928` | Elevated dark surface, L1 card background (80% backdrop blur) |
+| `--space-surface-sub` | `#102432` | Secondary elevated surface, nested telemetry containers, active tabs |
+| `--space-surface-teal` | `#142D38` | Subtle teal-tinted surface for active states and selected chips |
+
+### 3.2 Brand Core & Precision Accents
+| Token Variable | Hex / Value | Architectural Role & Application |
+|---|---|---|
+| `--teal-core` / `--ink-logo-teal` | `#22A9A2` | Official fingerprint brand mark color, extruded 3D core, emissive glows |
+| `--teal-primary` | `#12B8AD` | Primary buttons, interactive links, custom cursor ring |
+| `--teal-bright` | `#21C9BE` | Bright cyan-teal highlights, headline accents, active badges |
+| `--teal-glow` | `#65DCD0` | Soft illuminated teal, atmospheric halo, volumetric ray highlight |
+| `--ink-teal-600` | `#1C8F89` | Hover/active interactive button states |
+| `--ink-teal-100` | `rgba(34, 169, 162, 0.12)` | Subtle chip backgrounds, tag fills, badge backdrops |
+
+### 3.3 Saturated 4-Family Satellite Palettes (`lib/heroConfig.ts`)
+Each orbiting capability satellite possesses a distinct physical hue family:
+| Capability Node | Base Hex | Emissive Hex | Glow Hex | Sheen Hex | Orbit Ring Hex |
 |---|---|---|---|---|---|
-| `display-xl` | `clamp(2.75rem, 5.5vw + 1rem, 5.5rem)` | 800 | 1.02 | -0.03em | Hero H1 primary headline |
-| `display-lg` | `clamp(2.25rem, 4vw + 1rem, 4.0rem)` | 800 | 1.05 | -0.025em | Major editorial headlines |
-| `h2` | `clamp(1.75rem, 2.5vw + 1rem, 2.75rem)` | 700–800 | 1.15 | -0.02em | Section titles |
-| `h3` | `clamp(1.25rem, 1.5vw + 0.75rem, 1.5rem)` | 700 | 1.25 | -0.01em | Service and card titles |
-| `body-lg` | `1.125rem` (18px) | 400 | 1.60 | 0.00em | Hero subcopy, lead introductions |
-| `body` | `1.000rem` (16px) | 400–500 | 1.60 | 0.00em | Standard body copy |
-| `small` | `0.875rem` (14px) | 500 | 1.50 | 0.00em | Secondary metadata, badges |
-| `mono-label`| `max(0.75rem, 12px)` (12px min) | 600 | 1.20 | +0.06em | Step indices, verified metrics |
+| **SAP S/4HANA (ERP)** | `#2F7BFF` | `#1A5BD8` | `#68A2FF` | `#C5DBFF` | `#2F7BFF` |
+| **SAP BTP (Cloud Extensibility)** | `#5ED8FF` | `#25B4E6` | `#9EE9FF` | `#E0F8FF` | `#5ED8FF` |
+| **Analytics Cloud (Intelligence)** | `#9B6BFF` | `#763EF2` | `#C4A6FF` | `#EBE2FF` | `#9B6BFF` |
+| **Clean Core & Joule AI (Architecture)** | `#FFB547` | `#E08C16` | `#FFD28A` | `#FFF0D4` | `#FFB547` |
 
-### 3.3 The Mono Diet
-- Monospace typography is strictly banned from eyebrows, navigation links, primary buttons, section headings, and descriptive body paragraphs.
-- Monospace is permitted **only** for verified numerical figures, step counters (`STEP 01`), ROI readouts (`$550,000`), coordinates, and technical statuses.
-- No typography on the entire site may render below 12px (`text-xs`).
+### 3.4 Atmosphere & Volumetric Color System
+| Role | Hex / Value | Architectural Usage |
+|---|---|---|
+| **Deep Void Fog** | `#050B17` (density 0.024) | Three.js `fogExp2` fading geometries into the spatial floor |
+| **Volumetric Deep Teal** | `#063C43` | Mid-depth nebula haze, procedural environment reflection map |
+| **Volumetric Cyan** | `#28C6C0` | Light shafts, atmospheric horizon sheet, planet rim light |
+| **Volumetric Soft Teal** | `#42D9CC` | Core horizon bloom, local point light fill |
+| **Volumetric Indigo** | `#28204B` | Restrained background nebula depth, upper-right rim kicker |
+| **Volumetric Amber** | `#FFB547` | Subtle counter-reflection (echoing SAP Gold Partner status) |
 
----
+### 3.5 High-Contrast Typography & Surface Borders
+| Token Variable | Hex / Value | Contrast Ratio & Usage |
+|---|---|---|
+| `--text-primary` | `#F4F7FA` | Primary high-contrast headings and lead copy (15.8:1 on `#050B17`) |
+| `--text-secondary` | `#CBD5E1` | Secondary body text and descriptive paragraphs (11.2:1 on `#050B17`) |
+| `--text-muted` | `#8797AA` | Muted metadata, timestamps, and mono telemetry labels (6.4:1 on `#050B17`) |
+| `--border-subtle` | `rgba(148, 190, 205, 0.12)` | Hairline container borders, table dividing rules |
+| `--border-accent` | `rgba(45, 205, 193, 0.22)` | Hover borders for interactive cards and input focus rings |
+| `--border-glass` | `rgba(255, 255, 255, 0.08)` | Top rim card highlights and floating navigation border |
 
-## 4. Layout, Framework & Global Shell
-
-### 4.1 Structural Container Alignment
-- All major sections and the navbar share `.container-ink`:
-  ```css
-  .container-ink {
-    width: 100%;
-    max-width: 1200px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-  @media (min-width: 640px) {
-    .container-ink {
-      padding-left: 24px;
-      padding-right: 24px;
-    }
-  }
-  ```
-- Guarantees 1px left-alignment between the navbar logo and the hero H1 heading across all viewport resolutions.
-
-### 4.2 Floating Pill Navbar (`components/Navbar.tsx`)
-- Floating glassmorphism pill with `elevation-l3` (`backdrop-blur-xl`, `bg-white/80`).
-- **Dynamic Scroll Mechanics:**
-  - Standard height: 64px (`h-16`). Compacts smoothly to 56px (`h-14`) after scrolling past 80px.
-  - Smart hiding: Translates upward by `-96px` on downward scroll velocity; restores instantly on upward scroll using GSAP ticker.
-- **Center Navigation:** 5 items in sentence case:
-  - *Services:* 2-column mega-menu covering SAP S/4HANA Cloud, Joule AI, CX, BTP, and PeopleSoft CoE.
-  - *Products:* Direct routing to `/products` (ChatINK and SAPBlox).
-  - *Case studies:* Direct routing to `/case-study`.
-  - *About:* Dropdown covering Company Heritage (`/about-us`) and Global Competency Center (`/gcc`).
-  - *Insights:* Direct routing to thought-leadership articles (`/blog`).
-  - Active indicator: Sliding teal underline powered by Framer Motion's `layoutId="navbar-active-indicator"`.
-- **Right Action Cluster:**
-  - Command Palette Search icon button (`⌘K` modal trigger).
-  - Magnetic "Get in touch" CTA button featuring dynamic pointer pulling (`x * 0.2`, `y * 0.25`) and expanding radial ink ripple click effect.
-- **Mobile Drawer:** Full-screen accessible dialog rendered into `document.body` via React Portal. Includes focus trapping, ESC key listener, and 0.05s staggered slide reveals.
-
-### 4.3 Custom Cursor (`components/motion/CustomCursor.tsx`)
-- Active exclusively on fine pointer hardware (`(pointer: fine)` and touch points = 0).
-- Structure:
-  - Inner center dot: 10px teal dot tracked with high-frequency GSAP `quickTo` (`0.08s` duration).
-  - Outer ring: 36px ring with smooth easing (`0.2s` duration).
-- Hover expansion: Expands to 56px over interactive links, buttons, and `.card-hover`, displaying contextual action labels (`"View"`, `"Drag"`, `"Open"`).
-- Smart suppression: Automatically hides when hovering text inputs, textareas, selects, or contenteditable regions.
+### 3.6 Elevation & Spatial Shadows
+- `--shadow-spatial-sm`: `0 2px 8px rgba(0, 0, 0, 0.35)`
+- `--shadow-spatial-md`: `0 8px 24px -4px rgba(0, 0, 0, 0.45), 0 0 16px -2px rgba(34, 169, 162, 0.08)`
+- `--shadow-spatial-lg`: `0 20px 48px -12px rgba(0, 0, 0, 0.60), 0 0 24px -4px rgba(34, 169, 162, 0.15)`
 
 ---
 
-## 5. The 8-Scene Homepage Architecture
+## 4. Typography & Micro-Layout System
 
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ SCENE 1: ARCHITECTURAL HERO (Light Canvas --canvas)                          │
-│ Text Cols 1-7 | 3D HeroOrbit View Cols 8-12 | Trust Badges Flush            │
-└──────────────────────────────────────────────────────────────────────────────┘
-                                       │
-                        [T1: Ink Wave Wipe (Variant A)]
-                                       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ SCENE 2: DISCOVER WHAT WE DO (Forest 900 --ink-forest-900)                  │
-│ Pinned Horizontal Rail (T3 Scrub) · 10 Real Services · Parallax Ridge Art   │
-└──────────────────────────────────────────────────────────────────────────────┘
-                                       │
-                        [T1: Ink Wave Wipe (Variant B)]
-                                       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ SCENE 3: WHY CHOOSE US (Light Canvas --canvas)                               │
-│ Asymmetric Bento: Lead 24/7 GDC Tile (Cols 1-5) + 3 Secondary Tiles (Cols 6-12)│
-└──────────────────────────────────────────────────────────────────────────────┘
-                                       │
-                     [T2: BlobPortal (Circle Clip-Path Expansion)]
-                                       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ SCENE 4a: KINETIC PHILOSOPHY OVERVIEW (Deep Forest #142b1e)                 │
-│ Scrubbed Kinetic Word Illuminate · Vertical Scrub Line · 4 Capability Pillars│
-└──────────────────────────────────────────────────────────────────────────────┘
-                                       │
-                        [T1: Ink Wave Wipe (Variant C)]
-                                       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ SCENE 4b (FLAGSHIP): ARCHITECTURE EXPLORER (Dark 950 --ink-950)              │
-│ Pinned 400dvh Scrub · 3D ArchitectureHub Rewiring Topology View              │
-└──────────────────────────────────────────────────────────────────────────────┘
-                                       │
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ SUB-SCENE 4c: CAPABILITIES ECOSYSTEM & PROCESS TIMELINE (Dark 950)           │
-│ Interactive Service Explorer · 5-Phase Clean Core Implementation Timeline    │
-└──────────────────────────────────────────────────────────────────────────────┘
-                                       │
-                        [T1: Ink Wave Wipe (Variant C)]
-                                       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ SCENE 5: VERIFIED ENTERPRISE PROOF (Cream 200 --cream-200)                   │
-│ Count-up Stats (T5) · Dual Opposing Logo Marquees · 8-Testimonial Slider    │
-└──────────────────────────────────────────────────────────────────────────────┘
-                                       │
-                        [T1: Ink Wave Wipe (Variant A)]
-                                       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ SCENE 6: TRANSFORMATION DOSSIERS (Light Canvas --canvas)                     │
-│ T7 Depth Parallax (-8/0/+12) · Velocity Skew · T6 View Transitions API       │
-└──────────────────────────────────────────────────────────────────────────────┘
-                                       │
-                        [T1: Ink Wave Wipe (Variant B)]
-                                       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ SCENE 7: ROI CALCULATOR & CHATINK LABS (Deep Forest #021814)                 │
-│ Live Tweened Financial Sliders · Real-time 2-Way SMS Simulator               │
-└──────────────────────────────────────────────────────────────────────────────┘
-                                       │
-                        [T1: Ink Wave Wipe (Variant C)]
-                                       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ SCENE 8: EXECUTIVE CONSULTATION & MASTER FOOTER (Light Canvas -> Footer)     │
-│ 3D CtaConvergence View · Parallax Floating Brand Blobs · 5-Column Nav Footer │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
+### 4.1 Strict Monospace Data Diet ("Mono Diet")
+Monospace font (`GeistMono`, `font-mono`) is strictly reserved for:
+1. Real technical telemetry (e.g., latency numbers, uptime percentages, cluster counts).
+2. Physical coordinates (e.g., latitude/longitude in `GlobalOfficesMap.tsx`).
+3. Code snippets, architecture protocol IDs, and SAP service codes.
 
----
+> [!CAUTION]
+> **Monospace Ban on Prose:** Monospace must NEVER be applied to section titles, eyebrow category names, paragraph copy, button labels, or navigation links. Doing so causes the "Mono Micro-Label Epidemic" that degraded earlier iterations.
 
-## 6. Shared 3D WebGL Pipeline (`components/three/`)
+### 4.2 Font Pairing & Hierarchy
+- **Display Headings:** `Plus Jakarta Sans` / `Outfit` (`font-display`). Bold, confident geometric sans with optical kerning (`tracking-tight`).
+- **Body & Editorial:** `Inter` (`font-sans`). Neutral, highly legible humanist sans.
+- **Technical Telemetry:** `Geist Mono` (`font-mono`). Tabular numbers, architectural indices.
 
-### 6.1 Single Canvas Architecture
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ DOM Document Body                                                            │
-│                                                                              │
-│  [Hero Scene]              ───┐                                              │
-│   <View track={heroRef}>      │                                              │
-│                               │                                              │
-│  [Architecture Scene]      ───┼──▶ Fixed Canvas                              │
-│   <View track={archRef}>      │     <SceneCanvasRoot />                      │
-│                               │     └── <Canvas>                             │
-│  [CTA Scene]               ───┘           ├── <CanvasFrameClear /> (Prio 0)  │
-│   <View track={ctaRef}>                   ├── <PerformanceMonitor />         │
-│                                           └── <View.Port />                  │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
-
-1. **Single Canvas Mandate:** Hosted globally by `SceneCanvasRoot.tsx` in a fixed, pointer-events-none overlay (`z-index: 10`). Exactly one `<canvas>` element exists in the DOM after idle load.
-2. **Drei Scoped Views:** Each 3D scene (`HeroOrbit`, `ArchitectureHub`, `CtaConvergence`) mounts a `<View track={containerRef}>` bound strictly to that section's DOM boundaries.
-3. **Event Forwarding:** Canvas `eventSource` is mapped to `document.body`, allowing DOM hovers, mouse clicks, and cursor events to penetrate the 3D canvas seamlessly.
-4. **Adaptive Performance:**
-   - Desktop DPR capped at 1.5; mobile DPR capped at 1.25.
-   - `PerformanceMonitor` automatically steps DPR down to 1.0 on framerate decline.
-   - Frameloop toggle: `frameloop={isVisible ? 'always' : 'never'}`. When no 3D view intersects the viewport, WebGL rendering stops completely.
-   - Loaded lazily after LCP via `requestIdleCallback` (with 350ms safety fallback). The async 3D chunk remains strictly under 300KB gzipped.
-5. **Procedural Lighting:** Pure programmatic directional lights, ambient lights, and point lights. Zero external HDRI downloads.
-
-### 6.2 The R2 Canvas Clearing Solution (`CanvasFrameClear.tsx`)
-In Drei's installed architecture, per-view rendering disables automatic root clears and uses a scissored clear that inherits the renderer's previous clear alpha. Under multi-view scrolling, this permitted stale canvas pixels outside the active view to persist (causing smear artifacts and rendering the fingerprint core black).
-- **The Solution:**
-  1. `CanvasFrameClear.tsx` executes at R3F priority 0 (before Drei's positive-priority View render callbacks). It disables scissor testing, restores the full viewport, sets clear color to `(0x000000, 0)`, and executes `gl.clear(true, true, true)`.
-  2. Inside `SceneCanvas.tsx`, `gl.render` is intercepted: when Drei activates scissor testing for a specific view, `gl.clear(true, true, true)` clears only that view's active viewport rect with transparent alpha before rendering.
-
-### 6.3 View Specifications
-
-#### 1. `HeroOrbit` (Scene 1)
-- **Extruded Fingerprint Core:** Generated via `SVGLoader` using the 16 authentic SVG ridge paths from `/public/brand/ink-fingerprint-mark.svg`.
-  - Geometry: `ExtrudeGeometry` (depth = 0.08, bevelSize = 0.015, curveSegments = 8, scale factor to ~3.2 units wide, Y-inverted).
-  - Ridge Depth Layering: Ridges stacked at `z = index * 0.02` to produce physical depth separation on pointer tilt.
-  - Material: `MeshPhysicalMaterial` (`#22A9A2`, metalness 0.15, roughness 0.35, clearcoat 1.0, emissive `#22A9A2` at 0.22).
-  - Additive Back Glow: Radial gradient plane (`args={[4.2, 4.2]}`, opacity 0.32).
-  - Sine Breathing: 6s period (1 ↔ 1.02).
-  - Periodic Scan Pulse (T10): Emissive wave traveling outer to inner ridges every 5s (`duration: 0.28s`, `power2.inOut`).
-- **Satellites & Orbits (`SatellitesOrbits.tsx`):**
-  - 12 verified enterprise services on 3 tilted elliptical rings (Ring 1: Teal, Ring 2: Periwinkle, Ring 3: Amber).
-  - Rings: Radii 2.6 / 3.6 / 4.7 scaled by 0.72; tilts 62°/10°, -28°/-8°, 14°/18°; speeds 0.10 / 0.07 / 0.05 rad/s with alternating directions and deterministic phase offsets.
-  - Memory-safe Trails: Fixed 16-point circular ring buffer per satellite; zero garbage collection allocations per frame.
-  - Satellite Interactivity: Hovering slows orbit to 0.2x speed, scales sphere to 1.35x, dims others to 0.35 opacity, brightens ring, and reveals Drei `<Html>` label chip with direct link to `/services/[slug]`.
-  - Dynamic Occlusion Culling: Satellites projected within 16px of the hero text column fade their opacity to 0 smoothly.
-  - Screen Reader Parity: Mirrored by `<nav id="hero-accessible-satellites" className="sr-only">`.
-- **Ambient Dust:** 140 vertex-colored particles (teal and mint) drifting in cylindrical distribution.
-
-#### 2. `ArchitectureHub` (Scene 4b)
-- Central 3D Fingerprint Planet scaled to 0.65x with 3 concentric orbit rings.
-- 16 system nodes physically interpolate between 4 distinct 3D spatial coordinate sets (`LAYOUTS_3D`) across 4 architecture steps:
-  - Step 0: Clean Core ERP (S/4HANA, HANA DB, Cloud ALM, Signavio)
-  - Step 1: BTP & Event Mesh (Event Mesh, Kyma Runtime, Integration Suite, Connectivity Proxy)
-  - Step 2: Joule AI (Joule Copilot, AI Hub, Semantic Data, Agent Mesh)
-  - Step 3: CX & ChatINK (ChatINK, Emarsys, Customer Data Cloud, SAPBlox)
-- Dynamic connection lines draw with traveling pulse spheres animating along active paths. Active nodes scale to 1.25x and glow at 1.0 emissive.
-- Hovering any node displays a frosted glass tooltip containing real architectural descriptions from `ArchitectureStepsData.ts`.
-
-#### 3. `CtaConvergence` (Scene 8)
-- Reverse orbit intro: satellites spiral inward and collapse toward the center fingerprint core driven by `ctaProgress.current` (0 to 1).
-- Extruded 3D fingerprint core planet with `MeshPhysicalMaterial`.
-- Hovering the CTA button triggers a T10 emissive scan pulse traveling across ridges.
-- SVG fallback with CSS transform convergence for reduced motion or WebGL fallback.
-
----
-
-## 7. Motion System & Transition Catalog
-
-### 7.1 Tokens (`lib/motion.ts`)
-```ts
-export const MOTION = {
-  durations: {
-    micro: 0.18,
-    base: 0.35,
-    deliberate: 0.65,
-    grand: 1.1,
-    scene: 1.4,
-  },
-  easings: {
-    smooth: 'power3.out',        // Mechanical settling
-    expressive: 'expo.out',      // Organic liquid flow
-    snap: 'power2.inOut',        // Velocity handoff
-    elastic: 'elastic.out(1, 0.6)', // Blob pop only
-  },
-  stagger: {
-    text: 0.035,
-    cards: 0.08,
-    logos: 0.02,
-    ridges: 0.03,
-    satellites: 0.08,
-  },
-  waveDrift: {
-    back: 24,
-    backY: 6,
-    mid: 40,
-    midY: 10,
-    front: 16,
-    frontY: 4,
-  },
-};
-```
-
-### 7.2 Complete Transition Catalog (T1 – T10 + Route Transition)
-| ID | Transition Name | Target Location | Animation Mechanism |
-|---|---|---|---|
-| **T1** | **Ink Wave Wipe** | Every scene boundary | 3-layer overscanned wave divider (Mint → Forest-500 → Target Theme). Overscanned to 102% to eliminate seams; horizontal drift and vertical morph scrubbed with scroll. |
-| **T2** | **Blob / Core Portal** | Scene 3 → Scene 4a | Expanding circular `clip-path` from `circle(0% at 75% 50%)` to `circle(150%)`, revealing the deep forest green scene seamlessly. |
-| **T3** | **Pinned Scrub Rail** | Services Rail & Architecture Hub | Desktop pinning (`ScrollTrigger pin: true, scrub: 1`) allowing multi-viewport scrubbed exploration without layout jumping. |
-| **T4** | **Mask Line Reveal** | Section Headings & H1 | Words/lines wrapped in `overflow: hidden` spans; inner text reveals from `yPercent: 110 -> 0` with `0.08s` stagger. Content stays 100% visible if JS fails. |
-| **T5** | **Counter + Ridge Pulse** | Scene 5 Stat Tiles | Numerical count-up over 1.6s triggered by ScrollTrigger; watermark fingerprint ridge art in card corner. |
-| **T6** | **Shared-Element Route** | Case Study Cards → Detail | Native View Transitions API (`document.startViewTransition`) animating card headers into detail page banners. |
-| **T7** | **Depth Parallax & Skew** | Scene 6 Case Studies | 3-layer parallax (-8% background / 0% base / +12% foreground) combined with velocity-reactive skew (clamped to `±2°` via `gsap.quickSetter`). |
-| **T8** | **Magnetic + Ink Ripple** | Primary CTAs & Navbar | Magnetic pointer attraction vector (`x * 0.2`, `y * 0.25`) + expanding radial ink ripple on pointer down. |
-| **T9** | **Orbit Intro & Convergence** | Hero & CTA 3D Views | Ridges draw in and satellites spiral into orbit (Hero) or converge back into the core (CTA). |
-| **T10** | **Ridge Scan Pulse** | Fingerprint Core | Emissive light wave traveling ridge-by-ridge from outer to inner ridges over 1.2s. |
-| **T-Page**| **Multi-Layer Route Wipe** | Global (`PageTransition.tsx`) | 3 leading waves sweep upward to mask outgoing page; 16-ridge fingerprint mark reveals with radial aura; trailing waves unveil incoming page; kills active ScrollTriggers. |
-
----
-
-## 8. Brand Assets
-
-### 8.1 The Fingerprint Mark (`/public/brand/ink-fingerprint-mark.svg`)
-- 16 authentic ridge paths (`ridge-00` through `ridge-15`), `viewBox="2 0 42 43"`, fill `#22A9A2`.
-- Applications:
-  1. 3D extrusion via `SVGLoader` in `FingerprintPlanet` and `CtaConvergence`.
-  2. Multi-layer background ridge art (`FingerprintRidgeArt.tsx`).
-  3. Inline SVG vector mark (`FingerprintMark.tsx`) with glow filter options.
-  4. Favicons and app touch icons (`/app/icon.svg`, `/public/icon-192.png`, etc.).
-
-### 8.2 Morphing Accent Blobs (`components/brand/Blob.tsx`)
-- 5 organic SVG paths in 5 brand colorways (`coral`, `amber`, `plum`, `teal`, `forest`).
-- Idle morphing cycle: 12–20s duration with subtle pointer parallax (±12px) and scroll parallax (±40px).
-- Applications: Scene 3 Why Choose Us tiles and Scene 8 Consultation section.
-
-### 8.3 Liquid Wave Dividers (`components/brand/WaveDivider.tsx`)
-- 3 stacked paths per boundary: Mint (`--ink-teal-100`) → Forest-500 (`--ink-forest-500`) → Incoming Scene Color.
-- Overscanned (width 102%, margin-left -1%, `preserveAspectRatio="none"`, wrapper `overflow: hidden`) to guarantee zero edge seams at all resolutions.
-
----
-
-## 9. Immersion Contract (Testable Matrix)
-
-Every scene must satisfy the four-part immersion contract. Each requirement has a named assertion in `qa/motion-health.spec.ts`:
-
-| Scene | Entrance Interaction | Scroll-Linked Interaction | Pointer-Linked Interaction | Depth Layers |
+| Element / Tier | Font Family | Size (Desktop / Mobile) | Weight | Tracking & Leading |
 |---|---|---|---|---|
-| **1 Hero** | T4 mask reveal + T9 orbit intro | Camera dolly (12.2 → 11.2), core rotation, ring expansion | Pointer parallax (±8° tilt, ±0.4 camera), satellite hover | 4 (Core, rings, satellites, dust) |
-| **2 Services** | T4 mask reveal + card stagger | Pinned horizontal rail scrub (T3), ridge art reveal | Tactile 3D card tilt (±7°) with moving glare | 3 (Ridge art, cards, wave divider) |
-| **3 Why Us** | Elastic pop stagger (0.08s) | Blob scroll drift (±40px) | Blob hover scale & morph, tile lift | 3 (Background blobs, cards, text) |
-| **4a Overview** | T2 circle clip-path expansion | Kinetic word illuminate cascade + scrub line | Pillar hover focus | 3 (Background portal, text, cards) |
-| **4b Architecture**| T4 mask reveal | 400dvh pinned scrub, 16-node 3D repositioning | Node hover tooltip, node glow | 3 (Planet core, links/pulses, nodes)|
-| **5 Proof** | T5 animated count-up (1.6s) | Dual opposing marquee drift | Logo hover scale (1.08x) & ring, slider drag | 3 (Watermark ridges, tiles, logos) |
-| **6 Cases** | Card stagger reveal | T7 depth parallax (-8%/0%/+12%) + velocity skew (±2°) | Card tilt, T6 View Transitions API | 3 (Ambient glow, card body, badges) |
-| **7 ROI / Chat**| T4 mask reveal | 0.6s financial result tween on slider input | Slider thumb glow, SMS simulator input | 3 (Panels, telemetry, sliders) |
-| **8 CTA** | T4 reveal + T9 convergence | Satellite collapse into fingerprint core | Magnetic ink button, T10 scan pulse | 3 (Convergence view, floating blobs)|
+| **Display H1** | Display Sans | `clamp(2.75rem, 5.5vw, 5.25rem)` | 800 (Extrabold) | `tracking-tight leading-[1.08]` |
+| **Section H2** | Display Sans | `clamp(2rem, 3.8vw, 3.25rem)` | 800 (Extrabold) | `tracking-tight leading-tight` |
+| **Card H3** | Display Sans | `1.375rem – 1.75rem` | 700 (Bold) | `tracking-normal leading-snug` |
+| **Subhead / Lead** | Sans | `1.125rem – 1.25rem` | 400 (Regular) | `leading-relaxed` |
+| **Body Copy** | Sans | `0.9375rem – 1.0rem` | 400 (Regular) | `leading-relaxed` |
+| **Small / Captions** | Sans | `0.75rem – 0.8125rem` (≥ 12px) | 500 (Medium) | `leading-normal` |
+| **Technical Telemetry** | Monospace | `0.75rem – 0.875rem` (≥ 12px) | 600 (Semibold) | `tabular-nums tracking-wider` |
+
+### 4.3 Typography Rules & Sizing Floor
+1. **Absolute 12px Floor:** No font size in any component or viewport may render below `12px` (`0.75rem`).
+2. **Typographic Apostrophes & Quotation Marks:** Use typographic smart punctuation (`’`, `“`, `”`) instead of straight typewriter marks (`'`, `"`).
+3. **Flat Surface Rule:** No card may contain another card. All nested groups must use flat background tints or dividing hairline rules.
 
 ---
 
-## 10. Page Architecture & Inner Routes
+## 5. Spatial Layout, Grid & Elevation Architecture
+
+### 5.1 12-Column Responsive Structural Grid
+- **Maximum Container Width:** `1280px` (`max-w-7xl`).
+- **Desktop Columns:** 12 equal columns with `24px` – `32px` gutters.
+- **Desktop Outer Margin:** `80px` on standard desktop (`1440×900`), `48px` on compact screens (`1280px`).
+- **Mobile Margins:** `16px` – `20px` gutter padding (`390×844`).
 
 ```
-/                             8 Scenes + Capabilities & Timeline
-/services                     Matrix + Filterable Capabilities (45 offerings, IndustriesExplorer)
-/services/[slug]              Detailed Service Architectural Blueprints
-/products                     Proprietary Packaged Solutions Overview
+┌───┬───────────────────────────────────────────────────────────────────────────────────┬───┐
+│   │                                1280px MAX CONTAINER                               │   │
+│   │ ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐ │   │
+│   │ │ c1 │ │ c2 │ │ c3 │ │ c4 │ │ c5 │ │ c6 │ │ c7 │ │ c8 │ │ c9 │ │c10 │ │c11 │ │c12 │ │   │
+│   │ └────┘ └────┘ └────┘ └────┘ └────┘ └────┘ └────┘ └────┘ └────┘ └────┘ └────┘ └────┘ │   │
+└───┴───────────────────────────────────────────────────────────────────────────────────┴───┘
+ 80px                                                                                    80px
+ margin                                                                                  margin
+```
+
+### 5.2 Screen-Space Content Protection & Layout Zoning (`HERO_CONFIG.layoutZones`)
+To ensure complete legibility of headline typography while preserving deep 3D celestial immersion, the viewport is divided into mathematical screen-space safe zones:
+- **3D Scene Safe Zone (`0%` to `56%` X):** Left 56% of the screen. Holds the extruded 3D fingerprint planet core (centered at `28%` X), inclined orbits, and primary satellite nodes.
+- **Editorial Content Safe Zone (`44%` to `100%` X):** Right 56% of the screen. Dedicated to eyebrow badge, H1 headline, subline, dual CTAs, and trust proof marks.
+- **Horizontal Mask Fade (`52%` to `62%` X):** Satellites and light ribbons transitioning across this zone attenuate down to `8%` resting opacity (`contentZoneOpacity`), preventing any visual overlap or clipping behind editorial text.
+- **Ultra-Soft Radial Scrim (`25%` opacity):** Positioned behind the headline to provide WCAG AA contrast against background nebula dust.
+
+```
+VIEWPORT 0% ───────────────────────── 52% ────── 62% ──────────────────────────────── 100%
+┌──────────────────────────────────────┬─────────┬──────────────────────────────────────┐
+│                                      │ FADE    │                                      │
+│         3D SCENE SAFE ZONE           │ MASK    │         EDITORIAL CONTENT ZONE       │
+│                                      │         │                                      │
+│    [Fingerprint Planet Core]         │  8%     │    "ARCHITECTURE FOR                 │
+│      Center at ~28% X                │ resting │     ENTERPRISES THAT                 │
+│                                      │ opacity │     DESERVE BETTER."                 │
+│    [Keplerian Orbits & Satellites]   │ behind  │                                      │
+│                                      │ text    │    [Dual CTAs]  [Trust Proof Row]    │
+└──────────────────────────────────────┴─────────┴──────────────────────────────────────┘
+```
+
+### 5.3 3-Layer Spatial Depth Hierarchy
+1. **Layer 0 (Atmospheric Ambient Floor):** Deep spatial void `#050B17`, multi-layer volumetric radial glows, SVG precision datum grid (160×160px with teal node dots), and delicate film dither (`AtmosphericBackground.tsx`).
+2. **Layer 1 (Midground 3D WebGL & Structural Rails):** Single shared WebGL canvas (`SceneCanvas.tsx`), 3D celestial bodies, Keplerian orbits, and horizontal scroll rails (`WhatWeDoRail.tsx`).
+3. **Layer 2 (Foreground Glass & High-Contrast Content):** Floating navigation pill, premium glass cards (`PremiumCard.tsx`), interactive forms, and high-contrast typography.
+
+---
+
+## 6. 3D WebGL Architecture & The Celestial Hero System
+
+### 6.1 Single Fixed WebGL Canvas (`SceneCanvas.tsx`)
+The application executes all 3D moments through **exactly one global WebGL `<canvas>`**:
+- **Technology:** React Three Fiber (`@react-three/fiber`) + Drei (`@react-three/drei`).
+- **Multi-Scene Mechanism:** Uses Drei scoped `<View>` instances (`HeroOrbit.tsx`, `ArchitectureHub.tsx`, `CtaConvergence.tsx`) connected to a single persistent `<Canvas>` via `View.Port`.
+- **Zero Context Leaks:** Eliminates browser WebGL context exhaustion crashes (which occur when individual sections create separate `<canvas>` elements).
+- **Transparent Frame Clearing (`CanvasFrameClear.tsx`):** Executes a priority-0 full-frame clear (`gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)`) to prevent scissor smear artifacts when views scroll offscreen.
+
+### 6.2 Frameloop State Machine & Performance Throttling
+- **Dynamic Frameloop:** Switches dynamically between `"always"`, `"demand"`, and `"never"`.
+- **Offscreen Throttling:** When no 3D view is visible in the viewport, `isViewVisible()` turns the frameloop to `"never"`, reducing GPU/CPU consumption to 0%.
+- **DPR Clamping:** Hard-capped at `1.5` on desktop and `1.25` on mobile devices.
+- **Decoupled Bundle Loading:** 3D chunk is loaded lazily after LCP using `next/dynamic` with `ssr: false` and `requestIdleCallback`. Maximum gzipped 3D chunk budget: `≤ 300KB`.
+
+### 6.3 Planet Core Engineering (`FingerprintCore.tsx`)
+- **Geometry Generation:** 16 authentic ridge SVG paths parsed via Three.js `SVGLoader`. Geometries are extruded with `depth: 0.36` and `bevelSegments: 3`, then merged via `BufferGeometryUtils.mergeGeometries` into a single draw-call mesh.
+- **Parabolic Convex Arch:** Ridge vertices are dynamically deformed across a parabolic dome (`z += domeArch * (1 - (r / maxR)^2)`), creating a tangible spherical planet curvature.
+- **Physical Material (`MeshPhysicalMaterial`):**
+  - Base: High-end ceramic-glass composite.
+  - Transmission: `0.15` (subtle internal light refraction).
+  - Roughness: `0.28`, Metalness: `0.10`, Clearcoat: `0.65`, Clearcoat Roughness: `0.15`.
+  - Emissive Core Pulse: 6.0-second emissive wave rippling outward through the 16 ridges.
+  - Lighting: Lit by saturated emerald/mint rim lights (`#6EFFF0`) with an amber counter-kicker (`#FFB547`).
+
+### 6.4 Keplerian Orbits & Saturated Satellites (`SatellitesOrbits.tsx`)
+- **Inclined Orbital Paths:** 3 Keplerian orbital rings inclined at 24°–42° relative to the equatorial plane, rendered as slender ribbon light paths (`ribbonWidth: 0.038`).
+- **4 Saturated Physical Satellites:**
+  1. *SAP S/4HANA ERP:* Electric Blue (`#2F7BFF`).
+  2. *SAP BTP Cloud:* Cyan-Ice (`#5ED8FF`).
+  3. *Analytics Cloud:* Violet-Magenta (`#9B6BFF`).
+  4. *Clean Core & Joule AI:* Warm Amber-Bronze (`#FFB547`).
+- **Physical Point Light Spill:** Each satellite carries a physical point light (`intensity: 1.2`, `distance: 3.0`) casting dynamic colored light onto the planet ridges as it orbits.
+- **Micro-Decal Emblems:** Each satellite sphere features a projectively-mapped architectural icon via `DecalGeometry`.
+
+### 6.5 Volumetric Atmosphere & Multi-Tier Particle System
+- **Exponential Void Fog:** Three.js `fogExp2` (`#050B17`, density `0.024`).
+- **Procedural Reflection Map:** 128×64 canvas-generated equirectangular map tinted midnight navy with atmospheric cyan and warm amber reflections.
+- **Multi-Tier Cosmic Particles:**
+  1. *Deep Starfield:* 480 deep cosmic field stars across full width (`z: -12.0` to `-18.0`).
+  2. *Midground Atmospheric Motes:* 180 floating atmospheric motes drift slowly with Brownian motion.
+  3. *Foreground Bokeh Motes:* 22 large circular bokeh motes near camera (`size: 0.32`, color `#B8FFF0`).
+- **Galactic Horizon Layer:** Luminous horizontal accretion disc (`discWidth: 38`, `zDepth: -9.0`) grounding the celestial horizon.
+
+### 6.6 Static Fallback Architecture (`HeroOrbitFallback.tsx`)
+When `prefers-reduced-motion` is active, WebGL is disabled, or low-power mode is triggered:
+- The WebGL canvas is bypassed completely.
+- A static SVG fallback with identical visual footprint, 16-ridge vector art, and orbital paths renders immediately.
+- Guarantees **Cumulative Layout Shift = 0.000** (CLS = 0).
+
+---
+
+## 7. Motion Orchestration & Interaction Mechanics
+
+### 7.1 GSAP & ScrollTrigger Lifecycle Rules
+1. **Scoped Execution:** Every GSAP animation and ScrollTrigger must be created within `useGSAP` or `gsap.context(..., containerRef)`.
+2. **Deterministic Cleanup:** All instances must be explicitly reverted and killed on unmount or route change via `ctx.revert()` and `ScrollTrigger.getAll().forEach(t => t.kill())`.
+3. **Lenis Bridge:** Lenis smooth scroll updates ScrollTrigger on every tick (`lenis.on('scroll', ScrollTrigger.update)`), with `gsap.ticker.add((time) => lenis.raf(time * 1000))`.
+4. **Debounced Refresh:** Triggers are refreshed only after `document.fonts.ready` and on debounced window resize.
+
+### 7.2 Master Entrance Sequence Choreography (~2.4s)
+The hero entrance unfolds as a cinematic opening sequence:
+```
+T = 0.00s ─── Starfield wake & deep cosmic ambient fade-in
+T = 0.15s ─── Nebula atmosphere breathing emerges
+T = 0.40s ─── 3D Fingerprint Planet emerges from depth (z: -5.0 -> 0.0) with emissive ignite
+T = 0.80s ─── Keplerian orbital ribbon paths draw in from 0% to 100%
+T = 1.15s ─── Masked H1 headline reveals with vertical slide & blur clear
+T = 1.65s ─── Subline copy and dual CTAs glide into position
+T = 2.10s ─── Verified telemetry count-up triggers (300+ projects, 50+ clients, 24/7 GDC)
+T = 2.40s ─── Entrance complete, interactive mouse-orbit parallax enabled
+```
+
+### 7.3 Master Transition Dictionary
+| Transition ID | Name & Technique | Application Scope | Easing & Duration |
+|---|---|---|---|
+| **T1** | Liquid Wave Wipe (`InkWipe.tsx`) | Boundary between dark/light sections | `cubic-bezier(0.16, 1, 0.3, 1)`, 0.8s |
+| **T2** | Circular Ink-Bleed Portal (`BlobPortal.tsx`) | Route transition & case study zoom | `cubic-bezier(0.22, 1, 0.36, 1)`, 1.0s |
+| **T3** | Masked Line Reveal (`MaskLines.tsx`) | H1 and H2 section headings | `power3.out`, 0.65s staggered |
+| **T4** | Kinetic Word Lighting Cascade | Scene 2 About statement scrub | Scroll-linked GSAP scrub |
+| **T5** | 3D Service Card Tilt | Hover on horizontal rail cards | `power2.out`, 0.35s dampening |
+| **T6** | Topology Rewiring | Scene 4 Architecture Explorer | Pinned 400dvh stepper scrub |
+| **T7** | Velocity Skew & Depth Parallax | Scene 7 Case Studies Showcase | Scroll velocity-dependent skew |
+| **T8** | Magnetic Pull & Glow Trail | `InkButton.tsx` primary CTAs | 6px magnetic spring radius |
+| **T9** | Opposing Infinite Marquee | Client Logo Wall | CSS GPU transform, paused offscreen |
+| **T10** | Biometric Ridge Pulse | 16-Ridge Fingerprint Mark | 6.0s continuous sine wave |
+
+### 7.4 Custom Cursor (`CustomCursor.tsx`)
+- Renders a 60fps hardware-accelerated tracking dot (`4px`) and trailing ring (`32px`) via `requestAnimationFrame`.
+- Displays context-aware micro-labels (e.g., `"EXPLORE"`, `"VIEW"`, `"DRAG"`, `"SCROLL"`) when hovering interactive elements.
+- Deactivates automatically on touch devices (`(pointer: coarse)`) or when reduced motion is preferred.
+
+---
+
+## 8. Atmospheric Component Inventory
+
+The component system is located under `components/brand/`, `components/motion/`, `components/hero/`, and `components/three/`:
+
+### 8.1 Foundational Brand Components
+- **`AtmosphericBackground.tsx`:** Full-viewport spatial floor featuring multi-layer volumetric radial glows, SVG precision datum grid, and delicate film dither.
+- **`SpatialDivider.tsx`:** 1px razor hairline divider with optical bloom and horizon gradient.
+- **`SectionHeading.tsx`:** Standardized section header component with dark-theme Eyebrow pill, high-contrast display typography, and optional CTA action.
+- **`PremiumCard.tsx`:** Glassmorphic card container with `rgba(11, 25, 40, 0.85)` surface, top hairline highlight, ambient corner glow, and hover elevation.
+- **`Eyebrow.tsx`:** Micro-badge pill supporting `dark` and `light` variants, pulsing biometric dot, and SVG brand mark.
+- **`FingerprintMark.tsx`:** Exact 16-ridge SVG vector component with customizable glow states.
+- **`FingerprintRidgeArt.tsx`:** 3-layer parallax SVG background artwork providing organic brand texture.
+- **`WaveDivider.tsx`:** 3-layer overscanned liquid wave boundary divider.
+- **`Blob.tsx`:** Organic morphing accent blob in 5 colorways (`teal`, `forest`, `coral`, `amber`, `periwinkle`).
+
+### 8.2 Hero & 3D Celestial Modules
+- **`ArchitecturalHero.tsx`:** Split 12-column hero composition with screen-space content protection, masked typography, dual CTAs, trust badges, and 3D host.
+- **`HeroScene.tsx`:** Complete Three.js celestial scene with atmospheric fog, procedural environment, volumetric nebula, light shafts, and galactic horizon.
+- **`FingerprintCore.tsx`:** Extruded 16-ridge fingerprint planet with parabolic dome arch and ceramic-glass material.
+- **`SatellitesOrbits.tsx`:** Inclined Keplerian orbits with 4 saturated capability satellites, Decal badges, and point light spill.
+- **`SceneCanvas.tsx`:** Single global WebGL canvas host with dynamic frameloop throttling and DPR clamping.
+- **`CanvasFrameClear.tsx`:** Priority-0 full-viewport transparent clear resolving Drei View smear artifacts.
+- **`HeroStats.tsx`:** Count-up telemetry tiles highlighting verified operational metrics.
+- **`HeroScrollIndicator.tsx`:** Subline scroll indicator with animated pulse dot.
+
+### 8.3 Interactive Enterprise Explorers
+- **`WhatWeDoRail.tsx`:** Pinned horizontal rail holding 10 verified service cards with 3D hover tilt, progress bar, and mobile scroll-snap.
+- **`ArchitectureExplorer.tsx`:** Pinned 400dvh stepper walking through enterprise architecture layers (Core, Integration, Extension, Intelligence).
+- **`ServicesExplorer.tsx`:** Interactive ecosystem browser with Clean Core compliance indicators, search, and capability badges.
+- **`IndustriesExplorer.tsx`:** Industry-specific architecture cards (Retail, Utilities, Public Sector, Manufacturing, Healthcare).
+- **`ProcessTimeline.tsx`:** 5-phase Clean Core implementation roadmap with scroll-driven SVG path line drawing.
+- **`MilestoneTimeline.tsx`:** Company history roadmap from 2014 Melbourne founding to present global expansion.
+- **`GlobalOfficesMap.tsx`:** Interactive geographic telemetry map showing headquarters, regional hubs, and Follow-The-Sun GDCs.
+
+### 8.4 Social Proof & Conversion Systems
+- **`StatsTiles.tsx`:** Metric tiles featuring verified operational telemetry and corner fingerprint watermarks.
+- **`ClientLogoWall.tsx`:** Dual opposing infinite marquees hosting 22 verified enterprise client badges.
+- **`TestimonialSlider.tsx`:** 8-client testimonial slider with touch gestures and quote metrics.
+- **`CaseStudiesShowcase.tsx`:** 3 editorial case dossiers with velocity skew and Clean Core outcome metrics.
+- **`RoiCalculator.tsx`:** 3-slider financial savings and resource reallocation simulator.
+- **`ChatInkSimulator.tsx`:** Interactive mobile talent communication simulator for SAP SuccessFactors SMS.
+- **`ContactForm.tsx`:** ISO 27001-compliant enterprise consultation request form with office telemetry.
+- **`ConsultationSection.tsx`:** Bottom conversion section with reverse satellite convergence and floating blobs.
+
+### 8.5 Navigation & Transition Shell
+- **`Navbar.tsx`:** Floating glass pill with mega-menu, search modal trigger (`⌘K`), and mobile drawer.
+- **`Footer.tsx`:** Comprehensive 5-column architecture footer with certifications (SAP Gold Partner, ISO 27001, Oracle Partner CoE).
+- **`ScrollProgress.tsx`:** Top hairline reading progress bar.
+- **`IntroController.tsx`:** Netflix-style biometric brand curtain reveal shown on initial visit.
+
+---
+
+## 9. Complete Route Architecture & Page Blueprint
+
+The application features 14 fully implemented routes adhering to the Spatial Midnight design system:
+
+```
+/                             Homepage: 8 Core Scenes + Capabilities + Proof + Timelines + CTA
+/services                     Enterprise Services Matrix & Filterable Capabilities Explorer
+/services/[slug]              Deep-Dive Service Architectural Blueprints (Dynamic Route)
+/products                     Proprietary Packaged Solutions Overview (ChatINK & SAPBlox)
 /products/chatink             ChatINK: 2-Way Enterprise SMS for SAP SuccessFactors
 /products/sapblox             SAPBlox: Modular Clean Core Building Blocks
 /case-study                   Enterprise Transformation Dossiers
-/case-study/[slug]            Deep-dive Case Study Dossier
+/case-study/[slug]            Deep-Dive Case Study Dossier (Dynamic Route)
 /about-us                     Company Heritage, Milestone Timeline, Global Offices Map
-/gcc                          Global Competency Center & Follow-The-Sun GDC Model
+/gcc                          Global Competency Center & Follow-The-Sun GDC Delivery Model
 /contact-us                   Consultation Booking, Interactive Form, Office Telemetry
 /blog                         Thought Leadership Insights & Engineering Articles
-/blog/[slug]                  Individual Insight Article
-/privacy-policy               Privacy & Security Policy
-/terms-and-conditions         Enterprise Terms & Conditions
-/dev/tokens                   Design Token & Elevation Harness
+/blog/[slug]                  Individual Article Editorial Dossier (Dynamic Route)
+/privacy-policy               ISO 27001 ISMS & Australian Privacy Principles Policy
+/terms-and-conditions         Enterprise Terms of Service & SLA Commitments
+/dev/tokens                   Internal Design Token & Elevation Harness
 ```
+
+### 9.1 Route Specifications
+1. **`/` (Homepage):** The master showcase. Contains all 8 core scenes: Architectural Hero, Kinetic About, What We Do Rail, Architecture Explorer, Services Explorer, Process Timeline, Proof Telemetry (Stats, Logos, Testimonials, Case Studies), and Consultation Section.
+2. **`/services` & `/services/[slug]`:** Displays Ink IT's 45 verified enterprise offerings categorized across Cloud ERP, BTP Integration, AI & Analytics, and Managed Services. Features interactive capability filtering and detailed architecture diagrams.
+3. **`/products/chatink` & `/products/sapblox`:** Dedicated solution pages for proprietary IP. Includes interactive SMS simulator for ChatINK and architectural layer breakdowns for SAPBlox.
+4. **`/case-study` & `/case-study/[slug]`:** In-depth enterprise dossiers documenting real Australian and global digital transformations with verified architecture before/after states.
+5. **`/about-us`:** Corporate identity page featuring company history milestones (2014–2026), leadership credentials, and the interactive Global Offices Map.
+6. **`/gcc`:** Documents the Global Competency Center delivery model, highlighting Follow-The-Sun GDC coverage, 24/7 incident response, and SLA governance.
+7. **`/contact-us`:** Consultation booking portal with timezone intelligence, geographic office routing, and ISO 27001 data protection guarantees.
 
 ---
 
-## 11. Accessibility, Performance & Compliance
+## 10. Immersion Contract & Scene-by-Scene Matrix
 
-### 11.1 Accessibility (WCAG 2.2 AA)
-- **Zero Violations:** Evaluated and certified with 0 critical and 0 serious violations via automated axe-core evaluation across all primary routes.
-- **Contrast Ratios:** Upgraded brand teal foreground copy to `#007f74` (4.6:1) and `#005a52` (7.5:1) on light surfaces.
-- **Focus Rings:** Explicit 2px teal focus outline (`#00a397`) with 2px offset on all interactive buttons, links, inputs, and sliders.
-- **Minimum Text Size:** Hard-capped at 12px (`text-xs` / `max(0.75rem, 12px)`).
-- **Keyboard Navigation:** High-contrast skip link (`href="#main-content"`), semantic ARIA tab roles in `ArchitectureExplorer`, and accessible `<nav sr-only>` mirroring 3D satellites.
+Every scene on the homepage satisfies the **Immersion Contract**:
+- At least **one entrance interaction**.
+- At least **one scroll-linked interaction**.
+- At least **one pointer-linked interaction**.
+- At least **two spatial depth layers**.
+
+| Scene # | Name & Architectural Component | Entrance Interaction | Scroll-Linked Interaction | Pointer-Linked Interaction | Depth Layers |
+|---|---|---|---|---|---|
+| **Scene 1** | Architectural Hero (`ArchitecturalHero.tsx`) | Starfield wake, planet emerge, masked H1 reveal | Camera dolly & orbit tilt scrub, fade mask | Mouse orbit yaw/pitch, satellite hover glow | 4 (Void floor, 3D core/orbits, text, HUD cursor) |
+| **Scene 2** | Kinetic About (`KineticAboutOverview.tsx`) | Staggered pillar entrance | Scrubbed word lighting cascade | Card tilt & glow accent | 3 (Datum grid, word cascade, glass pillars) |
+| **Scene 3** | What We Do Rail (`WhatWeDoRail.tsx`) | Rail header slide-in | Pinned horizontal scroll rail | 3D card tilt & cursor label | 3 (Parallax ridge art, 10 cards, progress bar) |
+| **Scene 4** | Architecture Explorer (`ArchitectureExplorer.tsx`) | Layer badge slide | 400dvh pinned stepper scrub | Interactive topology node select | 3 (Background haze, 3D hub, glass cards) |
+| **Scene 5** | Services Explorer (`ServicesExplorer.tsx`) | Category filter fade | Filter change transition | Card hover elevation & chip select | 2 (Datum grid, service cards) |
+| **Scene 6** | Process Timeline (`ProcessTimeline.tsx`) | Stage indicator reveal | Scroll-driven SVG line drawing | Stage click & tooltip popover | 2 (Radial glow, roadmap cards) |
+| **Scene 7** | Proof Telemetry (`StatsTiles`, `Testimonials`) | Count-up number ignite | Velocity skew on case studies | Slider swipe & carousel drag | 3 (Watermark ridges, tiles, cursor dot) |
+| **Scene 8** | Consultation Section (`ConsultationSection.tsx`) | Section fade & bloom | Reverse satellite convergence | Magnetic CTA pull & form focus | 3 (Volumetric haze, 3D core, glass form) |
+
+---
+
+## 11. Accessibility (WCAG 2.2 AA) & Performance Architecture
+
+### 11.1 Accessibility Compliance (WCAG 2.2 AA)
+The platform is certified with **0 Critical and 0 Serious violations** via automated `axe-core` audits:
+- **Contrast Ratios:** Primary typography (`#F4F7FA`) achieves `15.8:1` against the spatial midnight floor (`#050B17`). Secondary body copy (`#CBD5E1`) achieves `11.2:1`. Interactive buttons achieve minimum `4.6:1`.
+- **Keyboard Navigation:** High-contrast skip link (`href="#main-content"`), semantic ARIA tab roles in `ArchitectureExplorer`, and accessible `<nav sr-only>` mirroring 3D satellite nodes.
+- **Focus Rings:** Explicit 2px brand teal focus outline (`#22A9A2`) with 2px offset on all interactive buttons, links, inputs, and sliders.
 
 ### 11.2 Reduced Motion Strategy (`prefers-reduced-motion`)
-- Systematically evaluated via `getReducedMotion()`.
-- When enabled:
-  - 3D WebGL canvases remain unmounted.
-  - Same-footprint static SVG fallbacks (`HeroOrbitFallback.tsx`, Architecture SVG diagram) render immediately with zero Cumulative Layout Shift (CLS = 0).
-  - T1–T10 transitions collapse to 150ms opacity cross-fades.
-  - Marquees and autoplays convert to wrapped static grids.
-  - Custom cursor is deactivated.
+Evaluated systematically via `getReducedMotion()`:
+- 3D WebGL canvases remain unmounted.
+- Same-footprint static SVG fallbacks render immediately with **CLS = 0.000**.
+- T1–T10 transitions collapse to 150ms opacity cross-fades.
+- Marquees and autoplays convert to wrapped static grids.
+- Custom cursor is deactivated.
 
 ### 11.3 Performance Budgets
 - **Lighthouse Performance Score:** 94/100 Desktop on `/`; 90/100 Mobile on `/services`.
-- **LCP:** Sub-2.5s desktop (0.3s) and mobile (2.0s–2.6s).
+- **LCP:** Sub-2.5s desktop (0.3s) and mobile (2.0s–2.4s).
 - **CLS:** 0.000 across all viewports.
 - **Async 3D Chunk:** Decoupled from critical bundle via `requestIdleCallback`; chunk budget strictly ≤ 300KB gzipped.
-- **Resource Throttling:** Automatic frameloop shutdown (`frameloop="never"`) and CSS marquee pause when offscreen or when document is hidden.
+- **Resource Throttling:** Automatic frameloop shutdown (`frameloop="never"`) when offscreen or document is hidden.
 
 ---
 
-## 12. Engineering Guardrails & Verification Rules
+## 12. Verification Guardrails & Testing Harness
 
-1. **Motion-Health Guard (`npm run qa:motion`):** Playwright verification suite ensuring:
+1. **Motion-Health Guard (`qa/motion-health.spec.ts`):** Playwright verification suite ensuring:
    - Zero console errors or Next.js runtime exceptions.
    - 3D canvas mounts, renders non-blank pixels, and avoids canvas smears.
-   - At least 20 active ScrollTriggers with proper `gsap.context` cleanup.
+   - Active ScrollTriggers properly clean up without memory leaks.
    - Exactly one `<canvas>` element exists in the DOM.
-   - Every cell of the Immersion Contract (§9) passes its named assertion.
-2. **No Mascot Grep Test (`qa/no-mascot.spec.ts`):** Greps codebase for banned mascot terms (`Mascot|@rive-app|juggle|celebrate`). Must remain permanently green.
+   - Every cell of the Immersion Contract passes its named assertion.
+2. **No Mascot Grep Test (`qa/no-mascot.spec.ts`):** Scans all files across `app/`, `components/`, `lib/`, `data/`, and `public/` for banned mascot terms (`Mascot|@rive-app|juggle|celebrate`). Must remain permanently green.
 3. **ScrollTrigger Lifecycle Cleanliness:** All ScrollTrigger instances must be created inside `useGSAP` or `gsap.context`, and explicitly killed on route navigation (`ScrollTrigger.getAll().forEach(t => t.kill())`).
 4. **Verification Policy:** Do not run full test or build suites on minor edits; run targeted verification only when explicit milestones or releases require it.
 
@@ -526,4 +462,4 @@ A task, phase, or feature is defined as **Done** only when:
 
 ---
 
-*Ink IT Solutions — Design System v3.0 ("Fingerprint Futurism"). Precision architecture meets organic ink.*
+*Ink IT Solutions — Design System v4.3 ("Fingerprint Futurism"). Precision cloud architecture meets organic ink.*

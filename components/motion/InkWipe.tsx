@@ -41,12 +41,12 @@ export function InkWipe({
           ? 'cream'
           : 'canvas';
   const outgoingSceneColor =
-    from === 'hero-split'
-      ? 'linear-gradient(108deg, #041817 0%, #041817 34%, rgba(8, 40, 38, 0.85) 44%, #cde1e6 58%, #f6fafb 72%, #ffffff 100%)'
+    from === 'hero-split' || from === 'hero-space'
+      ? '#030712'
       : from === 'forest'
         ? 'var(--ink-forest-900)'
         : from === 'dark'
-          ? 'var(--ink-950)'
+          ? '#030712'
           : from === 'cream'
             ? 'var(--cream-200)'
             : 'var(--canvas)';

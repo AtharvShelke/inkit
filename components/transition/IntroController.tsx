@@ -32,7 +32,7 @@ export function IntroController({ onIntroComplete }: IntroControllerProps) {
     );
 
     // Bypassed scenarios: returning visitor, reduced motion, or Playwright screenshot runner
-    if (seen || isReduced || isScreenshot) {
+    if (!forceIntro && (seen || isReduced || isScreenshot)) {
       if (typeof document !== 'undefined') {
         document.documentElement.classList.add('ink-intro-bypassed');
         const header = document.querySelector('header');

@@ -27,6 +27,7 @@ import { getReducedMotion } from '@/lib/motion';
 import { FingerprintMark } from '@/components/brand/FingerprintMark';
 import { FingerprintRidgeArt } from '@/components/brand/FingerprintRidgeArt';
 import { Eyebrow } from '@/components/brand/Eyebrow';
+import { AtmosphericBackground } from '@/components/brand/AtmosphericBackground';
 import { MaskLines, InkButton } from '@/components/motion';
 import { CapabilityVisualizer } from '@/components/rail/RailVisualizations';
 
@@ -278,7 +279,7 @@ function TactileServiceCard({ service, index }: { service: ServiceCard; index: n
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="service-card group relative flex-none w-[320px] sm:w-[350px] lg:w-[380px] h-[500px] sm:h-[520px] lg:h-[530px] p-5 sm:p-6 rounded-[22px] bg-gradient-to-b from-[#132820]/95 via-[#0e1f18]/95 to-[#091510]/98 backdrop-blur-md text-white border border-white/[0.12] hover:border-teal-400/50 shadow-2xl snap-start flex flex-col justify-between transition-all duration-300 will-change-transform overflow-hidden cursor-pointer"
+      className="service-card group relative flex-none w-[320px] sm:w-[350px] lg:w-[380px] h-[500px] sm:h-[520px] lg:h-[530px] p-5 sm:p-6 rounded-[24px] bg-gradient-to-b from-[#0B1928]/95 via-[#081426]/95 to-[#050B17]/98 backdrop-blur-xl text-[#F4F7FA] border border-white/[0.08] hover:border-[#22A9A2]/40 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6)] hover:shadow-[0_16px_48px_-10px_rgba(0,0,0,0.7),0_0_24px_rgba(34,169,162,0.18)] snap-start flex flex-col justify-between transition-all duration-300 will-change-transform overflow-hidden cursor-pointer"
       style={{
         transformStyle: 'preserve-3d',
         transform: isHovered && !getReducedMotion()
@@ -322,12 +323,12 @@ function TactileServiceCard({ service, index }: { service: ServiceCard; index: n
       {/* 2. THEN VISUAL: High-Visibility Architectural Visualizer Viewport */}
       <div 
         style={{ transform: 'translateZ(24px)' }} 
-        className="w-full h-[165px] sm:h-[175px] lg:h-[185px] my-2.5 rounded-xl bg-[#03140c]/90 border border-teal-500/25 group-hover:border-teal-400/50 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_8px_24px_rgba(0,0,0,0.4)] overflow-hidden relative flex items-center justify-center p-2 transition-all duration-300 shrink-0"
+        className="w-full h-[165px] sm:h-[175px] lg:h-[185px] my-2.5 rounded-xl bg-[#050B17]/90 border border-[#22A9A2]/20 group-hover:border-[#22A9A2]/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_8px_24px_rgba(0,0,0,0.5)] overflow-hidden relative flex items-center justify-center p-2 transition-all duration-300 shrink-0"
       >
         {/* Engineering blueprint grid */}
         <div 
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_right,rgba(45,212,191,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(45,212,191,0.06)_1px,transparent_1px)] bg-[size:14px_14px] pointer-events-none" 
+          className="absolute inset-0 bg-[linear-gradient(to_right,rgba(34,169,162,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(34,169,162,0.06)_1px,transparent_1px)] bg-[size:14px_14px] pointer-events-none" 
         />
         {/* Ambient accent glow */}
         <div 
@@ -505,8 +506,11 @@ export function WhatWeDoRail() {
     <div
       ref={containerRef}
       id="discover-what-we-do"
-      className="relative w-full py-8 sm:py-10 lg:py-12 text-white overflow-hidden bg-[#1f3d2b] scroll-mt-6"
+      className="relative w-full py-10 sm:py-14 lg:py-16 text-white overflow-hidden bg-[#050B17] scroll-mt-6"
     >
+      {/* Reusable Master Atmospheric Spatial Background */}
+      <AtmosphericBackground variant="dense" />
+
       {/* Background Fingerprint Ridge Artwork across Parallax Layers */}
       <FingerprintRidgeArt containerTrigger={containerRef} />
 
@@ -588,11 +592,7 @@ export function WhatWeDoRail() {
             ))}
           </div>
 
-          {/* Scrub Telemetry Percentage */}
-          <div className="flex items-center gap-2 text-white/80 self-end sm:self-auto text-xs">
-            <span>ECOSYSTEM COVERAGE</span>
-            <span className="text-teal-400 font-bold">{Math.round(progress * 100)}%</span>
-          </div>
+         
         </div>
       </div>
 
