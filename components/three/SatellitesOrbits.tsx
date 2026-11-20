@@ -683,7 +683,7 @@ export function SatellitesOrbits({
                     style={{ backgroundColor: moon.color }}
                   />
                   <span className="font-semibold text-[#F4F7F6]">{moon.name}</span>
-                  <span className="text-[11px] text-slate-400 font-sans tracking-wider">
+                  <span className="text-xs text-slate-400 font-sans tracking-wider">
                     {moon.shortName}
                   </span>
                 </div>

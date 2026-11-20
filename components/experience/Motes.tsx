@@ -4,6 +4,7 @@ import React, { useMemo, useRef, useEffect } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { scrollDirector } from './ScrollDirector';
+import { getInterpolatedStage } from './stage';
 
 function createMoteTexture(): THREE.CanvasTexture | null {
   if (typeof document === 'undefined') return null;
@@ -34,6 +35,12 @@ function pseudoRand(seed: number): number {
 
 export function Motes() {
   const pointsRef = useRef<THREE.Points>(null);
+  const uniformsRef = useRef({
+    uTextZone: { value: new THREE.Vector2(0.52, 0.94) },
+    uResolution: { value: new THREE.Vector2(1920, 1080) },
+  });
+
+  const isDebugFront = typeof window !== 'undefined' && window.location.search.includes('debug=planetfront');
 
   const count = typeof window !== 'undefined' && window.innerWidth < 768 ? 220 : 450;
 
@@ -98,8 +105,9 @@ export function Motes() {
 
   const texture = useMemo(() => createMoteTexture(), []);
 
+  // C5: PointsMaterial with text-zone fade to <= 30% alpha
   const material = useMemo(() => {
-    return new THREE.PointsMaterial({
+    const mat = new THREE.PointsMaterial({
       size: 0.035,
       vertexColors: true,
       transparent: true,
@@ -108,6 +116,31 @@ export function Motes() {
       depthWrite: false,
       map: texture,
     });
+
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uTextZone = uniformsRef.current.uTextZone;
+      shader.uniforms.uResolution = uniformsRef.current.uResolution;
+
+      shader.fragmentShader = `
+        uniform vec2 uTextZone;
+        uniform vec2 uResolution;
+        ${shader.fragmentShader}
+      `;
+
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <dithering_fragment>',
+        `
+        #include <dithering_fragment>
+        float screenX = gl_FragCoord.x / uResolution.x;
+        float inTextZone = smoothstep(uTextZone.x - 0.06, uTextZone.x, screenX) *
+                           (1.0 - smoothstep(uTextZone.y, uTextZone.y + 0.06, screenX));
+        float textZoneFade = mix(1.0, 0.30, inTextZone);
+        gl_FragColor.a *= textZoneFade;
+        `
+      );
+    };
+
+    return mat;
   }, [texture]);
 
   useEffect(() => {
@@ -119,9 +152,14 @@ export function Motes() {
   }, [geometry, material, texture]);
 
   useFrame((state, delta) => {
-    if (!pointsRef.current) return;
+    if (!pointsRef.current || isDebugFront) return;
     const t = state.clock.getElapsedTime();
-    const { scrollVelocity } = scrollDirector.state;
+    const { scrollVelocity, currentScroll, footerProgress } = scrollDirector.state;
+
+    const isMobile = window.innerWidth < 768;
+    const stage = getInterpolatedStage(currentScroll, isMobile, footerProgress);
+    uniformsRef.current.uTextZone.value.set(stage.textZone[0], stage.textZone[1]);
+    uniformsRef.current.uResolution.value.set(window.innerWidth, window.innerHeight);
 
     const posAttr = pointsRef.current.geometry.attributes.position as THREE.BufferAttribute;
     const array = posAttr.array as Float32Array;
@@ -161,6 +199,8 @@ export function Motes() {
 
     posAttr.needsUpdate = true;
   });
+
+  if (isDebugFront) return null;
 
   return <points ref={pointsRef} geometry={geometry} material={material} />;
 }

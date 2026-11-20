@@ -4,437 +4,588 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
-  ShieldCheck,
-  Award,
   MapPin,
   Phone,
   Mail,
   ArrowRight,
+  ArrowUp,
   ExternalLink,
+  Check,
+  Copy,
+  ChevronDown,
 } from 'lucide-react';
-import { FINGERPRINT_RIDGES } from '@/components/brand/FingerprintMark';
+import { CAPABILITY_FAMILIES } from '@/data/capabilityFamilies';
+import { SplitTitle } from '@/components/experience/SplitTitle';
+import { showToast } from '@/components/experience/Toast';
+import { scrollDirector } from '@/components/experience/ScrollDirector';
 
 export function Footer() {
   const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
+  const [servicesOpenMobile, setServicesOpenMobile] = useState(false);
 
   const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newsletterEmail || !newsletterEmail.includes('@')) return;
+
+    // Bot honeypot filter
+    if (honeypot) return;
+
+    const emailTrimmed = newsletterEmail.trim();
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!emailTrimmed || !emailRegex.test(emailTrimmed)) {
+      setStatus('error');
+      setFeedback('Please enter a valid corporate email address.');
+      return;
+    }
 
     setStatus('loading');
+    setFeedback('');
+
     try {
       const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: newsletterEmail, source: 'footer' }),
+        body: JSON.stringify({
+          email: emailTrimmed,
+          source: 'footer',
+          honeypot,
+        }),
       });
-      const data = await res.json();
+
+      const data = await res.json().catch(() => ({}));
+
       if (res.ok) {
         setStatus('success');
-        setFeedback(data.message || 'Subscribed successfully!');
+        setFeedback(data.message || 'Subscribed successfully to INK IT Solutions enterprise insights.');
         setNewsletterEmail('');
       } else {
         setStatus('error');
-        setFeedback(data.error || 'Failed to subscribe.');
+        setFeedback(data.error || 'Failed to process subscription. Please try again.');
       }
     } catch {
       setStatus('error');
-      setFeedback('Connection issue. Please try again.');
+      setFeedback('Unable to connect to service. Please check your network and try again.');
+    }
+  };
+
+  const copyToClipboard = (text: string, label: string) => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`${label} copied to clipboard`);
+      });
+    }
+  };
+
+  const scrollToTop = () => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollDirector.scrollToPosition(0);
     }
   };
 
   return (
     <footer
-      id="enterprise-footer"
+      id="footer"
+      data-id="enterprise-footer"
       role="contentinfo"
       aria-label="Site Footer"
-      className="relative z-30 bg-[#050B17] border-t border-white/10 text-slate-300 text-xs overflow-hidden"
+      className="relative z-30 w-full overflow-hidden text-slate-300 text-xs border-t border-white/10"
+      style={{
+        background:
+          'linear-gradient(to top, rgba(5, 11, 23, 0.94) 55%, rgba(5, 11, 23, 0.55) 85%, transparent)',
+      }}
     >
-      {/* Top Value Verification Bar */}
-      <div className="border-b border-white/10 py-8 px-5 sm:px-10 lg:px-16 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#0B1928]/90 border border-white/[0.08]">
-            <div className="p-2.5 rounded-xl bg-amber-500/10 text-[#FFB547] border border-amber-500/20 shrink-0">
-              <Award className="w-5 h-5" />
+      <div className="w-full px-[var(--safe-x,24px)] max-w-[1720px] mx-auto">
+        {/* 1. Closing Statement + Newsletter */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 pt-16 sm:pt-20 pb-12 items-start relative">
+          {/* Left: cols 1–7 — Brand Line + Copy + CTA */}
+          <div className="lg:col-span-7 relative">
+            {/* 6%-opacity Fingerprint Watermark */}
+            <div
+              className="absolute -top-10 -left-6 w-64 sm:w-80 h-64 sm:h-80 pointer-events-none opacity-[0.06] select-none -z-10"
+              aria-hidden="true"
+            >
+              <Image
+                src="/brand/ink-fingerprint-mark.svg"
+                alt=""
+                width={320}
+                height={320}
+                className="w-full h-full object-contain"
+              />
             </div>
-            <div>
-              <span className="font-bold text-white block text-sm">SAP Gold Partner</span>
-              <span className="text-[11px] text-slate-400">Partner Maturity Award 2025</span>
-            </div>
+
+            <SplitTitle
+              text="Imprint your future"
+              size="display-l"
+              as="h2"
+              className="text-white mb-6 font-display"
+            />
+
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mb-8 font-sans font-normal">
+              We are a global IT consulting company that specialises in cutting-edge cloud and
+              enterprise applications with a primary focus on SAP solutions.
+            </p>
+
+            <Link
+              href="/contact-us"
+              onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
+              onMouseLeave={() => scrollDirector.setCursor('', false)}
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#22A9A2] hover:bg-[#1C8F89] text-white font-sans text-sm font-semibold shadow-[0_4px_24px_rgba(34,169,162,0.35)] hover:shadow-[0_6px_32px_rgba(34,169,162,0.5)] transition-all duration-200 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <span>Get in touch</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </Link>
           </div>
 
-          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#0B1928]/90 border border-white/[0.08]">
-            <div className="p-2.5 rounded-xl bg-teal-500/10 text-[#65DCD0] border border-teal-500/20 shrink-0">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="font-bold text-white block text-sm">ISO 27001 Certified</span>
-              <span className="text-[11px] text-slate-400">ISMS Information Security</span>
-            </div>
-          </div>
+          {/* Right: cols 8–12 — Subscribe To Our Newsletter */}
+          <div className="lg:col-span-5 relative lg:pl-6">
+            <h3 className="text-white font-bold text-base sm:text-lg mb-2 font-display">
+              Subscribe To Our Newsletter
+            </h3>
+            <p className="text-slate-400 text-xs mb-5 font-sans">
+              Stay ahead with enterprise SAP architecture insights, AI innovations, and direct advisory
+              perspectives.
+            </p>
 
-          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#0B1928]/90 border border-white/[0.08]">
-            <div className="p-2 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
+            <form onSubmit={handleNewsletterSubmit} className="space-y-3">
+              <label htmlFor="footer-newsletter-email" className="block text-xs font-medium text-slate-300">
+                Email address
+              </label>
+
+              <div className="flex flex-col sm:flex-row gap-2.5">
+                {/* Honeypot field */}
+                <input
+                  type="text"
+                  name="honeypot"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  className="sr-only"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
+
+                <input
+                  id="footer-newsletter-email"
+                  type="email"
+                  value={newsletterEmail}
+                  onChange={(e) => {
+                    setNewsletterEmail(e.target.value);
+                    if (status !== 'idle') setStatus('idle');
+                  }}
+                  placeholder="Email address"
+                  required
+                  aria-describedby={feedback ? 'footer-newsletter-feedback' : undefined}
+                  className="flex-1 px-4 py-3 rounded-xl bg-white/[0.05] border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] text-xs font-sans transition-colors"
+                />
+
+                <button
+                  type="submit"
+                  disabled={status === 'loading'}
+                  className="px-6 py-3 rounded-xl bg-[#22A9A2] hover:bg-[#1C8F89] text-white font-sans font-semibold text-xs flex items-center justify-center gap-2 shrink-0 transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  {status === 'loading' ? (
+                    <span>Subscribing...</span>
+                  ) : status === 'success' ? (
+                    <>
+                      <Check className="w-4 h-4 text-white animate-in zoom-in" />
+                      <span>Subscribed</span>
+                    </>
+                  ) : (
+                    <span>Subscribe</span>
+                  )}
+                </button>
+              </div>
+
+              {feedback && (
+                <div
+                  id="footer-newsletter-feedback"
+                  role="status"
+                  aria-live="polite"
+                  className={`text-xs mt-1.5 font-sans ${
+                    status === 'success' ? 'text-teal-300' : 'text-rose-400'
+                  }`}
+                >
+                  {feedback}
+                </div>
+              )}
+
+              <p className="text-[11px] text-slate-400 font-sans">
+                By subscribing, you agree to our{' '}
+                <Link
+                  href="/privacy-policy"
+                  className="text-slate-300 hover:text-teal-300 underline underline-offset-2 transition-colors"
+                >
+                  Privacy Policy
+                </Link>
+                .
+              </p>
+            </form>
+          </div>
+        </div>
+
+        {/* 2. Credentials Row (Single, Flat Row — No Cards, No Unverified Claims) */}
+        <div className="border-t border-b border-white/10 py-6 my-4 flex flex-wrap items-center justify-between gap-6 sm:gap-12">
+          <div className="flex flex-wrap items-center gap-8 sm:gap-14">
+            {/* SAP Gold Partner */}
+            <a
+              href="https://partnerfinder.sap.com/profile/0001722919"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="SAP Gold Partner Profile (External)"
+              onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
+              onMouseLeave={() => scrollDirector.setCursor('', false)}
+              className="group flex items-center gap-3 transition-opacity"
+            >
+              <Image
+                src="/brand/sap-gold-logo.png"
+                alt="SAP Gold Partner"
+                width={88}
+                height={32}
+                className="h-8 w-auto object-contain grayscale-[0.7] opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-200"
+              />
+            </a>
+
+            {/* Oracle Partner */}
+            <a
+              href="/services/peoplesoft"
+              aria-label="Oracle Partner PeopleSoft CoE Services"
+              onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
+              onMouseLeave={() => scrollDirector.setCursor('', false)}
+              className="group flex items-center gap-3 transition-opacity"
+            >
               <Image
                 src="/brand/oracle-partner-logo.png"
                 alt="Oracle Partner"
-                width={70}
-                height={26}
-                className="h-5 w-auto object-contain brightness-110"
+                width={88}
+                height={30}
+                className="h-7 w-auto object-contain grayscale-[0.7] opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-200"
               />
-            </div>
-            <div>
-              <span className="font-bold text-white block text-sm">Oracle Partner CoE</span>
-              <span className="text-[11px] text-slate-400">PeopleSoft &amp; Campus Solutions</span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#0B1928]/90 border border-white/[0.08]">
-            <div className="w-9 h-9 rounded-xl bg-teal-500/10 text-[#65DCD0] border border-teal-500/20 flex items-center justify-center font-mono font-bold text-sm shrink-0">
-              50+
-            </div>
-            <div>
-              <span className="font-bold text-white block text-sm">Enterprise Clients</span>
-              <span className="text-[11px] text-slate-400">Australia, APAC, USA &amp; Middle East</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 5-Column Master Information Architecture */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 py-14 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-        {/* Column 1 — Brand Identity */}
-        <div className="space-y-4">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-lg"
-            aria-label="Ink IT Solutions Home"
-          >
-            <Image
-              src="/brand/logo-white.svg"
-              alt="Ink IT Solutions"
-              width={160}
-              height={36}
-              unoptimized
-              className="h-8 w-auto object-contain transition-opacity duration-200 group-hover:opacity-90"
-            />
-          </Link>
-
-          <p className="text-slate-300 leading-relaxed text-xs">
-            Global IT consulting &amp; systems integration company founded in 2014 in Melbourne. Specializing in SAP S/4HANA migrations, SAP Joule AI, Customer Experience, and Oracle PeopleSoft CoE.
-          </p>
-
-          <div className="flex items-center gap-2 text-xs font-mono text-[#65DCD0] pt-1">
-            <svg viewBox="2 0 42 43" className="w-4 h-4 inline-block shrink-0" fill="#22A9A2">
-              {FINGERPRINT_RIDGES.slice(0, 8).map((r) => (
-                <path key={r.id} d={r.d} />
-              ))}
-            </svg>
-            <span>Imprint your future</span>
-          </div>
-
-          {/* Social Links */}
-          <div className="flex items-center gap-3 pt-2">
-            <a
-              href="https://www.linkedin.com/company/ink-it-solutions/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn Profile"
-              className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 hover:text-[#22A9A2] transition-colors"
-            >
-              <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.79v8.37H6.46v-8.37M7.86 6.88a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26Z" />
-              </svg>
             </a>
 
+            {/* ISO 27001 Certified ISMS */}
             <a
-              href="https://www.instagram.com/p/COHtKhYnnkD/"
+              href="https://www.sustainablecertification.com.au/index.php/iso-27001-information-security-management/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram Profile"
-              className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 hover:text-[#22A9A2] transition-colors"
+              aria-label="ISO 27001 Certification Registry (External)"
+              onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
+              onMouseLeave={() => scrollDirector.setCursor('', false)}
+              className="group flex items-center gap-3 transition-opacity"
             >
-              <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069M12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
-              </svg>
-            </a>
-
-            <a
-              href="https://www.youtube.com/channel/UC1lMXP3csPhCJnVyVsgC9DA"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="YouTube Channel"
-              className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 hover:text-[#22A9A2] transition-colors"
-            >
-              <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-              </svg>
-            </a>
-
-            <a
-              href="https://www.facebook.com/inkitsol/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook Page"
-              className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 hover:text-[#22A9A2] transition-colors"
-            >
-              <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        {/* Column 2 — Our Offerings */}
-        <div>
-          <h4 className="text-white font-bold uppercase tracking-wider text-xs mb-4">
-            Our Offerings
-          </h4>
-          <ul className="space-y-2.5">
-            <li>
-              <Link href="/services/sap-sales-service-cloud" className="text-slate-400 hover:text-teal-300 transition-colors">
-                Customer Experience (CX)
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/sap-s-4-hana" className="text-slate-400 hover:text-teal-300 transition-colors">
-                Core ERP &amp; Platform (S/4HANA)
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/successfactors" className="text-slate-400 hover:text-teal-300 transition-colors">
-                People &amp; Workforce (SuccessFactors)
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/sap-joule-service" className="text-slate-400 hover:text-teal-300 transition-colors">
-                Data, AI &amp; Supply Chain (Joule)
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/premium-packaged-solutions" className="text-slate-400 hover:text-teal-300 transition-colors">
-                Premium Packaged Solutions
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/peoplesoft" className="text-slate-400 hover:text-teal-300 transition-colors">
-                Oracle PeopleSoft HCM CoE
-              </Link>
-            </li>
-            <li>
-              <Link href="/services" className="text-[#21C9BE] hover:underline inline-flex items-center gap-1 font-semibold pt-1">
-                <span>View all 25 services</span>
-                <ArrowRight className="w-3 h-3" />
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        {/* Column 3 — Company */}
-        <div>
-          <h4 className="text-white font-bold uppercase tracking-wider text-xs mb-4">
-            Company
-          </h4>
-          <ul className="space-y-2.5">
-            <li>
-              <Link href="/our-story" className="text-slate-400 hover:text-teal-300 transition-colors">
-                Our Story &amp; Heritage (2014)
-              </Link>
-            </li>
-            <li>
-              <Link href="/about-us" className="text-slate-400 hover:text-teal-300 transition-colors">
-                About INK IT Solutions
-              </Link>
-            </li>
-            <li>
-              <Link href="/gcc" className="text-slate-400 hover:text-teal-300 transition-colors">
-                Centre of Excellence (CoE)
-              </Link>
-            </li>
-            <li>
-              <Link href="/case-study" className="text-slate-400 hover:text-teal-300 transition-colors">
-                Enterprise Case Studies
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog" className="text-slate-400 hover:text-teal-300 transition-colors">
-                Media &amp; Thought Leadership
-              </Link>
-            </li>
-            <li>
-              <a
-                href="https://careers.inkitsolutions.com.au/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-400 hover:text-teal-300 inline-flex items-center gap-1 transition-colors"
-              >
-                <span>Careers Portal</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        {/* Column 4 — Global Presence & Connect */}
-        <div>
-          <h4 className="text-white font-bold uppercase tracking-wider text-xs mb-4">
-            Connect
-          </h4>
-          <ul className="space-y-3">
-            <li className="flex items-start gap-2.5 text-slate-300">
-              <MapPin className="w-4 h-4 text-[#22A9A2] shrink-0 mt-0.5" />
-              <span>Suite 119, 370 St Kilda Road, Melbourne, VIC – 3004</span>
-            </li>
-            <li className="flex items-center gap-2.5 text-slate-300">
-              <Phone className="w-4 h-4 text-[#22A9A2] shrink-0" />
-              <a href="tel:0423297917" className="hover:text-white transition-colors">
-                04 23297917
-              </a>
-            </li>
-            <li className="flex items-center gap-2.5 text-slate-300">
-              <Mail className="w-4 h-4 text-[#22A9A2] shrink-0" />
-              <a href="mailto:info@inkitsolutions.com.au" className="hover:text-white transition-colors">
-                info@inkitsolutions.com.au
-              </a>
-            </li>
-            <li className="pt-1">
-              <Link
-                href="/contact-us"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white transition-colors text-[11px] font-medium"
-              >
-                <span>All Regional Offices (AU, US, IN)</span>
-                <ArrowRight className="w-3 h-3" />
-              </Link>
-            </li>
-          </ul>
-
-          {/* Newsletter Box */}
-          <div className="pt-4">
-            <span className="text-[11px] font-bold text-white uppercase tracking-wider block mb-2">
-              Stay Informed
-            </span>
-            <form onSubmit={handleNewsletterSubmit} className="flex gap-2">
-              <input
-                type="email"
-                value={newsletterEmail}
-                onChange={(e) => setNewsletterEmail(e.target.value)}
-                placeholder="corporate.email@domain.com"
-                required
-                className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-[#22A9A2] text-xs"
+              <Image
+                src="/brand/iso-27001-badge.svg"
+                alt="ISO 27001 Certified ISMS"
+                width={88}
+                height={32}
+                className="h-8 w-auto object-contain grayscale-[0.7] opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-200"
               />
+            </a>
+          </div>
+
+          <div className="text-slate-400 text-xs font-sans">
+            Global Enterprise Applications &amp; Cloud Systems Integration
+          </div>
+        </div>
+
+        {/* 3. Link Columns (Desktop 4-column Master IA) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 py-12">
+          {/* Column 1: Services (lg:col-span-6) — 2 Sub-columns on Desktop, Accordion on Mobile */}
+          <div className="lg:col-span-6">
+            <div className="flex items-center justify-between mb-4">
+              <h4 className="text-white font-bold text-xs uppercase tracking-wider font-display">
+                Services
+              </h4>
+              {/* Mobile Accordion Toggle */}
               <button
-                type="submit"
-                aria-label="Submit newsletter subscription"
-                disabled={status === 'loading'}
-                className="px-3 py-2 rounded-xl bg-[#22A9A2] hover:bg-[#1C8F89] text-white flex items-center justify-center shrink-0 transition-colors disabled:opacity-50 cursor-pointer"
+                type="button"
+                onClick={() => setServicesOpenMobile(!servicesOpenMobile)}
+                className="md:hidden flex items-center gap-1 text-slate-400 hover:text-white transition-colors text-xs"
+                aria-expanded={servicesOpenMobile}
+                aria-label="Toggle services list"
               >
-                {status === 'loading' ? '...' : <ArrowRight className="w-3.5 h-3.5" />}
+                <span>{servicesOpenMobile ? 'Collapse' : 'View all 25'}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    servicesOpenMobile ? 'rotate-180' : ''
+                  }`}
+                />
               </button>
-            </form>
-            {feedback && (
-              <p className={`mt-1.5 text-[11px] ${status === 'success' ? 'text-teal-300' : 'text-rose-400'}`}>
-                {feedback}
-              </p>
-            )}
-          </div>
-        </div>
+            </div>
 
-        {/* Column 5 — Trust & Accreditations */}
-        <div>
-          <h4 className="text-white font-bold uppercase tracking-wider text-xs mb-4">
-            Trust &amp; Governance
-          </h4>
-          <ul className="space-y-3">
-            <li>
-              <a
-                href="https://partnerfinder.sap.com/profile/0001722919"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2.5 p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
+            {/* Top Core Service Links */}
+            <div className="flex flex-wrap items-center gap-4 mb-5 pb-4 border-b border-white/[0.08]">
+              <Link
+                href="/services"
+                className="text-[#22A9A2] hover:text-[#65DCD0] font-semibold text-xs inline-flex items-center gap-1 group"
               >
-                <Image
-                  src="/brand/sap-gold-logo.png"
-                  alt="SAP Gold Partner"
-                  width={64}
-                  height={28}
-                  className="h-6 w-auto object-contain brightness-110"
-                />
-                <div>
-                  <span className="text-white font-semibold block text-[11px]">SAP Gold Partner</span>
-                  <span className="text-[10px] text-slate-400 group-hover:text-teal-300 flex items-center gap-0.5">
-                    Verified Registry <ExternalLink className="w-2.5 h-2.5" />
-                  </span>
-                </div>
-              </a>
-            </li>
+                <span>All services</span>
+                <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </Link>
+              <span className="text-white/20" aria-hidden="true">
+                |
+              </span>
+              <Link
+                href="/services/premium-packaged-solutions"
+                className="text-slate-300 hover:text-white text-xs transition-colors"
+              >
+                Premium packaged solutions
+              </Link>
+            </div>
 
-            <li>
-              <div className="flex items-center gap-2.5 p-2 rounded-xl bg-white/[0.04] border border-white/10">
-                <Image
-                  src="/brand/oracle-partner-logo.png"
-                  alt="Oracle Partner"
-                  width={70}
-                  height={24}
-                  className="h-5 w-auto object-contain brightness-110"
-                />
-                <div>
-                  <span className="text-white font-semibold block text-[11px]">Oracle Partner CoE</span>
-                  <span className="text-[10px] text-slate-400">PeopleSoft &amp; STP2 Center</span>
+            {/* 4 Families with 25 Services (Desktop: 2 sub-columns; Mobile: collapsible) */}
+            <div
+              className={`grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 ${
+                servicesOpenMobile ? 'block' : 'hidden md:grid'
+              }`}
+            >
+              {CAPABILITY_FAMILIES.map((family) => (
+                <div key={family.id} className="space-y-2">
+                  <span className="text-white/90 font-medium text-xs block pb-0.5 border-b border-white/[0.06]">
+                    {family.name}
+                  </span>
+                  <ul className="space-y-1.5">
+                    {family.services.map((srv) => (
+                      <li key={srv.name}>
+                        <Link
+                          href={srv.href}
+                          className="text-slate-400 hover:text-teal-300 text-[13px] leading-snug transition-colors line-clamp-1"
+                        >
+                          {srv.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Column 2: Company (lg:col-span-2) */}
+          <div className="lg:col-span-2">
+            <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-4 font-display">
+              Company
+            </h4>
+            <ul className="space-y-2.5">
+              <li>
+                <Link href="/our-story" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
+                  Our story
+                </Link>
+              </li>
+              <li>
+                <Link href="/gcc" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
+                  Centre of Excellence
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
+                  Media
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="https://careers.inkitsolutions.com.au/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
+                  onMouseLeave={() => scrollDirector.setCursor('', false)}
+                  className="text-slate-400 hover:text-teal-300 text-xs inline-flex items-center gap-1 transition-colors"
+                >
+                  <span>Careers</span>
+                  <ExternalLink className="w-2.5 h-2.5" />
+                </a>
+              </li>
+              <li>
+                <Link href="/contact-us" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
+                  Contact
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: Offices (lg:col-span-3) */}
+          <div className="lg:col-span-3">
+            <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-4 font-display">
+              Offices
+            </h4>
+            <div className="space-y-3 font-sans">
+              <div>
+                <span className="text-white/80 font-medium block text-xs mb-1">Headquarters</span>
+                <div className="flex items-start gap-2 text-slate-400 text-xs leading-relaxed">
+                  <MapPin className="w-3.5 h-3.5 text-[#22A9A2] shrink-0 mt-0.5" />
+                  <span>Suite 119, 370 St Kilda Road, Melbourne, VIC – 3004</span>
                 </div>
               </div>
-            </li>
 
-            <li>
+              <div className="flex items-center gap-2 text-slate-300 text-xs">
+                <Phone className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
+                <a
+                  href="tel:+61423297917"
+                  className="hover:text-white transition-colors"
+                  aria-label="Call INK IT Solutions"
+                >
+                  04 23297917
+                </a>
+                <button
+                  type="button"
+                  onClick={() => copyToClipboard('04 23297917', 'Phone number')}
+                  className="p-1 rounded text-slate-400 hover:text-white hover:bg-white/10 transition-colors ml-1"
+                  aria-label="Copy phone number"
+                >
+                  <Copy className="w-3 h-3" />
+                </button>
+              </div>
+
+              <div className="flex items-center gap-2 text-slate-300 text-xs">
+                <Mail className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
+                <a
+                  href="mailto:info@inkitsolutions.com.au"
+                  className="hover:text-white transition-colors"
+                  aria-label="Email INK IT Solutions"
+                >
+                  info@inkitsolutions.com.au
+                </a>
+                <button
+                  type="button"
+                  onClick={() => copyToClipboard('info@inkitsolutions.com.au', 'Email address')}
+                  className="p-1 rounded text-slate-400 hover:text-white hover:bg-white/10 transition-colors ml-1"
+                  aria-label="Copy email address"
+                >
+                  <Copy className="w-3 h-3" />
+                </button>
+              </div>
+
+              <div className="pt-2">
+                <span className="text-white/80 font-medium block text-xs mb-1.5">Global Locations</span>
+                <Link
+                  href="/contact-us#offices"
+                  className="text-slate-400 hover:text-teal-300 text-xs leading-relaxed transition-colors block"
+                >
+                  Melbourne HQ · Adelaide · USA · Malaysia · UAE · KSA · India
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Column 4: Follow (lg:col-span-1) — 44x44px Centered Icon Buttons */}
+          <div className="lg:col-span-1">
+            <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-4 font-display">
+              Follow
+            </h4>
+            <div className="flex lg:flex-col gap-2.5">
+              {/* LinkedIn */}
               <a
-                href="https://www.sustainablecertification.com.au/index.php/iso-27001-information-security-management/"
+                href="https://www.linkedin.com/company/ink-it-solutions/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-2.5 p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
+                aria-label="Follow Ink IT Solutions on LinkedIn"
+                onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
+                onMouseLeave={() => scrollDirector.setCursor('', false)}
+                className="btn w-11 h-11 p-0 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#22A9A2] !inline-flex items-center justify-center text-slate-300 hover:text-[#22A9A2] hover:ring-1 hover:ring-[#22A9A2] transition-all"
+                style={{ display: 'inline-flex' }}
               >
-                <Image
-                  src="/brand/iso-27001-badge.svg"
-                  alt="ISO 27001 Certified"
-                  width={70}
-                  height={26}
-                  className="h-6 w-auto object-contain brightness-110"
-                />
-                <div>
-                  <span className="text-white font-semibold block text-[11px]">ISO/IEC 27001 ISMS</span>
-                  <span className="text-[10px] text-slate-400 group-hover:text-teal-300 flex items-center gap-0.5">
-                    Certified Security <ExternalLink className="w-2.5 h-2.5" />
-                  </span>
-                </div>
+                <svg className="w-5 h-5 fill-current shrink-0 block" width="20" height="20" viewBox="0 0 24 24">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.79v8.37H6.46v-8.37M7.86 6.88a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26Z" />
+                </svg>
               </a>
-            </li>
-          </ul>
-        </div>
-      </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-white/10 py-6 px-5 sm:px-10 lg:px-16 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-        <div>
-          © 2026 INK IT SOLUTIONS. All Rights Reserved.
+              {/* Instagram */}
+              <a
+                href="https://www.instagram.com/p/COHtKhYnnkD/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Ink IT Solutions on Instagram"
+                onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
+                onMouseLeave={() => scrollDirector.setCursor('', false)}
+                className="btn w-11 h-11 p-0 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#22A9A2] !inline-flex items-center justify-center text-slate-300 hover:text-[#22A9A2] hover:ring-1 hover:ring-[#22A9A2] transition-all"
+                style={{ display: 'inline-flex' }}
+              >
+                <svg className="w-5 h-5 fill-current shrink-0 block" width="20" height="20" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069M12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+                </svg>
+              </a>
+
+              {/* YouTube */}
+              <a
+                href="https://www.youtube.com/channel/UC1lMXP3csPhCJnVyVsgC9DA"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Ink IT Solutions on YouTube"
+                onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
+                onMouseLeave={() => scrollDirector.setCursor('', false)}
+                className="btn w-11 h-11 p-0 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#22A9A2] !inline-flex items-center justify-center text-slate-300 hover:text-[#22A9A2] hover:ring-1 hover:ring-[#22A9A2] transition-all"
+                style={{ display: 'inline-flex' }}
+              >
+                <svg className="w-5 h-5 fill-current shrink-0 block" width="20" height="20" viewBox="0 0 24 24">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+              </a>
+
+              {/* Facebook */}
+              <a
+                href="https://www.facebook.com/inkitsol/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Ink IT Solutions on Facebook"
+                onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
+                onMouseLeave={() => scrollDirector.setCursor('', false)}
+                className="btn w-11 h-11 p-0 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#22A9A2] !inline-flex items-center justify-center text-slate-300 hover:text-[#22A9A2] hover:ring-1 hover:ring-[#22A9A2] transition-all"
+                style={{ display: 'inline-flex' }}
+              >
+                <svg className="w-5 h-5 fill-current shrink-0 block" width="20" height="20" viewBox="0 0 24 24">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+              </a>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-4">
-          <Link href="/privacy-policy" className="hover:text-white transition-colors">
-            Privacy Policy
-          </Link>
-          <span aria-hidden="true">·</span>
-          <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
-            Terms &amp; Conditions
-          </Link>
-          <span aria-hidden="true">·</span>
-          <a
-            href="https://partnerfinder.sap.com/profile/0001722919"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-teal-300 inline-flex items-center gap-1 transition-colors font-medium"
-          >
-            <span>SAP Partner Profile</span>
-            <ExternalLink className="w-3 h-3" />
-          </a>
+
+        {/* 4. Bottom Bar */}
+        <div className="border-t border-white/10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-sans">
+          <div>
+            © 2026 INK IT SOLUTIONS. All Rights Reserved.
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <span aria-hidden="true" className="text-white/20">
+              ·
+            </span>
+            <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
+              Terms &amp; Conditions
+            </Link>
+            <span aria-hidden="true" className="text-white/20">
+              ·
+            </span>
+            <a
+              href="https://partnerfinder.sap.com/profile/0001722919"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="SAP Partner Profile (External)"
+              onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
+              onMouseLeave={() => scrollDirector.setCursor('', false)}
+              className="hover:text-teal-300 inline-flex items-center gap-1 transition-colors"
+            >
+              <span>SAP Partner Profile</span>
+              <ExternalLink className="w-2.5 h-2.5" />
+            </a>
+            <span aria-hidden="true" className="text-white/20">
+              ·
+            </span>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="text-slate-300 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer text-xs font-medium"
+              aria-label="Back to top"
+            >
+              <span>Back to top</span>
+              <ArrowUp className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

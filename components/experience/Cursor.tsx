@@ -26,7 +26,7 @@ function getPointerFineSnapshot(): boolean {
 export function Cursor() {
   const innerRef = useRef<HTMLDivElement>(null);
   const outerRef = useRef<HTMLDivElement>(null);
-  const labelRef = useRef<HTMLSpanElement>(null);
+  const magneticElRef = useRef<HTMLElement | null>(null);
 
   const enabled = useSyncExternalStore(
     subscribePointerFine,
@@ -37,23 +37,59 @@ export function Cursor() {
   useEffect(() => {
     if (!enabled) return;
 
-    // Global link & button hover listener for micro-labels
-    const handleMouseOver = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement)?.closest('a, button, [data-cursor]');
+    // Handle magnetic CTA pull (§E5)
+    const handleMouseMoveMagnetic = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement)?.closest('.magnetic-cta') as HTMLElement | null;
       if (target) {
-        const explicitLabel = target.getAttribute('data-cursor');
-        const defaultLabel = target.getAttribute('href') ? 'VIEW' : 'EXPLORE';
-        scrollDirector.setCursor(explicitLabel || defaultLabel, true);
+        magneticElRef.current = target;
+        const rect = target.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const pullX = Math.max(-6, Math.min(6, (e.clientX - centerX) * 0.25));
+        const pullY = Math.max(-6, Math.min(6, (e.clientY - centerY) * 0.3));
+        target.style.transform = `translate3d(${pullX.toFixed(2)}px, ${pullY.toFixed(2)}px, 0) scale(1.03)`;
+      } else if (magneticElRef.current) {
+        magneticElRef.current.style.transform = '';
+        magneticElRef.current = null;
       }
+    };
+
+    // Global hover listener for cursor states (§E5)
+    const handleMouseOver = (e: MouseEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (!el) return;
+
+      // 1. Hide custom cursor over native inputs
+      if (el.closest('input, textarea, select, [contenteditable="true"]')) {
+        scrollDirector.setCursor('', false);
+        if (innerRef.current) innerRef.current.style.opacity = '0';
+        if (outerRef.current) outerRef.current.style.opacity = '0';
+        return;
+      }
+
+      if (innerRef.current) innerRef.current.style.opacity = '1';
+      if (outerRef.current) outerRef.current.style.opacity = '1';
+
+      // 2. Interactive hover targets
+      const cursorTarget = el.closest('[data-cursor], a, button, canvas, [data-surface="true"]');
+      if (cursorTarget) {
+        scrollDirector.setCursor('', true);
+        return;
+      }
+
+      scrollDirector.setCursor('', false);
     };
 
     const handleMouseOut = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement)?.closest('a, button, [data-cursor]');
-      if (target) {
-        scrollDirector.setCursor('', false);
+      const el = e.target as HTMLElement | null;
+      if (!el) return;
+      if (el.closest('input, textarea, select, [contenteditable="true"]')) {
+        if (innerRef.current) innerRef.current.style.opacity = '1';
+        if (outerRef.current) outerRef.current.style.opacity = '1';
       }
     };
 
+    window.addEventListener('mousemove', handleMouseMoveMagnetic, { passive: true });
     window.addEventListener('mouseover', handleMouseOver, { passive: true });
     window.addEventListener('mouseout', handleMouseOut, { passive: true });
 
@@ -72,15 +108,15 @@ export function Cursor() {
         outerRef.current.style.backgroundColor = isHovered ? 'rgba(34, 169, 162, 0.12)' : 'transparent';
         outerRef.current.style.borderColor = isHovered ? 'rgba(34, 169, 162, 0.8)' : 'rgba(255, 255, 255, 0.7)';
       }
-
-      if (labelRef.current) {
-        labelRef.current.textContent = state.cursorHovered ? state.cursorLabel : '';
-      }
     });
 
     return () => {
+      window.removeEventListener('mousemove', handleMouseMoveMagnetic);
       window.removeEventListener('mouseover', handleMouseOver);
       window.removeEventListener('mouseout', handleMouseOut);
+      if (magneticElRef.current) {
+        magneticElRef.current.style.transform = '';
+      }
       unsubscribe();
     };
   }, [enabled]);
@@ -92,21 +128,16 @@ export function Cursor() {
       {/* Inner Dot snaps to pointer */}
       <div
         ref={innerRef}
-        className="cursor-inner fixed top-0 left-0 w-[6px] h-[6px] rounded-full border-2 border-white pointer-events-none z-[9999] will-change-transform"
+        className="custom-cursor cursor-inner fixed top-0 left-0 w-[6px] h-[6px] rounded-full border-2 border-white pointer-events-none z-[9999] will-change-transform"
         aria-hidden="true"
       />
 
-      {/* Outer Ring lerps at 0.2/frame and expands with micro-label */}
+      {/* Outer Ring lerps at 0.15/frame and expands on hover (§E5) */}
       <div
         ref={outerRef}
-        className="cursor-outer fixed top-0 left-0 w-[40px] h-[40px] rounded-full border-[1.5px] border-white/70 pointer-events-none z-[9998] flex items-center justify-center transition-[width,height,background-color,border-color] duration-300 ease-out will-change-transform"
+        className="custom-cursor cursor-outer fixed top-0 left-0 w-[40px] h-[40px] rounded-full border-[1.5px] border-white/70 pointer-events-none z-[9998] transition-[width,height,background-color,border-color] duration-300 ease-out will-change-transform"
         aria-hidden="true"
-      >
-        <span
-          ref={labelRef}
-          className="text-[12px] font-sans font-semibold tracking-wider text-white uppercase select-none pointer-events-none"
-        />
-      </div>
+      />
     </>
   );
 }

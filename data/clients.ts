@@ -127,18 +127,6 @@ export const VERIFIED_CLIENTS: EnterpriseClient[] = [
     logoSrc: '/brand/logos/adelaidecc.png',
   },
   {
-    id: 'ausgov',
-    name: 'Australian Government',
-    sector: 'Government & Public Sector',
-    logoSrc: '/brand/logos/austerlia-government.png',
-  },
-  {
-    id: 'vps',
-    name: 'VPS Healthcare',
-    sector: 'Healthcare Systems',
-    logoSrc: '/brand/logos/vps-healthcare.png',
-  },
-  {
     id: 'hirslanden',
     name: 'Hirslanden',
     sector: 'Medical Care Networks',
@@ -155,6 +143,14 @@ export const VERIFIED_CLIENTS: EnterpriseClient[] = [
     name: 'Freighter / MaxiTRANS',
     sector: 'Commercial Transport',
     logoSrc: '/brand/logos/freighter.png',
+  },
+  {
+    id: 'discoverr',
+    name: 'Discoverr.AI (BrangChain)',
+    sector: 'Route Optimization AI',
+    quoteSnippet: 'Helped us from day one as implementation partner',
+    hasTestimonial: true,
+    testimonialId: 'discoverr',
   },
   {
     id: 'bapcor',
@@ -189,3 +185,39 @@ export const VERIFIED_CLIENTS: EnterpriseClient[] = [
     testimonialId: 'zespri',
   },
 ];
+
+/**
+ * 2 opposing full-bleed marquee rows for Chapter 7 (§4.3)
+ * Every client is live-verified. All 9 testimonial clients are interactive.
+ * Row 1 loops left (~60s), Row 2 loops right (~72s).
+ */
+export const CLIENTS_ROW_1: EnterpriseClient[] = [
+  VERIFIED_CLIENTS.find((c) => c.id === 'deakin')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'fujitsu')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'nttdata')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'bapcor')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'mccormick')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'electrolux')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'titan-ict')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'pathtech')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'dulux')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'deloitte')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'discoverr')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'winslow')!,
+].filter(Boolean);
+
+export const CLIENTS_ROW_2: EnterpriseClient[] = [
+  VERIFIED_CLIENTS.find((c) => c.id === 'essity')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'freighter')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'hitachi')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'renaissance')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'sunpharma')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'timberlink')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'spotlight')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'mitre10')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'ninjavan')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'smartdubai')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'zespri')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'adelaidecc')!,
+  VERIFIED_CLIENTS.find((c) => c.id === 'hirslanden')!,
+].filter(Boolean);

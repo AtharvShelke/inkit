@@ -27,7 +27,7 @@ export function HeroScrollIndicator({ className = '' }: HeroScrollIndicatorProps
         <span className="w-0.5 h-1.5 rounded-full bg-[#22A9A2] animate-pulse mt-0.5" />
       </div>
 
-      <span className="text-[11px] sm:text-xs font-sans font-medium uppercase tracking-[0.14em] text-slate-400/90 group-hover:text-[#F4F7F6] whitespace-nowrap transition-colors">
+      <span className="text-xs font-sans font-medium uppercase tracking-[0.14em] text-slate-400/90 group-hover:text-[#F4F7F6] whitespace-nowrap transition-colors">
         Scroll
       </span>
       <div

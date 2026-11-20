@@ -197,11 +197,11 @@ function AribaVisualizer({ isHovered, accent }: { isHovered: boolean; accent: Vi
 
       {/* Center: ARIBA & FIELDGLASS NETWORK HUB */}
       <g transform="translate(118, 28)">
-        {/* Tier-1 Supplier Portal */}
+        {/* Supplier Portal */}
         <g transform="translate(0, 0)">
           <rect width="96" height="40" rx="6" fill="#0b2c21" stroke={accent.primary} strokeWidth="1.4" />
           <text x="8" y="15" fill={accent.primary} fontSize="7.5" fontFamily="var(--font-mono, monospace)" fontWeight="700">ARIBA NETWORK</text>
-          <text x="8" y="29" fill="#ffffff" fontSize="9" fontFamily="var(--font-sans, sans-serif)" fontWeight="600">Tier-1 Catalogs</text>
+          <text x="8" y="29" fill="#ffffff" fontSize="9" fontFamily="var(--font-sans, sans-serif)" fontWeight="600">Supplier Catalogs</text>
           <circle cx="84" cy="20" r="4" fill="#34d399" className="animate-pulse" />
         </g>
         {/* Fieldglass Contingent Workforce */}

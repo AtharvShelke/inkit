@@ -1,23 +1,32 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { usePageTransition } from '@/components/transition';
 import { 
   Search, 
   X, 
-  ArrowRight
+  ArrowRight,
+  ExternalLink,
+  Compass
 } from 'lucide-react';
 import { servicesData } from '@/data/services';
 import { productsData } from '@/data/products';
 import { caseStudiesData } from '@/data/case-studies';
 import { globalOffices } from '@/data/company';
+import { scrollDirector } from './experience/ScrollDirector';
 
 interface SearchResult {
   id: string;
   title: string;
-  category: 'Service' | 'Product' | 'Case Study' | 'Global Office' | 'Action';
+  category: 'Chapter' | 'Service' | 'Product' | 'Case Study' | 'Global Office' | 'Action' | 'External';
   url: string;
   snippet: string;
+}
+
+export function openCommandPalette() {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('inkit-open-command-palette'));
+  }
 }
 
 export function CommandPalette() {
@@ -25,38 +34,133 @@ export function CommandPalette() {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const { navigate } = usePageTransition();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
-  // Listen for Ctrl+K or Cmd+K
+  // Listen for Ctrl+K or Cmd+K and custom event
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setIsOpen((prev) => !prev);
       }
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && isOpen) {
+        e.preventDefault();
         setIsOpen(false);
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
 
-  // Aggregate searchable items
+    const handleOpenEvent = () => setIsOpen(true);
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('inkit-open-command-palette', handleOpenEvent);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('inkit-open-command-palette', handleOpenEvent);
+    };
+  }, [isOpen]);
+
+  // Focus input when opened & focus trap
+  useEffect(() => {
+    if (isOpen) {
+      setTimeout(() => inputRef.current?.focus(), 50);
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
+
+  // Aggregate searchable items (§E4)
   const allItems: SearchResult[] = [
-    // Quick Actions
+    // 9 Chapters (§4.1)
     {
-      id: 'action-consultation',
-      title: 'Schedule Executive Architecture Consultation',
-      category: 'Action',
-      url: '/contact-us#consultation',
-      snippet: 'Book a 1-on-1 strategy session with a Principal Enterprise Architect'
+      id: 'chapter-0',
+      title: 'Chapter 1: Let’s do it Together (Hero & Overview)',
+      category: 'Chapter',
+      url: '#chapter-0',
+      snippet: 'Join us in redefining service excellence. Welcome to Ink IT Solutions.',
     },
     {
-      id: 'action-contact',
-      title: 'Contact Melbourne Global Headquarters',
+      id: 'chapter-1',
+      title: 'Chapter 2: INK IT SOLUTIONS (Welcome & Our Story)',
+      category: 'Chapter',
+      url: '#chapter-1',
+      snippet: 'Global IT consulting company specializing in enterprise cloud applications.',
+    },
+    {
+      id: 'chapter-2',
+      title: 'Chapter 3: Discover What We Do (Capabilities & Services)',
+      category: 'Chapter',
+      url: '#chapter-2',
+      snippet: 'Customer Experience, Core ERP, Enterprise Cloud, System Integration.',
+    },
+    {
+      id: 'chapter-3',
+      title: 'Chapter 4: Premium Packaged Solutions',
+      category: 'Chapter',
+      url: '#chapter-3',
+      snippet: 'PeopleSoft Pre-built Tools & HR Imprint SAP Qualified Package.',
+    },
+    {
+      id: 'chapter-4',
+      title: 'Chapter 5: Why Choose Us?',
+      category: 'Chapter',
+      url: '#chapter-4',
+      snippet: 'Around the Clock Support, Swift Implementation, ROI Driven, Customer Focused.',
+    },
+    {
+      id: 'chapter-5',
+      title: 'Chapter 6: The Inside Scoop (Enterprise Proof & Testimonials)',
+      category: 'Chapter',
+      url: '#chapter-5',
+      snippet: '300+ consultants, 30+ packages, 45+ POCs, 50+ clients across ANZ and global.',
+    },
+    {
+      id: 'chapter-6',
+      title: 'Chapter 7: Our clients (Logo Wall & Verified Clients)',
+      category: 'Chapter',
+      url: '#chapter-6',
+      snippet: 'Verified enterprise clients across ANZ and globally with interactive testimonials.',
+    },
+    {
+      id: 'chapter-7',
+      title: 'Chapter 8: Partners & accreditations',
+      category: 'Chapter',
+      url: '#chapter-7',
+      snippet: 'SAP Gold Partner, Maturity Award Winner 2025, Oracle Partner, ISO 27001.',
+    },
+    {
+      id: 'chapter-8',
+      title: 'Chapter 9: Experience Premium and Personalised Consultations',
+      category: 'Chapter',
+      url: '#chapter-8',
+      snippet: 'Connect with our executive advisors and Melbourne global headquarters.',
+    },
+    // Core Navigation & Story
+    {
+      id: 'nav-story',
+      title: 'Our Story & Milestones (2014 – 2026)',
+      category: 'Action',
+      url: '/our-story',
+      snippet: 'From our founding in Melbourne to SAP Gold Partner and global delivery centres.',
+    },
+    {
+      id: 'nav-contact',
+      title: 'Contact Us & Global Delivery Offices',
       category: 'Action',
       url: '/contact-us',
-      snippet: 'Suite 119, 370 St Kilda Road, Melbourne, VIC · +61 423 29 7917'
+      snippet: 'Melbourne HQ, Adelaide, Sydney, India, UAE, Malaysia, and USA advisory desks.',
+    },
+    {
+      id: 'nav-careers',
+      title: 'Careers at Ink IT Solutions',
+      category: 'External',
+      url: 'https://careers.inkitsolutions.com.au/',
+      snippet: 'Explore open positions and join our global enterprise consulting team.',
     },
     // Products
     ...productsData.map((p) => ({
@@ -64,15 +168,15 @@ export function CommandPalette() {
       title: `${p.name} — ${p.headline}`,
       category: 'Product' as const,
       url: `/products/${p.id}`,
-      snippet: p.summary
+      snippet: p.summary,
     })),
-    // Services
+    // 25 Services from data/services.ts
     ...servicesData.map((s) => ({
       id: `serv-${s.slug}`,
       title: s.title,
       category: 'Service' as const,
       url: `/services/${s.slug}`,
-      snippet: s.description
+      snippet: s.description,
     })),
     // Case Studies
     ...caseStudiesData.map((c) => ({
@@ -80,7 +184,7 @@ export function CommandPalette() {
       title: `${c.client} — ${c.title}`,
       category: 'Case Study' as const,
       url: `/case-study/${c.slug}`,
-      snippet: c.summary
+      snippet: c.summary,
     })),
     // Offices
     ...globalOffices.map((o) => ({
@@ -88,116 +192,174 @@ export function CommandPalette() {
       title: `${o.name} (${o.city}, ${o.country})`,
       category: 'Global Office' as const,
       url: '/about-us#offices',
-      snippet: `${o.typeLabel || o.categoryLabel} · ${o.address}`
-    }))
+      snippet: `${o.typeLabel || o.categoryLabel} · ${o.address}`,
+    })),
   ];
 
-  const filteredItems = query.trim() === ''
-    ? allItems.slice(0, 8)
-    : allItems.filter((item) =>
-        item.title.toLowerCase().includes(query.toLowerCase()) ||
-        item.snippet.toLowerCase().includes(query.toLowerCase()) ||
-        item.category.toLowerCase().includes(query.toLowerCase())
-      ).slice(0, 10);
+  const filteredItems =
+    query.trim() === ''
+      ? allItems.slice(0, 8)
+      : allItems
+          .filter(
+            (item) =>
+              item.title.toLowerCase().includes(query.toLowerCase()) ||
+              item.snippet.toLowerCase().includes(query.toLowerCase()) ||
+              item.category.toLowerCase().includes(query.toLowerCase())
+          )
+          .slice(0, 10);
 
   const handleSelect = (url: string) => {
     setIsOpen(false);
     setQuery('');
-    navigate(url);
+    if (url.startsWith('#chapter-')) {
+      const idx = parseInt(url.replace('#chapter-', ''), 10);
+      if (typeof window !== 'undefined' && window.location.pathname === '/') {
+        scrollDirector.scrollToChapter(idx);
+      } else {
+        navigate(`/?chapter=${idx + 1}`);
+      }
+    } else if (url.startsWith('http')) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } else {
+      navigate(url);
+    }
+  };
+
+  // Keyboard navigation inside dialog (ArrowUp, ArrowDown, Enter)
+  const handleInputKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setSelectedIndex((prev) => (prev + 1) % Math.max(1, filteredItems.length));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setSelectedIndex((prev) => (prev - 1 + filteredItems.length) % Math.max(1, filteredItems.length));
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (filteredItems[selectedIndex]) {
+        handleSelect(filteredItems[selectedIndex].url);
+      }
+    }
   };
 
   if (!isOpen) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-black/40 backdrop-blur-md animate-in fade-in duration-150"
+      className="command-palette-backdrop fixed inset-0 z-[1000] flex items-start justify-center pt-20 px-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-150"
       onClick={() => setIsOpen(false)}
+      role="presentation"
     >
       <div
-        className="w-full max-w-2xl rounded-3xl bg-white border border-black/[0.1] shadow-[0_25px_70px_rgba(0,0,0,0.18)] overflow-hidden flex flex-col"
+        ref={dialogRef}
+        id="command-palette-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command search palette"
+        className="w-full max-w-2xl rounded-3xl bg-[#0B1928] border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col text-[#F4F7FA]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Search Input Bar */}
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-black/[0.06] bg-[#f8f7f4]">
-          <Search className="w-5 h-5 text-[#00a397] shrink-0" />
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-white/10 bg-[#071320]">
+          <Search className="w-5 h-5 text-[#22A9A2] shrink-0" />
           <input
+            ref={inputRef}
             type="text"
-            autoFocus
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Search services, products, case studies, offices... (or Esc to close)"
-            className="w-full bg-transparent text-sm text-slate-900 placeholder-slate-400 focus:outline-none"
+            onKeyDown={handleInputKeyDown}
+            placeholder="Search chapters, 25 services, products, story, contact... (or Esc to close)"
+            className="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none"
+            aria-autocomplete="list"
+            aria-controls="command-palette-results"
           />
           <button
             onClick={() => setIsOpen(false)}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-black/[0.05] transition-colors cursor-pointer"
-            aria-label="Close search"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            aria-label="Close command search"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Results List */}
-        <div className="max-h-[380px] overflow-y-auto p-2 space-y-1">
+        <div id="command-palette-results" role="listbox" className="max-h-[380px] overflow-y-auto p-2 space-y-1">
           {filteredItems.map((item, idx) => {
             const isSelected = idx === selectedIndex;
             return (
               <button
                 key={item.id}
+                role="option"
+                aria-selected={isSelected}
                 onClick={() => handleSelect(item.url)}
                 onMouseEnter={() => setSelectedIndex(idx)}
                 className={`w-full text-left p-3 rounded-2xl flex items-start justify-between gap-3 transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-[#f0f7f5] border border-[#00a397]/30 text-slate-900'
-                    : 'text-slate-700 hover:bg-[#f8f7f4] border border-transparent'
+                    ? 'bg-white/10 border border-[#22A9A2]/40 text-white shadow-sm'
+                    : 'text-slate-300 hover:bg-white/5 border border-transparent'
                 }`}
               >
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className={`text-xs font-sans px-2.5 py-1 rounded tracking-normal font-semibold ${
-                      item.category === 'Service' ? 'bg-[#00a397]/10 text-[#00a397] border border-[#00a397]/20' :
-                      item.category === 'Product' ? 'bg-[#1976d2]/10 text-[#1976d2] border border-[#1976d2]/20' :
-                      item.category === 'Case Study' ? 'bg-[#41704c]/10 text-[#41704c] border border-[#41704c]/20' :
-                      item.category === 'Global Office' ? 'bg-sky-500/10 text-sky-700 border border-sky-500/20' :
-                      'bg-amber-500/10 text-amber-700 border border-amber-500/20'
-                    }`}>
+                    <span
+                      className={`text-xs font-sans px-2.5 py-0.5 rounded-full font-medium ${
+                        item.category === 'Chapter'
+                          ? 'bg-[#22A9A2]/20 text-[#65DCD0] border border-[#22A9A2]/30'
+                          : item.category === 'Service'
+                          ? 'bg-teal-500/10 text-teal-300 border border-teal-500/20'
+                          : item.category === 'Product'
+                          ? 'bg-blue-500/10 text-blue-300 border border-blue-500/20'
+                          : item.category === 'Case Study'
+                          ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20'
+                          : item.category === 'Global Office'
+                          ? 'bg-sky-500/10 text-sky-300 border border-sky-500/20'
+                          : item.category === 'External'
+                          ? 'bg-violet-500/10 text-violet-300 border border-violet-500/20'
+                          : 'bg-amber-500/10 text-amber-300 border border-amber-500/20'
+                      }`}
+                    >
                       {item.category}
                     </span>
-                    <h4 className="text-xs font-bold text-slate-900 truncate max-w-md">
+                    <h4 className="text-xs sm:text-sm font-semibold text-white truncate max-w-md">
                       {item.title}
                     </h4>
                   </div>
-                  <p className="text-xs text-slate-500 line-clamp-1 pl-0.5">
+                  <p className="text-xs text-slate-400 line-clamp-1 pl-0.5">
                     {item.snippet}
                   </p>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#00a397] shrink-0 mt-2 opacity-60 group-hover:opacity-100" />
+                {item.category === 'External' ? (
+                  <ExternalLink className="w-4 h-4 text-slate-400 shrink-0 mt-2 opacity-60" />
+                ) : item.category === 'Chapter' ? (
+                  <Compass className="w-4 h-4 text-[#22A9A2] shrink-0 mt-2 opacity-80" />
+                ) : (
+                  <ArrowRight className="w-4 h-4 text-[#22A9A2] shrink-0 mt-2 opacity-60" />
+                )}
               </button>
             );
           })}
 
           {filteredItems.length === 0 && (
             <div className="text-center py-12 space-y-2">
-              <p className="text-xs text-slate-500">No enterprise capabilities found matching &quot;{query}&quot;.</p>
+              <p className="text-xs text-slate-400">No capabilities found matching &quot;{query}&quot;.</p>
               <button
                 onClick={() => handleSelect('/services')}
-                className="text-xs text-[#00a397] hover:underline font-semibold cursor-pointer"
+                className="text-xs text-[#22A9A2] hover:underline font-semibold cursor-pointer"
               >
-                Browse All 45 Capabilities →
+                Browse All Services →
               </button>
             </div>
           )}
         </div>
 
         {/* Footer shortcuts */}
-        <div className="px-5 py-2.5 bg-[#f8f7f4] border-t border-black/[0.06] flex items-center justify-between text-xs font-mono text-slate-600">
-          <span>Navigate with mouse or Esc to dismiss</span>
+        <div className="px-5 py-2.5 bg-[#071320] border-t border-white/10 flex items-center justify-between text-xs font-sans text-slate-400">
+          <span>Navigate with ↑ / ↓ or Esc to dismiss</span>
           <div className="flex items-center gap-2">
-            <span className="px-1.5 py-0.5 rounded bg-black/[0.05] border border-black/[0.05] text-slate-700 font-semibold">⌘K / Ctrl+K</span>
-            <span>Global Command Line</span>
+            <span className="px-1.5 py-0.5 rounded bg-white/10 border border-white/10 text-white font-medium">⌘K / Ctrl+K</span>
+            <span>Global Search</span>
           </div>
         </div>
       </div>

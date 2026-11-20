@@ -97,7 +97,7 @@ export function HeroStats({ className = '' }: HeroStatsProps) {
               {counts[idx]}
               {stat.suffix}
             </span>
-            <span className="text-[8px] sm:text-[11px] font-sans font-medium uppercase tracking-[0.08em] sm:tracking-[0.14em] text-slate-400/90 mt-1 sm:mt-1.5 whitespace-normal sm:whitespace-nowrap leading-tight">
+            <span className="text-xs font-sans font-medium uppercase tracking-[0.08em] sm:tracking-[0.14em] text-slate-400/90 mt-1 sm:mt-1.5 whitespace-normal sm:whitespace-nowrap leading-tight">
               {stat.label}
             </span>
           </div>

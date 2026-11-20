@@ -96,6 +96,7 @@ void main() {
 `;
 
 export function WaveBackdrop() {
+  const isDebugFront = typeof window !== 'undefined' && window.location.search.includes('debug=planetfront');
   const meshRef = useRef<THREE.Mesh>(null);
   const camera = useThree((state) => state.camera);
   const size = useThree((state) => state.size);
@@ -137,6 +138,8 @@ export function WaveBackdrop() {
     mat.uniforms.uScroll.value = scrollDirector.state.currentScroll;
     mat.uniforms.uResolution.value.set(size.width, size.height);
   });
+
+  if (isDebugFront) return null;
 
   return (
     <mesh

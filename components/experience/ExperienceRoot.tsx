@@ -7,9 +7,6 @@ import { GridOverlay } from './GridOverlay';
 import { CinematicContainer } from './CinematicContainer';
 import { Cursor } from './Cursor';
 import { ExperienceFallback } from './ExperienceFallback';
-import { CinematicIntro } from './CinematicIntro';
-import { ClientLogoShowcase } from '@/components/brand/ClientLogoShowcase';
-import { PartnershipShowcase } from '@/components/brand/PartnershipShowcase';
 
 // Lazy-load the WebGL canvas after LCP with ssr: false
 const ExperienceCanvas = dynamic(
@@ -72,39 +69,29 @@ export function ExperienceRoot() {
   }
 
   return (
-    <div className="relative w-full bg-black selection:bg-[#22A9A2] selection:text-white">
-      {/* Cinematic Intro & State Machine Orchestrator (§4) */}
-      {mounted && <CinematicIntro />}
+    <div className="relative w-full bg-black">
+      {/* Fixed WebGL Canvas — Sits at fixed inset-0 z-1 throughout entire page */}
+      {mounted && <ExperienceCanvas />}
 
-      {/* 900vh Spatial Stage (§2, §3, §4, §5) */}
+      {/* Dual-Ring Custom Cursor */}
+      <Cursor />
+
+      {/* 1320vh Spatial Stage (§4.1: (sum + 1) * 100vh = 13.2 * 100vh) */}
       <div
         id="imprint-experience"
-        className="relative w-full bg-black"
+        className="relative w-full"
         style={{
-          height: '900vh',
-          minHeight: '900vh',
-          backgroundColor: '#000000',
+          height: '1320vh',
+          minHeight: '1320vh',
+          backgroundColor: 'transparent',
           overflowX: 'hidden',
         }}
       >
-        {/* Fixed Layer Stack per §3 */}
-        {/* z: 1 WebGL Fixed Canvas */}
-        {mounted && <ExperienceCanvas />}
-
         {/* z: 5 Grid Overlay (Hairlines, Drifting Dots, Stories Progress) */}
         <GridOverlay />
 
-        {/* z: 10 Cinematic Overlay (Header + 7 Chapter Slides) */}
+        {/* z: 10 Cinematic Overlay (Header + 9 Chapter Slides) */}
         <CinematicContainer />
-
-        {/* z: 9998/9999 Dual-Ring Custom Cursor */}
-        <Cursor />
-      </div>
-
-      {/* Enterprise Showcases in Normal Document Flow (§8, §9) */}
-      <div className="relative z-20 bg-[#050B17]">
-        <ClientLogoShowcase />
-        <PartnershipShowcase />
       </div>
     </div>
   );

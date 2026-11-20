@@ -500,7 +500,71 @@ export const servicesData: ServiceItem[] = [
   }
 ];
 
-export function getServiceBySlug(slug: string): ServiceItem | undefined {
-  return servicesData.find((s) => s.slug === slug);
+import { CAPABILITY_FAMILIES } from './capabilityFamilies';
+
+const FAMILY_CATEGORY_MAP: Record<string, { category: ServiceItem['category']; categoryLabel: string }> = {
+  'customer-experience': { category: 'cx-commerce', categoryLabel: 'SAP CX & Commerce Suite' },
+  'core-erp-platform': { category: 'cloud-erp', categoryLabel: 'SAP Cloud ERP & Clean Core' },
+  'people-workforce': { category: 'people-experience', categoryLabel: 'People Experience & HR' },
+  'data-ai-supply-chain': { category: 'ai-automation', categoryLabel: 'Enterprise AI & Automation' },
+};
+
+function getCapabilityFallbackService(slug: string): ServiceItem | undefined {
+  for (const family of CAPABILITY_FAMILIES) {
+    const srv = family.services.find((s) => {
+      const sSlug = s.href.replace('/services/', '').split('#')[0];
+      return sSlug === slug;
+    });
+    if (srv) {
+      const mapping = FAMILY_CATEGORY_MAP[family.id] || {
+        category: 'cloud-erp' as const,
+        categoryLabel: family.name,
+      };
+      return {
+        slug,
+        title: srv.name,
+        category: mapping.category,
+        categoryLabel: mapping.categoryLabel,
+        tagline: srv.description,
+        description: srv.description,
+        longDescription: `${srv.name} delivers modern enterprise capability and seamless integration across your digital architecture. Ink IT Solutions provides strategic advisory, implementation, and managed services to maximize agility, operational velocity, and value realization.`,
+        highlights: [
+          `${srv.name} implementation and advisory services`,
+          `Adherence to SAP Clean Core and enterprise governance standards`,
+          `Seamless integration with existing enterprise application landscape`,
+          `Continuous support, monitoring, and value realization`,
+        ],
+        capabilities: [
+          { title: 'Implementation & Rollout', desc: `End-to-end deployment of ${srv.name} tailored to your enterprise workflow.` },
+          { title: 'Architecture & Governance', desc: 'Enterprise alignment ensuring compliance, security, and Clean Core extensibility.' },
+          { title: 'Managed Support', desc: 'Continuous lifecycle management, operational tuning, and release upgrades.' },
+        ],
+        businessImpact: [],
+        integrationPillars: ['SAP BTP', 'SAP Cloud ALM', 'Clean Core'],
+        targetIndustries: ['Enterprise', 'Public Sector', 'Manufacturing', 'Retail'],
+      };
+    }
+  }
+  return undefined;
 }
+
+export function getAllServiceSlugs(): string[] {
+  const slugs = new Set(servicesData.map((s) => s.slug));
+  for (const family of CAPABILITY_FAMILIES) {
+    for (const srv of family.services) {
+      if (srv.href.startsWith('/services/')) {
+        const slug = srv.href.replace('/services/', '').split('#')[0].split('/')[0];
+        if (slug) slugs.add(slug);
+      }
+    }
+  }
+  return Array.from(slugs);
+}
+
+export function getServiceBySlug(slug: string): ServiceItem | undefined {
+  const base = servicesData.find((s) => s.slug === slug);
+  if (base) return base;
+  return getCapabilityFallbackService(slug);
+}
+
 

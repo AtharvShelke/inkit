@@ -12,29 +12,158 @@ export interface ScrollState {
   outerCursorY: number;
   cursorLabel: string;
   cursorHovered: boolean;
+  activeChapter: number;
+  satellitesNudged: boolean;
+  footerProgress: number;
 }
 
-export const CHAPTER_TARGET_SCROLLS = [
-  0.00,  // Chapter 1: Hero
-  0.20,  // Chapter 2: Welcome (About)
-  0.38,  // Chapter 3: Discover What We Do (Capabilities)
-  0.65,  // Chapter 4: Premium Packaged Solutions
-  0.755, // Chapter 5: Why Choose Us
-  0.845, // Chapter 6: Proof (Stats + Testimonials)
-  0.925, // Chapter 7: Partnerships & Accreditations
-  0.985, // Chapter 8: Consultation CTA
+/**
+ * Chapter screen allocations (§4.1)
+ * Single authoritative source of truth for the 9-chapter architecture.
+ * Total chapter screens: 12.2. Page height: (12.2 + 1) * 100vh = 1320vh.
+ */
+export const CHAPTER_SCREENS = [
+  1.3, // 1: Hero
+  1.2, // 2: Welcome
+  3.2, // 3: What we do (4 sub-beats × 0.8)
+  1.1, // 4: Premium packaged solutions
+  1.0, // 5: Why choose us
+  1.3, // 6: Proof (stats + testimonials)
+  1.1, // 7: Clients (logo wall)
+  1.0, // 8: Partners & accreditations
+  1.0, // 9: Consultation CTA
 ];
 
-export const CHAPTER_RANGES = [
-  { min: -0.10, max: 0.12 }, // Chapter 1
-  { min: 0.16,  max: 0.27 }, // Chapter 2
-  { min: 0.31,  max: 0.58 }, // Chapter 3
-  { min: 0.61,  max: 0.70 }, // Chapter 4
-  { min: 0.72,  max: 0.79 }, // Chapter 5
-  { min: 0.81,  max: 0.88 }, // Chapter 6
-  { min: 0.90,  max: 0.955 }, // Chapter 7: Partnerships & Accreditations
-  { min: 0.965, max: 1.05 }, // Chapter 8: Consultation CTA
+export const TOTAL_CHAPTER_SCREENS = CHAPTER_SCREENS.reduce((a, b) => a + b, 0); // 12.2
+export const TOTAL_PAGE_SCREENS = TOTAL_CHAPTER_SCREENS + 1; // 13.2
+
+export const CHAPTER_TITLES = [
+  'Let’s do it Together',
+  'INK IT SOLUTIONS',
+  'Discover What We Do',
+  'PREMIUM PACKAGED SOLUTIONS',
+  'Why Choose Us?',
+  'The Inside Scoop',
+  'Our clients',
+  'Partners & accreditations',
+  'Experience Premium and Personalised Consultations',
 ];
+
+export const CHAPTER_RAIL_NAMES = [
+  'Start',
+  'Welcome',
+  'What we do',
+  'Packaged solutions',
+  'Why choose us',
+  'Proof',
+  'Clients',
+  'Partners',
+  'Contact',
+];
+
+/**
+ * Derived starts for the 9 chapters across [0, 1]:
+ * Starts ≈ 0 · .106 · .205 · .467 · .557 · .639 · .746 · .836 · .918
+ */
+export const CHAPTER_STARTS: number[] = (() => {
+  const starts: number[] = [];
+  let cum = 0;
+  for (let i = 0; i < CHAPTER_SCREENS.length; i++) {
+    starts.push(cum / TOTAL_CHAPTER_SCREENS);
+    cum += CHAPTER_SCREENS[i];
+  }
+  return starts;
+})();
+
+export const CHAPTER_TARGET_SCROLLS: number[] = CHAPTER_STARTS.map((start, i) => {
+  if (i === 0) return 0.0;
+  const nextStart = i < CHAPTER_STARTS.length - 1 ? CHAPTER_STARTS[i + 1] : 1.0;
+  return (start + nextStart) / 2;
+});
+
+export const HYSTERESIS = 0.008;
+
+/**
+ * Computes active chapter index with ±0.008 hysteresis across 9 chapters.
+ * A chapter that is active stays active until scroll crosses its boundary by 0.008.
+ * The hero (Ch1, index 0) is active ONLY when scroll < start_Ch2 - hysteresis.
+ */
+export function computeActiveChapter(scroll: number, previousChapter: number): number {
+  const starts = CHAPTER_STARTS;
+  const N = starts.length; // 9
+
+  if (previousChapter < 0 || previousChapter >= N) {
+    let best = 0;
+    for (let i = N - 1; i >= 0; i--) {
+      if (scroll >= starts[i]) {
+        best = i;
+        break;
+      }
+    }
+    return best;
+  }
+
+  let target = previousChapter;
+
+  // Forward transition: scroll forward past next boundary + hysteresis
+  for (let k = previousChapter + 1; k < N; k++) {
+    if (scroll >= starts[k] + HYSTERESIS) {
+      target = k;
+    }
+  }
+
+  // Backward transition: scroll backward below current boundary - hysteresis
+  while (target > 0 && scroll < starts[target] - HYSTERESIS) {
+    target--;
+  }
+
+  // Strict invariant: Ch1 is NEVER active for scroll > starts[1] + 0.04
+  if (target === 0 && scroll >= starts[1] + 0.04) {
+    target = 1;
+  }
+
+  // Strict invariant: Hero active ONLY when scroll < starts[1] - HYSTERESIS
+  if (target === 0 && scroll >= starts[1] - HYSTERESIS) {
+    target = 1;
+  }
+
+  return target;
+}
+
+/**
+ * Critically damped spring (smoothDamp)
+ * Based on Game Programming Gems 4 / Unity SmoothDamp
+ */
+export function smoothDamp(
+  current: number,
+  target: number,
+  velocityRef: { current: number },
+  smoothTime: number,
+  maxSpeed: number = Infinity,
+  deltaTime: number
+): number {
+  smoothTime = Math.max(0.0001, smoothTime);
+  const omega = 2 / smoothTime;
+  const x = omega * deltaTime;
+  const exp = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+  let change = current - target;
+  const originalTo = target;
+
+  const maxChange = maxSpeed * smoothTime;
+  change = Math.max(-maxChange, Math.min(maxChange, change));
+  const fromTarget = current - change;
+
+  const temp = (velocityRef.current + omega * change) * deltaTime;
+  velocityRef.current = (velocityRef.current - omega * temp) * exp;
+  let output = fromTarget + (change + temp) * exp;
+
+  if (originalTo - current > 0.0 === output > originalTo) {
+    output = originalTo;
+    velocityRef.current = (output - originalTo) / (deltaTime || 0.001);
+  }
+
+  return output;
+}
 
 export type ScrollSubscriber = (state: ScrollState) => void;
 
@@ -53,24 +182,61 @@ class ScrollDirectorClass {
     outerCursorY: typeof window !== 'undefined' ? window.innerHeight / 2 : 0,
     cursorLabel: '',
     cursorHovered: false,
+    activeChapter: 0,
+    satellitesNudged: false,
+    footerProgress: 0,
   };
+
+  private targetFooterProgress = 0;
 
   private subscribers: Set<ScrollSubscriber> = new Set();
   private rafId: number | null = null;
   private isRunning = false;
   private hasReducedMotion = false;
+  private isFrozen = false;
+  private scrollVelocityRef = { current: 0 };
+  private programmaticAnim: {
+    startScroll: number;
+    targetScroll: number;
+    startTime: number;
+    duration: number;
+  } | null = null;
 
   public init() {
     if (typeof window === 'undefined' || this.isRunning) return;
 
     this.hasReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const handleScroll = () => {
-      const scrollHeight = document.documentElement.scrollHeight || document.body.scrollHeight;
+    let cachedMaxScroll = 0;
+    const getMaxScroll = () => {
+      if (cachedMaxScroll > 100) return cachedMaxScroll;
+      const stageEl = document.getElementById('imprint-experience');
       const innerHeight = window.innerHeight;
-      const maxScroll = Math.max(1, scrollHeight - innerHeight);
+      cachedMaxScroll = stageEl
+        ? Math.max(1, stageEl.offsetHeight - innerHeight)
+        : Math.max(1, (document.documentElement.scrollHeight || document.body.scrollHeight) - innerHeight);
+      return cachedMaxScroll;
+    };
+
+    const handleScroll = () => {
+      if (this.isFrozen) return;
+      if (this.programmaticAnim) return; // Do not overwrite programmatic trajectory during active animation
       const scrollY = window.scrollY || window.pageYOffset;
-      this.state.targetScroll = Math.max(0, Math.min(1, scrollY / maxScroll));
+      const max = getMaxScroll();
+      this.state.targetScroll = Math.max(0, Math.min(1, scrollY / max));
+
+      // Compute footer entering view fraction
+      const footerEl = document.getElementById('footer') || document.getElementById('enterprise-footer');
+      if (footerEl && scrollY > max) {
+        const footerH = footerEl.offsetHeight || window.innerHeight;
+        this.targetFooterProgress = Math.max(0, Math.min(1, (scrollY - max) / Math.max(1, footerH)));
+      } else {
+        this.targetFooterProgress = 0;
+      }
+    };
+
+    const cancelProgrammatic = () => {
+      this.programmaticAnim = null;
     };
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -83,10 +249,13 @@ class ScrollDirectorClass {
     };
 
     const handleResize = () => {
+      cachedMaxScroll = 0;
       handleScroll();
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('wheel', cancelProgrammatic, { passive: true });
+    window.addEventListener('touchstart', cancelProgrammatic, { passive: true });
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
 
@@ -96,30 +265,122 @@ class ScrollDirectorClass {
     this.state.mouseY = this.state.targetMouseY;
     this.state.outerCursorX = this.state.pointerClientX;
     this.state.outerCursorY = this.state.pointerClientY;
+    this.state.activeChapter = computeActiveChapter(this.state.currentScroll, 0);
 
     this.isRunning = true;
 
-    const tick = () => {
+    // Single authoritative animation loop
+    let lastTime = performance.now();
+
+    const tick = (now: number) => {
       if (!this.isRunning) return;
 
-      const inertia = this.hasReducedMotion ? 1.0 : 0.025;
-      this.state.currentScroll += (this.state.targetScroll - this.state.currentScroll) * inertia;
-      this.state.scrollVelocity = Math.abs(this.state.targetScroll - this.state.currentScroll);
+      const dt = (now - lastTime) / 1000;
+      lastTime = now;
+      const clampedDt = Math.max(0.001, Math.min(0.05, dt));
 
-      // Mouse smoothing
-      this.state.mouseX += (this.state.targetMouseX - this.state.mouseX) * 0.05;
-      this.state.mouseY += (this.state.targetMouseY - this.state.mouseY) * 0.05;
+      // Handle programmatic easeInOutCubic animation (0.9 - 1.4s, wheel-cancellable)
+      if (this.programmaticAnim) {
+        const anim = this.programmaticAnim;
+        const p = (now - anim.startTime) / anim.duration;
+        if (p >= 1) {
+          this.state.targetScroll = anim.targetScroll;
+          this.programmaticAnim = null;
+        } else {
+          // easeInOutCubic
+          const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          this.state.targetScroll = anim.startScroll + (anim.targetScroll - anim.startScroll) * ease;
+        }
+        const max = getMaxScroll();
+        window.scrollTo(0, this.state.targetScroll * max);
+      }
 
-      // Outer cursor smoothing
-      this.state.outerCursorX += (this.state.pointerClientX - this.state.outerCursorX) * 0.2;
-      this.state.outerCursorY += (this.state.pointerClientY - this.state.outerCursorY) * 0.2;
+      const isScreenshot =
+        typeof window !== 'undefined' &&
+        ((window as unknown as { __SCREENSHOT?: string }).__SCREENSHOT === '1' ||
+          process.env.NEXT_PUBLIC_SCREENSHOT === '1');
 
-      // Notify subscribers
+      if (!this.hasReducedMotion && !isScreenshot) {
+        const prevScroll = this.state.currentScroll;
+
+        // One smoothing stage: smoothDamp with smoothTime = 0.32s
+        this.state.currentScroll = smoothDamp(
+          this.state.currentScroll,
+          this.state.targetScroll,
+          this.scrollVelocityRef,
+          0.32,
+          Infinity,
+          clampedDt
+        );
+
+        this.state.scrollVelocity = (this.state.currentScroll - prevScroll) / clampedDt;
+
+        // Frame-rate independent mouse tilt damping
+        const mouseDamp = 1 - Math.exp(-12 * clampedDt);
+        this.state.mouseX += (this.state.targetMouseX - this.state.mouseX) * mouseDamp;
+        this.state.mouseY += (this.state.targetMouseY - this.state.mouseY) * mouseDamp;
+
+        // Frame-rate independent cursor tracking damping
+        const cursorDamp = 1 - Math.exp(-22 * clampedDt);
+        this.state.outerCursorX += (this.state.pointerClientX - this.state.outerCursorX) * cursorDamp;
+        this.state.outerCursorY += (this.state.pointerClientY - this.state.outerCursorY) * cursorDamp;
+
+        // Footer transition damping
+        const footerDamp = 1 - Math.exp(-12 * clampedDt);
+        this.state.footerProgress += (this.targetFooterProgress - this.state.footerProgress) * footerDamp;
+      } else {
+        this.state.currentScroll = this.state.targetScroll;
+        this.state.scrollVelocity = 0;
+        this.scrollVelocityRef.current = 0;
+        this.state.mouseX = this.state.targetMouseX;
+        this.state.mouseY = this.state.targetMouseY;
+        this.state.outerCursorX = this.state.pointerClientX;
+        this.state.outerCursorY = this.state.pointerClientY;
+        this.state.footerProgress = this.targetFooterProgress;
+      }
+
+      // Update active chapter with hysteresis
+      this.state.activeChapter = computeActiveChapter(this.state.currentScroll, this.state.activeChapter);
+
+      // Expose QA bridge if requested
+      if (
+        typeof window !== 'undefined' &&
+        (process.env.NEXT_PUBLIC_QA === '1' ||
+          (window as unknown as { __QA?: string }).__QA === '1' ||
+          (window as unknown as { __SCREENSHOT?: string }).__SCREENSHOT === '1')
+      ) {
+        const imprintWin = window as unknown as {
+          __imprint?: {
+            scroll: number;
+            chapter: number;
+            footerProgress?: number;
+            state: ScrollState;
+            planetScreenCircle?: () => { cx: number; cy: number; r: number };
+            satelliteScreenPos?: (i: number) => { x: number; y: number };
+            stage?: unknown;
+          };
+        };
+        if (!imprintWin.__imprint) {
+          imprintWin.__imprint = {
+            scroll: this.state.currentScroll,
+            chapter: this.state.activeChapter,
+            footerProgress: this.state.footerProgress,
+            state: this.state,
+          };
+        } else {
+          imprintWin.__imprint.scroll = this.state.currentScroll;
+          imprintWin.__imprint.chapter = this.state.activeChapter;
+          imprintWin.__imprint.footerProgress = this.state.footerProgress;
+          imprintWin.__imprint.state = this.state;
+        }
+      }
+
+      // Dispatch to subscribers
       this.subscribers.forEach((sub) => {
         try {
           sub(this.state);
         } catch {
-          // ignore error in subscriber
+          // ignore subscriber error
         }
       });
 
@@ -127,6 +388,14 @@ class ScrollDirectorClass {
     };
 
     this.rafId = requestAnimationFrame(tick);
+  }
+
+  public freeze() {
+    this.isFrozen = true;
+  }
+
+  public unfreeze() {
+    this.isFrozen = false;
   }
 
   public subscribe(fn: ScrollSubscriber): () => void {
@@ -137,32 +406,40 @@ class ScrollDirectorClass {
     };
   }
 
+  public startProgrammaticScroll(target: number) {
+    if (typeof window === 'undefined') return;
+    const clamped = Math.max(0, Math.min(1, target));
+    const current = this.state.targetScroll;
+    const dist = Math.abs(clamped - current);
+    const duration = Math.max(900, Math.min(1400, dist * 1200));
+
+    this.programmaticAnim = {
+      startScroll: current,
+      targetScroll: clamped,
+      startTime: performance.now(),
+      duration,
+    };
+  }
+
   public scrollToChapter(chapterIndex: number) {
     if (typeof window === 'undefined') return;
     const target = CHAPTER_TARGET_SCROLLS[chapterIndex] ?? 0;
-    const scrollHeight = document.documentElement.scrollHeight || document.body.scrollHeight;
-    const innerHeight = window.innerHeight;
-    const maxScroll = Math.max(1, scrollHeight - innerHeight);
-    window.scrollTo({
-      top: maxScroll * target,
-      behavior: 'smooth',
-    });
+    this.startProgrammaticScroll(target);
   }
 
   public scrollToPosition(target: number) {
     if (typeof window === 'undefined') return;
-    const scrollHeight = document.documentElement.scrollHeight || document.body.scrollHeight;
-    const innerHeight = window.innerHeight;
-    const maxScroll = Math.max(1, scrollHeight - innerHeight);
-    window.scrollTo({
-      top: maxScroll * Math.max(0, Math.min(1, target)),
-      behavior: 'smooth',
-    });
+    const clamped = Math.max(0, Math.min(1, target));
+    this.startProgrammaticScroll(clamped);
   }
 
   public setCursor(label: string, hovered: boolean) {
     this.state.cursorLabel = label;
     this.state.cursorHovered = hovered;
+  }
+
+  public setSatellitesNudged(nudged: boolean) {
+    this.state.satellitesNudged = nudged;
   }
 
   public destroy() {

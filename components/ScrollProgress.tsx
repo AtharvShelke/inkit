@@ -85,7 +85,7 @@ export function ScrollProgress() {
                   {/* Floating Tooltip */}
                   <span
                     role="tooltip"
-                    className="pointer-events-none absolute right-full mr-3 px-2 py-0.5 rounded bg-[#030712]/90 border border-white/10 text-white text-[10px] font-sans whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shadow-xl"
+                    className="pointer-events-none absolute right-full mr-3 px-2 py-0.5 rounded bg-[#030712]/90 border border-white/10 text-white text-xs font-sans whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shadow-xl"
                   >
                     {sceneLabel}
                   </span>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -13,74 +13,752 @@ import {
   Users2,
   ShieldCheck,
   Award,
+  Copy,
+  Phone,
+  MapPin,
+  Check,
+  Play,
+  Pause,
   ExternalLink,
 } from 'lucide-react';
-import { scrollDirector, CHAPTER_RANGES } from './ScrollDirector';
+
+function LinkedinIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+    </svg>
+  );
+}
+import { scrollDirector, CHAPTER_TITLES, CHAPTER_STARTS } from './ScrollDirector';
 import { SplitTitle } from './SplitTitle';
 import { CAPABILITY_FAMILIES } from '@/data/capabilityFamilies';
 import { TESTIMONIALS } from '@/data/testimonials';
-import { VERIFIED_CREDENTIALS } from '@/data/partners';
+import { MILESTONES } from '@/data/milestones';
+import { CLIENTS_ROW_1, CLIENTS_ROW_2, EnterpriseClient } from '@/data/clients';
+import { ACCREDITATIONS, VENDOR_STATUS_NOTE } from '@/data/accreditations';
+import { showToast } from './Toast';
 
-export function Slides() {
-  const [activeChapter, setActiveChapter] = useState<number>(0);
-  const [activeFamilyIdx, setActiveFamilyIdx] = useState<number>(0);
-  const [testimonialIdx, setTestimonialIdx] = useState<number>(0);
-  const [counts, setCounts] = useState<{ consultants: number; packaged: number; pocs: number; clients: number }>({
+export type ChapterState = 'idle' | 'entering' | 'active' | 'exiting';
+
+const CHAPTER_RANGES = CHAPTER_STARTS.map((start, i) => ({
+  start,
+  end: i < CHAPTER_STARTS.length - 1 ? CHAPTER_STARTS[i + 1] : 1.0,
+}));
+
+const StatTiles = React.memo(function StatTiles({ active }: { active: boolean }) {
+  const [counts, setCounts] = useState({
     consultants: 300,
     packaged: 30,
     pocs: 45,
     clients: 50,
   });
 
-  const countedUpRef = useRef(false);
+  useEffect(() => {
+    if (!active) return;
+    const isReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (isReduced) {
+      return;
+    }
+
+    const duration = 1600;
+    const startTime = performance.now();
+    const easeOutExpo = (x: number) => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x));
+    let frameId: number;
+
+    const step = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const ease = easeOutExpo(progress);
+      setCounts({
+        consultants: Math.round(ease * 300),
+        packaged: Math.round(ease * 30),
+        pocs: Math.round(ease * 45),
+        clients: Math.round(ease * 50),
+      });
+      if (progress < 1) {
+        frameId = requestAnimationFrame(step);
+      }
+    };
+    frameId = requestAnimationFrame(step);
+
+    return () => cancelAnimationFrame(frameId);
+  }, [active]);
+
+  return (
+    <div className="grid grid-cols-2 gap-3 pt-2">
+      <div
+        className="chapter-item-row stat-tile p-3 border-b border-white/[0.08]"
+        style={{ '--item-delay': '0.04s' } as React.CSSProperties}
+      >
+        <div data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#65DCD0]">
+          {counts.consultants}
+        </div>
+        <div className="text-xs text-slate-300 font-medium mt-1">Consultants</div>
+      </div>
+
+      <div
+        className="chapter-item-row stat-tile p-3 border-b border-white/[0.08]"
+        style={{ '--item-delay': '0.08s' } as React.CSSProperties}
+      >
+        <div data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#65DCD0]">
+          {counts.packaged}+
+        </div>
+        <div className="text-xs text-slate-300 font-medium mt-1">Packaged Solutions</div>
+      </div>
+
+      <div
+        className="chapter-item-row stat-tile p-3"
+        style={{ '--item-delay': '0.12s' } as React.CSSProperties}
+      >
+        <div data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#65DCD0]">
+          {counts.pocs}
+        </div>
+        <div className="text-xs text-slate-300 font-medium mt-1">POCs</div>
+      </div>
+
+      <div
+        className="chapter-item-row stat-tile p-3"
+        style={{ '--item-delay': '0.16s' } as React.CSSProperties}
+      >
+        <div data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#65DCD0]">
+          {counts.clients}+
+        </div>
+        <div className="text-xs text-slate-300 font-medium mt-1">Clients</div>
+      </div>
+    </div>
+  );
+});
+
+const TestimonialPlate = React.memo(function TestimonialPlate({
+  active,
+}: {
+  active: boolean;
+}) {
+  const [testimonialIdx, setTestimonialIdx] = useState(0);
+  const [testimonialProgress, setTestimonialProgress] = useState(0);
+  const [isManualNav, setIsManualNav] = useState(false);
+  const [carouselPaused, setCarouselPaused] = useState(false);
+  const testimonialTouchStartXRef = useRef(0);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+
+    const handleVisibilityChange = () => {
+      setCarouselPaused(document.hidden);
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+  }, []);
+
+  useEffect(() => {
+    const handleSelectEvent = (e: Event) => {
+      const customEvent = e as CustomEvent<{ id?: string }>;
+      const targetId = customEvent.detail?.id;
+      if (!targetId) return;
+      const foundIdx = TESTIMONIALS.findIndex(
+        (t) => t.id === targetId || t.client.toLowerCase().includes(targetId.toLowerCase())
+      );
+      if (foundIdx !== -1) {
+        setIsManualNav(true);
+        setTestimonialIdx(foundIdx);
+        setTestimonialProgress(0);
+      }
+    };
+
+    window.addEventListener('inkit-select-testimonial', handleSelectEvent);
+    return () => window.removeEventListener('inkit-select-testimonial', handleSelectEvent);
+  }, []);
+
+  useEffect(() => {
+    if (carouselPaused || !active) return;
+
+    const tickMs = 50;
+    const totalMs = 7000;
+    const interval = setInterval(() => {
+      setTestimonialProgress((prev) => {
+        const next = prev + (tickMs / totalMs) * 100;
+        if (next >= 100) {
+          setIsManualNav(false);
+          setTestimonialIdx((curr) => (curr + 1) % TESTIMONIALS.length);
+          return 0;
+        }
+        return next;
+      });
+    }, tickMs);
+
+    return () => clearInterval(interval);
+  }, [carouselPaused, active]);
+
+  const handleTestimonialChange = useCallback((newIdx: number) => {
+    setIsManualNav(true);
+    setTestimonialIdx(newIdx);
+    setTestimonialProgress(0);
+  }, []);
+
+  const item = TESTIMONIALS[testimonialIdx];
+
+  return (
+    <div
+      data-surface="true"
+      data-cursor="DRAG"
+      tabIndex={0}
+      onMouseEnter={() => setCarouselPaused(true)}
+      onMouseLeave={() => setCarouselPaused(false)}
+      onFocus={() => setCarouselPaused(true)}
+      onBlur={() => setCarouselPaused(false)}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          handleTestimonialChange((testimonialIdx - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          handleTestimonialChange((testimonialIdx + 1) % TESTIMONIALS.length);
+        }
+      }}
+      onTouchStart={(e) => {
+        testimonialTouchStartXRef.current = e.touches[0].clientX;
+      }}
+      onTouchEnd={(e) => {
+        const diff = e.changedTouches[0].clientX - testimonialTouchStartXRef.current;
+        if (diff > 40) {
+          handleTestimonialChange((testimonialIdx - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+        } else if (diff < -40) {
+          handleTestimonialChange((testimonialIdx + 1) % TESTIMONIALS.length);
+        }
+      }}
+      className="chapter-item-row lg:col-span-7 bg-[#0B1928]/72 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-white/10 flex flex-col justify-between space-y-3 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22A9A2]"
+      style={{ '--item-delay': '0.15s' } as React.CSSProperties}
+    >
+      <div className="flex items-center justify-between pb-2 border-b border-white/10">
+        <span className="chapter-eyebrow text-slate-400">
+          Client Testimonials
+        </span>
+
+        {/* Navigation arrows */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => handleTestimonialChange((testimonialIdx - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)}
+            className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] transition-colors cursor-pointer"
+            aria-label="Previous client testimonial"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <span className="text-xs font-sans text-slate-400">
+            {testimonialIdx + 1} / {TESTIMONIALS.length}
+          </span>
+          <button
+            type="button"
+            onClick={() => handleTestimonialChange((testimonialIdx + 1) % TESTIMONIALS.length)}
+            className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] transition-colors cursor-pointer"
+            aria-label="Next client testimonial"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* 9-item Logo Selector Row (§E) */}
+      <div
+        role="tablist"
+        aria-label="Testimonial clients"
+        className="flex items-center gap-1.5 overflow-x-auto py-1 scrollbar-none"
+      >
+        {TESTIMONIALS.map((t, idx) => {
+          const isActive = testimonialIdx === idx;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              aria-label={`Select testimonial from ${t.client}`}
+              onClick={() => handleTestimonialChange(idx)}
+              className={`px-2.5 py-1 rounded-full text-xs font-sans font-medium whitespace-nowrap transition-all duration-200 cursor-pointer shrink-0 border ${
+                isActive
+                  ? 'bg-[#22A9A2]/20 text-white border-[#22A9A2] shadow-[0_0_12px_rgba(34,169,162,0.3)]'
+                  : 'bg-white/5 text-slate-400 hover:text-white hover:bg-white/10 border-white/5'
+              }`}
+            >
+              <span>{t.client}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* 7s Auto-Advance Visible Progress Bar */}
+      <div className="w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
+        <div
+          className="h-full bg-gradient-to-r from-[#22A9A2] to-[#65DCD0] transition-all duration-75"
+          style={{ width: `${testimonialProgress}%` }}
+        />
+      </div>
+
+      {/* Testimonial Quote with Aria-Live Switching */}
+      <div
+        aria-live={isManualNav ? 'polite' : 'off'}
+        className="space-y-2.5 min-h-[110px] flex flex-col justify-between"
+      >
+        <div>
+          <h5 className="text-sm sm:text-base font-bold text-[#65DCD0] mb-1">
+            {item.quoteTitle}
+          </h5>
+          <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+            “{item.quote}”
+          </p>
+        </div>
+
+        <div className="flex items-center justify-between pt-2 border-t border-white/10">
+          <div>
+            <span className="text-xs sm:text-sm font-bold text-white block">{item.client}</span>
+            <span className="text-xs text-slate-400">{item.role}</span>
+          </div>
+          {item.logoSrc && (
+            <div className="w-20 h-7 relative shrink-0">
+              <Image
+                src={item.logoSrc}
+                alt={item.client}
+                fill
+                sizes="80px"
+                className="object-contain brightness-110 filter"
+              />
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Screen reader full transcript */}
+      <div className="sr-only" aria-label="All Client Testimonials">
+        {TESTIMONIALS.map((t) => (
+          <article key={t.client}>
+            <h6>{t.quoteTitle}</h6>
+            <blockquote>“{t.quote}”</blockquote>
+            <cite>{t.client} - {t.role}</cite>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+});
+
+const DraggableMarquee = React.memo(function DraggableMarquee({
+  clients,
+  direction,
+  speedSec = 60,
+  paused,
+  onSelectTestimonial,
+  isReducedMotion,
+}: {
+  clients: EnterpriseClient[];
+  direction: 'left' | 'right';
+  speedSec?: number;
+  paused: boolean;
+  onSelectTestimonial: (id: string) => void;
+  isReducedMotion: boolean;
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const offsetRef = useRef(0);
+  const velocityRef = useRef(0);
+  const isDraggingRef = useRef(false);
+  const lastXRef = useRef(0);
+  const lastTimeRef = useRef(0);
+  const isHoveredRef = useRef(false);
+  const [hoveredLogoId, setHoveredLogoId] = useState<string | null>(null);
+
+  // Triple repeat for seamless looping
+  const repeatedClients = useMemo(
+    () => [...clients, ...clients, ...clients],
+    [clients]
+  );
+
+  useEffect(() => {
+    if (isReducedMotion) return;
+
+    let rafId: number;
+    let prevNow = performance.now();
+    const baseSpeed = direction === 'left' ? -(1200 / speedSec) : 1200 / speedSec;
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - prevNow) / 1000));
+      prevNow = now;
+
+      const track = trackRef.current;
+      if (track) {
+        if (!isDraggingRef.current) {
+          const targetVelocity = paused || isHoveredRef.current ? 0 : baseSpeed;
+          velocityRef.current += (targetVelocity - velocityRef.current) * (1 - Math.exp(-10 * dt));
+          offsetRef.current += velocityRef.current * dt;
+
+          const singleSetWidth = track.scrollWidth / 3;
+          if (singleSetWidth > 0) {
+            offsetRef.current = ((offsetRef.current % singleSetWidth) + singleSetWidth) % singleSetWidth;
+          }
+          track.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [direction, speedSec, paused, isReducedMotion]);
+
+  if (isReducedMotion) {
+    return (
+      <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 py-3">
+        {clients.map((c) => {
+          const isTestimonial = Boolean(c.hasTestimonial && c.testimonialId);
+          return isTestimonial ? (
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => onSelectTestimonial(c.testimonialId!)}
+              className={`group relative flex items-center justify-center rounded-full border-2 border-[#22A9A2]/75 hover:border-[#65DCD0] bg-white/[0.04] hover:bg-[#22A9A2]/10 transition-all duration-300 cursor-pointer shadow-[0_0_14px_rgba(34,169,162,0.25)] hover:shadow-[0_0_22px_rgba(34,169,162,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] shrink-0 ${
+                c.logoSrc ? 'w-16 h-16 sm:w-20 sm:h-20 aspect-square' : 'h-16 sm:h-20 px-5 sm:px-6'
+              }`}
+              aria-label={`View ${c.name} testimonial quote`}
+            >
+              {c.logoSrc ? (
+                <div className="relative w-full h-full rounded-full overflow-hidden flex items-center justify-center p-1 sm:p-1.5">
+                  <Image
+                    src={c.logoSrc}
+                    alt={c.name}
+                    width={96}
+                    height={96}
+                    className="w-full h-full object-contain pointer-events-none transition-all duration-300"
+                  />
+                </div>
+              ) : (
+                <span className="font-display font-bold text-xs sm:text-sm text-white whitespace-nowrap">
+                  {c.name}
+                </span>
+              )}
+              <span
+                className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#22A9A2] ring-2 ring-[#050B17] shadow-[0_0_8px_#22A9A2] group-hover:scale-125 transition-transform shrink-0"
+                title="Verified client testimonial"
+              />
+            </button>
+          ) : (
+            <div
+              key={c.id}
+              className={`flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/40 transition-all duration-300 shadow-[0_4px_16px_rgba(0,0,0,0.4)] shrink-0 ${
+                c.logoSrc ? 'w-16 h-16 sm:w-20 sm:h-20 aspect-square' : 'h-16 sm:h-20 px-5 sm:px-6'
+              }`}
+              title={c.name}
+            >
+              {c.logoSrc ? (
+                <div className="relative w-full h-full rounded-full overflow-hidden flex items-center justify-center p-1 sm:p-1.5">
+                  <Image
+                    src={c.logoSrc}
+                    alt={c.name}
+                    width={96}
+                    height={96}
+                    className="w-full h-full object-contain pointer-events-none transition-all duration-300"
+                  />
+                </div>
+              ) : (
+                <span className="font-display font-bold text-xs sm:text-sm text-white whitespace-nowrap">
+                  {c.name}
+                </span>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    isDraggingRef.current = true;
+    lastXRef.current = e.clientX;
+    lastTimeRef.current = performance.now();
+    velocityRef.current = 0;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {}
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingRef.current) return;
+    const now = performance.now();
+    const dt = Math.max(1, now - lastTimeRef.current);
+    const dx = e.clientX - lastXRef.current;
+    offsetRef.current -= dx;
+    velocityRef.current = -dx / (dt / 1000);
+    lastXRef.current = e.clientX;
+    lastTimeRef.current = now;
+
+    const track = trackRef.current;
+    if (track) {
+      const singleSetWidth = track.scrollWidth / 3;
+      if (singleSetWidth > 0) {
+        offsetRef.current = ((offsetRef.current % singleSetWidth) + singleSetWidth) % singleSetWidth;
+      }
+      track.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
+    }
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    isDraggingRef.current = false;
+    try {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch {}
+  };
+
+  return (
+    <div
+      className="relative w-full overflow-hidden py-3 sm:py-3.5 select-none touch-none cursor-grab active:cursor-grabbing"
+      data-cursor="DRAG"
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
+      onMouseEnter={() => {
+        isHoveredRef.current = true;
+      }}
+      onMouseLeave={() => {
+        isHoveredRef.current = false;
+      }}
+    >
+      <div
+        ref={trackRef}
+        className="flex items-center gap-5 sm:gap-6 w-max will-change-transform"
+      >
+        {repeatedClients.map((client, idx) => {
+          const isTestimonial = Boolean(client.hasTestimonial && client.testimonialId);
+          const isHovered = hoveredLogoId === `${client.id}-${idx}`;
+
+          return isTestimonial ? (
+            <button
+              key={`${client.id}-${idx}`}
+              type="button"
+              data-cursor="VIEW"
+              onClick={(e) => {
+                e.stopPropagation();
+                if (client.testimonialId) {
+                  onSelectTestimonial(client.testimonialId);
+                }
+              }}
+              onMouseEnter={() => {
+                setHoveredLogoId(`${client.id}-${idx}`);
+                isHoveredRef.current = true;
+              }}
+              onMouseLeave={() => {
+                setHoveredLogoId(null);
+                isHoveredRef.current = false;
+              }}
+              onFocus={() => {
+                setHoveredLogoId(`${client.id}-${idx}`);
+                isHoveredRef.current = true;
+              }}
+              onBlur={() => {
+                setHoveredLogoId(null);
+                isHoveredRef.current = false;
+              }}
+              aria-label={`View ${client.name} testimonial quote`}
+              className={`group relative flex items-center justify-center rounded-full border-2 border-[#22A9A2]/75 hover:border-[#65DCD0] bg-white/[0.04] hover:bg-[#22A9A2]/10 transition-all duration-300 cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] shadow-[0_0_14px_rgba(34,169,162,0.25)] hover:shadow-[0_0_24px_rgba(34,169,162,0.55)] ${
+                client.logoSrc
+                  ? 'w-16 h-16 sm:w-20 sm:h-20 aspect-square hover:scale-110'
+                  : 'h-16 sm:h-20 px-5 sm:px-6 hover:scale-105'
+              }`}
+            >
+              {client.logoSrc ? (
+                <div className="relative w-full h-full rounded-full overflow-hidden flex items-center justify-center p-1 sm:p-1.5">
+                  <Image
+                    src={client.logoSrc}
+                    alt={client.name}
+                    width={96}
+                    height={96}
+                    className="w-full h-full object-contain pointer-events-none transition-all duration-300"
+                    style={{
+                      filter: isHovered
+                        ? 'brightness(1.1) contrast(1.05)'
+                        : 'brightness(1) contrast(1)',
+                    }}
+                  />
+                </div>
+              ) : (
+                <span
+                  className="font-display font-bold text-xs sm:text-sm text-white whitespace-nowrap transition-all duration-300 pointer-events-none"
+                  style={{ opacity: isHovered ? 1 : 0.85 }}
+                >
+                  {client.name}
+                </span>
+              )}
+              <span
+                className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#22A9A2] ring-2 ring-[#050B17] shadow-[0_0_8px_#22A9A2] group-hover:scale-125 transition-transform shrink-0"
+                title="Verified client testimonial"
+              />
+            </button>
+          ) : (
+            <div
+              key={`${client.id}-${idx}`}
+              data-cursor="DRAG"
+              onMouseEnter={() => {
+                setHoveredLogoId(`${client.id}-${idx}`);
+                isHoveredRef.current = true;
+              }}
+              onMouseLeave={() => {
+                setHoveredLogoId(null);
+                isHoveredRef.current = false;
+              }}
+              className={`group relative flex items-center justify-center rounded-full border border-white/15 hover:border-white/40 bg-white/[0.04] hover:bg-white/[0.08] transition-all duration-300 shrink-0 shadow-[0_4px_16px_rgba(0,0,0,0.4)] hover:shadow-[0_6px_22px_rgba(0,0,0,0.6)] ${
+                client.logoSrc
+                  ? 'w-16 h-16 sm:w-20 sm:h-20 aspect-square hover:scale-110'
+                  : 'h-16 sm:h-20 px-5 sm:px-6 hover:scale-105'
+              }`}
+              title={client.name}
+            >
+              {client.logoSrc ? (
+                <div className="relative w-full h-full rounded-full overflow-hidden flex items-center justify-center p-1 sm:p-1.5">
+                  <Image
+                    src={client.logoSrc}
+                    alt={client.name}
+                    width={96}
+                    height={96}
+                    className="w-full h-full object-contain pointer-events-none transition-all duration-300"
+                    style={{
+                      filter: isHovered
+                        ? 'brightness(1.1) contrast(1.05)'
+                        : 'brightness(1) contrast(1)',
+                    }}
+                  />
+                </div>
+              ) : (
+                <span
+                  className="font-display font-bold text-xs sm:text-sm text-white whitespace-nowrap transition-all duration-300 pointer-events-none"
+                  style={{ opacity: isHovered ? 1 : 0.8 }}
+                >
+                  {client.name}
+                </span>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+});
+
+export function Slides() {
+  const [activeChapter, setActiveChapter] = useState<number>(0);
+  const [chapterStates, setChapterStates] = useState<ChapterState[]>([
+    'idle',
+    'idle',
+    'idle',
+    'idle',
+    'idle',
+    'idle',
+    'idle',
+    'idle',
+    'idle',
+  ]);
+  const [activeFamilyIdx, setActiveFamilyIdx] = useState<number>(0);
+  const [milestoneIdx, setMilestoneIdx] = useState<number>(0);
+  const [showScrollCue, setShowScrollCue] = useState<boolean>(true);
+  const [hoveredProduct, setHoveredProduct] = useState<string | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
+  const [marqueePaused, setMarqueePaused] = useState<boolean>(false);
+
+  const transitionTokenRef = useRef(0);
+  const subscriberChapterRef = useRef(-1);
+  const activeChapterRef = useRef(-1);
+  const activeFamilyIdxRef = useRef(0);
+  const showScrollCueRef = useRef(true);
+  const prevScrollRef = useRef(0);
+  const currentSkewRef = useRef(0);
+  const milestoneScrubberRef = useRef<HTMLDivElement>(null);
+  const isDraggingMilestoneRef = useRef(false);
+  const touchStartXRef = useRef(0);
+  const scrollCueIdleTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const chapterWrapperCacheRef = useRef<Map<number, HTMLElement | null>>(new Map());
 
   // Subscribe to ScrollDirector
   useEffect(() => {
     const unsubscribe = scrollDirector.subscribe((state) => {
       const scroll = state.currentScroll;
-
-      // Determine active chapter
-      let found = 0;
-      for (let i = 0; i < CHAPTER_RANGES.length; i++) {
-        const { min, max } = CHAPTER_RANGES[i];
-        if (scroll >= min && scroll <= max) {
-          found = i;
-          break;
-        }
+      const ch = state.activeChapter;
+      if (subscriberChapterRef.current !== ch) {
+        subscriberChapterRef.current = ch;
+        setActiveChapter(ch);
       }
-      setActiveChapter(found);
 
       // Chapter 3 sub-beat synchronization
-      if (scroll >= 0.31 && scroll <= 0.58) {
-        const beatProgress = (scroll - 0.31) / (0.58 - 0.31);
+      const ch3Start = CHAPTER_STARTS[2] ?? 0.205;
+      const ch3End = CHAPTER_STARTS[3] ?? 0.467;
+      if (scroll >= ch3Start && scroll < ch3End) {
+        const beatProgress = (scroll - ch3Start) / Math.max(0.001, ch3End - ch3Start);
         const beat = Math.min(3, Math.max(0, Math.floor(beatProgress * 4)));
-        setActiveFamilyIdx(beat);
+        if (activeFamilyIdxRef.current !== beat) {
+          activeFamilyIdxRef.current = beat;
+          setActiveFamilyIdx(beat);
+        }
       }
 
-      // Count up trigger for Chapter 6 (index 5)
-      if (found === 5 && !countedUpRef.current) {
-        countedUpRef.current = true;
-        const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (isReduced) {
-          setCounts({ consultants: 300, packaged: 30, pocs: 45, clients: 50 });
-        } else {
-          const duration = 1200;
-          const startTime = performance.now();
-          const step = (now: number) => {
-            const elapsed = now - startTime;
-            const progress = Math.min(1, elapsed / duration);
-            const ease = 1 - Math.pow(1 - progress, 3);
-            setCounts({
-              consultants: Math.round(ease * 300),
-              packaged: Math.round(ease * 30),
-              pocs: Math.round(ease * 45),
-              clients: Math.round(ease * 50),
-            });
-            if (progress < 1) {
-              requestAnimationFrame(step);
+      // Scroll cue visibility: hides after scroll > 0.02
+      if (ch === 0) {
+        if (scroll > 0.02) {
+          if (showScrollCueRef.current) {
+            showScrollCueRef.current = false;
+            setShowScrollCue(false);
+          }
+          if (scrollCueIdleTimerRef.current) clearTimeout(scrollCueIdleTimerRef.current);
+          scrollCueIdleTimerRef.current = setTimeout(() => {
+            if (subscriberChapterRef.current === 0) {
+              showScrollCueRef.current = true;
+              setShowScrollCue(true);
             }
-          };
-          requestAnimationFrame(step);
+          }, 6000);
+        } else {
+          if (!showScrollCueRef.current) {
+            showScrollCueRef.current = true;
+            setShowScrollCue(true);
+          }
+        }
+      } else {
+        if (showScrollCueRef.current) {
+          showScrollCueRef.current = false;
+          setShowScrollCue(false);
+        }
+      }
+
+      // Parallax & Velocity Skew (§B4)
+      const isReduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!isReduced && typeof document !== 'undefined') {
+        const range = CHAPTER_RANGES[ch] || CHAPTER_RANGES[0];
+        const span = Math.max(0.001, range.end - range.start);
+        const p = Math.max(0, Math.min(1, (scroll - range.start) / span));
+
+        // Parallax translateY -2.5vh -> +2.5vh
+        const parallaxY = -2.5 + p * 5.0;
+
+        // Opacity 1 until 88%, then fades to 0 by 100%
+        const progressOpacity = p < 0.88 ? 1 : Math.max(0, 1 - (p - 0.88) / 0.12);
+
+        // Velocity skew <= 1.5deg eased 0.12
+        const v = scroll - prevScrollRef.current;
+        prevScrollRef.current = scroll;
+        const targetSkew = Math.max(-1.5, Math.min(1.5, v * 350));
+        currentSkewRef.current += (targetSkew - currentSkewRef.current) * 0.12;
+        const skew = currentSkewRef.current;
+
+        let activeEl = chapterWrapperCacheRef.current.get(ch);
+        if (activeEl === undefined) {
+          activeEl = document.querySelector<HTMLElement>(
+            `.chapter-safe-wrapper[data-chapter="${ch}"]`
+          );
+          chapterWrapperCacheRef.current.set(ch, activeEl);
+        }
+        if (activeEl) {
+          activeEl.style.setProperty('--parallax-y', `${parallaxY.toFixed(2)}vh`);
+          activeEl.style.setProperty('--velocity-skew', `${skew.toFixed(2)}deg`);
+          activeEl.style.setProperty('--progress-opacity', `${progressOpacity.toFixed(3)}`);
         }
       }
     });
@@ -88,60 +766,430 @@ export function Slides() {
     return () => unsubscribe();
   }, []);
 
-  // Testimonials auto-advance every 7s with pause on hover
-  const [carouselPaused, setCarouselPaused] = useState(false);
+  // Global Keyboard Navigation (↑/↓, PageUp/Down, Space, J/K, Home/End, digits 1–7)
   useEffect(() => {
-    if (carouselPaused) return;
-    const timer = setInterval(() => {
-      setTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length);
-    }, 7000);
-    return () => clearInterval(timer);
-  }, [carouselPaused]);
+    if (typeof window === 'undefined') return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Ignore if focus is in an input, textarea, select, or modal dialog
+      const target = (e.target instanceof Element ? e.target : null) as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable ||
+          target.closest?.('[role="dialog"]') ||
+          target.closest?.('[role="combobox"]'))
+      ) {
+        return;
+      }
+
+      const currentCh = activeChapterRef.current;
+      const key = e.key;
+
+      // Digits 1-9 jump directly to chapters 0-8 (§4.1)
+      if (/^[1-9]$/.test(key)) {
+        e.preventDefault();
+        const chTarget = parseInt(key, 10) - 1;
+        scrollDirector.scrollToChapter(chTarget);
+        return;
+      }
+
+      // Next chapter: ArrowDown, PageDown, j, J, Space (without Shift)
+      if (
+        key === 'ArrowDown' ||
+        key === 'PageDown' ||
+        key === 'j' ||
+        key === 'J' ||
+        (key === ' ' && !e.shiftKey)
+      ) {
+        e.preventDefault();
+        const nextCh = Math.min(8, currentCh + 1);
+        scrollDirector.scrollToChapter(nextCh);
+        return;
+      }
+
+      // Previous chapter: ArrowUp, PageUp, k, K, Shift+Space
+      if (
+        key === 'ArrowUp' ||
+        key === 'PageUp' ||
+        key === 'k' ||
+        key === 'K' ||
+        (key === ' ' && e.shiftKey)
+      ) {
+        e.preventDefault();
+        const prevCh = Math.max(0, currentCh - 1);
+        scrollDirector.scrollToChapter(prevCh);
+        return;
+      }
+
+      // Home: Chapter 1
+      if (key === 'Home') {
+        e.preventDefault();
+        scrollDirector.scrollToChapter(0);
+        return;
+      }
+
+      // End: Chapter 9
+      if (key === 'End') {
+        e.preventDefault();
+        scrollDirector.scrollToChapter(8);
+        return;
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  // Intro Coordination (§D)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const handleEnterCh1 = () => {
+      setChapterStates((states) => states.map((s, i) => (i === 0 ? 'entering' : s)));
+    };
+
+    const handleComplete = () => {
+      setChapterStates(['active', 'idle', 'idle', 'idle', 'idle', 'idle', 'idle', 'idle', 'idle']);
+    };
+
+    if (
+      document.documentElement.getAttribute('data-chrome') === 'ready' ||
+      (window as unknown as { __SCREENSHOT?: string }).__SCREENSHOT === '1' ||
+      window.location.search.includes('intro=0')
+    ) {
+      handleComplete();
+    }
+
+    window.addEventListener('inkit-chrome-ready', handleComplete);
+    window.addEventListener('inkit-intro-done', handleComplete);
+    window.addEventListener('inkit-intro-enter-ch1', handleEnterCh1);
+    window.addEventListener('inkit-intro-complete', handleComplete);
+
+    return () => {
+      window.removeEventListener('inkit-chrome-ready', handleComplete);
+      window.removeEventListener('inkit-intro-done', handleComplete);
+      window.removeEventListener('inkit-intro-enter-ch1', handleEnterCh1);
+      window.removeEventListener('inkit-intro-complete', handleComplete);
+    };
+  }, []);
+
+  // Kinetic Type State Machine (§B4)
+  useEffect(() => {
+    const prev = activeChapterRef.current;
+    if (prev === activeChapter) return;
+    activeChapterRef.current = activeChapter;
+
+    if (prev === -1) {
+      setChapterStates((states) =>
+        states.map((s, i) => (i === activeChapter ? 'active' : 'idle'))
+      );
+      return;
+    }
+
+    const token = ++transitionTokenRef.current;
+
+    // 1. If scroll jumped >= 1 chapter, snap skipped chapters to 'idle'
+    // and start exiting on the previous active chapter
+    setChapterStates((states) =>
+      states.map((s, i) => {
+        if (i === prev) return 'exiting';
+        if (i === activeChapter) return s === 'active' ? 'active' : 'idle';
+        return 'idle';
+      })
+    );
+
+    // 2. Start entering when previous chapter reaches >= 70% of exit (≈ 180ms)
+    const enterTimer = setTimeout(() => {
+      if (transitionTokenRef.current !== token) return;
+      setChapterStates((states) =>
+        states.map((s, i) => (i === activeChapter ? 'entering' : s))
+      );
+    }, 180);
+
+    // 3. Complete exit for previous chapter (250ms)
+    const exitTimer = setTimeout(() => {
+      if (transitionTokenRef.current !== token) return;
+      setChapterStates((states) =>
+        states.map((s, i) => (i === prev ? 'idle' : s))
+      );
+    }, 250);
+
+    // 4. Complete entrance -> active state (400ms, filter guaranteed 'none')
+    const activeTimer = setTimeout(() => {
+      if (transitionTokenRef.current !== token) return;
+      setChapterStates((states) =>
+        states.map((s, i) => (i === activeChapter ? 'active' : s))
+      );
+    }, 400);
+
+    return () => {
+      clearTimeout(enterTimer);
+      clearTimeout(exitTimer);
+      clearTimeout(activeTimer);
+    };
+  }, [activeChapter]);
+
+  // Pointer-linked proximity on Ch1 and Ch2 titles (§B4)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const isPointerFine = window.matchMedia('(pointer: fine)').matches;
+    const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isPointerFine || isReduced) return;
+
+    let charRects: { el: HTMLElement; cx: number; cy: number }[] = [];
+
+    const updateCharRects = () => {
+      const chars = document.querySelectorAll<HTMLElement>(
+        '#slide-ch1-hero-left .char, #slide-ch2-clean-core .char'
+      );
+      charRects = Array.from(chars).map((el) => {
+        const rect = el.getBoundingClientRect();
+        return {
+          el,
+          cx: rect.left + rect.width / 2,
+          cy: rect.top + rect.height / 2,
+        };
+      });
+    };
+
+    updateCharRects();
+    window.addEventListener('resize', updateCharRects, { passive: true });
+    if (document.fonts) {
+      document.fonts.ready.then(updateCharRects);
+    }
+
+    let mouseX = -9999;
+    let mouseY = -9999;
+    let prevMouseX = -9999;
+    let prevMouseY = -9999;
+    let isLifted = false;
+    let frameId: number;
+
+    const handlePointerMove = (e: MouseEvent) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    };
+
+    const loop = () => {
+      if (activeChapterRef.current === 0 || activeChapterRef.current === 1) {
+        if (mouseX !== prevMouseX || mouseY !== prevMouseY) {
+          prevMouseX = mouseX;
+          prevMouseY = mouseY;
+          let anyLift = false;
+          for (let i = 0; i < charRects.length; i++) {
+            const c = charRects[i];
+            const dx = mouseX - c.cx;
+            const dy = mouseY - c.cy;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 140) {
+              anyLift = true;
+              const factor = Math.pow(1 - dist / 140, 2);
+              const lift = (8 * factor).toFixed(1);
+              c.el.style.setProperty('--lift', `${lift}px`);
+              c.el.style.setProperty('--lift-tint', factor.toFixed(2));
+            } else if (isLifted) {
+              c.el.style.setProperty('--lift', '0px');
+              c.el.style.setProperty('--lift-tint', '0');
+            }
+          }
+          isLifted = anyLift;
+        }
+      }
+      frameId = requestAnimationFrame(loop);
+    };
+
+    window.addEventListener('mousemove', handlePointerMove, { passive: true });
+    frameId = requestAnimationFrame(loop);
+
+    return () => {
+      window.removeEventListener('resize', updateCharRects);
+      window.removeEventListener('mousemove', handlePointerMove);
+      cancelAnimationFrame(frameId);
+    };
+  }, []);
+
+  // Runtime guard: compute fit = min(1, wrapper.clientHeight / content.scrollHeight)
+  // applies --fit (min 0.72) to font sizes
+  useEffect(() => {
+    const handleFit = () => {
+      const wrappers = document.querySelectorAll<HTMLElement>('.chapter-safe-wrapper');
+      wrappers.forEach((wrapper) => {
+        const content = wrapper.querySelector<HTMLElement>('.chapter-content-box');
+        if (!content) return;
+        const fit = Math.min(1, wrapper.clientHeight / Math.max(1, content.scrollHeight));
+        const clampedFit = Math.max(0.72, fit);
+        wrapper.style.setProperty('--fit', clampedFit.toFixed(3));
+      });
+    };
+
+    const id = requestAnimationFrame(handleFit);
+    window.addEventListener('resize', handleFit, { passive: true });
+    if (document.fonts) {
+      document.fonts.ready.then(handleFit);
+    }
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener('resize', handleFit);
+    };
+  }, []);
 
   // Handle capability family tab click
   const handleFamilySelect = useCallback((idx: number) => {
     setActiveFamilyIdx(idx);
-    const target = 0.31 + (idx + 0.5) * ((0.58 - 0.31) / 4);
+    const ch3Start = CHAPTER_STARTS[2] ?? 0.205;
+    const ch3End = CHAPTER_STARTS[3] ?? 0.467;
+    const target = ch3Start + (idx + 0.5) * ((ch3End - ch3Start) / 4);
     scrollDirector.scrollToPosition(target);
   }, []);
 
+  // Capability family tab keyboard navigation
+  const handleFamilyKeyDown = (e: React.KeyboardEvent, currentIdx: number) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      const nextIdx = (currentIdx + 1) % CAPABILITY_FAMILIES.length;
+      handleFamilySelect(nextIdx);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const prevIdx = (currentIdx - 1 + CAPABILITY_FAMILIES.length) % CAPABILITY_FAMILIES.length;
+      handleFamilySelect(prevIdx);
+    }
+  };
+
+  // Milestone scrubber pointer / drag handler
+  const handleScrubberPointer = (clientX: number) => {
+    if (!milestoneScrubberRef.current) return;
+    const rect = milestoneScrubberRef.current.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    const idx = Math.min(MILESTONES.length - 1, Math.max(0, Math.round(ratio * (MILESTONES.length - 1))));
+    setMilestoneIdx(idx);
+  };
+
+  // Handler to smoothly jump to Chapter 6 and switch testimonial when client clicked from marquee (§4.3)
+  const handleSelectTestimonialClient = useCallback((testimonialId: string) => {
+    scrollDirector.scrollToChapter(5); // Chapter 6: Proof
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('inkit-select-testimonial', { detail: { id: testimonialId } })
+      );
+    }
+  }, []);
+
+  // Email copy handler for Consultation CTA
+  const handleCopyEmail = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const email = 'info@inkitsolutions.com.au';
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(email).then(() => {
+        setCopiedEmail(true);
+        showToast('Copied: info@inkitsolutions.com.au');
+        setTimeout(() => setCopiedEmail(false), 2000);
+      }).catch(() => {
+        showToast('info@inkitsolutions.com.au');
+      });
+    } else {
+      showToast('info@inkitsolutions.com.au');
+    }
+  };
+
   return (
-    <div className="slides-container absolute inset-0 pointer-events-none overflow-hidden">
+    <div className="slides-container fixed inset-0 pointer-events-none overflow-hidden z-10">
+      {/* Polite Live Region for Screen Readers Announcing Chapter Transitions */}
+      <div role="status" aria-live="polite" className="sr-only">
+        {`Chapter ${activeChapter + 1} of 9: ${CHAPTER_TITLES[activeChapter]}`}
+      </div>
+
+      {/* Global Bottom-Left Chapter Counter (Inter, Tabular Figures) */}
+      <div
+        className="chapter-counter fixed bottom-6 left-[var(--safe-x,24px)] z-20 pointer-events-none flex items-center gap-1.5 text-xs font-sans text-slate-400 select-none"
+        aria-hidden="true"
+      >
+        <span data-numeric className="font-semibold text-white tabular-nums tracking-wider text-sm">
+          {activeChapter + 1}
+        </span>
+        <span className="text-white/30 text-xs">/</span>
+        <span data-numeric className="tabular-nums tracking-wider text-xs text-slate-400">
+          9
+        </span>
+      </div>
+
+      {/* Chapter 1 Scroll Cue (Bottom-Center, Animated Line, Hides > 0.02, Reappears after 6s idle) */}
+      {activeChapter === 0 && (
+        <div
+          className={`scroll-cue fixed bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 transition-opacity duration-500 z-20 pointer-events-none select-none ${
+            showScrollCue ? 'opacity-85' : 'opacity-0'
+          }`}
+          data-cursor="SCROLL"
+        >
+          <span className="text-xs font-sans font-semibold tracking-widest uppercase text-slate-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
+            Scroll
+          </span>
+          <div className="w-[1px] h-6 bg-gradient-to-b from-[#22A9A2] to-transparent animate-pulse" />
+        </div>
+      )}
+
       {/* ============================================================
           CHAPTER 1: HERO
-          Range: [-0.10, 0.12]
-          Composition: 2-Zone Balanced Layout. Left 45% = 3D Planet Safe Zone.
-                       Right 55% = Editorial Content Zone with soft radial scrim.
+          Range: [0.00, 0.14)
+          Planet: Left (cx: 0.26, cy: 0.54, ⌀: 0.62)
+          Text: Right (x: 0.52 - 0.94, centered vertically)
           ============================================================ */}
       <section
         id="slide-ch1-hero-left"
         aria-label="Chapter 1: Let’s do it Together"
-        className={`slide chapter-1 absolute inset-0 pointer-events-none transition-opacity duration-700 ease-out flex flex-col justify-end pb-[8vh] sm:pb-[10vh] px-5 sm:px-12 lg:px-20 ${
-          activeChapter === 0 ? 'active opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+        data-chapter="0"
+        data-state={chapterStates[0]}
+        className={`slide chapter-safe-wrapper fixed inset-0 pointer-events-none transition-opacity duration-300 ease-out ${
+          chapterStates[0] !== 'idle' ? 'active opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
         }`}
+        style={{
+          top: 'var(--safe-top)',
+          bottom: 'var(--safe-bottom)',
+          left: 'var(--safe-x)',
+          right: 'var(--safe-x)',
+          containerType: 'size',
+          display: 'grid',
+          alignContent: 'center',
+        }}
       >
-        <div className="w-full flex justify-end">
-          <div className="w-full lg:w-[54%] space-y-5 sm:space-y-6 pointer-events-auto bg-[radial-gradient(ellipse_at_left,_rgba(5,11,23,0.40)_0%,_transparent_80%)] p-4 sm:p-8 rounded-3xl">
-            {/* Eyebrow Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] text-xs font-semibold tracking-wider uppercase backdrop-blur-md">
+        <div
+          className="chapter-content-box w-full flex justify-end"
+          style={{
+            transform:
+              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
+            transformOrigin: 'center center',
+            opacity: 'var(--progress-opacity, 1)',
+          }}
+        >
+          <div
+            className="w-full lg:w-[48%] xl:w-[46%] space-y-4 sm:space-y-5 p-4 sm:p-6 rounded-2xl"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0.38) 55%, transparent 78%)',
+            }}
+          >
+            {/* Eyebrow Pill (§B3) */}
+            <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] animate-pulse" />
               <span>Your Customers &amp; Employees Deserve Better</span>
             </div>
 
-            {/* Split Title H1 */}
-            <SplitTitle text="Let’s do it Together" as="h1" size="hero" />
+            {/* Title: Display XL (§B3) */}
+            <SplitTitle text="Let’s do it Together" as="h1" size="display-xl" />
 
-            {/* Editorial Description */}
-            <p className="slide-desc text-sm sm:text-base lg:text-lg text-[#CBD5E1] font-light leading-relaxed max-w-xl">
+            {/* Lead: Container-height scaled (§B3) */}
+            <p className="slide-desc chapter-lead leading-relaxed">
               Join us in redefining service excellence. Together, we can create a lasting impact and build loyal, satisfied customers.
             </p>
 
-            {/* Primary & Secondary Dual CTAs */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            {/* CTAs: Staggered entrance (§B4) with Magnetic Pull (§E) */}
+            <div className="chapter-actions flex flex-wrap items-center gap-3.5 pt-1">
               <Link
                 href="/services"
                 data-cursor="EXPLORE"
-                className="inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 rounded-full bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-bold text-xs sm:text-sm tracking-wide shadow-[0_0_24px_rgba(34,169,162,0.35)] transition-all duration-300 hover:shadow-[0_0_36px_rgba(34,169,162,0.55)] hover:scale-[1.02] cursor-pointer"
+                className="magnetic-cta inline-flex items-center gap-2.5 h-[48px] px-6 rounded-full bg-[#12B8AD] hover:bg-[#21C9BE] text-[#04201E] font-semibold text-[15px] tracking-normal shadow-[0_0_24px_rgba(34,169,162,0.35)] transition-all duration-300 hover:scale-[1.02] cursor-pointer"
               >
                 <span>Our services</span>
                 <ArrowRight className="w-4 h-4" />
@@ -150,37 +1198,50 @@ export function Slides() {
               <Link
                 href="/contact-us"
                 data-cursor="VIEW"
-                className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white font-medium text-xs sm:text-sm tracking-wide border border-white/15 transition-all duration-300 backdrop-blur-md cursor-pointer"
+                className="magnetic-cta inline-flex items-center gap-2 h-[48px] px-6 rounded-full border border-white/20 hover:border-white/40 bg-transparent text-[#F4F7FA] font-semibold text-[15px] tracking-normal transition-all duration-300 hover:bg-white/[0.06] cursor-pointer"
               >
                 <span>Get in touch</span>
               </Link>
             </div>
 
-            {/* Enterprise Trust Indicators Row */}
-            <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-slate-400">
+            {/* Trust Indicators Row with Hover Lift Links (§E) */}
+            <div className="chapter-item-row pt-3 border-t border-white/10 flex flex-wrap items-center gap-4 text-xs text-slate-400">
               <a
                 href="https://partnerfinder.sap.com/profile/0001722919"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
+                data-cursor="OPEN"
+                className="flex items-center gap-1.5 text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200"
               >
                 <Award className="w-3.5 h-3.5 text-[#FFB547]" />
                 <span className="font-medium">SAP Gold Partner</span>
               </a>
               <span className="text-white/20">·</span>
-              <span className="flex items-center gap-1.5 text-slate-300">
+              <a
+                href="https://www.sustainablecertification.com.au/index.php/iso-27001-information-security-management/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="OPEN"
+                className="flex items-center gap-1.5 text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200"
+              >
                 <ShieldCheck className="w-3.5 h-3.5 text-[#22A9A2]" />
                 <span className="font-medium">ISO 27001 Certified</span>
-              </span>
+              </a>
               <span className="text-white/20">·</span>
-              <span className="flex items-center gap-1.5 text-slate-300">
+              <a
+                href="https://inkitsolutions.com.au/services/peoplesoft"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="OPEN"
+                className="flex items-center gap-1.5 text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200"
+              >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
                 <span className="font-medium">Oracle Partner CoE</span>
-              </span>
+              </a>
             </div>
 
-            {/* Scroll Discovery Cue */}
-            <div className="pt-2 flex items-center gap-2 text-[11px] font-mono tracking-widest text-slate-400 uppercase opacity-75">
+            {/* Scroll Cue (Inter, not mono) */}
+            <div className="chapter-bottom-cue pt-1 flex items-center gap-2 text-[12px] font-sans tracking-wide text-slate-400 opacity-75">
               <span className="inline-block w-4 h-[1px] bg-[#22A9A2]" />
               <span>Scroll or drag planet to orbit</span>
             </div>
@@ -189,38 +1250,142 @@ export function Slides() {
       </section>
 
       {/* ============================================================
-          CHAPTER 2: WELCOME (ABOUT & HERITAGE)
-          Range: [0.16, 0.27]
-          Composition: 12-Column Editorial Spread. Integrated layout,
-                       avoiding competing heavy opaque cards.
+          CHAPTER 2: WELCOME (ABOUT)
+          Range: [0.14, 0.28)
+          Planet: Right (cx: 0.74, cy: 0.52, ⌀: 0.56, yaw: -28°)
+          Text: Left (x: 0.06 - 0.46)
+          Year scrubber from data/milestones.ts (12 ticks: 2014-2026)
           ============================================================ */}
       <section
         id="slide-ch2-clean-core"
         aria-label="Chapter 2: INK IT SOLUTIONS"
-        className={`slide chapter-2 absolute inset-0 pointer-events-none transition-opacity duration-700 ease-out flex flex-col justify-end pb-[10vh] px-5 sm:px-12 lg:px-20 ${
-          activeChapter === 1 ? 'active opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+        data-chapter="1"
+        data-state={chapterStates[1]}
+        className={`slide chapter-safe-wrapper fixed inset-0 pointer-events-none transition-opacity duration-300 ease-out ${
+          chapterStates[1] !== 'idle' ? 'active opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
         }`}
+        style={{
+          top: 'var(--safe-top)',
+          bottom: 'var(--safe-bottom)',
+          left: 'var(--safe-x)',
+          right: 'var(--safe-x)',
+          containerType: 'size',
+          display: 'grid',
+          alignContent: 'center',
+        }}
       >
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end pointer-events-auto">
-          {/* Col 1-7: Editorial Title & Heritage Metadata */}
-          <div className="lg:col-span-7 space-y-4 bg-[#050B17]/45 backdrop-blur-md p-5 sm:p-8 rounded-3xl border border-white/[0.08]">
+        <div
+          className="chapter-content-box w-full flex justify-start"
+          style={{
+            transform:
+              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
+            transformOrigin: 'center center',
+            opacity: 'var(--progress-opacity, 1)',
+          }}
+        >
+          <div
+            className="w-full lg:w-[46%] xl:w-[44%] space-y-3.5 p-4 sm:p-6 rounded-2xl"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0.38) 55%, transparent 78%)',
+            }}
+          >
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] text-xs font-semibold tracking-wider uppercase">
+              <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0]">
                 <span>Hello, Welcome to</span>
               </div>
-              <span className="text-xs font-mono tracking-wider text-slate-400 px-3 py-1 rounded-full bg-white/5 border border-white/10">
+              <span className="text-xs font-sans tracking-wider text-slate-400 px-3 py-1 rounded-full bg-white/5 border border-white/10 uppercase">
                 EST. 2014 · MELBOURNE, AUSTRALIA
               </span>
             </div>
-            <SplitTitle text="INK IT SOLUTIONS" tealPrefix="INK IT" whiteSuffix="SOLUTIONS" size="display" />
-          </div>
 
-          {/* Col 8-12: Company Narrative Statement */}
-          <div className="lg:col-span-5 bg-[#050B17]/45 backdrop-blur-md p-5 sm:p-8 rounded-3xl border border-white/[0.08] space-y-4">
-            <p className="slide-desc text-sm sm:text-base text-[#CBD5E1] font-light leading-relaxed">
-              We are a global IT consulting company that specialises in cutting-edge cloud and enterprise applications with a primary focus on SAP solutions. Established in 2014, we offer end-to-end Customer and People experiences through our SAP solutions, seamlessly integrating with other platforms.
+            {/* Title: Display L (§B3) */}
+            <SplitTitle text="INK IT SOLUTIONS" tealPrefix="INK IT" whiteSuffix="SOLUTIONS" size="display-l" />
+
+            <p className="slide-desc chapter-lead leading-relaxed line-clamp-2">
+              We are a global IT consulting company that specialises in cutting-edge cloud and enterprise applications with a primary focus on SAP solutions. Established in 2014, we offer end-to-end Customer and People experiences through our SAP solutions.
             </p>
-            <div className="pt-1">
+
+            {/* Interactive Milestone Year Scrubber (§E) */}
+            <div className="space-y-2 pt-1 border-t border-white/10">
+              <div className="flex items-center justify-between text-xs font-sans font-medium text-slate-400">
+                <span className="text-[#65DCD0] font-semibold tracking-wide">
+                  {MILESTONES[milestoneIdx].year} · {MILESTONES[milestoneIdx].tag}
+                </span>
+                <span className="text-xs text-slate-400">
+                  {milestoneIdx + 1} / {MILESTONES.length}
+                </span>
+              </div>
+
+              {/* 12 Ticks Scrubber Slider */}
+              <div
+                ref={milestoneScrubberRef}
+                role="slider"
+                tabIndex={0}
+                aria-label="Ink IT Journey Milestones Scrubber"
+                aria-valuemin={0}
+                aria-valuemax={MILESTONES.length - 1}
+                aria-valuenow={milestoneIdx}
+                aria-valuetext={`${MILESTONES[milestoneIdx].year}: ${MILESTONES[milestoneIdx].title}`}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    setMilestoneIdx((prev) => Math.min(MILESTONES.length - 1, prev + 1));
+                  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    setMilestoneIdx((prev) => Math.max(0, prev - 1));
+                  }
+                }}
+                onPointerDown={(e) => {
+                  isDraggingMilestoneRef.current = true;
+                  handleScrubberPointer(e.clientX);
+                }}
+                onPointerMove={(e) => {
+                  if (isDraggingMilestoneRef.current) {
+                    handleScrubberPointer(e.clientX);
+                  }
+                }}
+                onPointerUp={() => {
+                  isDraggingMilestoneRef.current = false;
+                }}
+                onPointerCancel={() => {
+                  isDraggingMilestoneRef.current = false;
+                }}
+                className="relative h-7 flex items-center cursor-pointer select-none group focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22A9A2] rounded-md px-1"
+              >
+                {/* Track Line */}
+                <div className="absolute inset-x-1 h-[2px] bg-white/15 group-hover:bg-white/25 transition-colors" />
+
+                {/* 12 Ticks */}
+                <div className="relative w-full flex justify-between items-center z-10 pointer-events-none">
+                  {MILESTONES.map((m, idx) => {
+                    const isSelected = milestoneIdx === idx;
+                    return (
+                      <div
+                        key={m.year}
+                        className={`transition-all duration-200 flex flex-col items-center ${
+                          isSelected
+                            ? 'w-3 h-3 rounded-full bg-[#22A9A2] ring-4 ring-[#22A9A2]/30 scale-125'
+                            : 'w-1.5 h-1.5 rounded-full bg-white/30 group-hover:bg-white/60'
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Active Milestone Display Box */}
+              <div className="p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] transition-all duration-200">
+                <h4 className="text-xs sm:text-sm font-bold text-white mb-1">
+                  {MILESTONES[milestoneIdx].title}
+                </h4>
+                <p className="text-xs text-slate-300 leading-relaxed font-light line-clamp-3">
+                  {MILESTONES[milestoneIdx].description}
+                </p>
+              </div>
+            </div>
+
+            <div className="chapter-actions pt-1">
               <Link
                 href="/our-story"
                 data-cursor="VIEW"
@@ -235,177 +1400,806 @@ export function Slides() {
       </section>
 
       {/* ============================================================
-          CHAPTER 3: DISCOVER WHAT WE DO (CAPABILITIES & 25 SERVICES)
-          Range: [0.31, 0.58]
-          Composition: Capability family selector tabs + interactive 3D satellites
-                       + 2-column service discovery grid with real route links.
+          CHAPTER 3: CAPABILITIES (DISCOVER WHAT WE DO)
+          Range: [0.28, 0.58)
+          Planet: Left (cx: 0.22, cy: 0.52, ⌀: 0.48)
+          Text: Right (x: 0.50 - 0.95)
+          WAI-ARIA tablist with Arrow Keys, Prev/Next buttons, touch swipe
           ============================================================ */}
       <section
         id="slide-ch3-capability-constellation"
         aria-label="Chapter 3: Discover What We Do"
-        className={`slide chapter-3 absolute inset-0 pointer-events-none transition-opacity duration-700 ease-out flex flex-col justify-end pb-[8vh] px-5 sm:px-12 lg:px-20 ${
-          activeChapter === 2 ? 'active opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+        data-chapter="2"
+        data-state={chapterStates[2]}
+        className={`slide chapter-safe-wrapper fixed inset-0 pointer-events-none transition-opacity duration-300 ease-out ${
+          chapterStates[2] !== 'idle' ? 'active opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
         }`}
+        style={{
+          top: 'var(--safe-top)',
+          bottom: 'var(--safe-bottom)',
+          left: 'var(--safe-x)',
+          right: 'var(--safe-x)',
+          containerType: 'size',
+          display: 'grid',
+          alignContent: 'center',
+        }}
       >
-        <div className="w-full max-w-3xl bg-[#050B17]/70 backdrop-blur-xl p-5 sm:p-8 rounded-3xl border border-white/10 shadow-2xl pointer-events-auto space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] text-xs font-semibold tracking-wider uppercase">
-                <span>Enterprise Capabilities</span>
+        <div
+          className="chapter-content-box w-full flex justify-end"
+          style={{
+            transform:
+              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
+            transformOrigin: 'center center',
+            opacity: 'var(--progress-opacity, 1)',
+          }}
+        >
+          <div
+            className="w-full lg:w-[50%] xl:w-[48%] space-y-3 sm:space-y-4 p-4 sm:p-5 rounded-2xl"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0.38) 55%, transparent 78%)',
+            }}
+            onTouchStart={(e) => {
+              touchStartXRef.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              const diff = e.changedTouches[0].clientX - touchStartXRef.current;
+              if (diff > 50 && activeFamilyIdx > 0) {
+                handleFamilySelect(activeFamilyIdx - 1);
+              } else if (diff < -50 && activeFamilyIdx < 3) {
+                handleFamilySelect(activeFamilyIdx + 1);
+              }
+            }}
+          >
+            {/* Header: Title + Sub-beat counter + Prev/Next Controls */}
+            <div className="flex items-center justify-between gap-3 pb-1 border-b border-white/10">
+              <div className="space-y-0.5">
+                <SplitTitle text="Discover What We Do" size="display-m" />
               </div>
-              <SplitTitle text="Discover What We Do" size="h2" />
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  aria-label="Previous capability family"
+                  disabled={activeFamilyIdx === 0}
+                  onClick={() => handleFamilySelect(Math.max(0, activeFamilyIdx - 1))}
+                  className="w-7 h-7 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                </button>
+                <div className="text-xs font-sans text-slate-300 font-semibold tracking-wider px-2 py-1 rounded-full bg-white/5 border border-white/10">
+                  <span>{activeFamilyIdx + 1} / 4</span>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Next capability family"
+                  disabled={activeFamilyIdx === 3}
+                  onClick={() => handleFamilySelect(Math.min(3, activeFamilyIdx + 1))}
+                  className="w-7 h-7 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
 
-            <span className="text-xs font-mono text-slate-400">
-              {CAPABILITY_FAMILIES.reduce((acc, f) => acc + f.services.length, 0)} Real Services
-            </span>
-          </div>
+            {/* Interactive Capability Family Tabs (WAI-ARIA Tablist with Arrow Keys) */}
+            <div
+              role="tablist"
+              aria-label="Capability Families"
+              className="flex flex-wrap gap-1.5 pb-2 border-b border-white/[0.08]"
+            >
+              {CAPABILITY_FAMILIES.map((fam, idx) => {
+                const isActive = activeFamilyIdx === idx;
+                return (
+                  <button
+                    key={fam.id}
+                    role="tab"
+                    id={`tab-${fam.id}`}
+                    aria-selected={isActive}
+                    aria-controls={`family-panel-${fam.id}`}
+                    tabIndex={isActive ? 0 : -1}
+                    onKeyDown={(e) => handleFamilyKeyDown(e, idx)}
+                    onClick={() => handleFamilySelect(idx)}
+                    className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22A9A2] ${
+                      isActive
+                        ? 'bg-white/15 text-white border shadow-sm'
+                        : 'bg-white/5 text-slate-300 hover:bg-white/10 border border-transparent'
+                    }`}
+                    style={{
+                      borderColor: isActive ? fam.color : 'transparent',
+                    }}
+                  >
+                    <span
+                      className="w-2 h-2 rounded-full shrink-0"
+                      style={{ backgroundColor: fam.color }}
+                    />
+                    <span>{fam.name}</span>
+                  </button>
+                );
+              })}
+            </div>
 
-          {/* Interactive Capability Family Tabs */}
-          <div
-            role="tablist"
-            aria-label="Capability Families"
-            className="flex flex-wrap gap-2 pb-2 border-b border-white/10"
-          >
-            {CAPABILITY_FAMILIES.map((fam, idx) => {
-              const isActive = activeFamilyIdx === idx;
+            {/* Active Family Service Grid — Unclipped, fits inside safe area */}
+            {CAPABILITY_FAMILIES.map((family, idx) => {
+              const isCurrent = activeFamilyIdx === idx;
               return (
-                <button
-                  key={fam.id}
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-controls={`family-panel-${fam.id}`}
-                  onClick={() => handleFamilySelect(idx)}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? 'bg-white/15 text-white border shadow-sm'
-                      : 'bg-white/5 text-slate-300 hover:bg-white/10 border border-transparent'
-                  }`}
-                  style={{
-                    borderColor: isActive ? fam.color : 'transparent',
-                    boxShadow: isActive ? `0 0 12px ${fam.color}40` : 'none',
-                  }}
+                <div
+                  key={family.id}
+                  id={`family-panel-${family.id}`}
+                  role="tabpanel"
+                  aria-labelledby={`tab-${family.id}`}
+                  className={isCurrent ? 'block' : 'hidden'}
                 >
-                  <span
-                    className="w-2 h-2 rounded-full shrink-0"
-                    style={{ backgroundColor: fam.color }}
-                  />
-                  <span>{fam.name}</span>
-                </button>
+                  <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+                    {family.services.map((svc, sIdx) => (
+                      <Link
+                        key={svc.name}
+                        href={svc.href}
+                        data-cursor="VIEW"
+                        onMouseEnter={() => {
+                          if (typeof window !== 'undefined') {
+                            window.dispatchEvent(
+                              new CustomEvent('inkit-satellite-highlight', { detail: { index: idx } })
+                            );
+                          }
+                        }}
+                        onMouseLeave={() => {
+                          if (typeof window !== 'undefined') {
+                            window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
+                          }
+                        }}
+                        className="service-row service-row-item chapter-item-row py-1 sm:py-1.5 px-2 sm:px-2.5 rounded-lg border border-white/[0.08] hover:border-[#22A9A2]/50 hover:bg-white/[0.04] transition-all duration-200 group block"
+                        style={
+                          {
+                            '--item-delay': `${Math.min(0.5, sIdx * 0.04).toFixed(3)}s`,
+                          } as React.CSSProperties
+                        }
+                      >
+                        <div className="chapter-row-title text-[12px] sm:text-[13px] font-semibold text-white group-hover:text-[#65DCD0] transition-colors flex items-center justify-between">
+                          <span className="truncate">{svc.name}</span>
+                          <ArrowRight className="w-3 h-3 text-slate-400 group-hover:text-[#65DCD0] group-hover:translate-x-0.5 transition-transform shrink-0 ml-1" />
+                        </div>
+                        <p className="chapter-row-desc text-xs text-[#CBD5E1] line-clamp-1 group-hover:line-clamp-none font-light leading-tight mt-0.5 transition-all">
+                          {svc.description}
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
               );
             })}
-          </div>
 
-          {/* Active Family Service Grid */}
-          {CAPABILITY_FAMILIES.map((family, idx) => {
-            const isCurrent = activeFamilyIdx === idx;
-            return (
-              <div
-                key={family.id}
-                id={`family-panel-${family.id}`}
-                role="tabpanel"
-                aria-label={family.name}
-                className={`transition-all duration-300 ease-in-out ${
-                  isCurrent ? 'block opacity-100' : 'hidden opacity-0'
-                }`}
+            {/* Action Link: View all services */}
+            <div className="chapter-actions pt-1 flex items-center justify-between">
+              <Link
+                href="/services"
+                data-cursor="VIEW"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#21C9BE] hover:underline uppercase tracking-wider"
               >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[34vh] overflow-y-auto pr-1">
-                  {family.services.map((svc) => (
-                    <Link
-                      key={svc.name}
-                      href={svc.href}
-                      data-cursor="VIEW"
-                      className="p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.10] border border-white/10 hover:border-[#22A9A2]/50 transition-all duration-200 group block"
-                    >
-                      <div className="text-xs font-semibold text-white group-hover:text-[#65DCD0] transition-colors flex items-center justify-between">
-                        <span>{svc.name}</span>
-                        <ArrowRight className="w-3 h-3 text-slate-400 group-hover:text-[#65DCD0] group-hover:translate-x-0.5 transition-transform" />
-                      </div>
-                      <p className="text-[12px] text-slate-400 leading-snug mt-1 font-light">
-                        {svc.description}
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
+                <span>View all services</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ============================================================
-          CHAPTER 4: PREMIUM PACKAGED SOLUTIONS
-          Range: [0.61, 0.70]
-          Composition: Split Feature Showcase for confirmed solutions:
-                       PeopleSoft Pre-built Tools & HR Imprint.
+          CHAPTER 4: PACKAGED SOLUTIONS
+          Range: [0.58, 0.70)
+          Planet: Right (cx: 0.76, cy: 0.58, ⌀: 0.52, yaw: -40°)
+          Text: Left (x: 0.06 - 0.48)
+          Hover-expand showing live facts
           ============================================================ */}
       <section
         id="slide-ch4-transformation-engine"
         aria-label="Chapter 4: Premium Packaged Solutions"
-        className={`slide chapter-4 absolute inset-0 pointer-events-none transition-opacity duration-700 ease-out flex flex-col justify-end pb-[10vh] px-5 sm:px-12 lg:px-20 ${
-          activeChapter === 3 ? 'active opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+        data-chapter="3"
+        data-state={chapterStates[3]}
+        className={`slide chapter-safe-wrapper fixed inset-0 pointer-events-none transition-opacity duration-300 ease-out ${
+          chapterStates[3] !== 'idle' ? 'active opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
         }`}
+        style={{
+          top: 'var(--safe-top)',
+          bottom: 'var(--safe-bottom)',
+          left: 'var(--safe-x)',
+          right: 'var(--safe-x)',
+          containerType: 'size',
+          display: 'grid',
+          alignContent: 'center',
+        }}
       >
-        <div className="w-full max-w-3xl bg-[#050B17]/70 backdrop-blur-xl p-5 sm:p-8 rounded-3xl border border-white/10 shadow-2xl pointer-events-auto space-y-5">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] text-xs font-semibold tracking-wider uppercase">
-              <span>Special Services</span>
+        <div
+          className="chapter-content-box w-full flex justify-start"
+          style={{
+            transform:
+              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
+            transformOrigin: 'center center',
+            opacity: 'var(--progress-opacity, 1)',
+          }}
+        >
+          <div
+            className="w-full lg:w-[46%] xl:w-[44%] space-y-4 p-4 sm:p-6 rounded-2xl"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0.38) 55%, transparent 78%)',
+            }}
+          >
+            <div className="space-y-1">
+              <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0]">
+                <span>Special Services</span>
+              </div>
+              <SplitTitle text="PREMIUM PACKAGED SOLUTIONS" size="display-l" />
             </div>
-            <SplitTitle text="PREMIUM PACKAGED SOLUTIONS" size="h2" />
+
+            <p className="slide-desc chapter-lead line-clamp-2">
+              Our packaged solutions are certified, innovative solutions which not only allow customers to have a simple, cost effective answer to their problem but also helps them collaborate effectively with their respective employees and clients.
+            </p>
+
+            {/* Two Confirmed Products with Hover Expand showing Live Facts */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <Link
+                href="/services/premium-packaged-solutions/peoplesoft-test-framework"
+                data-cursor="VIEW"
+                onMouseEnter={() => setHoveredProduct('peoplesoft')}
+                onMouseLeave={() => setHoveredProduct(null)}
+                className="chapter-item-row p-3 rounded-xl border border-white/[0.08] hover:border-[#38BDF8]/50 hover:bg-white/[0.04] transition-all duration-300 group block"
+                style={{ '--item-delay': '0.04s' } as React.CSSProperties}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-sans tracking-wider px-2 py-0.5 rounded-md bg-[#38BDF8]/10 text-[#38BDF8] border border-[#38BDF8]/20 uppercase">
+                    PeopleSoft Accelerator
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#38BDF8] group-hover:translate-x-1 transition-transform" />
+                </div>
+                <h4 className="chapter-row-title text-xs sm:text-sm font-bold text-white group-hover:text-[#38BDF8] transition-colors mt-1.5">
+                  PeopleSoft Pre-built Tools
+                </h4>
+                <p className="chapter-row-desc text-xs text-slate-300 leading-snug mt-1 font-light line-clamp-2">
+                  Automated testing framework (PTF) and pre-configured accelerators to ensure rapid time-to-value and low TCO.
+                </p>
+                {/* Live Expanded Facts on Hover */}
+                <div
+                  className={`mt-2 pt-2 border-t border-white/10 text-xs text-[#7DD3FC] space-y-1 transition-all duration-200 ${
+                    hoveredProduct === 'peoplesoft' ? 'block opacity-100' : 'hidden opacity-0'
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
+                    <span>Execute tests with greater accuracy in less time</span>
+                  </div>
+                  <div className="text-slate-400 font-light">
+                    Automated PTF scenarios for zero human errors
+                  </div>
+                </div>
+              </Link>
+
+              <Link
+                href="/services/premium-packaged-solutions/hr-imprint"
+                data-cursor="VIEW"
+                onMouseEnter={() => setHoveredProduct('hr-imprint')}
+                onMouseLeave={() => setHoveredProduct(null)}
+                className="chapter-item-row p-3 rounded-xl border border-white/[0.08] hover:border-[#22A9A2]/50 hover:bg-white/[0.04] transition-all duration-300 group block"
+                style={{ '--item-delay': '0.08s' } as React.CSSProperties}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-sans tracking-wider px-2 py-0.5 rounded-md bg-[#22A9A2]/10 text-[#65DCD0] border border-[#22A9A2]/20 uppercase">
+                    SAP Qualified Package
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#65DCD0] group-hover:translate-x-1 transition-transform" />
+                </div>
+                <h4 className="chapter-row-title text-xs sm:text-sm font-bold text-white group-hover:text-[#65DCD0] transition-colors mt-1.5">
+                  HR Imprint
+                </h4>
+                <p className="chapter-row-desc text-xs text-slate-300 leading-snug mt-1 font-light line-clamp-2">
+                  Ink-built SAP qualified packaged solution for human experience and end-to-end workforce payroll transformation.
+                </p>
+                {/* Live Expanded Facts on Hover */}
+                <div
+                  className={`mt-2 pt-2 border-t border-white/10 text-xs text-[#65DCD0] space-y-1 transition-all duration-200 ${
+                    hoveredProduct === 'hr-imprint' ? 'block opacity-100' : 'hidden opacity-0'
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2]" />
+                    <span>SAP Qualified Partner-Packaged Solution</span>
+                  </div>
+                  <div className="text-slate-400 font-light">
+                    Go live in just 14 weeks with quality &amp; confidence
+                  </div>
+                </div>
+              </Link>
+            </div>
+
+            {/* Sentence-Case Button System §A6 */}
+            <div className="chapter-actions pt-2">
+              <Link
+                href="/services/premium-packaged-solutions"
+                data-cursor="VIEW"
+                className="magnetic-cta inline-flex items-center gap-2 h-[48px] px-6 rounded-full border border-white/20 hover:border-white/40 bg-transparent text-[#F4F7FA] font-semibold text-[15px] tracking-normal transition-all duration-300 hover:bg-white/[0.06] cursor-pointer"
+              >
+                <span>View all</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          CHAPTER 5: WHY CHOOSE US?
+          Range: [0.70, 0.80)
+          Planet: Top Right (cx: 0.80, cy: 0.30, ⌀: 0.34)
+          Text: Title (top left), 4 Live Values across bottom
+          Hover/focus on 4 values animates icon and pulses mapped satellite
+          ============================================================ */}
+      <section
+        id="slide-ch5-trusted-enterprise"
+        aria-label="Chapter 5: Why Choose Us"
+        data-chapter="4"
+        data-state={chapterStates[4]}
+        className={`slide chapter-safe-wrapper fixed inset-0 pointer-events-none transition-opacity duration-300 ease-out ${
+          chapterStates[4] !== 'idle' ? 'active opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
+        }`}
+        style={{
+          top: 'var(--safe-top)',
+          bottom: 'var(--safe-bottom)',
+          left: 'var(--safe-x)',
+          right: 'var(--safe-x)',
+          containerType: 'size',
+          display: 'grid',
+          alignContent: 'center',
+        }}
+      >
+        <div
+          className="chapter-content-box w-full space-y-6"
+          style={{
+            transform:
+              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
+            transformOrigin: 'center center',
+            opacity: 'var(--progress-opacity, 1)',
+          }}
+        >
+          <div
+            className="max-w-xl space-y-1 p-4 rounded-xl"
+            style={{
+              background:
+                'radial-gradient(ellipse at left, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0.38) 55%, transparent 78%)',
+            }}
+          >
+            <SplitTitle text="Why Choose Us?" size="display-l" />
+            <p className="slide-desc chapter-lead">
+              Experience unparalleled quality and commitment
+            </p>
           </div>
 
-          <p className="slide-desc text-sm sm:text-base text-[#CBD5E1] font-light leading-relaxed">
-            Our packaged solutions are certified, innovative solutions which not only allow customers to have a simple, cost effective answer to their problem but also helps them collaborate effectively with their respective employees and clients.
-          </p>
-
-          {/* Two Verified Confirmed Product Showcases */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            <Link
-              href="/services/premium-packaged-solutions/peoplesoft-test-framework"
-              data-cursor="VIEW"
-              className="p-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-[#38BDF8]/50 transition-all duration-300 group block"
+          {/* 4 Value Props Flat with Vertical Hairlines & Mapped Satellite Pulse */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-white/10 divide-y sm:divide-y-0 sm:divide-x divide-white/10 py-4">
+            <div
+              tabIndex={0}
+              onMouseEnter={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(
+                    new CustomEvent('inkit-satellite-highlight', { detail: { index: 0 } })
+                  );
+                }
+              }}
+              onMouseLeave={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
+                }
+              }}
+              onFocus={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(
+                    new CustomEvent('inkit-satellite-highlight', { detail: { index: 0 } })
+                  );
+                }
+              }}
+              onBlur={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
+                }
+              }}
+              className="chapter-item-row py-3 px-4 flex items-center gap-3 group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-colors"
+              style={{ '--item-delay': '0.04s' } as React.CSSProperties}
             >
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono tracking-wider px-2 py-0.5 rounded-md bg-[#38BDF8]/10 text-[#38BDF8] border border-[#38BDF8]/20 uppercase">
-                  PeopleSoft Accelerator
-                </span>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#38BDF8] group-hover:translate-x-1 transition-transform" />
+              <div className="w-10 h-10 rounded-xl bg-teal-500/10 text-[#65DCD0] flex items-center justify-center border border-teal-500/20 shrink-0 group-hover:scale-110 group-hover:border-[#22A9A2] transition-all duration-300">
+                <Clock className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
               </div>
-              <h4 className="text-sm font-bold text-white group-hover:text-[#38BDF8] transition-colors mt-2">
-                PeopleSoft Pre-built Tools
-              </h4>
-              <p className="text-xs text-slate-400 leading-relaxed mt-1 font-light">
-                Automated testing framework (PTF) and pre-configured accelerators to ensure rapid time-to-value and low TCO.
-              </p>
-            </Link>
+              <div>
+                <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#65DCD0] transition-colors">
+                  Around the Clock Support
+                </h4>
+                <p className="text-xs text-slate-400 font-light mt-0.5">Continuous operations</p>
+              </div>
+            </div>
 
-            <Link
-              href="/services/premium-packaged-solutions/hr-imprint"
-              data-cursor="VIEW"
-              className="p-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-[#22A9A2]/50 transition-all duration-300 group block"
+            <div
+              tabIndex={0}
+              onMouseEnter={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(
+                    new CustomEvent('inkit-satellite-highlight', { detail: { index: 1 } })
+                  );
+                }
+              }}
+              onMouseLeave={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
+                }
+              }}
+              onFocus={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(
+                    new CustomEvent('inkit-satellite-highlight', { detail: { index: 1 } })
+                  );
+                }
+              }}
+              onBlur={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
+                }
+              }}
+              className="chapter-item-row py-3 px-4 flex items-center gap-3 group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-colors"
+              style={{ '--item-delay': '0.08s' } as React.CSSProperties}
             >
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono tracking-wider px-2 py-0.5 rounded-md bg-[#22A9A2]/10 text-[#65DCD0] border border-[#22A9A2]/20 uppercase">
-                  SAP Qualified Package
-                </span>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#65DCD0] group-hover:translate-x-1 transition-transform" />
+              <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-[#38BDF8] flex items-center justify-center border border-blue-500/20 shrink-0 group-hover:scale-110 group-hover:border-[#38BDF8] transition-all duration-300">
+                <Zap className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
               </div>
-              <h4 className="text-sm font-bold text-white group-hover:text-[#65DCD0] transition-colors mt-2">
-                HR Imprint
-              </h4>
-              <p className="text-xs text-slate-400 leading-relaxed mt-1 font-light">
-                Ink-built SAP qualified packaged solution for human experience and end-to-end workforce payroll transformation.
+              <div>
+                <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#38BDF8] transition-colors">
+                  Swift Implementation
+                </h4>
+                <p className="text-xs text-slate-400 font-light mt-0.5">Agile accelerators</p>
+              </div>
+            </div>
+
+            <div
+              tabIndex={0}
+              onMouseEnter={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(
+                    new CustomEvent('inkit-satellite-highlight', { detail: { index: 2 } })
+                  );
+                }
+              }}
+              onMouseLeave={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
+                }
+              }}
+              onFocus={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(
+                    new CustomEvent('inkit-satellite-highlight', { detail: { index: 2 } })
+                  );
+                }
+              }}
+              onBlur={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
+                }
+              }}
+              className="chapter-item-row py-3 px-4 flex items-center gap-3 group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-colors"
+              style={{ '--item-delay': '0.12s' } as React.CSSProperties}
+            >
+              <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-[#FFB547] flex items-center justify-center border border-amber-500/20 shrink-0 group-hover:scale-110 group-hover:border-[#FFB547] transition-all duration-300">
+                <TrendingUp className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+              </div>
+              <div>
+                <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#FFB547] transition-colors">
+                  ROI Driven Strategy
+                </h4>
+                <p className="text-xs text-slate-400 font-light mt-0.5">TCO reduction</p>
+              </div>
+            </div>
+
+            <div
+              tabIndex={0}
+              onMouseEnter={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(
+                    new CustomEvent('inkit-satellite-highlight', { detail: { index: 3 } })
+                  );
+                }
+              }}
+              onMouseLeave={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
+                }
+              }}
+              onFocus={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(
+                    new CustomEvent('inkit-satellite-highlight', { detail: { index: 3 } })
+                  );
+                }
+              }}
+              onBlur={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
+                }
+              }}
+              className="chapter-item-row py-3 px-4 flex items-center gap-3 group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-colors"
+              style={{ '--item-delay': '0.16s' } as React.CSSProperties}
+            >
+              <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-[#9B6BFF] flex items-center justify-center border border-violet-500/20 shrink-0 group-hover:scale-110 group-hover:border-[#9B6BFF] transition-all duration-300">
+                <Users2 className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+              </div>
+              <div>
+                <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#9B6BFF] transition-colors">
+                  Customer Driven Focus
+                </h4>
+                <p className="text-xs text-slate-400 font-light mt-0.5">Embedded culture</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          CHAPTER 6: PROOF (SCALE METRICS + TESTIMONIALS)
+          Range: [0.80, 0.92)
+          Planet: Center Top (cx: 0.50, cy: 0.22, ⌀: 0.30)
+          Testimonial: 9-item logo selector row, 7s auto-advance + progress bar,
+          arrows, drag/swipe, aria-live switching
+          ============================================================ */}
+      <section
+        id="slide-ch6-verified-scale"
+        aria-label="Chapter 6: Enterprise Proof"
+        data-chapter="5"
+        data-state={chapterStates[5]}
+        className={`slide chapter-safe-wrapper fixed inset-0 pointer-events-none transition-opacity duration-300 ease-out ${
+          chapterStates[5] !== 'idle' ? 'active opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
+        }`}
+        style={{
+          top: 'var(--safe-top)',
+          bottom: 'var(--safe-bottom)',
+          left: 'var(--safe-x)',
+          right: 'var(--safe-x)',
+          containerType: 'size',
+          display: 'grid',
+          alignContent: 'center',
+        }}
+      >
+        <div
+          className="chapter-content-box w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch"
+          style={{
+            transform:
+              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
+            transformOrigin: 'center center',
+            opacity: 'var(--progress-opacity, 1)',
+          }}
+        >
+          {/* Left: 4 Verified Stats separated by hairlines (lg:col-span-5) */}
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-4 p-5 rounded-2xl border border-white/[0.08]">
+            <div className="space-y-1">
+              <p className="chapter-eyebrow text-[#21C9BE]">
+                we deliver proof of value solutions
               </p>
-            </Link>
+              <SplitTitle text="The Inside Scoop" size="display-l" />
+              <p className="chapter-row-desc italic">Hear it from our clients</p>
+            </div>
+
+            {/* 4 Stats Rows with Geist Mono tabular figures */}
+            <StatTiles active={chapterStates[5] !== 'idle'} />
           </div>
 
-          <div className="pt-1">
-            <Link
-              href="/services/premium-packaged-solutions"
-              data-cursor="VIEW"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-bold text-xs uppercase tracking-wider shadow-md transition-colors"
+          {/* Right: Testimonial Plate (data-surface, ONE allowed surface §A4) */}
+          <TestimonialPlate active={chapterStates[5] !== 'idle'} />
+        </div>
+      </section>
+
+      {/* ============================================================
+          CHAPTER 7: CLIENTS (LOGO WALL) (§4.3)
+          Range: [CHAPTER_STARTS[6], CHAPTER_STARTS[7])
+          Planet: Center Bottom (cx: 0.50, cy: 1.12, ⌀: 0.95, yaw: 0°, dim: 0.5)
+          Text Zone: heading x 0.06 - 0.50 at top; full-bleed logo marquee at y 0.46 - 0.74
+          Two opposing marquees with drag inertia, testimonial buttons -> Ch6
+          ============================================================ */}
+      <section
+        id="slide-ch7-clients-wall"
+        aria-label="Chapter 7: Our clients"
+        data-chapter="6"
+        data-state={chapterStates[6]}
+        className={`slide chapter-safe-wrapper fixed inset-0 pointer-events-none transition-opacity duration-300 ease-out ${
+          chapterStates[6] !== 'idle' ? 'active opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
+        }`}
+        style={{
+          top: 'var(--safe-top)',
+          bottom: 'var(--safe-bottom)',
+          left: 'var(--safe-x)',
+          right: 'var(--safe-x)',
+          containerType: 'size',
+          display: 'grid',
+          alignContent: 'center',
+        }}
+      >
+        <div
+          className="chapter-content-box w-full space-y-4 sm:space-y-5"
+          style={{
+            transform:
+              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
+            transformOrigin: 'center center',
+            opacity: 'var(--progress-opacity, 1)',
+          }}
+        >
+          {/* Header Row: Title & Pause Toggle (No eyebrow, no Ch6 proof line §4.3) */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 max-w-full">
+            <div
+              className="max-w-xl space-y-1 p-3 sm:p-4 rounded-xl"
+              style={{
+                background:
+                  'radial-gradient(ellipse at left, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0.38) 55%, transparent 78%)',
+              }}
             >
-              <span>View all</span>
+              <SplitTitle text="Our clients" size="display-l" />
+              <p className="slide-desc chapter-lead">
+                Trusted by enterprise leaders across Australia, New Zealand, and global markets.
+              </p>
+            </div>
+
+            {/* Single a11y Pause / Play toggle button (WCAG 2.2 AA) */}
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setMarqueePaused((prev) => !prev)}
+                aria-label={marqueePaused ? 'Resume client marquee motion' : 'Pause client marquee motion'}
+                title={marqueePaused ? 'Resume marquee' : 'Pause marquee'}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-sans text-slate-300 hover:text-white hover:border-[#22A9A2] transition-colors cursor-pointer"
+              >
+                {marqueePaused ? <Play className="w-3.5 h-3.5 text-[#65DCD0]" /> : <Pause className="w-3.5 h-3.5" />}
+                <span>{marqueePaused ? 'Resume motion' : 'Pause motion'}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Two Opposing Full-Bleed Marquees with Drag Inertia (§4.3) */}
+          <div className="space-y-3 py-1">
+            <DraggableMarquee
+              clients={CLIENTS_ROW_1}
+              direction="left"
+              speedSec={60}
+              paused={marqueePaused || chapterStates[6] === 'idle'}
+              onSelectTestimonial={handleSelectTestimonialClient}
+              isReducedMotion={Boolean(
+                typeof window !== 'undefined' &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches
+              )}
+            />
+            <DraggableMarquee
+              clients={CLIENTS_ROW_2}
+              direction="right"
+              speedSec={72}
+              paused={marqueePaused || chapterStates[6] === 'idle'}
+              onSelectTestimonial={handleSelectTestimonialClient}
+              isReducedMotion={Boolean(
+                typeof window !== 'undefined' &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches
+              )}
+            />
+          </div>
+
+          {/* Testimonial Cue hint */}
+          <div className="flex items-center justify-between text-xs text-slate-400 pt-1">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2]" />
+              <span>Click highlighted client logos to read their verified testimonials</span>
+            </span>
+            <span className="text-slate-400 hidden sm:inline">Drag marquee horizontally to inspect</span>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          CHAPTER 8: PARTNERS & ACCREDITATIONS (§4.4)
+          Range: [CHAPTER_STARTS[7], CHAPTER_STARTS[8])
+          Planet: Top Right (cx: 0.86, cy: 0.30, ⌀: 0.30, yaw: -10°, dim: 0.6)
+          Text Zone: heading x 0.06 - 0.50; four flat columns across y 0.50 - 0.86
+          Separated by 1px vertical hairlines (NO CARDS, equal min-height)
+          ============================================================ */}
+      <section
+        id="slide-ch8-partners-accreditations"
+        aria-label="Chapter 8: Partners & accreditations"
+        data-chapter="7"
+        data-state={chapterStates[7]}
+        className={`slide chapter-safe-wrapper fixed inset-0 pointer-events-none transition-opacity duration-300 ease-out ${
+          chapterStates[7] !== 'idle' ? 'active opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
+        }`}
+        style={{
+          top: 'var(--safe-top)',
+          bottom: 'var(--safe-bottom)',
+          left: 'var(--safe-x)',
+          right: 'var(--safe-x)',
+          containerType: 'size',
+          display: 'grid',
+          alignContent: 'center',
+        }}
+      >
+        <div
+          className="chapter-content-box w-full space-y-4 sm:space-y-5"
+          style={{
+            transform:
+              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
+            transformOrigin: 'center center',
+            opacity: 'var(--progress-opacity, 1)',
+          }}
+        >
+          {/* Header (Text Zone x: 0.06 - 0.50) */}
+          <div
+            className="max-w-xl space-y-1 p-3 sm:p-4 rounded-xl"
+            style={{
+              background:
+                'radial-gradient(ellipse at left, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0.38) 55%, transparent 78%)',
+            }}
+          >
+            <SplitTitle text="Partners & accreditations" size="display-l" />
+            <p className="slide-desc chapter-lead">
+              Certified enterprise delivery standards governed by global software leaders and accredited auditing bodies.
+            </p>
+          </div>
+
+          {/* 4 Flat Columns separated by 1px vertical hairlines (NO CARDS, equal min-height, link on its own line) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 border-t border-b border-white/10 py-2 sm:py-4">
+            {ACCREDITATIONS.map((item, idx) => (
+              <div
+                key={item.id}
+                className="chapter-item-row p-4 sm:p-5 flex flex-col justify-between space-y-3 min-h-[190px] sm:min-h-[220px]"
+                style={{ '--item-delay': `${(0.04 * (idx + 1)).toFixed(2)}s` } as React.CSSProperties}
+              >
+                <div className="space-y-3">
+                  {/* Badge Artwork (grayscale 70% -> full color on hover) */}
+                  <div className="h-9 flex items-center justify-start">
+                    <Image
+                      src={item.badgeSrc}
+                      alt={item.badgeAlt}
+                      width={item.badgeWidth}
+                      height={item.badgeHeight}
+                      className="max-h-7 sm:max-h-8 w-auto object-contain transition-all duration-300 filter grayscale opacity-75 hover:grayscale-0 hover:opacity-100"
+                    />
+                  </div>
+
+                  <div>
+                    <h4 className="chapter-row-title text-sm sm:text-base font-bold text-white tracking-wide">
+                      {item.title}
+                    </h4>
+                    <p className="chapter-row-desc text-xs text-slate-300 font-light leading-relaxed mt-1">
+                      {item.factLine}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Verification Link on its own line, eliminating S4 collision */}
+                <div className="pt-3 border-t border-white/[0.08] mt-auto">
+                  <a
+                    href={item.destinationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="OPEN"
+                    aria-label={`${item.destinationLabel} (opens in new tab)`}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#21C9BE] hover:text-[#65DCD0] hover:underline transition-colors"
+                  >
+                    <span>View</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Sourced Milestone Row: SAP PCoE & Direct Vendor (§4.4) */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs text-slate-400">
+            <div className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] animate-pulse" />
+              <span className="text-slate-300 font-medium">{VENDOR_STATUS_NOTE.text}</span>
+            </div>
+            <Link
+              href={VENDOR_STATUS_NOTE.linkUrl}
+              data-cursor="VIEW"
+              className="text-xs font-semibold text-[#21C9BE] hover:underline inline-flex items-center gap-1"
+            >
+              <span>{VENDOR_STATUS_NOTE.linkLabel}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -413,345 +2207,134 @@ export function Slides() {
       </section>
 
       {/* ============================================================
-          CHAPTER 5: WHY CHOOSE US?
-          Range: [0.72, 0.79]
-          Composition: 4 Value Propositions in a structured architectural grid
-                       with thin hairline separators (zero nested cards).
+          CHAPTER 9: CONSULTATION CTA (§4.2)
+          Range: [CHAPTER_STARTS[8], 1.00]
+          Planet: Left (cx: 0.26, cy: 0.54, ⌀: 0.58) — Bookend with Hero
+          Text: Right (x: 0.52 - 0.94), Satellites converge
+          Magnetic CTA, satellite nudge on hover, email copy + toast, quick links
           ============================================================ */}
       <section
-        id="slide-ch5-trusted-enterprise"
-        aria-label="Chapter 5: Why Choose Us"
-        className={`slide chapter-5 absolute inset-0 pointer-events-none transition-opacity duration-700 ease-out flex flex-col justify-end pb-[9vh] px-5 sm:px-12 lg:px-20 ${
-          activeChapter === 4 ? 'active opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+        id="slide-ch9-final-imprint"
+        aria-label="Chapter 9: Experience Premium and Personalised Consultations"
+        data-chapter="8"
+        data-state={chapterStates[8]}
+        className={`slide chapter-safe-wrapper fixed inset-0 pointer-events-none transition-opacity duration-300 ease-out ${
+          chapterStates[8] !== 'idle' ? 'active opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
         }`}
+        style={{
+          top: 'var(--safe-top)',
+          bottom: 'var(--safe-bottom)',
+          left: 'var(--safe-x)',
+          right: 'var(--safe-x)',
+          containerType: 'size',
+          display: 'grid',
+          alignContent: 'center',
+        }}
       >
-        <div className="w-full bg-[#050B17]/70 backdrop-blur-xl p-5 sm:p-8 rounded-3xl border border-white/10 shadow-2xl pointer-events-auto space-y-6">
-          <div className="space-y-1 max-w-xl">
-            <SplitTitle text="Why Choose Us?" size="h2" />
-            <p className="slide-desc text-xs sm:text-sm text-slate-300 font-light">
-              Experience unparalleled quality and commitment
-            </p>
-          </div>
-
-          {/* 4 Value Props Flat with Hairline Dividers */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4 border-t border-white/10">
-            <div className="space-y-2.5">
-              <div className="w-9 h-9 rounded-xl bg-teal-500/10 text-[#65DCD0] flex items-center justify-center border border-teal-500/20">
-                <Clock className="w-4 h-4" />
-              </div>
-              <h4 className="text-sm sm:text-base font-bold text-white tracking-wide">
-                Around the Clock Support
-              </h4>
-              <p className="text-xs text-slate-400 font-light leading-relaxed">
-                Continuous technical and functional operational support to safeguard critical enterprise processes.
-              </p>
-            </div>
-
-            <div className="space-y-2.5">
-              <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-[#38BDF8] flex items-center justify-center border border-blue-500/20">
-                <Zap className="w-4 h-4" />
-              </div>
-              <h4 className="text-sm sm:text-base font-bold text-white tracking-wide">
-                Swift Implementation
-              </h4>
-              <p className="text-xs text-slate-400 font-light leading-relaxed">
-                Agile implementation methodologies and pre-configured accelerators to ensure rapid time-to-value.
-              </p>
-            </div>
-
-            <div className="space-y-2.5">
-              <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-[#FFB547] flex items-center justify-center border border-amber-500/20">
-                <TrendingUp className="w-4 h-4" />
-              </div>
-              <h4 className="text-sm sm:text-base font-bold text-white tracking-wide">
-                ROI Driven Strategy
-              </h4>
-              <p className="text-xs text-slate-400 font-light leading-relaxed">
-                Measurable business outcomes focused on total cost of ownership reduction and operational efficiency.
-              </p>
-            </div>
-
-            <div className="space-y-2.5">
-              <div className="w-9 h-9 rounded-xl bg-violet-500/10 text-[#9B6BFF] flex items-center justify-center border border-violet-500/20">
-                <Users2 className="w-4 h-4" />
-              </div>
-              <h4 className="text-sm sm:text-base font-bold text-white tracking-wide">
-                Customer Driven Focus
-              </h4>
-              <p className="text-xs text-slate-400 font-light leading-relaxed">
-                Dedicated collaborative consulting culture embedding our experts directly into client transformation teams.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          CHAPTER 6: PROOF (SCALE METRICS + VERIFIED TESTIMONIALS)
-          Range: [0.81, 0.92]
-          Composition: Left: 4 Verified Scale Stats in Geist Mono tabular numbers.
-                       Right: Interactive Testimonial Carousel with client logos & navigation.
-          ============================================================ */}
-      <section
-        id="slide-ch6-verified-scale"
-        aria-label="Chapter 6: Enterprise Proof"
-        className={`slide chapter-6 absolute inset-0 pointer-events-none transition-opacity duration-700 ease-out flex flex-col justify-end pb-[7vh] px-5 sm:px-12 lg:px-20 ${
-          activeChapter === 5 ? 'active opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-        }`}
-      >
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end pointer-events-auto">
-          {/* Stats on Left (Col 1-5) */}
-          <div className="lg:col-span-5 bg-[#050B17]/70 backdrop-blur-xl p-5 sm:p-7 rounded-3xl border border-white/10 shadow-2xl space-y-5">
-            <div className="space-y-1">
-              <p className="text-xs uppercase tracking-widest text-[#21C9BE] font-semibold">
-                Enterprise Credibility
-              </p>
-              <h3 className="text-xl sm:text-2xl font-bold text-white">
-                Proof of Value
-              </h3>
-              <p className="text-xs text-slate-400 italic">
-                we deliver proof of value solutions
-              </p>
-            </div>
-
-            {/* 4 Stats in Geist Mono tabular */}
-            <div className="grid grid-cols-2 gap-3 pt-1">
-              <div className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.08]">
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-[#65DCD0]">
-                  {counts.consultants}
-                </div>
-                <div className="text-xs text-slate-300 font-medium mt-1">Consultants</div>
-              </div>
-
-              <div className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.08]">
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-[#65DCD0]">
-                  {counts.packaged}+
-                </div>
-                <div className="text-xs text-slate-300 font-medium mt-1">Packaged Solutions</div>
-              </div>
-
-              <div className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.08]">
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-[#65DCD0]">
-                  {counts.pocs}
-                </div>
-                <div className="text-xs text-slate-300 font-medium mt-1">POCs</div>
-              </div>
-
-              <div className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.08]">
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-[#65DCD0]">
-                  {counts.clients}+
-                </div>
-                <div className="text-xs text-slate-300 font-medium mt-1">Clients</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Testimonials on Right (Col 6-12) */}
+        <div
+          className="chapter-content-box w-full flex justify-end"
+          style={{
+            transform:
+              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
+            transformOrigin: 'center center',
+            opacity: 'var(--progress-opacity, 1)',
+          }}
+        >
           <div
-            onMouseEnter={() => setCarouselPaused(true)}
-            onMouseLeave={() => setCarouselPaused(false)}
-            className="lg:col-span-7 bg-[#050B17]/70 backdrop-blur-xl p-5 sm:p-7 rounded-3xl border border-white/10 shadow-2xl space-y-4"
+            className="w-full lg:w-[48%] xl:w-[46%] space-y-4 sm:space-y-4 p-4 sm:p-6 rounded-2xl text-left"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0.38) 55%, transparent 78%)',
+            }}
           >
-            <div className="flex items-center justify-between">
-              <div>
-                <h4 className="text-lg font-bold text-white">The Inside Scoop</h4>
-                <p className="text-xs text-slate-400 italic">Hear it from our clients</p>
+            <div className="space-y-1">
+              <div className="chapter-eyebrow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0]">
+                <span>Next Steps</span>
               </div>
-
-              {/* Navigation arrows */}
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setTestimonialIdx((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)}
-                  className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] transition-colors cursor-pointer"
-                  aria-label="Previous client testimonial"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <span className="text-xs font-mono text-slate-400">
-                  {testimonialIdx + 1} / {TESTIMONIALS.length}
-                </span>
-                <button
-                  onClick={() => setTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length)}
-                  className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] transition-colors cursor-pointer"
-                  aria-label="Next client testimonial"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
+              <SplitTitle text="Experience Premium and Personalised Consultations" mobileText="Personalised Consultations" size="display-m" />
             </div>
 
-            {/* Testimonial Quote Body */}
-            {(() => {
-              const item = TESTIMONIALS[testimonialIdx];
-              return (
-                <div className="space-y-3 min-h-[130px] flex flex-col justify-between">
-                  <div>
-                    <h5 className="text-sm sm:text-base font-bold text-[#65DCD0] mb-1">
-                      {item.quoteTitle}
-                    </h5>
-                    <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
-                      “{item.quote}”
-                    </p>
-                  </div>
+            <p className="slide-desc chapter-lead">
+              Benefit from expert advice and tailored consultations to enhance your business outcomes.
+            </p>
 
-                  <div className="flex items-center justify-between pt-2.5 border-t border-white/10">
-                    <div>
-                      <span className="text-xs sm:text-sm font-bold text-white block">{item.client}</span>
-                      <span className="text-[11px] text-slate-400">{item.role}</span>
-                    </div>
-                    {item.logoSrc && (
-                      <div className="w-20 h-7 relative shrink-0">
-                        <Image
-                          src={item.logoSrc}
-                          alt={item.client}
-                          fill
-                          className="object-contain brightness-110 filter"
-                        />
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })()}
-
-            {/* Screen reader full transcript of all 9 verified testimonials */}
-            <div className="sr-only" aria-label="All Client Testimonials">
-              {TESTIMONIALS.map((t) => (
-                <article key={t.client}>
-                  <h6>{t.quoteTitle}</h6>
-                  <blockquote>“{t.quote}”</blockquote>
-                  <cite>{t.client} - {t.role}</cite>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          CHAPTER 7: PARTNERSHIPS & ACCREDITATIONS
-          Range: [0.90, 0.955]
-          Composition: 4 Verified Global Ecosystem Credentials
-                       (SAP Gold, SAP Maturity Award, Oracle CoE, ISO 27001).
-          ============================================================ */}
-      <section
-        id="slide-ch7-partnerships"
-        aria-label="Chapter 7: Global Ecosystem & Industry Certifications"
-        className={`slide chapter-7 absolute inset-0 pointer-events-none transition-opacity duration-700 ease-out flex flex-col justify-end pb-[7vh] sm:pb-[9vh] px-5 sm:px-12 lg:px-20 ${
-          activeChapter === 6 ? 'active opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-        }`}
-      >
-        <div className="w-full bg-[#050B17]/70 backdrop-blur-xl p-5 sm:p-8 rounded-3xl border border-white/10 shadow-2xl pointer-events-auto space-y-6">
-          {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2 border-b border-white/10">
-            <div className="space-y-1 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] text-xs font-semibold tracking-wider uppercase">
-                <span>Verified Enterprise Trust</span>
-              </div>
-              <SplitTitle text="Global Ecosystem & Industry Certifications" size="h2" />
-              <p className="slide-desc text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
-                Our enterprise delivery standards are certified and governed by global software leaders and accredited auditing bodies.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 text-xs font-mono text-slate-400 shrink-0">
-              <span className="w-2 h-2 rounded-full bg-[#22A9A2] animate-pulse" />
-              <span>Active Certifications · 2026 Audit Complete</span>
-            </div>
-          </div>
-
-          {/* 4 Credentials Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {VERIFIED_CREDENTIALS.map((cred) => (
-              <div
-                key={cred.id}
-                className="group relative flex flex-col justify-between p-5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#22A9A2]/50 transition-all duration-300"
+            {/* Quick Links Row (§E: Email click-to-copy, Phone, LinkedIn) */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-white/10">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                data-cursor="VIEW"
+                aria-label="Copy email address"
+                className="flex items-center gap-2 p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-left cursor-pointer group"
               >
-                <div className="space-y-3">
-                  {/* Badge & Short Label */}
-                  <div className="flex items-center justify-between">
-                    <div className="h-10 px-3 py-1.5 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0">
-                      <Image
-                        src={cred.logoSrc}
-                        alt={cred.title}
-                        width={90}
-                        height={32}
-                        className="max-h-7 w-auto object-contain brightness-110"
-                      />
-                    </div>
-                    <span className="text-xs font-mono tracking-wider px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[#65DCD0] uppercase">
-                      {cred.shortLabel}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h4 className="text-sm sm:text-base font-bold text-white group-hover:text-[#65DCD0] transition-colors flex items-center gap-1.5">
-                      {cred.title}
-                    </h4>
-                    <p className="text-xs text-slate-300 leading-relaxed font-light mt-1.5">
-                      {cred.description}
-                    </p>
-                  </div>
+                <div className="w-7 h-7 rounded-md bg-[#22A9A2]/20 text-[#65DCD0] flex items-center justify-center shrink-0">
+                  {copiedEmail ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 </div>
-
-                <div className="pt-4 mt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
-                  <span className="font-mono text-slate-400">{cred.verifiedStatus}</span>
-                  {cred.officialUrl && (
-                    <a
-                      href={cred.officialUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Verify ${cred.title} on official registry`}
-                      className="inline-flex items-center gap-1 text-[#21C9BE] hover:underline font-semibold"
-                    >
-                      <span>Verify</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  )}
+                <div className="truncate">
+                  <div className="text-xs text-slate-400 uppercase font-sans">Email (Copy)</div>
+                  <div className="text-xs text-white font-medium truncate">info@inkitsolutions</div>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+              </button>
 
-      {/* ============================================================
-          CHAPTER 8: CONSULTATION CTA
-          Range: [0.965, 1.05]
-          Composition: Planetary convergence anchor + prominent consultation CTA.
-          ============================================================ */}
-      <section
-        id="slide-ch8-final-imprint"
-        aria-label="Chapter 8: Experience Premium and Personalised Consultations"
-        className={`slide chapter-8 absolute inset-0 pointer-events-none transition-opacity duration-700 ease-out flex flex-col justify-end pb-[12vh] px-5 sm:px-12 lg:px-20 ${
-          activeChapter === 7 ? 'active opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-        }`}
-      >
-        <div className="w-full max-w-2xl bg-[#050B17]/70 backdrop-blur-xl p-5 sm:p-8 rounded-3xl border border-white/10 shadow-2xl pointer-events-auto space-y-5 mx-auto text-center">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] text-xs font-semibold tracking-wider uppercase">
-              <span>Next Steps</span>
+              <a
+                href="tel:+61423297917"
+                data-cursor="OPEN"
+                aria-label="Call INK IT Solutions"
+                className="flex items-center gap-2 p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-left group"
+              >
+                <div className="w-7 h-7 rounded-md bg-[#38BDF8]/20 text-[#38BDF8] flex items-center justify-center shrink-0">
+                  <Phone className="w-3.5 h-3.5" />
+                </div>
+                <div className="truncate">
+                  <div className="text-xs text-slate-400 uppercase font-sans">Phone</div>
+                  <div className="text-xs text-white font-medium truncate">04 23297917</div>
+                </div>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/company/ink-it-solutions/?originalSubdomain=in"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="OPEN"
+                aria-label="Visit LinkedIn profile"
+                className="flex items-center gap-2 p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-left group"
+              >
+                <div className="w-7 h-7 rounded-md bg-[#9B6BFF]/20 text-[#9B6BFF] flex items-center justify-center shrink-0">
+                  <LinkedinIcon className="w-3.5 h-3.5" />
+                </div>
+                <div className="truncate">
+                  <div className="text-xs text-slate-400 uppercase font-sans">LinkedIn</div>
+                  <div className="text-xs text-white font-medium truncate">Connect</div>
+                </div>
+              </a>
             </div>
-            <SplitTitle text="Experience Premium and Personalised Consultations" size="h2" />
-          </div>
 
-          <p className="slide-desc text-sm sm:text-base text-[#CBD5E1] font-light leading-relaxed max-w-lg mx-auto">
-            Benefit from expert advice and tailored consultations to enhance your business outcomes
-          </p>
+            {/* Address */}
+            <div className="flex items-center gap-2 text-xs text-slate-400 pt-1">
+              <MapPin className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
+              <span>Suite 119, 370 St Kilda Road, Melbourne, VIC – 3004</span>
+            </div>
 
-          <div className="pt-2 flex justify-center">
-            <Link
-              href="/contact-us"
-              data-cursor="EXPLORE"
-              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-bold text-xs sm:text-sm tracking-wide shadow-[0_0_28px_rgba(34,169,162,0.45)] transition-all duration-300 hover:scale-[1.03] cursor-pointer"
-            >
-              <span>Get in touch</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            {/* Magnetic CTA with Satellite Proximity Nudge on Hover */}
+            <div className="chapter-actions pt-2">
+              <Link
+                href="/contact-us"
+                data-cursor="EXPLORE"
+                onMouseEnter={() => {
+                  scrollDirector.setSatellitesNudged(true);
+                }}
+                onMouseLeave={() => {
+                  scrollDirector.setSatellitesNudged(false);
+                }}
+                className="magnetic-cta inline-flex items-center gap-2.5 h-[48px] px-6 rounded-full bg-[#12B8AD] hover:bg-[#21C9BE] text-[#04201E] font-semibold text-[15px] tracking-normal shadow-[0_0_28px_rgba(34,169,162,0.45)] transition-all duration-300 hover:scale-[1.03] cursor-pointer"
+              >
+                <span>Get in touch</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
-      
     </div>
   );
 }

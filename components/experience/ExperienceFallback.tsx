@@ -7,14 +7,18 @@ import { ArrowRight, Clock, Zap, TrendingUp, Users2 } from 'lucide-react';
 import { HeroOrbitFallback } from '@/components/brand/HeroOrbitFallback';
 import { CAPABILITY_FAMILIES } from '@/data/capabilityFamilies';
 import { TESTIMONIALS } from '@/data/testimonials';
-import { ClientLogoShowcase } from '@/components/brand/ClientLogoShowcase';
-import { PartnershipShowcase } from '@/components/brand/PartnershipShowcase';
+import { ExternalLink } from 'lucide-react';
+import { CLIENTS_ROW_1, CLIENTS_ROW_2 } from '@/data/clients';
+import { ACCREDITATIONS, VENDOR_STATUS_NOTE } from '@/data/accreditations';
 import { Header } from './Header';
 
 export function ExperienceFallback() {
   return (
-    <div className="experience-fallback reduced-motion-fallback min-h-screen bg-black text-[#F4F7FA] px-5 sm:px-12 lg:px-20 py-8 space-y-24">
-      <Header />
+    <div
+      id="experience-fallback"
+      className="experience-fallback reduced-motion-fallback min-h-screen bg-black text-[#F4F7FA] px-5 sm:px-12 lg:px-20 py-8 space-y-24"
+    >
+// Header is rendered globally in root layout (§Phase 1.4)
 
       {/* Chapter 1 Hero Fallback */}
       <section className="min-h-[75vh] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border-b border-white/10 pb-16">
@@ -190,19 +194,19 @@ export function ExperienceFallback() {
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/8">
-            <div className="text-4xl font-extrabold font-mono text-[#65DCD0]">300</div>
+            <div data-numeric className="text-4xl font-extrabold font-mono text-[#65DCD0]">300</div>
             <div className="text-xs text-slate-300 font-medium mt-1">Consultants</div>
           </div>
           <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/8">
-            <div className="text-4xl font-extrabold font-mono text-[#65DCD0]">30+</div>
+            <div data-numeric className="text-4xl font-extrabold font-mono text-[#65DCD0]">30+</div>
             <div className="text-xs text-slate-300 font-medium mt-1">Packaged Solutions</div>
           </div>
           <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/8">
-            <div className="text-4xl font-extrabold font-mono text-[#65DCD0]">45</div>
+            <div data-numeric className="text-4xl font-extrabold font-mono text-[#65DCD0]">45</div>
             <div className="text-xs text-slate-300 font-medium mt-1">POCs</div>
           </div>
           <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/8">
-            <div className="text-4xl font-extrabold font-mono text-[#65DCD0]">50+</div>
+            <div data-numeric className="text-4xl font-extrabold font-mono text-[#65DCD0]">50+</div>
             <div className="text-xs text-slate-300 font-medium mt-1">Clients</div>
           </div>
         </div>
@@ -232,11 +236,82 @@ export function ExperienceFallback() {
         </div>
       </section>
 
-      {/* Enterprise Showcases */}
-      <ClientLogoShowcase />
-      <PartnershipShowcase />
+      {/* Chapter 7: Our clients Fallback */}
+      <section className="space-y-6 border-b border-white/10 pb-16">
+        <h2 className="text-3xl sm:text-5xl font-extrabold text-white">Our clients</h2>
+        <p className="text-base sm:text-lg text-[#CBD5E1] font-light leading-relaxed max-w-xl">
+          Trusted by enterprise leaders across Australia, New Zealand, and global markets.
+        </p>
+        <div className="flex flex-wrap gap-3 sm:gap-4 pt-2">
+          {[...CLIENTS_ROW_1, ...CLIENTS_ROW_2].map((c) => (
+            <div
+              key={c.id}
+              className={`flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] shadow-[0_4px_16px_rgba(0,0,0,0.4)] ${
+                c.logoSrc ? 'w-16 h-16 sm:w-20 sm:h-20 aspect-square' : 'h-16 sm:h-20 px-5 sm:px-6'
+              }`}
+              title={c.name}
+            >
+              {c.logoSrc ? (
+                <div className="relative w-full h-full rounded-full overflow-hidden flex items-center justify-center p-1 sm:p-1.5">
+                  <Image
+                    src={c.logoSrc}
+                    alt={c.name}
+                    width={96}
+                    height={96}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              ) : (
+                <span className="font-semibold text-xs sm:text-sm text-white whitespace-nowrap">{c.name}</span>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
 
-      {/* Chapter 7 Consultation CTA */}
+      {/* Chapter 8: Partners & accreditations Fallback */}
+      <section className="space-y-6 border-b border-white/10 pb-16">
+        <h2 className="text-3xl sm:text-5xl font-extrabold text-white">Partners &amp; accreditations</h2>
+        <p className="text-base sm:text-lg text-[#CBD5E1] font-light leading-relaxed max-w-xl">
+          Certified enterprise delivery standards governed by global software leaders and accredited auditing bodies.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
+          {ACCREDITATIONS.map((item) => (
+            <div key={item.id} className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col justify-between space-y-4">
+              <div className="space-y-3">
+                <div className="h-8 flex items-center">
+                  <Image
+                    src={item.badgeSrc}
+                    alt={item.badgeAlt}
+                    width={item.badgeWidth}
+                    height={item.badgeHeight}
+                    className="max-h-7 w-auto object-contain"
+                  />
+                </div>
+                <h3 className="text-base font-bold text-white">{item.title}</h3>
+                <p className="text-xs text-slate-300 font-light leading-relaxed">{item.factLine}</p>
+              </div>
+              <div className="pt-3 border-t border-white/10 mt-auto">
+                <a
+                  href={item.destinationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#21C9BE] hover:underline"
+                >
+                  <span>View</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="pt-2 flex items-center gap-2 text-xs text-slate-400">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2]" />
+          <span>{VENDOR_STATUS_NOTE.text}</span>
+        </div>
+      </section>
+
+      {/* Chapter 9: Consultation CTA Fallback */}
       <section className="space-y-6 max-w-2xl py-8">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] text-xs font-semibold tracking-wider uppercase">
           <span>Next Steps</span>

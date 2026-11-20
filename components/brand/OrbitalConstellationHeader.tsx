@@ -138,7 +138,7 @@ export function OrbitalConstellationHeader({
                   x={node.x}
                   y={node.y + (node.y > 120 ? 18 : -12)}
                   textAnchor="middle"
-                  className={`text-[11px] font-mono font-medium transition-colors ${
+                  className={`text-xs font-sans font-medium transition-colors ${
                     isActive ? 'fill-[#005a52] font-bold' : 'fill-slate-500'
                   }`}
                 >

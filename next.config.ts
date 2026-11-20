@@ -49,17 +49,17 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/services/intelligent-automation/:path*",
+        source: "/services/intelligent-automation/:path+",
         destination: "/services/intelligent-automation",
         permanent: true,
       },
       {
-        source: "/services/peoplesoft/:path*",
+        source: "/services/peoplesoft/:path+",
         destination: "/services/peoplesoft",
         permanent: true,
       },
       {
-        source: "/services/premium-packaged-solutions/:path*",
+        source: "/services/premium-packaged-solutions/:path+",
         destination: "/services/premium-packaged-solutions",
         permanent: true,
       },

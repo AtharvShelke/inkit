@@ -10,4 +10,7 @@ export * from './ExperienceFallback';
 export * from './ExperienceRoot';
 export * from './CinematicIntro';
 export * from './ExperienceLifecycle';
+export * from './stage';
+export * from './SceneRoot';
+export * from './IntroController';
 

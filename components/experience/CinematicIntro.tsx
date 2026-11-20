@@ -33,14 +33,15 @@ export function CinematicIntro() {
     const isScreenshot =
       (window as unknown as { __SCREENSHOT?: string }).__SCREENSHOT === '1' ||
       process.env.NEXT_PUBLIC_SCREENSHOT === '1';
-    const forceIntro = window.location.search.includes('intro');
+    const disableIntro = window.location.search.includes('intro=0');
+    const forceIntro = !disableIntro && (window.location.search.includes('intro=1') || window.location.search.includes('forceIntro'));
     const isReload =
       (window.performance?.getEntriesByType?.('navigation')?.[0] as PerformanceNavigationTiming)?.type === 'reload' ||
       window.performance?.navigation?.type === 1;
 
     const seen = !forceIntro && !isReload && sessionStorage.getItem('inkit_intro_v5_seen') === '1';
 
-    if (!forceIntro && (seen || isReduced || isScreenshot)) {
+    if (disableIntro || (!forceIntro && (seen || isReduced || isScreenshot))) {
       document.documentElement.classList.add('ink-intro-bypassed');
       const initialCurtain = document.getElementById('ink-initial-curtain');
       if (initialCurtain) {
@@ -297,7 +298,7 @@ export function CinematicIntro() {
           unoptimized
           className="h-7 sm:h-8 w-auto object-contain brightness-125"
         />
-        <div className="flex items-center gap-2.5 text-[11px] sm:text-[12px] font-mono tracking-[0.28em] text-[#65DCD0] uppercase font-medium">
+        <div className="flex items-center gap-2.5 text-xs font-sans tracking-[0.28em] text-[#65DCD0] uppercase font-medium">
           <span>Enterprise Cloud Precision</span>
           <span className="w-1 h-1 rounded-full bg-[#22A9A2]" />
           <span>Imprint Your Future</span>
@@ -305,7 +306,7 @@ export function CinematicIntro() {
       </div>
 
       {/* Subtle skip affordance */}
-      <div className="absolute bottom-6 text-[10px] font-mono tracking-widest text-slate-500 uppercase opacity-40">
+      <div className="absolute bottom-6 text-[12px] font-sans tracking-widest text-slate-500 uppercase opacity-40">
         Click to enter
       </div>
     </div>

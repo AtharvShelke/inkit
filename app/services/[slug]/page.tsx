@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { servicesData, getServiceBySlug } from '@/data/services';
+import { servicesData, getServiceBySlug, getAllServiceSlugs } from '@/data/services';
 import { 
   CheckCircle2, 
   Workflow, 
@@ -15,8 +15,8 @@ import { AtmosphericBackground } from '@/components/brand';
 export const instant = false;
 
 export function generateStaticParams() {
-  return servicesData.map((service) => ({
-    slug: service.slug,
+  return getAllServiceSlugs().map((slug) => ({
+    slug,
   }));
 }
 
