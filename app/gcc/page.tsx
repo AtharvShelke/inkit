@@ -75,7 +75,7 @@ export default function GCCPage() {
       {/* 2. STATS */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
         {gccData.stats.map((s, idx) => (
-          <div key={idx} className="p-6 rounded-2xl bg-[#0B1928]/85 border border-[#94becd]/15 shadow-xl text-center space-y-1 backdrop-blur-md">
+          <div key={idx} className="p-6 rounded-2xl bg-black/60 border border-white/10 shadow-[0_15px_35px_rgba(0,0,0,0.6)] text-center space-y-1 backdrop-blur-xl transition-all">
             <span className="text-3xl sm:text-4xl font-extrabold font-mono text-[#65DCD0] block">
               {s.value}
             </span>
@@ -92,7 +92,7 @@ export default function GCCPage() {
           <div
             key={prog.id}
             id={prog.id === 'young-talent-program' ? 'young-talent' : 'incubation'}
-            className="p-8 sm:p-10 rounded-3xl bg-[#0B1928]/85 border border-[#94becd]/15 hover:border-[#22A9A2]/40 backdrop-blur-xl transition-all flex flex-col justify-between group shadow-xl hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative overflow-hidden space-y-8"
+            className="p-8 sm:p-10 rounded-3xl bg-black/70 border border-white/10 hover:border-[#22A9A2]/40 backdrop-blur-xl transition-all flex flex-col justify-between group shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:shadow-[0_25px_60px_rgba(0,0,0,0.8)] relative overflow-hidden space-y-8"
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -125,7 +125,7 @@ export default function GCCPage() {
                   Program Pillars
                 </span>
                 {prog.pillars.map((p, i) => (
-                  <div key={i} className="p-3.5 rounded-xl bg-[#050B17]/60 border border-white/8 space-y-1">
+                  <div key={i} className="p-3.5 rounded-xl bg-black/50 border border-white/8 space-y-1">
                     <h4 className="text-xs font-bold text-[#F4F7FA]">{p.title}</h4>
                     <p className="text-xs text-slate-300 leading-relaxed">{p.desc}</p>
                   </div>
@@ -157,7 +157,7 @@ export default function GCCPage() {
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] text-xs font-bold tracking-wide transition-all shadow-[0_0_20px_rgba(34,169,162,0.3)] cursor-pointer"
               >
                 <span>Apply for {prog.title.split('(')[0]}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -165,7 +165,7 @@ export default function GCCPage() {
       </div>
 
       {/* 4. APPLICATION FORM */}
-      <div id="apply" className="relative z-10 rounded-3xl bg-[#0B1928]/90 border border-[#94becd]/15 p-8 sm:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl max-w-3xl mx-auto space-y-8">
+      <div id="apply" className="relative z-10 rounded-3xl bg-black/75 border border-white/10 p-8 sm:p-12 shadow-[0_25px_60px_rgba(0,0,0,0.8)] backdrop-blur-xl max-w-3xl mx-auto space-y-8">
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] text-xs font-mono font-semibold">
             <Sparkles className="w-3.5 h-3.5 text-[#22A9A2]" />
@@ -180,7 +180,7 @@ export default function GCCPage() {
         </div>
 
         {status === 'success' ? (
-          <div className="p-6 rounded-2xl bg-[#142D38]/80 border border-[#22A9A2]/40 text-slate-200 space-y-3 text-center animate-in fade-in">
+          <div className="p-6 rounded-2xl bg-black/80 border border-[#22A9A2]/40 text-slate-200 space-y-3 text-center animate-in fade-in">
             <CheckCircle2 className="w-8 h-8 text-[#22A9A2] mx-auto" />
             <h3 className="text-base font-bold text-[#F4F7FA]">Application Received</h3>
             <p className="text-xs text-slate-300 max-w-md mx-auto">{feedback}</p>
@@ -203,7 +203,7 @@ export default function GCCPage() {
                   value={formData.fullName}
                   onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                   placeholder="e.g. Liam Anderson"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#050B17]/80 border border-white/10 text-[#F4F7FA] placeholder-slate-500 text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/10 text-[#F4F7FA] placeholder-slate-500 text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
                 />
               </div>
 
@@ -216,7 +216,7 @@ export default function GCCPage() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="liam.anderson@student.edu.au"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#050B17]/80 border border-white/10 text-[#F4F7FA] placeholder-slate-500 text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/10 text-[#F4F7FA] placeholder-slate-500 text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
                 />
               </div>
             </div>
@@ -228,7 +228,7 @@ export default function GCCPage() {
                   id="gcc-track"
                   value={formData.roleApplied}
                   onChange={(e) => setFormData({ ...formData, roleApplied: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#050B17]/90 border border-white/10 text-[#F4F7FA] text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all cursor-pointer"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/80 border border-white/10 text-[#F4F7FA] text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all cursor-pointer"
                 >
                   <option value="Young Talent Program (YTP)">Young Talent Program (YTP)</option>
                   <option value="Discoverr.AI Incubation Program">Discoverr.AI Incubation Program</option>
@@ -242,7 +242,7 @@ export default function GCCPage() {
                   id="gcc-location"
                   value={formData.location}
                   onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#050B17]/90 border border-white/10 text-[#F4F7FA] text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all cursor-pointer"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/80 border border-white/10 text-[#F4F7FA] text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all cursor-pointer"
                 >
                   <option value="Melbourne, Australia">Melbourne, Australia</option>
                   <option value="Adelaide, Australia">Adelaide, Australia</option>
@@ -264,7 +264,7 @@ export default function GCCPage() {
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   placeholder="+61 400 000 000"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#050B17]/80 border border-white/10 text-[#F4F7FA] placeholder-slate-500 text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/10 text-[#F4F7FA] placeholder-slate-500 text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
                 />
               </div>
 
@@ -276,7 +276,7 @@ export default function GCCPage() {
                   value={formData.linkedinUrl}
                   onChange={(e) => setFormData({ ...formData, linkedinUrl: e.target.value })}
                   placeholder="https://linkedin.com/in/username"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#050B17]/80 border border-white/10 text-[#F4F7FA] placeholder-slate-500 text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/10 text-[#F4F7FA] placeholder-slate-500 text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
                 />
               </div>
             </div>
@@ -289,7 +289,7 @@ export default function GCCPage() {
                 value={formData.summary}
                 onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
                 placeholder="Share your academic background, coding experience, or enterprise AI project idea..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#050B17]/80 border border-white/10 text-[#F4F7FA] placeholder-slate-500 text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] resize-none transition-all"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/10 text-[#F4F7FA] placeholder-slate-500 text-xs focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] resize-none transition-all"
               />
             </div>
 
@@ -309,7 +309,7 @@ export default function GCCPage() {
                 <span>Submitting to GCC Selection Board...</span>
               ) : (
                 <>
-                  <Send className="w-3.5 h-3.5" />
+                  <Send className="w-4 h-4" />
                   <span>Submit GCC Application</span>
                 </>
               )}

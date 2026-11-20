@@ -279,7 +279,7 @@ function TactileServiceCard({ service, index }: { service: ServiceCard; index: n
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="service-card group relative flex-none w-[320px] sm:w-[350px] lg:w-[380px] h-[500px] sm:h-[520px] lg:h-[530px] p-5 sm:p-6 rounded-[24px] bg-gradient-to-b from-[#0B1928]/95 via-[#081426]/95 to-[#050B17]/98 backdrop-blur-xl text-[#F4F7FA] border border-white/[0.08] hover:border-[#22A9A2]/40 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6)] hover:shadow-[0_16px_48px_-10px_rgba(0,0,0,0.7),0_0_24px_rgba(34,169,162,0.18)] snap-start flex flex-col justify-between transition-all duration-300 will-change-transform overflow-hidden cursor-pointer"
+      className="service-card group relative flex-none w-[320px] sm:w-[350px] lg:w-[380px] h-[500px] sm:h-[520px] lg:h-[530px] p-5 sm:p-6 rounded-[24px] bg-gradient-to-b from-black/95 via-[#050B17]/95 to-black/98 backdrop-blur-xl text-[#F4F7FA] border border-white/10 hover:border-[#22A9A2]/40 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6)] hover:shadow-[0_16px_48px_-10px_rgba(0,0,0,0.7),0_0_24px_rgba(34,169,162,0.18)] snap-start flex flex-col justify-between transition-all duration-300 will-change-transform overflow-hidden cursor-pointer"
       style={{
         transformStyle: 'preserve-3d',
         transform: isHovered && !getReducedMotion()
@@ -372,7 +372,7 @@ function TactileServiceCard({ service, index }: { service: ServiceCard; index: n
             <span>Explore Architecture</span>
           </span>
           <div className="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-teal-500 group-hover:text-white group-hover:border-teal-400 transition-all duration-200">
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </div>
         </div>
       </div>

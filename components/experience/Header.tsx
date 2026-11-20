@@ -70,20 +70,6 @@ export function Header() {
     el.style.transform = 'translate(0px, 0px) scale(1)';
   };
 
-  const handleOfferingsClick = useCallback((e: React.MouseEvent) => {
-    if (pathname === '/') {
-      e.preventDefault();
-      scrollDirector.scrollToChapter(2); // Chapter 3: Capabilities
-    }
-  }, [pathname]);
-
-  const handleStoryClick = useCallback((e: React.MouseEvent) => {
-    if (pathname === '/') {
-      e.preventDefault();
-      scrollDirector.scrollToChapter(1); // Chapter 2: Welcome / Story
-    }
-  }, [pathname]);
-
   // Drawer focus trap & ESC listener (WCAG 2.2 AA)
   useEffect(() => {
     if (!mobileOpen) return;
@@ -124,14 +110,11 @@ export function Header() {
   }, [mobileOpen]);
 
   // Active status determinations
-  const isOfferingsActive =
-    pathname.startsWith('/services') ||
-    (pathname === '/' && (activeChapter === 2 || activeChapter === 3));
-
+  const isServicesActive = pathname.startsWith('/services');
+  const isProductsActive = pathname.startsWith('/products');
+  const isCaseStudiesActive = pathname.startsWith('/case-study');
   const isStoryActive =
-    pathname.startsWith('/our-story') ||
-    (pathname === '/' && activeChapter === 1);
-
+    pathname.startsWith('/our-story') || pathname.startsWith('/about-us');
   const isMediaActive = pathname.startsWith('/blog');
   const isCoEActive = pathname.startsWith('/gcc');
 
@@ -175,29 +158,82 @@ export function Header() {
           />
         </Link>
 
-        {/* Centre Nav (Desktop >=1024px: Our offerings · Media · Our story · CoE) */}
+        {/* Centre Nav (Desktop >=1024px: Services · Products · Case Studies · Our story · Media · CoE) */}
         <nav
           aria-label="Main Navigation"
-          className="hidden lg:flex items-center gap-6 px-5 py-2 rounded-full bg-white/[0.04] backdrop-blur-md border border-white/[0.08]"
+          className="hidden lg:flex items-center gap-3.5 xl:gap-5 px-4 xl:px-5 py-2 rounded-full bg-white/[0.04] backdrop-blur-md border border-white/[0.08]"
         >
           <Link
             href="/services"
-            onClick={handleOfferingsClick}
             className={`relative text-[12px] uppercase tracking-[0.14em] font-medium transition-colors duration-200 py-1 group [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] ${
-              isOfferingsActive ? 'text-[#65DCD0]' : 'text-slate-300 hover:text-white'
+              isServicesActive ? 'text-[#65DCD0]' : 'text-slate-300 hover:text-white'
             }`}
           >
-            <span>Our offerings</span>
+            <span>Services</span>
             <span
               className={`absolute bottom-0 left-0 h-[2px] bg-[#22A9A2] transition-all duration-300 ${
-                isOfferingsActive
+                isServicesActive
                   ? 'w-full shadow-[0_0_8px_rgba(34,169,162,0.6)]'
                   : 'w-0 group-hover:w-full'
               }`}
             />
           </Link>
 
-          <span className="w-[3px] h-[3px] rounded-full bg-white/20" aria-hidden="true" />
+          <span className="w-[3px] h-[3px] rounded-full bg-white/20 shrink-0" aria-hidden="true" />
+
+          <Link
+            href="/products"
+            className={`relative text-[12px] uppercase tracking-[0.14em] font-medium transition-colors duration-200 py-1 group [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] ${
+              isProductsActive ? 'text-[#65DCD0]' : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <span>Products</span>
+            <span
+              className={`absolute bottom-0 left-0 h-[2px] bg-[#22A9A2] transition-all duration-300 ${
+                isProductsActive
+                  ? 'w-full shadow-[0_0_8px_rgba(34,169,162,0.6)]'
+                  : 'w-0 group-hover:w-full'
+              }`}
+            />
+          </Link>
+
+          <span className="w-[3px] h-[3px] rounded-full bg-white/20 shrink-0" aria-hidden="true" />
+
+          <Link
+            href="/case-study"
+            className={`relative text-[12px] uppercase tracking-[0.14em] font-medium transition-colors duration-200 py-1 group [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] ${
+              isCaseStudiesActive ? 'text-[#65DCD0]' : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <span>Case Studies</span>
+            <span
+              className={`absolute bottom-0 left-0 h-[2px] bg-[#22A9A2] transition-all duration-300 ${
+                isCaseStudiesActive
+                  ? 'w-full shadow-[0_0_8px_rgba(34,169,162,0.6)]'
+                  : 'w-0 group-hover:w-full'
+              }`}
+            />
+          </Link>
+
+          <span className="w-[3px] h-[3px] rounded-full bg-white/20 shrink-0" aria-hidden="true" />
+
+          <Link
+            href="/our-story"
+            className={`relative text-[12px] uppercase tracking-[0.14em] font-medium transition-colors duration-200 py-1 group [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] ${
+              isStoryActive ? 'text-[#65DCD0]' : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <span>Our story</span>
+            <span
+              className={`absolute bottom-0 left-0 h-[2px] bg-[#22A9A2] transition-all duration-300 ${
+                isStoryActive
+                  ? 'w-full shadow-[0_0_8px_rgba(34,169,162,0.6)]'
+                  : 'w-0 group-hover:w-full'
+              }`}
+            />
+          </Link>
+
+          <span className="w-[3px] h-[3px] rounded-full bg-white/20 shrink-0" aria-hidden="true" />
 
           <Link
             href="/blog"
@@ -215,26 +251,7 @@ export function Header() {
             />
           </Link>
 
-          <span className="w-[3px] h-[3px] rounded-full bg-white/20" aria-hidden="true" />
-
-          <Link
-            href="/our-story"
-            onClick={handleStoryClick}
-            className={`relative text-[12px] uppercase tracking-[0.14em] font-medium transition-colors duration-200 py-1 group [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] ${
-              isStoryActive ? 'text-[#65DCD0]' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            <span>Our story</span>
-            <span
-              className={`absolute bottom-0 left-0 h-[2px] bg-[#22A9A2] transition-all duration-300 ${
-                isStoryActive
-                  ? 'w-full shadow-[0_0_8px_rgba(34,169,162,0.6)]'
-                  : 'w-0 group-hover:w-full'
-              }`}
-            />
-          </Link>
-
-          <span className="w-[3px] h-[3px] rounded-full bg-white/20" aria-hidden="true" />
+          <span className="w-[3px] h-[3px] rounded-full bg-white/20 shrink-0" aria-hidden="true" />
 
           <Link
             href="/gcc"
@@ -278,23 +295,23 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Ink IT Solutions LinkedIn Profile (opens in new tab)"
-            className="hidden lg:flex items-center text-slate-300 hover:text-white transition-colors p-1"
+            className="hidden lg:flex items-center text-slate-300 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-white/5"
           >
-            <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.79v8.37H6.46v-8.37M7.86 6.88a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26Z" />
             </svg>
           </a>
 
-          {/* Careers external link */}
+          {/* Careers external link with fixed icon size */}
           <a
             href="https://careers.inkitsolutions.com.au/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Careers (opens in new tab)"
-            className="hidden sm:inline-flex items-center gap-1 text-[12px] uppercase tracking-[0.14em] font-medium text-slate-300 hover:text-white transition-colors"
+            className="group hidden sm:inline-flex items-center gap-1.5 text-[12px] uppercase tracking-[0.14em] font-medium text-slate-300 hover:text-white transition-colors"
           >
             <span>Careers</span>
-            <ExternalLink className="w-3 h-3 opacity-60" aria-hidden="true" />
+            <ExternalLink className="w-3.5 h-3.5 opacity-80 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" aria-hidden="true" />
           </a>
 
           {/* Search button (⌘K / Ctrl+K trigger) */}
@@ -370,18 +387,42 @@ export function Header() {
                 </button>
               </div>
 
-              <nav className="flex flex-col gap-6 py-8">
+              <nav className="flex flex-col gap-5 py-8">
                 <Link
                   href="/services"
-                  onClick={(e) => {
-                    handleOfferingsClick(e);
-                    setMobileOpen(false);
-                  }}
+                  onClick={() => setMobileOpen(false)}
                   className={`text-xl uppercase tracking-[2px] font-semibold transition-colors ${
-                    isOfferingsActive ? 'text-[#65DCD0]' : 'text-white hover:text-[#22A9A2]'
+                    isServicesActive ? 'text-[#65DCD0]' : 'text-white hover:text-[#22A9A2]'
                   }`}
                 >
-                  Our offerings
+                  Services
+                </Link>
+                <Link
+                  href="/products"
+                  onClick={() => setMobileOpen(false)}
+                  className={`text-xl uppercase tracking-[2px] font-semibold transition-colors ${
+                    isProductsActive ? 'text-[#65DCD0]' : 'text-white hover:text-[#22A9A2]'
+                  }`}
+                >
+                  Products
+                </Link>
+                <Link
+                  href="/case-study"
+                  onClick={() => setMobileOpen(false)}
+                  className={`text-xl uppercase tracking-[2px] font-semibold transition-colors ${
+                    isCaseStudiesActive ? 'text-[#65DCD0]' : 'text-white hover:text-[#22A9A2]'
+                  }`}
+                >
+                  Case Studies
+                </Link>
+                <Link
+                  href="/our-story"
+                  onClick={() => setMobileOpen(false)}
+                  className={`text-xl uppercase tracking-[2px] font-semibold transition-colors ${
+                    isStoryActive ? 'text-[#65DCD0]' : 'text-white hover:text-[#22A9A2]'
+                  }`}
+                >
+                  Our story
                 </Link>
                 <Link
                   href="/blog"
@@ -391,18 +432,6 @@ export function Header() {
                   }`}
                 >
                   Media
-                </Link>
-                <Link
-                  href="/our-story"
-                  onClick={(e) => {
-                    handleStoryClick(e);
-                    setMobileOpen(false);
-                  }}
-                  className={`text-xl uppercase tracking-[2px] font-semibold transition-colors ${
-                    isStoryActive ? 'text-[#65DCD0]' : 'text-white hover:text-[#22A9A2]'
-                  }`}
-                >
-                  Our story
                 </Link>
                 <Link
                   href="/gcc"
@@ -417,10 +446,10 @@ export function Header() {
                   href="https://careers.inkitsolutions.com.au/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xl uppercase tracking-[2px] font-semibold text-slate-300 hover:text-white transition-colors inline-flex items-center gap-2"
+                  className="text-xl uppercase tracking-[2px] font-semibold text-slate-300 hover:text-white transition-colors inline-flex items-center gap-2.5"
                 >
                   <span>Careers</span>
-                  <ExternalLink className="w-4 h-4 opacity-70" />
+                  <ExternalLink className="w-5 h-5 opacity-80 shrink-0" />
                 </a>
               </nav>
 

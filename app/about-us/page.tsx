@@ -38,7 +38,7 @@ export default function AboutUsPage() {
       {/* 2. STATS & ACCREDITATIONS STRIP */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
         {trustSignals.stats.map((stat) => (
-          <div key={stat.label} className="p-6 rounded-2xl bg-[#0B1928]/85 border border-[#94becd]/15 shadow-xl text-center space-y-1 backdrop-blur-md">
+          <div key={stat.label} className="p-6 rounded-2xl bg-black/60 border border-white/10 hover:border-[#22A9A2]/40 shadow-[0_15px_35px_rgba(0,0,0,0.6)] text-center space-y-1 backdrop-blur-xl transition-all">
             <span className="text-3xl sm:text-4xl font-extrabold font-mono text-[#65DCD0] block">{stat.value}</span>
             <span className="text-xs text-slate-300 block font-medium">{stat.label}</span>
           </div>
@@ -66,7 +66,7 @@ export default function AboutUsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {trustSignals.certifications.map((c, i) => (
-            <div key={i} className="p-6 sm:p-7 rounded-2xl bg-[#0B1928]/80 border border-white/8 shadow-xl space-y-3 backdrop-blur-md">
+            <div key={i} className="p-6 sm:p-7 rounded-2xl bg-black/60 border border-white/10 hover:border-[#22A9A2]/30 shadow-[0_15px_35px_rgba(0,0,0,0.6)] space-y-3 backdrop-blur-xl transition-all">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5 text-[#F4F7FA] font-bold text-base">
                   <ShieldCheck className="w-5 h-5 text-[#22A9A2]" />

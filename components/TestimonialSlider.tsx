@@ -205,7 +205,7 @@ export function TestimonialSlider() {
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="rounded-3xl bg-[#0B1928]/85 backdrop-blur-xl border border-white/[0.08] p-6 sm:p-10 lg:p-12 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)] relative overflow-hidden transition-all duration-300 text-white"
+          className="rounded-3xl bg-black/75 backdrop-blur-xl border border-white/10 p-6 sm:p-10 lg:p-12 shadow-[0_25px_60px_rgba(0,0,0,0.8)] relative overflow-hidden transition-all duration-300 text-white"
         >
           {/* Top rim highlight */}
           <div

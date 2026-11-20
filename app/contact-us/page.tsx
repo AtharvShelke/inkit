@@ -39,7 +39,7 @@ export default function ContactPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative z-10">
         {/* Left Contact Information */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="p-6 sm:p-7 rounded-2xl bg-[#0B1928]/85 border border-[#94becd]/15 shadow-xl backdrop-blur-xl space-y-6">
+          <div className="p-6 sm:p-7 rounded-2xl bg-black/75 border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.8)] backdrop-blur-xl space-y-6">
             <div>
               <span className="text-xs font-mono uppercase tracking-widest text-[#65DCD0] font-semibold block mb-1">
                 Global Headquarters
@@ -99,7 +99,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="p-6 rounded-2xl bg-[#142D38]/80 border border-[#22A9A2]/30 space-y-3">
+          <div className="p-6 rounded-2xl bg-black/60 border border-[#22A9A2]/40 shadow-lg backdrop-blur-xl space-y-3">
             <div className="flex items-center gap-2 text-[#65DCD0] font-semibold text-xs">
               <ShieldCheck className="w-4 h-4 text-[#22A9A2]" />
               <span>Enterprise SLA Commitment</span>

@@ -255,11 +255,11 @@ export function CommandPalette() {
         role="dialog"
         aria-modal="true"
         aria-label="Command search palette"
-        className="w-full max-w-2xl rounded-3xl bg-[#0B1928] border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col text-[#F4F7FA]"
+        className="w-full max-w-2xl rounded-3xl bg-black/90 border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.8)] backdrop-blur-2xl overflow-hidden flex flex-col text-[#F4F7FA]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Search Input Bar */}
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-white/10 bg-[#071320]">
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-white/10 bg-black/60">
           <Search className="w-5 h-5 text-[#22A9A2] shrink-0" />
           <input
             ref={inputRef}

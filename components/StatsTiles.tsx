@@ -107,7 +107,7 @@ export function StatsTiles() {
         {STATS_DATA.map((stat, idx) => (
           <div
             key={stat.id}
-            className="group relative rounded-3xl bg-[#0B1928]/85 backdrop-blur-xl border border-white/[0.08] hover:border-[#22A9A2]/40 p-7 sm:p-8 overflow-hidden shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] hover:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.6),0_0_20px_rgba(34,169,162,0.15)] transition-all duration-300 hover:-translate-y-1"
+            className="group relative rounded-3xl bg-black/60 backdrop-blur-xl border border-white/10 hover:border-[#22A9A2]/40 p-7 sm:p-8 overflow-hidden shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] hover:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.6),0_0_20px_rgba(34,169,162,0.15)] transition-all duration-300 hover:-translate-y-1"
           >
             {/* Directional Top Rim Highlight */}
             <div

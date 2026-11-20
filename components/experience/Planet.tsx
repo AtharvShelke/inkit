@@ -8,204 +8,196 @@ import { useFrame } from '@react-three/fiber';
 import { FINGERPRINT_RIDGES } from '@/components/brand/FingerprintMark';
 import { scrollDirector } from './ScrollDirector';
 
-// C2: Planet body texture with #0a2a2d -> #050b17 vertical gradient,
-// 14% alpha lat/long lines, subtle procedural noise, and back-hemisphere city lights
-function createPlanetTexture(): THREE.CanvasTexture | null {
-  if (typeof document === 'undefined') return null;
-  const canvas = document.createElement('canvas');
-  canvas.width = 2048;
-  canvas.height = 1024;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return null;
-
-  // 1. Vertical gradient #0a2a2d -> #050b17
-  const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-  grad.addColorStop(0, '#0a2a2d');
-  grad.addColorStop(0.5, '#07161d');
-  grad.addColorStop(1, '#050b17');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  // 2. Subtle procedural noise
-  const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  const data = imgData.data;
-  const len = data.length;
-  for (let i = 0; i < len; i += 4) {
-    const n = (Math.random() - 0.5) * 6;
-    data[i] = Math.max(0, Math.min(255, data[i] + n));
-    data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + n));
-    data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + n));
+// Helper to compute distance from 2D point to line segment for curvilinear crowning
+function distToSegment(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const l2 = dx * dx + dy * dy;
+  if (l2 < 1e-8) {
+    const ex = px - ax;
+    const ey = py - ay;
+    return Math.sqrt(ex * ex + ey * ey);
   }
-  ctx.putImageData(imgData, 0, 0);
-
-  // 3. Visible lat/long hairlines at 14% alpha
-  ctx.strokeStyle = 'rgba(34, 169, 162, 0.14)';
-  ctx.lineWidth = 1;
-
-  // Latitudes (horizontal lines, 18 intervals)
-  const latCount = 18;
-  for (let i = 1; i < latCount; i++) {
-    const y = (i / latCount) * canvas.height;
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(canvas.width, y);
-    ctx.stroke();
-  }
-
-  // Longitudes (vertical lines, 36 intervals)
-  const lonCount = 36;
-  for (let i = 0; i < lonCount; i++) {
-    const x = (i / lonCount) * canvas.width;
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, canvas.height);
-    ctx.stroke();
-  }
-
-  // 4. Back hemisphere city lights (u in [0.55, 0.95], teal/amber, 1-2px)
-  const backMinX = canvas.width * 0.55;
-  const backMaxX = canvas.width * 0.95;
-  const cityDotsCount = 260;
-  for (let i = 0; i < cityDotsCount; i++) {
-    // Deterministic pseudo-random distribution
-    const r1 = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
-    const rand1 = r1 - Math.floor(r1);
-    const r2 = Math.sin(i * 39.346 + 11.135) * 23421.631;
-    const rand2 = r2 - Math.floor(r2);
-    const r3 = Math.sin(i * 71.173 + 83.21) * 31415.926;
-    const rand3 = r3 - Math.floor(r3);
-
-    const x = backMinX + rand1 * (backMaxX - backMinX);
-    const y = canvas.height * 0.18 + rand2 * (canvas.height * 0.64);
-    const radius = 1.0 + rand3 * 1.0;
-
-    const isTeal = rand1 < 0.72;
-    const dotColor = isTeal ? 'rgba(34, 169, 162, 0.75)' : 'rgba(255, 181, 71, 0.75)';
-
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, Math.PI * 2);
-    ctx.fillStyle = dotColor;
-    ctx.fill();
-  }
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.wrapT = THREE.ClampToEdgeWrapping;
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
+  let t = ((px - ax) * dx + (py - ay) * dy) / l2;
+  t = Math.max(0, Math.min(1, t));
+  const projX = ax + t * dx;
+  const projY = ay + t * dy;
+  const qx = px - projX;
+  const qy = py - projY;
+  return Math.sqrt(qx * qx + qy * qy);
 }
 
-// C1: Generate the 16 extruded ridges mapped onto ~110° front hemisphere
-// with depth 0.07, bevel 0.012, curveSegments 24, degenerate triangles removed
-function createFingerprintReliefGeometry(radius: number): THREE.BufferGeometry | null {
+// 16-Ridge Sculpted Fingerprint Core placed at center (0, 0, 0)
+// Authentic volumetric 3D extrusion, curvilinear crest crowning, organic convex dome & vertex colors
+function createFingerprintCoreGeometry(): THREE.BufferGeometry | null {
   if (typeof window === 'undefined') return null;
 
-  const geometries: THREE.BufferGeometry[] = [];
+  const rawGeoms: THREE.BufferGeometry[] = [];
+  const totalBox = new THREE.Box3();
+  const ridgePolygons: { x: number; y: number }[][] = [];
   const svgLoader = new SVGLoader();
 
-  // Bounding box in SVG coordinate space: center is (23, 21.5), max radius ~31.0
-  const centerSvgX = 23.0;
-  const centerSvgY = 21.5;
-  const rMaxSvg = 31.0;
-
-  // Angular radius: 55° (total 110° front hemisphere cone)
-  const thetaMax = (55.0 * Math.PI) / 180.0;
-  const discRadius = radius * Math.sin(thetaMax);
-  const scale = discRadius / rMaxSvg;
-
-  FINGERPRINT_RIDGES.forEach((ridge, ridgeIndex) => {
+  // 1. Extrude each ridge path with smooth subdivision and merged vertices
+  FINGERPRINT_RIDGES.forEach((ridge) => {
+    let shapes: THREE.Shape[] = [];
     try {
-      const parsed = svgLoader.parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${ridge.d}"/></svg>`);
-      const path = parsed.paths[0];
-      if (!path) return;
+      const p = svgLoader.parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${ridge.d}"/></svg>`).paths[0];
+      if (p) shapes = p.toShapes();
+    } catch {
+      shapes = [];
+    }
 
-      const shapes = path.toShapes();
-      if (shapes.length === 0) return;
-
-      const extrudeGeom = new THREE.ExtrudeGeometry(shapes, {
-        depth: 0.07,
+    if (shapes.length > 0) {
+      const geom = new THREE.ExtrudeGeometry(shapes, {
+        depth: 0.36,
         bevelEnabled: true,
-        bevelSegments: 2,
-        bevelSize: 0.012,
-        bevelThickness: 0.012,
-        curveSegments: 24,
+        bevelSegments: 3,
         steps: 1,
+        bevelSize: 0.12,
+        bevelThickness: 0.14,
+        curveSegments: 24,
       });
 
-      // Project vertices onto front hemisphere
-      const posAttr = extrudeGeom.attributes.position;
-      const count = posAttr.count;
-
-      for (let i = 0; i < count; i++) {
-        const xSvg = posAttr.getX(i);
-        const ySvg = posAttr.getY(i);
-        const zExtrude = posAttr.getZ(i);
-
-        const dx = (xSvg - centerSvgX) * scale;
-        const dy = -(ySvg - centerSvgY) * scale; // Invert SVG Y
-        const rSq = dx * dx + dy * dy;
-
-        const clampedRSq = Math.min(rSq, radius * radius * 0.9999);
-        const dz = Math.sqrt(radius * radius - clampedRSq);
-
-        // h is extrusion height along surface normal
-        const nx = dx / radius;
-        const ny = dy / radius;
-        const nz = dz / radius;
-
-        const h = zExtrude;
-        const finalX = dx + nx * h;
-        const finalY = dy + ny * h;
-        const finalZ = dz + nz * h;
-
-        posAttr.setXYZ(i, finalX, finalY, finalZ);
+      const mergedGeom = BufferGeometryUtils.mergeVertices(geom, 1e-4);
+      mergedGeom.computeBoundingBox();
+      if (mergedGeom.boundingBox) {
+        totalBox.union(mergedGeom.boundingBox);
       }
+      rawGeoms.push(mergedGeom);
 
-      // Filter degenerate triangles (area < 1e-9) to eliminate hairline diagonal artefacts
-      const vA = new THREE.Vector3();
-      const vB = new THREE.Vector3();
-      const vC = new THREE.Vector3();
-      const e1 = new THREE.Vector3();
-      const e2 = new THREE.Vector3();
-      const cross = new THREE.Vector3();
-
-      const keptPos: number[] = [];
-      const keptRidgeIdx: number[] = [];
-
-      for (let i = 0; i < count; i += 3) {
-        vA.fromBufferAttribute(posAttr, i);
-        vB.fromBufferAttribute(posAttr, i + 1);
-        vC.fromBufferAttribute(posAttr, i + 2);
-
-        e1.subVectors(vB, vA);
-        e2.subVectors(vC, vA);
-        cross.crossVectors(e1, e2);
-        const area = 0.5 * cross.length();
-
-        if (area >= 1e-9) {
-          keptPos.push(
-            vA.x, vA.y, vA.z,
-            vB.x, vB.y, vB.z,
-            vC.x, vC.y, vC.z
-          );
-          keptRidgeIdx.push(ridgeIndex, ridgeIndex, ridgeIndex);
-        }
+      try {
+        const pts = shapes[0].getPoints(20);
+        ridgePolygons.push(pts.map((pt) => ({ x: pt.x, y: pt.y })));
+      } catch {
+        ridgePolygons.push([]);
       }
-
-      if (keptPos.length > 0) {
-        const cleanGeom = new THREE.BufferGeometry();
-        cleanGeom.setAttribute('position', new THREE.Float32BufferAttribute(keptPos, 3));
-        cleanGeom.setAttribute('aRidgeIndex', new THREE.Float32BufferAttribute(keptRidgeIdx, 1));
-        geometries.push(cleanGeom);
-      }
-    } catch {
-      // ignore path parse errors if any
+    } else {
+      ridgePolygons.push([]);
     }
   });
 
-  if (geometries.length === 0) return null;
+  if (rawGeoms.length === 0) return null;
 
-  const merged = BufferGeometryUtils.mergeGeometries(geometries, false);
+  const totalCenter = new THREE.Vector3();
+  totalBox.getCenter(totalCenter);
+  const totalSize = new THREE.Vector3();
+  totalBox.getSize(totalSize);
+
+  // Mesh width 4.8 in reference space
+  const baseScaleFactor = 4.8 / (totalSize.x || 40);
+
+  // 2. Sculpt each ridge geometry: center, scale, curvilinear arching & baked vertex colors
+  const finalGeoms: THREE.BufferGeometry[] = [];
+
+  rawGeoms.forEach((geom, idx) => {
+    geom.translate(-totalCenter.x, -totalCenter.y, 0);
+    geom.scale(baseScaleFactor, -baseScaleFactor, baseScaleFactor);
+
+    const poly = (ridgePolygons[idx] || []).map((pt) => ({
+      x: (pt.x - totalCenter.x) * baseScaleFactor,
+      y: -(pt.y - totalCenter.y) * baseScaleFactor,
+    }));
+
+    const pos = geom.attributes.position;
+    const vertexCount = pos.count;
+
+    geom.computeBoundingBox();
+    const localCenter = new THREE.Vector3();
+    geom.boundingBox?.getCenter(localCenter);
+    const distFromOrigin = localCenter.length();
+
+    const heightMultiplier = Math.max(0.85, 1.08 - (distFromOrigin / 3.0) * 0.22);
+    const layerStepZ = (1 - Math.min(1, distFromOrigin / 2.8)) * 0.16;
+
+    let minZ = 999;
+    let maxZ = -999;
+    const colors = new Float32Array(vertexCount * 3);
+    const computedZ = new Float32Array(vertexCount);
+    const computedNormDist = new Float32Array(vertexCount);
+
+    for (let i = 0; i < vertexCount; i++) {
+      const x = pos.getX(i);
+      const y = pos.getY(i);
+      const z = pos.getZ(i);
+
+      // Global Organic Convex Dome
+      const rSq = (x / 2.5) ** 2 + (y / 2.8) ** 2;
+      const globalBow = Math.max(0, 1 - rSq * 0.38) * 0.72;
+
+      // Curvilinear Ridge Crest Crowning
+      let crownElevation = 0;
+      let normDist = 0.5;
+      if (poly.length > 2 && z > 0.04) {
+        let minDist = 999;
+        const len = poly.length;
+        for (let s = 0; s < len; s++) {
+          const next = (s + 1) % len;
+          const d = distToSegment(x, y, poly[s].x, poly[s].y, poly[next].x, poly[next].y);
+          if (d < minDist) {
+            minDist = d;
+            if (minDist < 0.008) break;
+          }
+        }
+        normDist = Math.min(1.0, minDist / 0.045);
+        const arch = Math.sin(normDist * Math.PI * 0.5);
+        crownElevation = arch * 0.36 * heightMultiplier;
+      }
+
+      // Micro-nuance
+      const microUndulation = Math.sin(x * 1.5 + y * 1.2) * 0.022;
+      const finalZ = (z + globalBow + crownElevation + microUndulation + layerStepZ * 1.2) * heightMultiplier;
+
+      pos.setZ(i, finalZ);
+      computedZ[i] = finalZ;
+      computedNormDist[i] = normDist;
+
+      if (finalZ < minZ) minZ = finalZ;
+      if (finalZ > maxZ) maxZ = finalZ;
+    }
+
+    // Pass 2: interpolate vertex color from deep groove -> luminous emerald -> bright mint crest
+    const rangeZ = Math.max(0.1, maxZ - minZ);
+    const darkGroove = new THREE.Color('#01120F');
+    const midEmerald = new THREE.Color('#0FB5A0');
+    const brightMint = new THREE.Color('#6EFFF0');
+
+    for (let i = 0; i < vertexCount; i++) {
+      const tZ = (computedZ[i] - minZ) / rangeZ;
+      const tCombined = tZ * 0.65 + computedNormDist[i] * 0.35;
+
+      const c = new THREE.Color();
+      if (tCombined < 0.35) {
+        c.copy(darkGroove).lerp(midEmerald, tCombined / 0.35);
+      } else {
+        const factor = (tCombined - 0.35) / 0.65;
+        c.copy(midEmerald).lerp(brightMint, Math.pow(factor, 1.2));
+      }
+      colors[i * 3] = c.r;
+      colors[i * 3 + 1] = c.g;
+      colors[i * 3 + 2] = c.b;
+    }
+
+    geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    geom.setAttribute('aRidgeIndex', new THREE.Float32BufferAttribute(new Float32Array(vertexCount).fill(idx), 1));
+    geom.computeVertexNormals();
+    finalGeoms.push(geom);
+  });
+
+  const merged = BufferGeometryUtils.mergeGeometries(finalGeoms, false);
+  if (!merged) return null;
+
+  // Scale to fit comfortably inside transparent planet sphere (radius = 1.25, diameter = 2.5)
+  // Scaling from 4.8 down to ~1.65 width
+  const fitScale = 1.65 / 4.8;
+  merged.scale(fitScale, fitScale, fitScale);
+
+  // Center along Z so the convex core is balanced around origin
+  merged.computeBoundingBox();
+  if (merged.boundingBox) {
+    const centerZ = (merged.boundingBox.min.z + merged.boundingBox.max.z) / 2;
+    merged.translate(0, 0, -centerZ);
+  }
+
   merged.computeVertexNormals();
   return merged;
 }
@@ -265,40 +257,39 @@ export function Planet() {
   // Check if debug planetfront orthographic mode is active
   const isDebugFront = typeof window !== 'undefined' && window.location.search.includes('debug=planetfront');
 
-  // 1. Procedural Planet Body Texture with lat/long hairlines and city lights
-  const planetTexture = useMemo(() => createPlanetTexture(), []);
-
-  // 2. Sphere Body Material (Ceramic-Glass with natural key terminator)
+  // 1. Sphere Body Material (Fully transparent interactive hit shell)
   const sphereMaterial = useMemo(() => {
-    if (isDebugFront) {
-      return new THREE.MeshBasicMaterial({ color: 0x000000 });
-    }
     return new THREE.MeshPhysicalMaterial({
-      map: planetTexture,
-      roughness: 0.45,
-      metalness: 0.15,
-      clearcoat: 0.3,
-      clearcoatRoughness: 0.2,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
     });
-  }, [planetTexture, isDebugFront]);
+  }, []);
 
-  // 3. Merged Fingerprint Relief Geometry (hugging front 110° hemisphere)
-  const ridgeGeometry = useMemo(() => createFingerprintReliefGeometry(radius), [radius]);
+  // 2. Volumetric Sculpted Fingerprint Core Geometry (Centered at 0, 0, 0)
+  const ridgeGeometry = useMemo(() => createFingerprintCoreGeometry(), []);
 
-  // 4. Ridge Material with GPU Core Pulse Wave (Physical clearcoat, capped luminance)
+  // 3. Ridge Material with GPU Core Pulse Wave (Physical ceramic-glass with vertexColors)
   const ridgeMaterial = useMemo(() => {
     if (isDebugFront) {
       return new THREE.MeshBasicMaterial({ color: 0x22A9A2 });
     }
 
     const mat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#22A9A2'),
+      color: new THREE.Color('#FFFFFF'),
+      vertexColors: true,
+      roughness: 0.24,
+      metalness: 0.35,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.08,
+      iridescence: 0.28,
+      iridescenceIOR: 1.35,
+      sheen: 0.85,
+      sheenColor: new THREE.Color('#6EFFF0'),
+      specularColor: new THREE.Color('#E6FFF9'),
+      specularIntensity: 1.4,
       emissive: new THREE.Color('#12B8AD'),
       emissiveIntensity: 0.35,
-      roughness: 0.35,
-      metalness: 0.25,
-      clearcoat: 0.6,
-      clearcoatRoughness: 0.15,
     });
 
     mat.onBeforeCompile = (shader) => {
@@ -528,7 +519,6 @@ export function Planet() {
   // Cleanup on unmount
   useEffect(() => {
     return () => {
-      planetTexture?.dispose();
       sphereMaterial.dispose();
       sphereGeometry.dispose();
       atmosphereGeometry.dispose();
@@ -536,7 +526,7 @@ export function Planet() {
       ridgeMaterial.dispose();
       atmosphereMaterial.dispose();
     };
-  }, [planetTexture, sphereMaterial, sphereGeometry, atmosphereGeometry, ridgeGeometry, ridgeMaterial, atmosphereMaterial]);
+  }, [sphereMaterial, sphereGeometry, atmosphereGeometry, ridgeGeometry, ridgeMaterial, atmosphereMaterial]);
 
   // Frame update
   useFrame((state, delta) => {
@@ -664,7 +654,7 @@ export function Planet() {
   return (
     <group ref={pivotRef} position={[0, 0, 0]}>
       <group ref={innerGroupRef}>
-        {/* Planet Body */}
+        {/* Planet Body (Fully Transparent Hit & Drag Shell) */}
         <mesh
           ref={sphereMeshRef}
           geometry={sphereGeometry}
@@ -674,7 +664,7 @@ export function Planet() {
           onPointerOut={handlePointerOutMesh}
         />
 
-        {/* 16-Ridge Fingerprint Relief Merged Mesh */}
+        {/* 16-Ridge Sculpted Fingerprint Mesh (Volumetric in Center with GPU Pulse) */}
         {ridgeGeometry && (
           <mesh
             ref={ridgeMeshRef}
@@ -686,7 +676,7 @@ export function Planet() {
           />
         )}
 
-        {/* Fresnel Atmosphere Shell */}
+        {/* Fresnel Atmosphere Shell (Subtle glowing limb defining the transparent orb) */}
         {!isDebugFront && (
           <mesh
             raycast={() => null}

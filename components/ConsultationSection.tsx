@@ -17,7 +17,7 @@ import { setCtaProgress, setCtaHovered } from '@/components/three/progressRefs';
 const CtaConvergence = dynamic(() => import('@/components/three/CtaConvergence'), {
   ssr: false,
   loading: () => (
-    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-teal-50/80 border border-teal-500/20 flex items-center justify-center shadow-inner">
+    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-black/80 border border-teal-500/30 flex items-center justify-center shadow-inner">
       <FingerprintMark size={72} glow={true} />
     </div>
   ),
@@ -126,7 +126,7 @@ export function ConsultationSection() {
       ))}
 
       {/* Main Glass Card */}
-      <div className="relative z-10 rounded-3xl bg-[#0B1928]/90 backdrop-blur-2xl border border-white/10 p-8 sm:p-12 lg:p-16 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)] overflow-hidden text-center max-w-4xl mx-auto space-y-8 text-white">
+      <div className="relative z-10 rounded-3xl bg-black/75 backdrop-blur-2xl border border-white/10 p-8 sm:p-12 lg:p-16 shadow-[0_25px_60px_rgba(0,0,0,0.8)] overflow-hidden text-center max-w-4xl mx-auto space-y-8 text-white">
         {/* Top rim highlight */}
         <div
           aria-hidden="true"

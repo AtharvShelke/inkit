@@ -44,19 +44,19 @@ export function KineticPageHeader({
       {/* Breadcrumb strip if provided */}
       {breadcrumb && breadcrumb.length > 0 && (
         <nav aria-label="Breadcrumb" className="mb-4">
-          <ol className="flex items-center gap-1.5 text-xs font-sans text-slate-500">
+          <ol className="flex items-center gap-1.5 text-xs font-sans text-slate-400">
             <li>
-              <Link href="/" className="hover:text-[#00a397] transition-colors">
+              <Link href="/" className="hover:text-[#65DCD0] transition-colors">
                 Home
               </Link>
             </li>
             {breadcrumb.map((b, i) => (
               <li key={i} className="flex items-center gap-1.5">
-                <ChevronRight className="w-3 h-3 text-slate-400" />
+                <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
                 {i === breadcrumb.length - 1 ? (
-                  <span className="text-[#00a397] font-semibold">{b.label}</span>
+                  <span className="text-[#65DCD0] font-semibold">{b.label}</span>
                 ) : (
-                  <Link href={b.href} className="hover:text-[#00a397] transition-colors">
+                  <Link href={b.href} className="hover:text-[#65DCD0] transition-colors">
                     {b.label}
                   </Link>
                 )}
@@ -67,20 +67,20 @@ export function KineticPageHeader({
       )}
 
       {/* Pill Badge */}
-      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00a397]/10 border border-[#00a397]/20 text-[#00a397] text-xs font-mono font-semibold mb-4">
-        <Sparkles className="w-3.5 h-3.5" />
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] text-xs font-mono font-semibold mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-[#22A9A2]" />
         <span>{badge}</span>
       </div>
 
       {/* Kinetic Title */}
       <h1
         ref={titleRef}
-        className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#18181b] tracking-tight leading-[1.12] max-w-4xl will-change-transform"
+        className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#F4F7FA] tracking-tight leading-[1.12] max-w-4xl will-change-transform"
       >
         {title}
       </h1>
 
-      <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+      <p className="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
         {subtitle}
       </p>
     </div>

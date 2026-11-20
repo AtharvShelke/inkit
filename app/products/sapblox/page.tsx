@@ -26,20 +26,20 @@ export default function SapBloxPage() {
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="relative z-10 flex items-center gap-2 text-xs text-slate-400 font-mono">
         <Link href="/" className="hover:text-white transition-colors">Home</Link>
-        <ChevronRight className="w-3.5 h-3.5" />
+        <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
         <Link href="/products" className="hover:text-white transition-colors">Products</Link>
-        <ChevronRight className="w-3.5 h-3.5" />
+        <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
         <span className="text-[#65DCD0] font-semibold">SAPBlox</span>
       </nav>
 
       {/* Hero Header */}
-      <div className="relative z-10 rounded-3xl bg-[#0B1928]/90 border border-[#94becd]/15 p-8 sm:p-12 lg:p-16 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl overflow-hidden space-y-8">
+      <div className="relative z-10 rounded-3xl bg-black/75 border border-white/10 p-8 sm:p-12 lg:p-16 shadow-[0_25px_60px_rgba(0,0,0,0.8)] backdrop-blur-xl overflow-hidden space-y-8">
         <div className="ambient-glow-teal -top-24 -right-24 opacity-20" />
         <div className="ambient-glow-blue -bottom-24 -left-24 opacity-15" />
 
         <div className="space-y-4 max-w-3xl relative z-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] text-xs font-mono font-semibold">
-            <Lock className="w-3.5 h-3.5 text-[#22A9A2]" />
+            <Lock className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
             <span>{product.badge}</span>
           </div>
 
@@ -55,7 +55,7 @@ export default function SapBloxPage() {
         {/* Quantified Metrics */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-white/8 relative z-10">
           {product.heroMetrics.map((m, idx) => (
-            <div key={idx} className="p-4 rounded-xl bg-[#050B17]/60 border border-white/8">
+            <div key={idx} className="p-4 rounded-xl bg-black/60 border border-white/10 shadow-lg">
               <span className="text-2xl sm:text-3xl font-extrabold font-mono text-[#65DCD0] block">
                 {m.value}
               </span>
@@ -81,7 +81,7 @@ export default function SapBloxPage() {
 
             <div className="space-y-3 pt-2">
               {product.architecturePoints.map((point, idx) => (
-                <div key={idx} className="flex items-start gap-3 p-4 rounded-xl bg-[#0B1928]/80 border border-white/8 shadow-xl backdrop-blur-md">
+                <div key={idx} className="flex items-start gap-3 p-4 rounded-xl bg-black/60 border border-white/10 shadow-lg backdrop-blur-xl">
                   <span className="w-6 h-6 rounded-full bg-[#22A9A2]/15 border border-[#22A9A2]/30 text-[#65DCD0] flex items-center justify-center font-mono text-xs font-bold shrink-0 mt-0.5">
                     {idx + 1}
                   </span>
@@ -100,9 +100,9 @@ export default function SapBloxPage() {
             </h3>
             <div className="grid grid-cols-1 gap-4">
               {product.keyPillars.map((pillar, idx) => (
-                <div key={idx} className="p-5 rounded-2xl bg-[#0B1928]/80 border border-white/8 shadow-xl space-y-3 backdrop-blur-md">
+                <div key={idx} className="p-5 rounded-2xl bg-black/60 border border-white/10 shadow-[0_15px_35px_rgba(0,0,0,0.6)] space-y-3 backdrop-blur-xl">
                   <div className="flex items-center gap-2">
-                    <Database className="w-4 h-4 text-[#22A9A2]" />
+                    <Database className="w-4 h-4 text-[#22A9A2] shrink-0" />
                     <h4 className="text-sm font-bold text-[#F4F7FA]">{pillar.title}</h4>
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed">
@@ -126,7 +126,7 @@ export default function SapBloxPage() {
             <h3 className="text-lg font-bold text-[#F4F7FA] tracking-tight">
               Technical Specifications &amp; Compatibility
             </h3>
-            <div className="rounded-2xl bg-[#0B1928]/80 border border-white/8 shadow-xl overflow-hidden backdrop-blur-md">
+            <div className="rounded-2xl bg-black/60 border border-white/10 shadow-[0_15px_35px_rgba(0,0,0,0.6)] overflow-hidden backdrop-blur-xl">
               <dl className="divide-y divide-white/8">
                 {product.technicalSpecs.map((spec, i) => (
                   <div key={i} className="px-5 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">

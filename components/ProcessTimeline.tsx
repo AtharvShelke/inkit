@@ -157,8 +157,8 @@ export function ProcessTimeline() {
                 onClick={() => setActiveStep(idx)}
                 className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer relative ${
                   isActive
-                    ? 'bg-[#0B1928] border-[#22A9A2] shadow-[0_8px_24px_-6px_rgba(34,169,162,0.25)] ring-1 ring-[#22A9A2]/40 text-white'
-                    : 'bg-[#0B1928]/60 border-white/[0.08] hover:border-white/20 text-slate-300 hover:text-white'
+                    ? 'bg-black/90 border-[#22A9A2] shadow-[0_8px_24px_-6px_rgba(34,169,162,0.25)] ring-1 ring-[#22A9A2]/40 text-white'
+                    : 'bg-black/60 border-white/10 hover:border-white/20 hover:bg-black/80 text-slate-300 hover:text-white'
                 }`}
               >
                 {/* Node Tick Circle */}
@@ -208,7 +208,7 @@ export function ProcessTimeline() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: MOTION.durations.base, ease: MOTION.easings.smooth }}
-              className="rounded-3xl bg-[#0B1928]/90 border border-white/10 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)] p-6 sm:p-8 space-y-6 backdrop-blur-2xl text-white relative overflow-hidden"
+              className="rounded-3xl bg-black/75 border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.8)] p-6 sm:p-8 space-y-6 backdrop-blur-2xl text-white relative overflow-hidden"
             >
               {/* Top rim highlight */}
               <div

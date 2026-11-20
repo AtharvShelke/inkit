@@ -229,7 +229,7 @@ const TestimonialPlate = React.memo(function TestimonialPlate({
           handleTestimonialChange((testimonialIdx + 1) % TESTIMONIALS.length);
         }
       }}
-      className="chapter-item-row lg:col-span-7 bg-[#0B1928]/72 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-white/10 flex flex-col justify-between space-y-3 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22A9A2]"
+      className="chapter-item-row lg:col-span-7 bg-black/70 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-white/10 flex flex-col justify-between space-y-3 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22A9A2]"
       style={{ '--item-delay': '0.15s' } as React.CSSProperties}
     >
       <div className="flex items-center justify-between pb-2 border-b border-white/10">
@@ -1557,7 +1557,7 @@ export function Slides() {
                       >
                         <div className="chapter-row-title text-[12px] sm:text-[13px] font-semibold text-white group-hover:text-[#65DCD0] transition-colors flex items-center justify-between">
                           <span className="truncate">{svc.name}</span>
-                          <ArrowRight className="w-3 h-3 text-slate-400 group-hover:text-[#65DCD0] group-hover:translate-x-0.5 transition-transform shrink-0 ml-1" />
+                          <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#65DCD0] group-hover:translate-x-0.5 transition-transform shrink-0 ml-1" />
                         </div>
                         <p className="chapter-row-desc text-xs text-[#CBD5E1] line-clamp-1 group-hover:line-clamp-none font-light leading-tight mt-0.5 transition-all">
                           {svc.description}

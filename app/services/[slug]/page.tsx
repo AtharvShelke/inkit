@@ -55,14 +55,14 @@ export default async function ServiceDetailPage({
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="relative z-10 flex items-center gap-2 text-xs text-slate-400 font-mono">
         <Link href="/" className="hover:text-white transition-colors">Home</Link>
-        <ChevronRight className="w-3.5 h-3.5" />
+        <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
         <Link href="/services" className="hover:text-white transition-colors">Services</Link>
-        <ChevronRight className="w-3.5 h-3.5" />
+        <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
         <span className="text-[#65DCD0] font-semibold truncate">{service.title}</span>
       </nav>
 
       {/* Hero Header */}
-      <div className="relative z-10 rounded-3xl bg-[#0B1928]/90 border border-[#94becd]/15 p-8 sm:p-12 lg:p-14 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl overflow-hidden space-y-6">
+      <div className="relative z-10 rounded-3xl bg-black/75 border border-white/10 p-8 sm:p-12 lg:p-14 shadow-[0_25px_60px_rgba(0,0,0,0.8)] backdrop-blur-xl overflow-hidden space-y-6">
         <div className="ambient-glow-teal -top-20 -right-20 opacity-20" />
         <div className="ambient-glow-blue -bottom-20 -left-20 opacity-15" />
 
@@ -84,7 +84,7 @@ export default async function ServiceDetailPage({
         {/* Quantified Business Impact Cards */}
         {service.businessImpact.length > 0 && <div className="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-white/[0.08] relative z-10">
           {service.businessImpact.map((impact, idx) => (
-            <div key={idx} className="p-4 rounded-xl bg-[#050B17]/60 border border-white/8">
+            <div key={idx} className="p-4 rounded-xl bg-black/60 border border-white/10 shadow-lg">
               <span className="text-2xl sm:text-3xl font-extrabold font-mono text-[#65DCD0] block">
                 {impact.metric}
               </span>
@@ -119,7 +119,7 @@ export default async function ServiceDetailPage({
               {service.capabilities.map((cap, i) => (
                 <div
                   key={i}
-                  className="p-5 rounded-2xl bg-[#0B1928]/80 border border-white/8 hover:border-[#22A9A2]/40 shadow-xl transition-all space-y-2 backdrop-blur-md"
+                  className="p-5 rounded-2xl bg-black/60 border border-white/10 hover:border-[#22A9A2]/40 shadow-[0_15px_35px_rgba(0,0,0,0.6)] transition-all space-y-2 backdrop-blur-xl"
                 >
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#22A9A2]" />
@@ -140,7 +140,7 @@ export default async function ServiceDetailPage({
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {service.highlights.map((h, i) => (
-                <div key={i} className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#0B1928]/80 border border-white/8 shadow-xl text-xs text-slate-300 backdrop-blur-md">
+                <div key={i} className="flex items-start gap-2.5 p-3.5 rounded-xl bg-black/60 border border-white/10 shadow-lg text-xs text-slate-300 backdrop-blur-xl">
                   <CheckCircle2 className="w-4 h-4 text-[#22A9A2] shrink-0 mt-0.5" />
                   <span>{h}</span>
                 </div>
@@ -149,7 +149,7 @@ export default async function ServiceDetailPage({
           </div>
 
           {/* Target Industries & Ecosystem */}
-          <div className="p-6 rounded-2xl bg-[#0B1928]/80 border border-white/8 space-y-4 backdrop-blur-md">
+          <div className="p-6 rounded-2xl bg-black/60 border border-white/10 shadow-[0_15px_35px_rgba(0,0,0,0.6)] space-y-4 backdrop-blur-xl">
             <div className="flex items-center gap-2 text-xs font-bold text-[#F4F7FA] uppercase tracking-wider">
               <Building2 className="w-4 h-4 text-[#22A9A2]" />
               <span>Target Vertical Sectors</span>

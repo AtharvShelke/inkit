@@ -176,10 +176,10 @@ export function HeroProductCard({
         <div className="flex items-center justify-between mt-2.5 sm:mt-3 pt-2 sm:pt-2.5 border-t border-slate-100">
           <Link
             href={currentSlide.href}
-            className="group/link inline-flex items-center gap-1 text-xs font-semibold text-slate-800 transition-colors hover:text-[#006F65]"
+            className="group/link inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 transition-colors hover:text-[#006F65]"
           >
             <span>Explore more</span>
-            <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover/link:translate-x-0.5 text-[#006F65]" />
+            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 text-[#006F65]" />
           </Link>
 
           <div className="flex items-center gap-1">

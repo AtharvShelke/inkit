@@ -121,7 +121,7 @@ export function IndustriesExplorer() {
           className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/12 text-sm font-semibold text-slate-200 hover:text-white transition-all shadow-xs shrink-0 cursor-pointer hover:border-[#22A9A2]/50 hover:bg-[#22A9A2]/10"
         >
           <span>Explore our services</span>
-          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </InkButton>
       </div>
 
@@ -139,8 +139,8 @@ export function IndustriesExplorer() {
                 onMouseEnter={() => setActiveId(ind.id)}
                 className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 flex items-center justify-between cursor-pointer relative overflow-hidden group ${
                   isSelected
-                    ? 'bg-[#102432] border-[#22A9A2]/60 shadow-[0_0_25px_rgba(34,169,162,0.18)] ring-1 ring-[#22A9A2]/40'
-                    : 'bg-[#0B1928]/80 border-white/[0.08] hover:border-[#22A9A2]/30 hover:bg-[#0B1928]'
+                    ? 'bg-black/90 border-[#22A9A2]/60 shadow-[0_0_25px_rgba(34,169,162,0.18)] ring-1 ring-[#22A9A2]/40'
+                    : 'bg-black/60 border-white/10 hover:border-[#22A9A2]/40 hover:bg-black/80 backdrop-blur-md'
                 }`}
               >
                 {/* Subtle liquid ripple layer on hover */}
@@ -179,7 +179,7 @@ export function IndustriesExplorer() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: MOTION.durations.base, ease: MOTION.easings.expressive }}
-              className="h-full rounded-3xl bg-[#0B1928]/90 border border-[#94becd]/15 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl p-6 sm:p-8 flex flex-col justify-between space-y-6 relative overflow-hidden"
+              className="h-full rounded-3xl bg-black/75 border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.8)] backdrop-blur-xl p-6 sm:p-8 flex flex-col justify-between space-y-6 relative overflow-hidden"
             >
               {/* Liquid distortion canvas layer */}
               <LiquidRippleCanvas color={current.color} />
@@ -214,7 +214,7 @@ export function IndustriesExplorer() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#050B17]/60 border border-white/[0.08] space-y-3">
+                <div className="p-4 rounded-2xl bg-black/60 border border-white/10 space-y-3">
                   <span className="text-xs font-sans font-bold tracking-wide text-slate-300 block">
                     Architectural stacks deployed
                   </span>
@@ -222,7 +222,7 @@ export function IndustriesExplorer() {
                     {current.architecturePillars.map((pillar, i) => (
                       <span 
                         key={i} 
-                        className="px-3 py-1.5 rounded-xl bg-[#142D38]/80 border border-[#22A9A2]/20 text-xs font-sans font-medium text-[#65DCD0] shadow-2xs hover:border-[#22A9A2]/50 transition-colors"
+                        className="px-3 py-1.5 rounded-xl bg-black/70 border border-[#22A9A2]/30 text-xs font-sans font-medium text-[#65DCD0] shadow-2xs hover:border-[#22A9A2]/50 transition-colors"
                       >
                         {pillar}
                       </span>
@@ -231,7 +231,7 @@ export function IndustriesExplorer() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#142D38]/60 border border-[#22A9A2]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
+              <div className="p-4 rounded-2xl bg-black/70 border border-[#22A9A2]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
                 <div>
                   <span className="text-xs font-sans font-bold text-[#65DCD0] block">
                     Quantified domain benchmark
@@ -249,7 +249,7 @@ export function IndustriesExplorer() {
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] text-sm font-bold tracking-wide transition-all shadow-[0_0_20px_rgba(34,169,162,0.3)] cursor-pointer"
                 >
                   <span>Explore our services</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </motion.div>

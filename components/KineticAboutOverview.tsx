@@ -203,14 +203,14 @@ export function KineticAboutOverview() {
               className="inline-flex items-center gap-2 text-sm font-semibold text-teal-300 hover:text-teal-200 transition-colors group cursor-pointer"
             >
               <span>Read our full journey from 2014 to 2026</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         </div>
 
         {/* Right Column: 4 Interactive Pillars */}
         <div ref={cardsRef} className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-5 sm:p-6 rounded-2xl bg-[#0B1928]/85 backdrop-blur-xl border border-white/[0.08] hover:border-[#22A9A2]/40 hover:bg-[#0B1928] shadow-[0_8px_30px_-8px_rgba(0,0,0,0.5)] transition-all space-y-2.5 group cursor-default">
+          <div className="p-5 sm:p-6 rounded-2xl bg-black/60 backdrop-blur-xl border border-white/10 hover:border-[#22A9A2]/40 hover:bg-black/80 shadow-[0_8px_30px_-8px_rgba(0,0,0,0.5)] transition-all space-y-2.5 group cursor-default">
             <div className="w-10 h-10 rounded-xl bg-teal-400/20 text-teal-300 flex items-center justify-center group-hover:scale-105 transition-all">
               <Layers className="w-5 h-5" />
             </div>
@@ -222,7 +222,7 @@ export function KineticAboutOverview() {
             </p>
           </div>
 
-          <div className="p-5 sm:p-6 rounded-2xl bg-[#0B1928]/85 backdrop-blur-xl border border-white/[0.08] hover:border-[#38BDF8]/40 hover:bg-[#0B1928] shadow-[0_8px_30px_-8px_rgba(0,0,0,0.5)] transition-all space-y-2.5 group cursor-default">
+          <div className="p-5 sm:p-6 rounded-2xl bg-black/60 backdrop-blur-xl border border-white/10 hover:border-[#38BDF8]/40 hover:bg-black/80 shadow-[0_8px_30px_-8px_rgba(0,0,0,0.5)] transition-all space-y-2.5 group cursor-default">
             <div className="w-10 h-10 rounded-xl bg-[#38BDF8]/20 text-sky-300 flex items-center justify-center group-hover:scale-105 transition-all">
               <Sparkles className="w-5 h-5" />
             </div>
@@ -234,7 +234,7 @@ export function KineticAboutOverview() {
             </p>
           </div>
 
-          <div className="p-5 sm:p-6 rounded-2xl bg-[#0B1928]/85 backdrop-blur-xl border border-white/[0.08] hover:border-emerald-400/40 hover:bg-[#0B1928] shadow-[0_8px_30px_-8px_rgba(0,0,0,0.5)] transition-all space-y-2.5 group cursor-default">
+          <div className="p-5 sm:p-6 rounded-2xl bg-black/60 backdrop-blur-xl border border-white/10 hover:border-emerald-400/40 hover:bg-black/80 shadow-[0_8px_30px_-8px_rgba(0,0,0,0.5)] transition-all space-y-2.5 group cursor-default">
             <div className="w-10 h-10 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center group-hover:scale-105 transition-all">
               <ShieldCheck className="w-5 h-5" />
             </div>
@@ -246,7 +246,7 @@ export function KineticAboutOverview() {
             </p>
           </div>
 
-          <div className="p-5 sm:p-6 rounded-2xl bg-[#0B1928]/85 backdrop-blur-xl border border-white/[0.08] hover:border-[#22A9A2]/40 hover:bg-[#0B1928] shadow-[0_8px_30px_-8px_rgba(0,0,0,0.5)] transition-all space-y-2.5 group cursor-default">
+          <div className="p-5 sm:p-6 rounded-2xl bg-black/60 backdrop-blur-xl border border-white/10 hover:border-[#22A9A2]/40 hover:bg-black/80 shadow-[0_8px_30px_-8px_rgba(0,0,0,0.5)] transition-all space-y-2.5 group cursor-default">
             <div className="w-10 h-10 rounded-xl bg-teal-400/20 text-teal-300 flex items-center justify-center group-hover:scale-105 transition-all">
               <Globe2 className="w-5 h-5" />
             </div>

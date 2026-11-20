@@ -124,7 +124,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-[#050B17] text-[#F4F7FA] flex flex-col font-sans relative"
+        className="min-h-screen bg-black text-[#F4F7FA] flex flex-col font-sans relative"
       >
         {/* WCAG 2.2 AA Skip Link */}
         <a

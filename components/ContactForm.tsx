@@ -58,7 +58,7 @@ export function ContactForm({ defaultService }: ContactFormProps) {
   };
 
   return (
-    <div className="rounded-3xl bg-[#0B1928]/90 border border-[#94becd]/15 p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl">
+    <div className="rounded-3xl bg-black/75 border border-white/10 p-6 sm:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.8)] backdrop-blur-xl">
       <div className="mb-2">
         <Eyebrow variant="dark" icon={<Sparkles className="w-4 h-4 text-[#22A9A2]" />}>
           Executive enterprise advisory

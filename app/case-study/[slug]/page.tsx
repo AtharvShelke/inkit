@@ -50,14 +50,14 @@ export default async function CaseStudyDetailPage({
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="relative z-10 flex items-center gap-2 text-xs text-slate-400 font-mono">
         <Link href="/" className="hover:text-white transition-colors">Home</Link>
-        <ChevronRight className="w-3.5 h-3.5" />
+        <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
         <Link href="/case-study" className="hover:text-white transition-colors">Case Studies</Link>
-        <ChevronRight className="w-3.5 h-3.5" />
+        <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
         <span className="text-[#65DCD0] font-semibold truncate">{study.client}</span>
       </nav>
 
       {/* Hero Header */}
-      <div className="relative z-10 rounded-3xl bg-[#0B1928]/90 border border-[#94becd]/15 p-8 sm:p-12 lg:p-14 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl overflow-hidden space-y-6">
+      <div className="relative z-10 rounded-3xl bg-black/75 border border-white/10 p-8 sm:p-12 lg:p-14 shadow-[0_25px_60px_rgba(0,0,0,0.8)] backdrop-blur-xl overflow-hidden space-y-6">
         <div className="ambient-glow-teal -top-20 -right-20 opacity-20" />
         <div className="ambient-glow-blue -bottom-20 -left-20 opacity-15" />
 
@@ -92,7 +92,7 @@ export default async function CaseStudyDetailPage({
         {/* Quantified Outcomes Banner */}
         <div className="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-white/8 relative z-10">
           {study.results.map((r, i) => (
-            <div key={i} className="p-4 rounded-xl bg-[#050B17]/60 border border-white/8 text-center sm:text-left">
+            <div key={i} className="p-4 rounded-xl bg-black/60 border border-white/10 shadow-lg text-center sm:text-left">
               <span className="text-2xl sm:text-3xl font-extrabold font-mono text-[#65DCD0] block">
                 {r.metric}
               </span>
@@ -119,7 +119,7 @@ export default async function CaseStudyDetailPage({
           </div>
 
           {/* The Challenge */}
-          <div className="p-6 rounded-2xl bg-[#0B1928]/80 border border-rose-500/30 shadow-xl space-y-3 backdrop-blur-md">
+          <div className="p-6 rounded-2xl bg-black/60 border border-rose-500/30 shadow-[0_15px_35px_rgba(0,0,0,0.6)] space-y-3 backdrop-blur-xl">
             <div className="flex items-center gap-2 text-rose-400 text-xs font-mono font-semibold uppercase tracking-wider">
               <span className="w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_8px_#fb7185]" />
               <span>The Operational Bottleneck</span>
@@ -131,7 +131,7 @@ export default async function CaseStudyDetailPage({
           </div>
 
           {/* The Solution */}
-          <div className="p-6 rounded-2xl bg-[#0B1928]/80 border border-[#22A9A2]/40 shadow-xl space-y-3 backdrop-blur-md">
+          <div className="p-6 rounded-2xl bg-black/60 border border-[#22A9A2]/40 shadow-[0_15px_35px_rgba(0,0,0,0.6)] space-y-3 backdrop-blur-xl">
             <div className="flex items-center gap-2 text-[#65DCD0] text-xs font-mono font-semibold uppercase tracking-wider">
               <Workflow className="w-4 h-4 text-[#22A9A2]" />
               <span>Architectural Delivery</span>
@@ -150,7 +150,7 @@ export default async function CaseStudyDetailPage({
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {study.technologies.map((tech, idx) => (
-                <div key={idx} className="flex items-center gap-2.5 p-3.5 rounded-xl bg-[#0B1928]/80 border border-white/8 shadow-xl text-xs text-slate-300 backdrop-blur-md">
+                <div key={idx} className="flex items-center gap-2.5 p-3.5 rounded-xl bg-black/60 border border-white/10 shadow-lg text-xs text-slate-300 backdrop-blur-xl">
                   <CheckCircle2 className="w-4 h-4 text-[#22A9A2] shrink-0" />
                   <span>{tech}</span>
                 </div>

@@ -148,7 +148,7 @@ export function WhyChooseUs() {
         className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
       >
         {/* Lead Featured Tile (Cols 1-5): Around the clock support with delivery centers */}
-        <div className="why-tile lg:col-span-5 group relative p-8 rounded-[24px] bg-[#0B1928]/85 backdrop-blur-xl border border-white/[0.08] hover:border-[#22A9A2]/40 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6)] hover:shadow-[0_16px_48px_-10px_rgba(0,0,0,0.7),0_0_24px_rgba(34,169,162,0.15)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden cursor-default min-h-[380px]">
+        <div className="why-tile lg:col-span-5 group relative p-8 rounded-[24px] bg-black/70 backdrop-blur-xl border border-white/10 hover:border-[#22A9A2]/40 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6)] hover:shadow-[0_16px_48px_-10px_rgba(0,0,0,0.7),0_0_24px_rgba(34,169,162,0.15)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden cursor-default min-h-[380px]">
           {/* Subtle Directional Top Rim Light */}
           <div
             aria-hidden="true"
@@ -224,7 +224,7 @@ export function WhyChooseUs() {
             return (
               <div
                 key={idx}
-                className="why-tile group relative p-7 rounded-[22px] bg-[#0B1928]/80 backdrop-blur-xl border border-white/[0.08] hover:border-[#22A9A2]/40 shadow-[0_10px_32px_-10px_rgba(0,0,0,0.5)] hover:shadow-[0_14px_40px_-10px_rgba(0,0,0,0.6),0_0_20px_rgba(34,169,162,0.12)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col lg:flex-row lg:items-center justify-between gap-6 overflow-hidden cursor-default"
+                className="why-tile group relative p-7 rounded-[22px] bg-black/60 backdrop-blur-xl border border-white/10 hover:border-[#22A9A2]/40 shadow-[0_10px_32px_-10px_rgba(0,0,0,0.5)] hover:shadow-[0_14px_40px_-10px_rgba(0,0,0,0.6),0_0_20px_rgba(34,169,162,0.12)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col lg:flex-row lg:items-center justify-between gap-6 overflow-hidden cursor-default"
               >
                 {/* Subtle Directional Top Rim Light */}
                 <div

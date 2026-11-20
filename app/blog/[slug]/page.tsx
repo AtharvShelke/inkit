@@ -58,9 +58,9 @@ export default async function BlogPostDetailPage({
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="relative z-10 flex items-center gap-2 text-xs text-slate-400 font-mono">
         <Link href="/" className="hover:text-white transition-colors">Home</Link>
-        <ChevronRight className="w-3.5 h-3.5" />
+        <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
         <Link href="/blog" className="hover:text-white transition-colors">Insights</Link>
-        <ChevronRight className="w-3.5 h-3.5" />
+        <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
         <span className="text-[#65DCD0] font-semibold truncate">{post.title}</span>
       </nav>
 
@@ -146,7 +146,7 @@ export default async function BlogPostDetailPage({
             <Link
               key={rel.slug}
               href={`/blog/${rel.slug}`}
-              className="p-5 rounded-2xl bg-[#0B1928]/80 border border-white/8 hover:border-[#22A9A2]/40 shadow-xl backdrop-blur-md transition-all space-y-2 group"
+              className="p-5 rounded-2xl bg-black/60 border border-white/10 hover:border-[#22A9A2]/40 shadow-[0_15px_35px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all space-y-2 group"
             >
               <span className="text-[10px] font-mono uppercase tracking-wider text-[#65DCD0] font-semibold">
                 {rel.category}

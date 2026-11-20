@@ -322,7 +322,7 @@ export function Footer() {
                 className="text-[#22A9A2] hover:text-[#65DCD0] font-semibold text-xs inline-flex items-center gap-1 group"
               >
                 <span>All services</span>
-                <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5" />
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
               <span className="text-white/20" aria-hidden="true">
                 |
@@ -375,6 +375,16 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/products" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
+                  Products
+                </Link>
+              </li>
+              <li>
+                <Link href="/case-study" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
+                  Case Studies
+                </Link>
+              </li>
+              <li>
                 <Link href="/gcc" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
                   Centre of Excellence
                 </Link>
@@ -391,10 +401,10 @@ export function Footer() {
                   rel="noopener noreferrer"
                   onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
                   onMouseLeave={() => scrollDirector.setCursor('', false)}
-                  className="text-slate-400 hover:text-teal-300 text-xs inline-flex items-center gap-1 transition-colors"
+                  className="group text-slate-400 hover:text-teal-300 text-xs inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>Careers</span>
-                  <ExternalLink className="w-2.5 h-2.5" />
+                  <ExternalLink className="w-3.5 h-3.5 opacity-80 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
                 </a>
               </li>
               <li>
@@ -414,13 +424,13 @@ export function Footer() {
               <div>
                 <span className="text-white/80 font-medium block text-xs mb-1">Headquarters</span>
                 <div className="flex items-start gap-2 text-slate-400 text-xs leading-relaxed">
-                  <MapPin className="w-3.5 h-3.5 text-[#22A9A2] shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#22A9A2] shrink-0 mt-0.5" />
                   <span>Suite 119, 370 St Kilda Road, Melbourne, VIC – 3004</span>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 text-slate-300 text-xs">
-                <Phone className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
+                <Phone className="w-4 h-4 text-[#22A9A2] shrink-0" />
                 <a
                   href="tel:+61423297917"
                   className="hover:text-white transition-colors"
@@ -434,12 +444,12 @@ export function Footer() {
                   className="p-1 rounded text-slate-400 hover:text-white hover:bg-white/10 transition-colors ml-1"
                   aria-label="Copy phone number"
                 >
-                  <Copy className="w-3 h-3" />
+                  <Copy className="w-3.5 h-3.5" />
                 </button>
               </div>
 
               <div className="flex items-center gap-2 text-slate-300 text-xs">
-                <Mail className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
+                <Mail className="w-4 h-4 text-[#22A9A2] shrink-0" />
                 <a
                   href="mailto:info@inkitsolutions.com.au"
                   className="hover:text-white transition-colors"
@@ -453,7 +463,7 @@ export function Footer() {
                   className="p-1 rounded text-slate-400 hover:text-white hover:bg-white/10 transition-colors ml-1"
                   aria-label="Copy email address"
                 >
-                  <Copy className="w-3 h-3" />
+                  <Copy className="w-3.5 h-3.5" />
                 </button>
               </div>
 
@@ -571,7 +581,7 @@ export function Footer() {
               className="hover:text-teal-300 inline-flex items-center gap-1 transition-colors"
             >
               <span>SAP Partner Profile</span>
-              <ExternalLink className="w-2.5 h-2.5" />
+              <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <span aria-hidden="true" className="text-white/20">
               ·

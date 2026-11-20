@@ -3,14 +3,14 @@
 import { useState } from 'react';
 import { globalOffices, OfficeLocation } from '@/data/company';
 import { CONTENT_SOURCES } from '@/data/content-sources';
-import { MapPin, Phone, Mail, Globe2, Building2, CheckCircle2, Clock } from 'lucide-react';
+import { MapPin, Phone, Mail, Globe2, Building2, CheckCircle2, Clock, ExternalLink, ArrowRight } from 'lucide-react';
 import { Eyebrow } from '@/components/brand';
 
 export function GlobalOfficesMap() {
   const [selectedOffice, setSelectedOffice] = useState<OfficeLocation>(globalOffices[0]);
 
   return (
-    <div className="relative rounded-3xl bg-[#0B1928]/90 border border-[#94becd]/15 p-6 sm:p-8 lg:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl">
+    <div className="relative rounded-3xl bg-black/75 border border-white/10 p-6 sm:p-8 lg:p-10 shadow-[0_25px_60px_rgba(0,0,0,0.8)] backdrop-blur-xl">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/[0.08]">
         <div>
           <div className="mb-2">
@@ -28,7 +28,15 @@ export function GlobalOfficesMap() {
 
         <div className="flex items-center gap-2 text-xs font-sans text-[#65DCD0] font-medium">
           <span className="w-2 h-2 rounded-full bg-[#22A9A2] shadow-[0_0_8px_#22A9A2]" />
-          <a href={CONTENT_SOURCES.sapPartnerProfile} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-white transition-colors">SAP partner profile</a>
+          <a
+            href={CONTENT_SOURCES.sapPartnerProfile}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 underline underline-offset-2 hover:text-white transition-colors"
+          >
+            <span>SAP partner profile</span>
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+          </a>
         </div>
       </div>
 
@@ -43,8 +51,8 @@ export function GlobalOfficesMap() {
                 onClick={() => setSelectedOffice(office)}
                 className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-start justify-between group cursor-pointer ${
                   isSelected
-                    ? 'bg-[#102432] border-[#22A9A2]/60 shadow-[0_0_20px_rgba(34,169,162,0.15)] ring-1 ring-[#22A9A2]/40'
-                    : 'bg-[#050B17]/60 border-white/[0.06] hover:bg-[#050B17] hover:border-[#22A9A2]/30'
+                    ? 'bg-black border-[#22A9A2]/60 shadow-[0_0_20px_rgba(34,169,162,0.15)] ring-1 ring-[#22A9A2]/40'
+                    : 'bg-black/40 border-white/[0.08] hover:bg-black/80 hover:border-[#22A9A2]/40'
                 }`}
               >
                 <div>
@@ -70,7 +78,7 @@ export function GlobalOfficesMap() {
         </div>
 
         {/* Selected Hub Detail Card */}
-        <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-[#050B17]/80 border border-white/8 shadow-xl space-y-6 flex flex-col justify-between">
+        <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-black/60 border border-white/10 shadow-xl space-y-6 flex flex-col justify-between backdrop-blur-xl">
           <div className="space-y-4">
             <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
               <div>
@@ -117,7 +125,7 @@ export function GlobalOfficesMap() {
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {(selectedOffice.focus || ['Enterprise Delivery', 'Systems Integration']).map((f: string, i: number) => (
-                  <div key={i} className="flex items-center gap-2 p-2.5 rounded-lg bg-[#0B1928] border border-white/8 text-sm text-slate-300 shadow-xs">
+                  <div key={i} className="flex items-center gap-2 p-2.5 rounded-lg bg-black/60 border border-white/10 text-sm text-slate-300 shadow-xs">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
                     <span>{f}</span>
                   </div>
@@ -133,9 +141,10 @@ export function GlobalOfficesMap() {
             </span>
             <a
               href={`mailto:${selectedOffice.email}?subject=Inquiry for ${selectedOffice.name}`}
-              className="text-[#22A9A2] hover:text-[#65DCD0] font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 text-[#22A9A2] hover:text-[#65DCD0] font-bold transition-colors group"
             >
-              Direct Regional Inquiry →
+              <span>Direct Regional Inquiry</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </a>
           </div>
         </div>

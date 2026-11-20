@@ -42,7 +42,7 @@ export function MilestoneTimeline() {
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer ${
               selectedTag === tag
                 ? 'bg-[#22A9A2] text-[#050B17] font-bold shadow-[0_0_15px_rgba(34,169,162,0.35)]'
-                : 'bg-[#0B1928] border border-white/8 text-slate-300 hover:text-white hover:bg-white/10'
+                : 'bg-black/60 border border-white/10 text-slate-300 hover:text-white hover:border-[#22A9A2]/40 hover:bg-black/80 backdrop-blur-md'
             }`}
           >
             {tag === 'all' ? 'All Eras' : tag}
@@ -74,15 +74,15 @@ export function MilestoneTimeline() {
                   <div className={`w-3.5 h-3.5 rounded-full border-2 transition-all ${
                     isCurrent 
                       ? 'bg-[#22A9A2] border-[#050B17] ring-4 ring-[#22A9A2]/40 scale-125' 
-                      : 'bg-[#0B1928] border-[#22A9A2] group-hover:bg-[#22A9A2]'
+                      : 'bg-black border-[#22A9A2] group-hover:bg-[#22A9A2]'
                   }`} />
                 </div>
 
                 {/* Milestone Detail Card */}
                 <div className={`p-5 rounded-2xl border transition-all ${
                   isCurrent 
-                    ? 'bg-[#102432]/95 border-[#22A9A2]/50 shadow-[0_0_30px_rgba(34,169,162,0.15)] ring-1 ring-[#22A9A2]/30' 
-                    : 'bg-[#0B1928]/80 border-white/8 hover:bg-[#0B1928] hover:border-[#22A9A2]/30'
+                    ? 'bg-black/90 border-[#22A9A2]/50 shadow-[0_0_30px_rgba(34,169,162,0.15)] ring-1 ring-[#22A9A2]/30' 
+                    : 'bg-black/60 border border-white/10 hover:bg-black/80 hover:border-[#22A9A2]/40 backdrop-blur-xl'
                 }`}>
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#22A9A2]/15 text-[#65DCD0] font-bold">

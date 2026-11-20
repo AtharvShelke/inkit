@@ -735,8 +735,14 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
 /* Hide native cursor on pointer-fine devices when custom cursor is active per §2 */
 @media (pointer: fine) {
   body:not(.reduced-motion),
-  body:not(.reduced-motion) * {
+  body:not(.reduced-motion) *:not(input):not(textarea):not(select):not([contenteditable="true"]) {
     cursor: none !important;
+  }
+  body:not(.reduced-motion) input,
+  body:not(.reduced-motion) textarea,
+  body:not(.reduced-motion) select,
+  body:not(.reduced-motion) [contenteditable="true"] {
+    cursor: text !important;
   }
 }
 

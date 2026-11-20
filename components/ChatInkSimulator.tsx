@@ -70,7 +70,7 @@ export function ChatInkSimulator() {
   };
 
   return (
-    <div className="relative rounded-3xl bg-[#0B1928]/90 border border-white/10 p-6 sm:p-10 lg:p-12 text-white shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)] select-none backdrop-blur-2xl overflow-hidden">
+    <div className="relative rounded-3xl bg-black/75 border border-white/10 p-6 sm:p-10 lg:p-12 text-white shadow-[0_25px_60px_rgba(0,0,0,0.8)] select-none backdrop-blur-2xl overflow-hidden">
       {/* Top rim highlight */}
       <div
         aria-hidden="true"

@@ -74,7 +74,7 @@ export function RoiCalculator() {
   const finalHours = isReducedMotion ? targetHours : displayHours;
 
   return (
-    <div className="relative rounded-3xl bg-[#0B1928]/90 border border-white/10 p-6 sm:p-10 lg:p-12 text-white shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)] select-none backdrop-blur-2xl overflow-hidden">
+    <div className="relative rounded-3xl bg-black/75 border border-white/10 p-6 sm:p-10 lg:p-12 text-white shadow-[0_25px_60px_rgba(0,0,0,0.8)] select-none backdrop-blur-2xl overflow-hidden">
       {/* Top rim highlight */}
       <div
         aria-hidden="true"
@@ -181,7 +181,7 @@ export function RoiCalculator() {
 
         {/* Results Column (No Nested Cards) */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#0B1928] to-[#081426] border border-[#22A9A2]/30 shadow-[0_0_24px_rgba(34,169,162,0.12)] space-y-6">
+          <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-black/90 to-[#050B17]/90 border border-[#22A9A2]/30 shadow-[0_0_24px_rgba(34,169,162,0.15)] space-y-6">
             <div aria-live="polite" aria-atomic="true">
               <span className="text-xs font-sans text-slate-300 uppercase tracking-wider block">
                 Estimated Annual Net Savings

@@ -141,7 +141,7 @@ export function CaseStudiesShowcase() {
             key={study.slug}
             data-cursor="View"
             onClick={(e) => handleCardClick(e, study.slug)}
-            className="case-editorial-card card-hover group relative rounded-3xl bg-[#0B1928]/85 backdrop-blur-xl border border-white/[0.08] hover:border-[#22A9A2]/40 p-7 sm:p-8 flex flex-col justify-between shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6)] hover:shadow-[0_16px_48px_-10px_rgba(0,0,0,0.7),0_0_24px_rgba(34,169,162,0.15)] cursor-pointer will-change-transform overflow-hidden text-white transition-all duration-300"
+            className="case-editorial-card card-hover group relative rounded-3xl bg-black/70 backdrop-blur-xl border border-white/10 hover:border-[#22A9A2]/40 p-7 sm:p-8 flex flex-col justify-between shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6)] hover:shadow-[0_16px_48px_-10px_rgba(0,0,0,0.7),0_0_24px_rgba(34,169,162,0.15)] cursor-pointer will-change-transform overflow-hidden text-white transition-all duration-300"
           >
             {/* Top rim highlight */}
             <div

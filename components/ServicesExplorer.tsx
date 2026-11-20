@@ -79,8 +79,8 @@ export function ServicesExplorer() {
                 aria-controls="selected-service-panel"
                 className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer relative group ${
                   isSelected
-                    ? 'bg-[#0B1928] border-[#22A9A2] shadow-[0_8px_24px_-6px_rgba(34,169,162,0.25)] ring-1 ring-[#22A9A2]/40 text-white'
-                    : 'bg-[#0B1928]/60 border-white/[0.08] hover:border-white/20 text-slate-300 hover:text-white'
+                    ? 'bg-black/90 border-[#22A9A2] shadow-[0_8px_24px_-6px_rgba(34,169,162,0.25)] ring-1 ring-[#22A9A2]/40 text-white'
+                    : 'bg-black/60 border-white/10 hover:border-white/20 hover:bg-black/80 text-slate-300 hover:text-white'
                 }`}
               >
                 {/* Active indicator bar */}
@@ -125,7 +125,7 @@ export function ServicesExplorer() {
 
         {/* Right Column: App-like Pinned System Ecosystem Inspector */}
         <div className="lg:col-span-7 lg:sticky lg:top-24">
-          <div id="selected-service-panel" aria-labelledby="selected-service-title" className="rounded-3xl bg-[#0B1928]/90 border border-white/10 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)] p-6 sm:p-8 space-y-6 relative overflow-hidden backdrop-blur-2xl text-white">
+          <div id="selected-service-panel" aria-labelledby="selected-service-title" className="rounded-3xl bg-black/75 border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.8)] p-6 sm:p-8 space-y-6 relative overflow-hidden backdrop-blur-2xl text-white">
             {/* Top rim highlight */}
             <div
               aria-hidden="true"
@@ -255,7 +255,7 @@ export function ServicesExplorer() {
                 </div>
 
                 {/* Quantified Business Impact Metrics */}
-                {selectedService.businessImpact.length > 0 && <div className="p-4 rounded-2xl bg-[#081426]/80 border border-[#22A9A2]/30 space-y-2">
+                {selectedService.businessImpact.length > 0 && <div className="p-4 rounded-2xl bg-black/60 border border-[#22A9A2]/30 space-y-2">
                   <span className="text-xs font-sans font-bold text-teal-300 block">
                     Quantified client outcomes
                   </span>
@@ -285,7 +285,7 @@ export function ServicesExplorer() {
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#22A9A2] hover:bg-[#1C8F89] text-white text-sm font-semibold tracking-wide transition-all shadow-[0_0_20px_rgba(34,169,162,0.30)] cursor-pointer"
               >
                 <span>View service details</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>

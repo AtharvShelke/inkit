@@ -25,7 +25,7 @@ export function PremiumCard({
     <Component
       onClick={onClick}
       style={style}
-      className={`relative rounded-2xl lg:rounded-3xl bg-[#0B1928]/80 backdrop-blur-xl border border-white/[0.08] text-white p-6 sm:p-8 shadow-[0_12px_36px_-10px_rgba(0,0,0,0.5)] transition-all duration-300 overflow-hidden ${
+      className={`relative rounded-2xl lg:rounded-3xl bg-black/60 backdrop-blur-xl border border-white/10 text-white p-6 sm:p-8 shadow-[0_12px_36px_-10px_rgba(0,0,0,0.5)] transition-all duration-300 overflow-hidden ${
         interactive
           ? 'hover:border-[#22A9A2]/40 hover:shadow-[0_16px_44px_-10px_rgba(0,0,0,0.6),0_0_24px_rgba(34,169,162,0.12)] hover:-translate-y-1'
           : ''

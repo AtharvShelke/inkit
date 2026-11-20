@@ -69,7 +69,7 @@ export default function ServicesPage() {
       </div>
 
       {/* Filter and Matrix Controls */}
-      <div className="relative z-10 p-4 sm:p-5 rounded-2xl bg-[#0B1928]/85 border border-[#94becd]/15 shadow-2xl backdrop-blur-xl space-y-4">
+      <div className="relative z-10 p-4 sm:p-5 rounded-2xl bg-black/70 border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-xl space-y-4">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
           {/* Category Filter Pills */}
           <div className="flex flex-wrap items-center gap-1.5">
@@ -96,7 +96,7 @@ export default function ServicesPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search capabilities, pillars..."
-              className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#050B17]/80 border border-white/10 text-[#F4F7FA] text-xs placeholder-slate-500 focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
+              className="w-full pl-9 pr-4 py-2 rounded-xl bg-black/60 border border-white/10 text-[#F4F7FA] text-xs placeholder-slate-500 focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
             />
           </div>
         </div>
@@ -137,7 +137,7 @@ export default function ServicesPage() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: MOTION.durations.base, ease: MOTION.easings.smooth }}
-              className="relative p-6 sm:p-7 rounded-2xl bg-[#0B1928]/80 border border-[#94becd]/12 hover:border-[#22A9A2]/40 backdrop-blur-md transition-all flex flex-col justify-between group shadow-xl hover:shadow-[0_12px_30px_rgba(0,0,0,0.5)] overflow-hidden"
+              className="relative p-6 sm:p-7 rounded-2xl bg-black/65 border border-white/10 hover:border-[#22A9A2]/50 backdrop-blur-xl transition-all flex flex-col justify-between group shadow-[0_15px_35px_rgba(0,0,0,0.7)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.9)] overflow-hidden"
             >
               <LiquidRippleCanvas color="#22A9A2" />
               <div className="space-y-4 relative z-10">
@@ -184,10 +184,10 @@ export default function ServicesPage() {
                 <div className="text-xs font-sans text-slate-400">Service details</div>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="text-xs font-semibold text-[#22A9A2] group-hover:text-[#65DCD0] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                  className="text-xs font-semibold text-[#22A9A2] group-hover:text-[#65DCD0] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <span>Explore Blueprint</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
                 </Link>
               </div>
             </motion.div>
