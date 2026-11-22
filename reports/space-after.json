@@ -1,0 +1,210 @@
+{
+  "timestamp": "2026-11-21T05:15:25.418Z",
+  "version": "5.4",
+  "tierGpuTimes": {
+    "0": 0,
+    "1": 0,
+    "2": 2.79,
+    "3": 6.27
+  },
+  "lookGateResults": [
+    {
+      "file": "tier3-Ch1_Hero.png",
+      "avgLuminance": 0.0015,
+      "peakDustLuminance": 0.0591,
+      "textZoneLuminance": 0.0019,
+      "meanHue": 190.1,
+      "meanSaturation": 0.737,
+      "purplePixels": 0,
+      "passed": true
+    },
+    {
+      "file": "tier3-Ch3_Capabilities.png",
+      "avgLuminance": 0.0015,
+      "peakDustLuminance": 0.0591,
+      "textZoneLuminance": 0.0019,
+      "meanHue": 182.9,
+      "meanSaturation": 0.699,
+      "purplePixels": 0,
+      "passed": true
+    },
+    {
+      "file": "tier3-Ch7_GCC.png",
+      "avgLuminance": 0.0016,
+      "peakDustLuminance": 0.0589,
+      "textZoneLuminance": 0.0012,
+      "meanHue": 186.9,
+      "meanSaturation": 0.773,
+      "purplePixels": 1,
+      "passed": true
+    },
+    {
+      "file": "tier3-Ch9_CTA.png",
+      "avgLuminance": 0.0017,
+      "peakDustLuminance": 0.0596,
+      "textZoneLuminance": 0.0021,
+      "meanHue": 186.4,
+      "meanSaturation": 0.569,
+      "purplePixels": 0,
+      "passed": true
+    },
+    {
+      "file": "tier2-Ch1_Hero.png",
+      "avgLuminance": 0.0015,
+      "peakDustLuminance": 0.06,
+      "textZoneLuminance": 0.0019,
+      "meanHue": 190.2,
+      "meanSaturation": 0.757,
+      "purplePixels": 0,
+      "passed": true
+    },
+    {
+      "file": "tier2-Ch3_Capabilities.png",
+      "avgLuminance": 0.0015,
+      "peakDustLuminance": 0.0595,
+      "textZoneLuminance": 0.0019,
+      "meanHue": 185.3,
+      "meanSaturation": 0.793,
+      "purplePixels": 0,
+      "passed": true
+    },
+    {
+      "file": "tier2-Ch7_GCC.png",
+      "avgLuminance": 0.0016,
+      "peakDustLuminance": 0.0589,
+      "textZoneLuminance": 0.0013,
+      "meanHue": 186.9,
+      "meanSaturation": 0.775,
+      "purplePixels": 0,
+      "passed": true
+    },
+    {
+      "file": "tier2-Ch9_CTA.png",
+      "avgLuminance": 0.0014,
+      "peakDustLuminance": 0.0579,
+      "textZoneLuminance": 0.0021,
+      "meanHue": 188.3,
+      "meanSaturation": 0.693,
+      "purplePixels": 0,
+      "passed": true
+    },
+    {
+      "file": "tier1-Ch1_Hero.png",
+      "avgLuminance": 0.0018,
+      "peakDustLuminance": 0.0577,
+      "textZoneLuminance": 0.0022,
+      "meanHue": 188.4,
+      "meanSaturation": 0.522,
+      "purplePixels": 0,
+      "passed": true
+    },
+    {
+      "file": "tier1-Ch3_Capabilities.png",
+      "avgLuminance": 0.0018,
+      "peakDustLuminance": 0.0596,
+      "textZoneLuminance": 0.0021,
+      "meanHue": 186.2,
+      "meanSaturation": 0.511,
+      "purplePixels": 0,
+      "passed": true
+    },
+    {
+      "file": "tier1-Ch7_GCC.png",
+      "avgLuminance": 0.0022,
+      "peakDustLuminance": 0.0587,
+      "textZoneLuminance": 0.0019,
+      "meanHue": 188.5,
+      "meanSaturation": 0.787,
+      "purplePixels": 1,
+      "passed": true
+    },
+    {
+      "file": "tier1-Ch9_CTA.png",
+      "avgLuminance": 0.0019,
+      "peakDustLuminance": 0.0597,
+      "textZoneLuminance": 0.0024,
+      "meanHue": 194.9,
+      "meanSaturation": 0.728,
+      "purplePixels": 0,
+      "passed": true
+    },
+    {
+      "file": "tier0-Ch1_Hero.png",
+      "avgLuminance": 0.0002,
+      "peakDustLuminance": 0.0587,
+      "textZoneLuminance": 0,
+      "meanHue": 184.2,
+      "meanSaturation": 0.398,
+      "purplePixels": 0,
+      "passed": true
+    },
+    {
+      "file": "tier0-Ch3_Capabilities.png",
+      "avgLuminance": 0.0002,
+      "peakDustLuminance": 0.0587,
+      "textZoneLuminance": 0,
+      "meanHue": 184,
+      "meanSaturation": 0.427,
+      "purplePixels": 0,
+      "passed": true
+    },
+    {
+      "file": "tier0-Ch7_GCC.png",
+      "avgLuminance": 0.0005,
+      "peakDustLuminance": 0.0597,
+      "textZoneLuminance": 0.0007,
+      "meanHue": 182.3,
+      "meanSaturation": 0.785,
+      "purplePixels": 3,
+      "passed": false
+    },
+    {
+      "file": "tier0-Ch9_CTA.png",
+      "avgLuminance": 0.0002,
+      "peakDustLuminance": 0.0591,
+      "textZoneLuminance": 0,
+      "meanHue": 184.4,
+      "meanSaturation": 0.351,
+      "purplePixels": 0,
+      "passed": true
+    }
+  ],
+  "benchmarks": {
+    "patternA_wheelNotches": {
+      "pattern": "Wheel Notches (8s)",
+      "frameCount": 362,
+      "durationMs": 17888.800000000003,
+      "fps": 20.2,
+      "p50FrameTimeMs": 27.9,
+      "p95FrameTimeMs": 131.9,
+      "p99FrameTimeMs": 192.98,
+      "maxFrameTimeMs": 270.8,
+      "framesOver33ms": 179,
+      "framesOver50ms": 108,
+      "longTasksOver50msCount": 0,
+      "maxLongTaskMs": 0
+    },
+    "patternE_cometGlides": {
+      "pattern": "Comet Spawn Glides",
+      "frameCount": 101,
+      "durationMs": 3048.7000000000007,
+      "fps": 33.1,
+      "p50FrameTimeMs": 27.8,
+      "p95FrameTimeMs": 48.8,
+      "p99FrameTimeMs": 83.3,
+      "maxFrameTimeMs": 111.1,
+      "framesOver33ms": 32,
+      "framesOver50ms": 5,
+      "longTasksOver50msCount": 0,
+      "maxLongTaskMs": 0
+    }
+  },
+  "summary": {
+    "tier3NebulaMs": 6.27,
+    "tier2NebulaMs": 2.79,
+    "tier1NebulaMs": 0,
+    "overallP95Ms": 131.9,
+    "overallP99Ms": 192.98,
+    "totalFramesOver33ms": 211
+  }
+}

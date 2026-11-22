@@ -3,13 +3,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { WaveBackdrop } from './WaveBackdrop';
 import { SceneRoot } from './SceneRoot';
 import { Motes } from './Motes';
 import { CameraController } from './CameraController';
 import { experienceLifecycle } from './ExperienceLifecycle';
 import { scrollDirector } from './ScrollDirector';
 import { getInterpolatedStage } from './stage';
+import { SpaceController } from './space/SpaceController';
+import { DeepSpace } from './space/DeepSpace';
+import { NearField } from './space/NearField';
 
 // C3: Dynamic Lights placing specular highlight on the limb AWAY from the text zone
 function DynamicLights() {
@@ -65,13 +67,16 @@ function DynamicLights() {
 
   return (
     <>
-      <ambientLight color="#ffffff" intensity={0.10} />
+      <ambientLight color="#ffffff" intensity={0.25} />
 
-      {/* C3: Key spot light intensity 9.0 (was 18.0) */}
+      {/* Front camera fill light for brilliant 3D logo illumination */}
+      <directionalLight color="#9afff5" intensity={1.8} position={[0, 0, 7]} />
+
+      {/* C3: Key spot light intensity 10.0 (was 18.0) */}
       <spotLight
         ref={spotLightRef}
         color="#ffffff"
-        intensity={9.0}
+        intensity={10.0}
         position={[-5.5, 4.5, 4.0]}
         angle={Math.PI / 4}
         penumbra={0.8}
@@ -131,6 +136,9 @@ export function ExperienceCanvas() {
   return (
     <Canvas
       id="webgl-container"
+      aria-hidden="true"
+      role="presentation"
+      tabIndex={-1}
       gl={{
         antialias: true,
         preserveDrawingBuffer: true,
@@ -154,6 +162,9 @@ export function ExperienceCanvas() {
         scene.fog = new THREE.FogExp2('#000000', 0.012);
         gl.setClearColor(0x000000, 1);
         gl.domElement.id = 'webgl';
+        gl.domElement.setAttribute('aria-hidden', 'true');
+        gl.domElement.setAttribute('role', 'presentation');
+        gl.domElement.tabIndex = -1;
         gl.domElement.style.position = 'fixed';
         gl.domElement.style.top = '0';
         gl.domElement.style.left = '0';
@@ -170,7 +181,8 @@ export function ExperienceCanvas() {
       <DynamicLights />
 
       {/* Scene Components */}
-      <WaveBackdrop />
+      <SpaceController />
+      <DeepSpace />
       <SceneRoot />
       <Motes />
       <CameraController />

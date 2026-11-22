@@ -1,6 +1,16 @@
 @import "tailwindcss";
 
 :root {
+  /* Deep Space v5.4 Palette Tokens (PROMPT.md §1) */
+  --space-void:          #02050A;   /* Base void */
+  --dust-dark:           #04120F;   /* Dust lanes (absorbing) */
+  --dust-mid:            #0A2A22;   /* Body of nebula */
+  --dust-lit:            #14473A;   /* In-scatter peak (clamp <= #1C5A49) */
+  --star-neutral:        #DCE8F0;   /* 85% of stars */
+  --star-green:          #65DCD0;   /* <= 15% of stars, constellation nodes */
+  --tail-ion:            rgba(127, 233, 214, 0.25); /* Comet ion tail */
+  --tail-dust:           rgba(184, 201, 196, 0.18); /* Comet dust tail */
+
   /* Master Spatial Environment (Hero Extraction) */
   --space-midnight:      #050B17;   /* Midnight environment background */
   --space-navy:          #081426;   /* Deep atmospheric navy */
@@ -1091,6 +1101,15 @@ html[data-chrome="ready"] .custom-cursor {
     transform: none !important;
   }
 }
+
+/* High Contrast Mode (§Phase 6: forced-colors disables dust and shows stars only) */
+@media (forced-colors: active) {
+  #webgl-container,
+  #webgl {
+    forced-color-adjust: none !important;
+  }
+}
+
 
 
 

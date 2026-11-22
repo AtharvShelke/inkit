@@ -4,6 +4,12 @@
  */
 
 import { CHAPTER_STARTS, TOTAL_CHAPTER_SCREENS } from './ScrollDirector';
+import {
+  SpaceZoneConfig,
+  SPACE_ZONE_CONFIGS,
+  FOOTER_SPACE_ZONE,
+  interpolateSpaceZone,
+} from './space/spaceZones';
 
 export interface StageConfig {
   chapterIndex: number;
@@ -200,6 +206,7 @@ export function getInterpolatedStage(
   focusedSatParked?: [number, number];
   convergeSatellites: boolean;
   activeChapterIndex: number;
+  space: SpaceZoneConfig;
 } {
   // 8 boundaries between the 9 chapters, derived from CHAPTER_STARTS
   const boundaries = CHAPTER_STARTS.slice(1);
@@ -297,6 +304,10 @@ export function getInterpolatedStage(
   const textZone1 = lerp(stageFrom.textZone[1], stageTo.textZone[1], blend);
   const sceneDim = lerp(stageFrom.sceneDim, stageTo.sceneDim, blend);
 
+  const spaceFrom = SPACE_ZONE_CONFIGS[fromIdx] || SPACE_ZONE_CONFIGS[0];
+  const spaceTo = SPACE_ZONE_CONFIGS[toIdx] || SPACE_ZONE_CONFIGS[0];
+  const space = interpolateSpaceZone(spaceFrom, spaceTo, blend);
+
   if (isMobile) {
     if (footerProgress > 0) {
       const t = smootherstep(0, 1, Math.min(1, Math.max(0, footerProgress)));
@@ -311,6 +322,7 @@ export function getInterpolatedStage(
         focusedSatParked: undefined,
         convergeSatellites: true,
         activeChapterIndex: footerProgress >= 0.5 ? 9 : activeChapterIndex,
+        space: interpolateSpaceZone(space, FOOTER_SPACE_ZONE, t),
       };
     }
     return {
@@ -324,6 +336,7 @@ export function getInterpolatedStage(
       focusedSatParked: undefined,
       convergeSatellites: activeChapterIndex === 8,
       activeChapterIndex,
+      space,
     };
   }
 
@@ -343,6 +356,7 @@ export function getInterpolatedStage(
       focusedSatParked: undefined,
       convergeSatellites: true,
       activeChapterIndex: footerProgress >= 0.5 ? 9 : activeChapterIndex,
+      space: interpolateSpaceZone(space, FOOTER_SPACE_ZONE, t),
     };
   }
 
@@ -357,6 +371,7 @@ export function getInterpolatedStage(
     focusedSatParked: activeChapterIndex === 2 ? stageFrom.focusedSatParked : undefined,
     convergeSatellites: activeChapterIndex === 8,
     activeChapterIndex,
+    space,
   };
 }
 

@@ -7,6 +7,8 @@ import { GridOverlay } from './GridOverlay';
 import { CinematicContainer } from './CinematicContainer';
 import { Cursor } from './Cursor';
 import { ExperienceFallback } from './ExperienceFallback';
+import { Noise3DDebug } from './space/Noise3DDebug';
+import { ConstellationTooltipOverlay, ConstellationsDebugOverlay } from './space/Constellations';
 
 // Lazy-load the WebGL canvas after LCP with ssr: false
 const ExperienceCanvas = dynamic(
@@ -75,6 +77,17 @@ export function ExperienceRoot() {
 
       {/* Dual-Ring Custom Cursor */}
       <Cursor />
+
+      {/* Constellation Star Tooltip Overlay */}
+      <ConstellationTooltipOverlay />
+
+      {/* Constellations Debug HUD (?debug=constellations) */}
+      <ConstellationsDebugOverlay />
+
+      {/* Noise3D GPU Volume Debug Overlay (?debug=noise3d) */}
+      {mounted && typeof window !== 'undefined' && window.location.search.includes('debug=noise3d') && (
+        <Noise3DDebug />
+      )}
 
       {/* 1320vh Spatial Stage (§4.1: (sum + 1) * 100vh = 13.2 * 100vh) */}
       <div

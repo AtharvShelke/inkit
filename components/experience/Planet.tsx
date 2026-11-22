@@ -93,6 +93,16 @@ function createFingerprintCoreGeometry(): THREE.BufferGeometry | null {
     geom.translate(-totalCenter.x, -totalCenter.y, 0);
     geom.scale(baseScaleFactor, -baseScaleFactor, baseScaleFactor);
 
+    // Invert triangle index winding so front normals face forward towards camera (+Z)
+    if (geom.index) {
+      const idxAttr = geom.index;
+      for (let i = 0; i < idxAttr.count; i += 3) {
+        const tmp = idxAttr.getX(i + 1);
+        idxAttr.setX(i + 1, idxAttr.getX(i + 2));
+        idxAttr.setX(i + 2, tmp);
+      }
+    }
+
     const poly = (ridgePolygons[idx] || []).map((pt) => ({
       x: (pt.x - totalCenter.x) * baseScaleFactor,
       y: -(pt.y - totalCenter.y) * baseScaleFactor,
@@ -155,22 +165,22 @@ function createFingerprintCoreGeometry(): THREE.BufferGeometry | null {
       if (finalZ > maxZ) maxZ = finalZ;
     }
 
-    // Pass 2: interpolate vertex color from deep groove -> luminous emerald -> bright mint crest
+    // Pass 2: interpolate vertex color from rich luminous groove -> vibrant emerald -> radiant mint crest
     const rangeZ = Math.max(0.1, maxZ - minZ);
-    const darkGroove = new THREE.Color('#01120F');
-    const midEmerald = new THREE.Color('#0FB5A0');
-    const brightMint = new THREE.Color('#6EFFF0');
+    const darkGroove = new THREE.Color('#158F85');
+    const midEmerald = new THREE.Color('#2BEAD9');
+    const brightMint = new THREE.Color('#A2FFF7');
 
     for (let i = 0; i < vertexCount; i++) {
       const tZ = (computedZ[i] - minZ) / rangeZ;
-      const tCombined = tZ * 0.65 + computedNormDist[i] * 0.35;
+      const tCombined = tZ * 0.70 + computedNormDist[i] * 0.30;
 
       const c = new THREE.Color();
-      if (tCombined < 0.35) {
-        c.copy(darkGroove).lerp(midEmerald, tCombined / 0.35);
+      if (tCombined < 0.20) {
+        c.copy(darkGroove).lerp(midEmerald, tCombined / 0.20);
       } else {
-        const factor = (tCombined - 0.35) / 0.65;
-        c.copy(midEmerald).lerp(brightMint, Math.pow(factor, 1.2));
+        const factor = (tCombined - 0.20) / 0.80;
+        c.copy(midEmerald).lerp(brightMint, factor);
       }
       colors[i * 3] = c.r;
       colors[i * 3 + 1] = c.g;
@@ -252,17 +262,17 @@ export function Planet() {
 
   // Memoized geometries to prevent per-render garbage collection spikes
   const sphereGeometry = useMemo(() => new THREE.SphereGeometry(radius, 64, 64), [radius]);
-  const atmosphereGeometry = useMemo(() => new THREE.SphereGeometry(radius * 1.018, 64, 64), [radius]);
 
   // Check if debug planetfront orthographic mode is active
   const isDebugFront = typeof window !== 'undefined' && window.location.search.includes('debug=planetfront');
 
-  // 1. Sphere Body Material (Fully transparent interactive hit shell)
+  // 1. Sphere Body Material (Fully transparent interactive hit shell, zero visual obstruction)
   const sphereMaterial = useMemo(() => {
-    return new THREE.MeshPhysicalMaterial({
+    return new THREE.MeshBasicMaterial({
       transparent: true,
       opacity: 0,
       depthWrite: false,
+      colorWrite: false,
     });
   }, []);
 
@@ -276,89 +286,24 @@ export function Planet() {
     }
 
     const mat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#FFFFFF'),
-      vertexColors: true,
-      roughness: 0.24,
-      metalness: 0.35,
-      clearcoat: 1.0,
+      color: new THREE.Color('#38E5D5'),
+      emissive: new THREE.Color('#22A9A2'),
+      emissiveIntensity: 1.8,
+      roughness: 0.25,
+      metalness: 0.08,
+      clearcoat: 0.5,
       clearcoatRoughness: 0.08,
-      iridescence: 0.28,
-      iridescenceIOR: 1.35,
-      sheen: 0.85,
-      sheenColor: new THREE.Color('#6EFFF0'),
-      specularColor: new THREE.Color('#E6FFF9'),
-      specularIntensity: 1.4,
-      emissive: new THREE.Color('#12B8AD'),
-      emissiveIntensity: 0.35,
+      sheen: 1.0,
+      sheenColor: new THREE.Color('#95FFF6'),
+      specularColor: new THREE.Color('#B6FFF7'),
+      specularIntensity: 2.0,
+      fog: false,
     });
 
-    mat.onBeforeCompile = (shader) => {
-      shader.uniforms.uTime = uniformsRef.current.uTime;
-      shader.uniforms.uPulseAmp = uniformsRef.current.uPulseAmp;
-
-      shader.vertexShader = `
-        uniform float uTime;
-        attribute float aRidgeIndex;
-        varying float vRidgePulse;
-        ${shader.vertexShader}
-      `;
-
-      shader.vertexShader = shader.vertexShader.replace(
-        '#include <begin_vertex>',
-        `
-        #include <begin_vertex>
-        float ridgePhase = aRidgeIndex * (6.2831853 / 16.0);
-        vRidgePulse = 0.5 + 0.5 * sin(uTime * (6.2831853 / 6.0) - ridgePhase);
-        `
-      );
-
-      shader.fragmentShader = `
-        varying float vRidgePulse;
-        uniform float uPulseAmp;
-        ${shader.fragmentShader}
-      `;
-
-      shader.fragmentShader = shader.fragmentShader.replace(
-        '#include <emissivemap_fragment>',
-        `
-        #include <emissivemap_fragment>
-        totalEmissiveRadiance += emissive * (vRidgePulse * uPulseAmp * 0.35);
-        `
-      );
-    };
+    return mat;
 
     return mat;
   }, [isDebugFront]);
-
-  // 5. C2: Fresnel Atmosphere Shell (additive #22A9A2, rim 0.35 at grazing, falloff power 3)
-  const atmosphereMaterial = useMemo(() => {
-    return new THREE.ShaderMaterial({
-      vertexShader: `
-        varying vec3 vNormal;
-        varying vec3 vViewPosition;
-        void main() {
-          vNormal = normalize(normalMatrix * normal);
-          vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-          vViewPosition = -mvPosition.xyz;
-          gl_Position = projectionMatrix * mvPosition;
-        }
-      `,
-      fragmentShader: `
-        varying vec3 vNormal;
-        varying vec3 vViewPosition;
-        void main() {
-          vec3 viewDir = normalize(vViewPosition);
-          float rim = pow(1.0 - max(dot(vNormal, viewDir), 0.0), 3.0);
-          vec3 atmosphereColor = vec3(0.1333, 0.6627, 0.6353); // #22A9A2
-          gl_FragColor = vec4(atmosphereColor, rim * 0.35);
-        }
-      `,
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      side: THREE.FrontSide,
-    });
-  }, []);
 
   // Signal planet readiness, handle intro ignition & global drag release (§E6)
   useEffect(() => {
@@ -370,7 +315,7 @@ export function Planet() {
 
     const handleIgnite = () => {
       if (ridgeMaterial instanceof THREE.MeshPhysicalMaterial) {
-        ridgeMaterial.emissiveIntensity = 1.0;
+        ridgeMaterial.emissiveIntensity = 2.4;
         uniformsRef.current.uPulseAmp.value = 2.0;
 
         const startTime = performance.now();
@@ -378,7 +323,7 @@ export function Planet() {
         const decay = () => {
           const now = performance.now();
           const p = Math.min(1.0, (now - startTime) / duration);
-          ridgeMaterial.emissiveIntensity = 1.0 - p * (1.0 - 0.35);
+          ridgeMaterial.emissiveIntensity = 2.4 - p * (2.4 - 1.8);
           if (p < 1.0) {
             requestAnimationFrame(decay);
           }
@@ -437,13 +382,13 @@ export function Planet() {
       // Click with no drag -> radial ridge ripple wave (§E6)
       if (!drag.hasMoved) {
         if (ridgeMaterial instanceof THREE.MeshPhysicalMaterial) {
-          ridgeMaterial.emissiveIntensity = 0.9;
+          ridgeMaterial.emissiveIntensity = 2.6;
           uniformsRef.current.uPulseAmp.value = 2.4;
           const startTime = performance.now();
           const decay = () => {
             const now = performance.now();
             const p = Math.min(1.0, (now - startTime) / 800);
-            ridgeMaterial.emissiveIntensity = 0.9 - p * (0.9 - 0.35);
+            ridgeMaterial.emissiveIntensity = 2.6 - p * (2.6 - 1.8);
             if (p < 1.0) {
               requestAnimationFrame(decay);
             }
@@ -521,12 +466,10 @@ export function Planet() {
     return () => {
       sphereMaterial.dispose();
       sphereGeometry.dispose();
-      atmosphereGeometry.dispose();
       ridgeGeometry?.dispose();
       ridgeMaterial.dispose();
-      atmosphereMaterial.dispose();
     };
-  }, [sphereMaterial, sphereGeometry, atmosphereGeometry, ridgeGeometry, ridgeMaterial, atmosphereMaterial]);
+  }, [sphereMaterial, sphereGeometry, ridgeGeometry, ridgeMaterial]);
 
   // Frame update
   useFrame((state, delta) => {
@@ -573,7 +516,7 @@ export function Planet() {
     // Hover +25% emissive boost (§E6)
     const activeRidgeMat = ridgeMeshRef.current?.material;
     if (activeRidgeMat instanceof THREE.MeshPhysicalMaterial) {
-      const baseEmissive = 0.35;
+      const baseEmissive = 1.8;
       const targetEmissive = drag.isHovered ? baseEmissive * 1.25 : baseEmissive;
       const emissiveDamp = 1 - Math.exp(-10 * clampedDelta);
       activeRidgeMat.emissiveIntensity = THREE.MathUtils.lerp(
@@ -597,6 +540,8 @@ export function Planet() {
 
     // Expose planet drag & screen circle to QA bridge
     if (typeof window !== 'undefined') {
+      (window as unknown as { __ridgeMesh?: unknown; __ridgeMat?: unknown }).__ridgeMesh = ridgeMeshRef.current;
+      (window as unknown as { __ridgeMesh?: unknown; __ridgeMat?: unknown }).__ridgeMat = ridgeMaterial;
       const imprintWin = window as unknown as {
         __imprint?: {
           planetDrag?: { yaw: number; pitch: number; isDragging: boolean };
@@ -654,6 +599,10 @@ export function Planet() {
   return (
     <group ref={pivotRef} position={[0, 0, 0]}>
       <group ref={innerGroupRef}>
+        {/* Dedicated Local Planet Core Key & Fill Lights */}
+        <pointLight color="#7EFFF3" intensity={18.0} distance={8} decay={1.5} position={[0, 0, 2.8]} />
+        <directionalLight color="#A2FFF7" intensity={3.0} position={[-1.5, 2.5, 3.5]} />
+
         {/* Planet Body (Fully Transparent Hit & Drag Shell) */}
         <mesh
           ref={sphereMeshRef}
@@ -673,15 +622,6 @@ export function Planet() {
             onPointerDown={handlePointerDownMesh}
             onPointerOver={handlePointerOverMesh}
             onPointerOut={handlePointerOutMesh}
-          />
-        )}
-
-        {/* Fresnel Atmosphere Shell (Subtle glowing limb defining the transparent orb) */}
-        {!isDebugFront && (
-          <mesh
-            raycast={() => null}
-            geometry={atmosphereGeometry}
-            material={atmosphereMaterial}
           />
         )}
       </group>

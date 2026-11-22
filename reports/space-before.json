@@ -1,0 +1,3114 @@
+{
+  "timestamp": "2026-11-21T03:03:17.681Z",
+  "benchmark": "Ink IT Imprint v5.4 Deep Space Baseline",
+  "serverPort": 3001,
+  "hardware": {
+    "concurrency": 1,
+    "gpu": "DirectX / WebGL2",
+    "resolution": "1918x917"
+  },
+  "normalRun": {
+    "cpuThrottle": 1,
+    "viewport": {
+      "width": 1918,
+      "height": 917
+    },
+    "tier": 3,
+    "noiseGenerationMs": 524.4,
+    "patterns": {
+      "patternA_wheelNotches": {
+        "pattern": "Mouse-Wheel Notches (8s)",
+        "frameCount": 492,
+        "durationMs": 24923.4,
+        "fps": 19.7,
+        "p50FrameTimeMs": 34.7,
+        "p95FrameTimeMs": 135.11,
+        "p99FrameTimeMs": 244.52,
+        "maxFrameTimeMs": 395.8,
+        "framesOver33ms": 266,
+        "framesOver50ms": 138,
+        "longTasks": [
+          {
+            "startTime": 9542.699999999255,
+            "duration": 52,
+            "name": "self"
+          },
+          {
+            "startTime": 10134.89999999851,
+            "duration": 70,
+            "name": "self"
+          },
+          {
+            "startTime": 10207,
+            "duration": 60,
+            "name": "self"
+          },
+          {
+            "startTime": 10389.800000000745,
+            "duration": 57,
+            "name": "self"
+          },
+          {
+            "startTime": 10467.39999999851,
+            "duration": 51,
+            "name": "self"
+          },
+          {
+            "startTime": 10518.89999999851,
+            "duration": 144,
+            "name": "self"
+          },
+          {
+            "startTime": 10665.800000000745,
+            "duration": 61,
+            "name": "self"
+          },
+          {
+            "startTime": 12180,
+            "duration": 53,
+            "name": "self"
+          },
+          {
+            "startTime": 12248.800000000745,
+            "duration": 59,
+            "name": "self"
+          },
+          {
+            "startTime": 12440,
+            "duration": 71,
+            "name": "self"
+          },
+          {
+            "startTime": 12546.800000000745,
+            "duration": 81,
+            "name": "self"
+          },
+          {
+            "startTime": 12652.39999999851,
+            "duration": 64,
+            "name": "self"
+          },
+          {
+            "startTime": 13269.099999997765,
+            "duration": 57,
+            "name": "self"
+          },
+          {
+            "startTime": 14284.5,
+            "duration": 56,
+            "name": "self"
+          },
+          {
+            "startTime": 14971.199999999255,
+            "duration": 62,
+            "name": "self"
+          },
+          {
+            "startTime": 15835.39999999851,
+            "duration": 59,
+            "name": "self"
+          },
+          {
+            "startTime": 15897.099999997765,
+            "duration": 60,
+            "name": "self"
+          },
+          {
+            "startTime": 16079.199999999255,
+            "duration": 54,
+            "name": "self"
+          },
+          {
+            "startTime": 16160,
+            "duration": 61,
+            "name": "self"
+          },
+          {
+            "startTime": 16259.599999997765,
+            "duration": 181,
+            "name": "self"
+          },
+          {
+            "startTime": 16464.5,
+            "duration": 60,
+            "name": "self"
+          },
+          {
+            "startTime": 17458.89999999851,
+            "duration": 59,
+            "name": "self"
+          },
+          {
+            "startTime": 17536,
+            "duration": 59,
+            "name": "self"
+          },
+          {
+            "startTime": 17724.5,
+            "duration": 53,
+            "name": "self"
+          },
+          {
+            "startTime": 17806.800000000745,
+            "duration": 57,
+            "name": "self"
+          },
+          {
+            "startTime": 17937.699999999255,
+            "duration": 52,
+            "name": "self"
+          },
+          {
+            "startTime": 18961.199999999255,
+            "duration": 60,
+            "name": "self"
+          },
+          {
+            "startTime": 19026.5,
+            "duration": 61,
+            "name": "self"
+          },
+          {
+            "startTime": 19211.099999997765,
+            "duration": 61,
+            "name": "self"
+          },
+          {
+            "startTime": 19305.800000000745,
+            "duration": 62,
+            "name": "self"
+          },
+          {
+            "startTime": 19413,
+            "duration": 113,
+            "name": "self"
+          },
+          {
+            "startTime": 20912.39999999851,
+            "duration": 57,
+            "name": "self"
+          },
+          {
+            "startTime": 21100.599999997765,
+            "duration": 77,
+            "name": "self"
+          },
+          {
+            "startTime": 21222.199999999255,
+            "duration": 73,
+            "name": "self"
+          },
+          {
+            "startTime": 21315,
+            "duration": 60,
+            "name": "self"
+          },
+          {
+            "startTime": 22630.599999997765,
+            "duration": 51,
+            "name": "self"
+          },
+          {
+            "startTime": 22684.699999999255,
+            "duration": 51,
+            "name": "self"
+          },
+          {
+            "startTime": 22868.5,
+            "duration": 53,
+            "name": "self"
+          },
+          {
+            "startTime": 22990.39999999851,
+            "duration": 82,
+            "name": "self"
+          },
+          {
+            "startTime": 23142.89999999851,
+            "duration": 104,
+            "name": "self"
+          },
+          {
+            "startTime": 24234.39999999851,
+            "duration": 51,
+            "name": "self"
+          },
+          {
+            "startTime": 24309.5,
+            "duration": 57,
+            "name": "self"
+          },
+          {
+            "startTime": 24502.89999999851,
+            "duration": 66,
+            "name": "self"
+          },
+          {
+            "startTime": 24627,
+            "duration": 54,
+            "name": "self"
+          },
+          {
+            "startTime": 24712.800000000745,
+            "duration": 53,
+            "name": "self"
+          }
+        ],
+        "longTasksOver50msCount": 45,
+        "maxLongTaskMs": 181,
+        "smoothness": {
+          "medianDeltaPx": 0,
+          "p95JitterPx": 46.7,
+          "maxDeltaRatio": 1,
+          "maxVelocityChangeRatio": 0
+        }
+      },
+      "patternB_constantScroll": {
+        "pattern": "Constant 1200px/s Scroll",
+        "frameCount": 218,
+        "durationMs": 10354,
+        "fps": 21.1,
+        "p50FrameTimeMs": 34.8,
+        "p95FrameTimeMs": 103.95,
+        "p99FrameTimeMs": 138.9,
+        "maxFrameTimeMs": 159.7,
+        "framesOver33ms": 151,
+        "framesOver50ms": 56,
+        "longTasks": [
+          {
+            "startTime": 33006.099999997765,
+            "duration": 64,
+            "name": "self"
+          },
+          {
+            "startTime": 33747.89999999851,
+            "duration": 60,
+            "name": "self"
+          },
+          {
+            "startTime": 33839.89999999851,
+            "duration": 58,
+            "name": "self"
+          },
+          {
+            "startTime": 33952.699999999255,
+            "duration": 52,
+            "name": "self"
+          },
+          {
+            "startTime": 34373.5,
+            "duration": 52,
+            "name": "self"
+          },
+          {
+            "startTime": 34445.199999999255,
+            "duration": 54,
+            "name": "self"
+          },
+          {
+            "startTime": 34850.300000000745,
+            "duration": 55,
+            "name": "self"
+          },
+          {
+            "startTime": 35469.199999999255,
+            "duration": 57,
+            "name": "self"
+          },
+          {
+            "startTime": 35548.300000000745,
+            "duration": 65,
+            "name": "self"
+          },
+          {
+            "startTime": 35727.699999999255,
+            "duration": 61,
+            "name": "self"
+          },
+          {
+            "startTime": 35829.300000000745,
+            "duration": 114,
+            "name": "self"
+          },
+          {
+            "startTime": 35990,
+            "duration": 72,
+            "name": "self"
+          },
+          {
+            "startTime": 36283.39999999851,
+            "duration": 64,
+            "name": "self"
+          },
+          {
+            "startTime": 36731.300000000745,
+            "duration": 80,
+            "name": "self"
+          },
+          {
+            "startTime": 37234.199999999255,
+            "duration": 51,
+            "name": "self"
+          },
+          {
+            "startTime": 37899.5,
+            "duration": 64,
+            "name": "self"
+          },
+          {
+            "startTime": 38017.099999997765,
+            "duration": 59,
+            "name": "self"
+          },
+          {
+            "startTime": 38185.099999997765,
+            "duration": 61,
+            "name": "self"
+          },
+          {
+            "startTime": 38277,
+            "duration": 64,
+            "name": "self"
+          },
+          {
+            "startTime": 38407.199999999255,
+            "duration": 51,
+            "name": "self"
+          },
+          {
+            "startTime": 38788.800000000745,
+            "duration": 92,
+            "name": "self"
+          },
+          {
+            "startTime": 38916.39999999851,
+            "duration": 54,
+            "name": "self"
+          },
+          {
+            "startTime": 39082.099999997765,
+            "duration": 55,
+            "name": "self"
+          },
+          {
+            "startTime": 39311.599999997765,
+            "duration": 56,
+            "name": "self"
+          },
+          {
+            "startTime": 39538.699999999255,
+            "duration": 53,
+            "name": "self"
+          },
+          {
+            "startTime": 39611.89999999851,
+            "duration": 65,
+            "name": "self"
+          },
+          {
+            "startTime": 39792.300000000745,
+            "duration": 79,
+            "name": "self"
+          },
+          {
+            "startTime": 39871.39999999851,
+            "duration": 59,
+            "name": "self"
+          },
+          {
+            "startTime": 39934,
+            "duration": 90,
+            "name": "self"
+          },
+          {
+            "startTime": 40540.300000000745,
+            "duration": 57,
+            "name": "self"
+          },
+          {
+            "startTime": 40624.599999997765,
+            "duration": 80,
+            "name": "self"
+          },
+          {
+            "startTime": 40806.699999999255,
+            "duration": 79,
+            "name": "self"
+          },
+          {
+            "startTime": 40930.89999999851,
+            "duration": 67,
+            "name": "self"
+          },
+          {
+            "startTime": 41456.199999999255,
+            "duration": 51,
+            "name": "self"
+          },
+          {
+            "startTime": 41718.599999997765,
+            "duration": 82,
+            "name": "self"
+          },
+          {
+            "startTime": 42484.199999999255,
+            "duration": 55,
+            "name": "self"
+          },
+          {
+            "startTime": 42632.300000000745,
+            "duration": 63,
+            "name": "self"
+          }
+        ],
+        "longTasksOver50msCount": 37,
+        "maxLongTaskMs": 114,
+        "smoothness": {
+          "medianDeltaPx": 25.994,
+          "p95JitterPx": 77.072,
+          "maxDeltaRatio": 37.336,
+          "maxVelocityChangeRatio": 0
+        }
+      },
+      "patternC_scrollbarJumps": {
+        "pattern": "Scrollbar Drag/Jumps",
+        "frameCount": 104,
+        "durationMs": 4764,
+        "fps": 21.8,
+        "p50FrameTimeMs": 41.65,
+        "p95FrameTimeMs": 83.4,
+        "p99FrameTimeMs": 97.1,
+        "maxFrameTimeMs": 166.7,
+        "framesOver33ms": 73,
+        "framesOver50ms": 30,
+        "longTasks": [
+          {
+            "startTime": 43747.300000000745,
+            "duration": 52,
+            "name": "self"
+          },
+          {
+            "startTime": 44656.199999999255,
+            "duration": 51,
+            "name": "self"
+          },
+          {
+            "startTime": 44772.89999999851,
+            "duration": 55,
+            "name": "self"
+          },
+          {
+            "startTime": 45624.599999997765,
+            "duration": 56,
+            "name": "self"
+          },
+          {
+            "startTime": 46082.800000000745,
+            "duration": 64,
+            "name": "self"
+          },
+          {
+            "startTime": 46761.89999999851,
+            "duration": 61,
+            "name": "self"
+          },
+          {
+            "startTime": 46977,
+            "duration": 58,
+            "name": "self"
+          },
+          {
+            "startTime": 47178.800000000745,
+            "duration": 51,
+            "name": "self"
+          },
+          {
+            "startTime": 47271.199999999255,
+            "duration": 74,
+            "name": "self"
+          },
+          {
+            "startTime": 47441.39999999851,
+            "duration": 51,
+            "name": "self"
+          },
+          {
+            "startTime": 47908,
+            "duration": 60,
+            "name": "self"
+          },
+          {
+            "startTime": 48011.599999997765,
+            "duration": 62,
+            "name": "self"
+          },
+          {
+            "startTime": 48091.599999997765,
+            "duration": 59,
+            "name": "self"
+          },
+          {
+            "startTime": 48166.39999999851,
+            "duration": 53,
+            "name": "self"
+          },
+          {
+            "startTime": 48239.199999999255,
+            "duration": 52,
+            "name": "self"
+          }
+        ],
+        "longTasksOver50msCount": 15,
+        "maxLongTaskMs": 74,
+        "smoothness": {
+          "medianDeltaPx": 0.471,
+          "p95JitterPx": 584.625,
+          "maxDeltaRatio": 2199.964,
+          "maxVelocityChangeRatio": 0
+        }
+      },
+      "patternD_keyboardJumps": {
+        "pattern": "Keyboard Chapter Jumps",
+        "frameCount": 179,
+        "durationMs": 7249.8,
+        "fps": 24.7,
+        "p50FrameTimeMs": 34.7,
+        "p95FrameTimeMs": 90.11,
+        "p99FrameTimeMs": 107.26,
+        "maxFrameTimeMs": 132,
+        "framesOver33ms": 107,
+        "framesOver50ms": 37,
+        "longTasks": [
+          {
+            "startTime": 49065.699999999255,
+            "duration": 55,
+            "name": "self"
+          },
+          {
+            "startTime": 50390.89999999851,
+            "duration": 53,
+            "name": "self"
+          },
+          {
+            "startTime": 50718.699999999255,
+            "duration": 52,
+            "name": "self"
+          },
+          {
+            "startTime": 50973.39999999851,
+            "duration": 52,
+            "name": "self"
+          },
+          {
+            "startTime": 51049.800000000745,
+            "duration": 54,
+            "name": "self"
+          },
+          {
+            "startTime": 51182.800000000745,
+            "duration": 55,
+            "name": "self"
+          },
+          {
+            "startTime": 51327.39999999851,
+            "duration": 56,
+            "name": "self"
+          },
+          {
+            "startTime": 51629.800000000745,
+            "duration": 55,
+            "name": "self"
+          },
+          {
+            "startTime": 52401.5,
+            "duration": 58,
+            "name": "self"
+          },
+          {
+            "startTime": 52591.89999999851,
+            "duration": 53,
+            "name": "self"
+          },
+          {
+            "startTime": 52671.099999997765,
+            "duration": 51,
+            "name": "self"
+          },
+          {
+            "startTime": 53456.800000000745,
+            "duration": 68,
+            "name": "self"
+          },
+          {
+            "startTime": 53580.599999997765,
+            "duration": 68,
+            "name": "self"
+          },
+          {
+            "startTime": 53694.89999999851,
+            "duration": 55,
+            "name": "self"
+          },
+          {
+            "startTime": 53858.099999997765,
+            "duration": 60,
+            "name": "self"
+          },
+          {
+            "startTime": 53955.300000000745,
+            "duration": 84,
+            "name": "self"
+          },
+          {
+            "startTime": 54472.5,
+            "duration": 58,
+            "name": "self"
+          },
+          {
+            "startTime": 54655.699999999255,
+            "duration": 73,
+            "name": "self"
+          },
+          {
+            "startTime": 54815,
+            "duration": 52,
+            "name": "self"
+          },
+          {
+            "startTime": 55486.89999999851,
+            "duration": 71,
+            "name": "self"
+          },
+          {
+            "startTime": 55982.599999997765,
+            "duration": 61,
+            "name": "self"
+          }
+        ],
+        "longTasksOver50msCount": 21,
+        "maxLongTaskMs": 84,
+        "smoothness": {
+          "medianDeltaPx": 4.832,
+          "p95JitterPx": 104.701,
+          "maxDeltaRatio": 80.917,
+          "maxVelocityChangeRatio": 0
+        }
+      },
+      "patternE_cometGlides": {
+        "pattern": "Comet-Spawn During Glides",
+        "frameCount": 116,
+        "durationMs": 6479.1,
+        "fps": 17.9,
+        "p50FrameTimeMs": 41.7,
+        "p95FrameTimeMs": 113,
+        "p99FrameTimeMs": 158.82,
+        "maxFrameTimeMs": 285,
+        "framesOver33ms": 92,
+        "framesOver50ms": 50,
+        "longTasks": [
+          {
+            "startTime": 57052.5,
+            "duration": 56,
+            "name": "self"
+          },
+          {
+            "startTime": 57553.89999999851,
+            "duration": 59,
+            "name": "self"
+          },
+          {
+            "startTime": 58197.699999999255,
+            "duration": 53,
+            "name": "self"
+          },
+          {
+            "startTime": 58263.800000000745,
+            "duration": 51,
+            "name": "self"
+          },
+          {
+            "startTime": 58726.800000000745,
+            "duration": 51,
+            "name": "self"
+          },
+          {
+            "startTime": 58796.099999997765,
+            "duration": 58,
+            "name": "self"
+          },
+          {
+            "startTime": 60035.5,
+            "duration": 66,
+            "name": "self"
+          },
+          {
+            "startTime": 60115.39999999851,
+            "duration": 57,
+            "name": "self"
+          },
+          {
+            "startTime": 60378.800000000745,
+            "duration": 52,
+            "name": "self"
+          },
+          {
+            "startTime": 60523.89999999851,
+            "duration": 57,
+            "name": "self"
+          },
+          {
+            "startTime": 61098.800000000745,
+            "duration": 58,
+            "name": "self"
+          },
+          {
+            "startTime": 61179.800000000745,
+            "duration": 53,
+            "name": "self"
+          },
+          {
+            "startTime": 61322.300000000745,
+            "duration": 56,
+            "name": "self"
+          },
+          {
+            "startTime": 61408.099999997765,
+            "duration": 67,
+            "name": "self"
+          },
+          {
+            "startTime": 61742.300000000745,
+            "duration": 58,
+            "name": "self"
+          },
+          {
+            "startTime": 61807.300000000745,
+            "duration": 70,
+            "name": "self"
+          },
+          {
+            "startTime": 61878.300000000745,
+            "duration": 60,
+            "name": "self"
+          },
+          {
+            "startTime": 62259.800000000745,
+            "duration": 68,
+            "name": "self"
+          },
+          {
+            "startTime": 62375.599999997765,
+            "duration": 128,
+            "name": "self"
+          },
+          {
+            "startTime": 62541.099999997765,
+            "duration": 76,
+            "name": "self"
+          }
+        ],
+        "longTasksOver50msCount": 20,
+        "maxLongTaskMs": 128,
+        "smoothness": {
+          "medianDeltaPx": 37.688,
+          "p95JitterPx": 263.946,
+          "maxDeltaRatio": 18.889,
+          "maxVelocityChangeRatio": 0
+        }
+      }
+    },
+    "summary": {
+      "overallP95Ms": 135.11,
+      "overallP99Ms": 244.52,
+      "totalLongTasksOver50ms": 138,
+      "totalFramesOver33ms": 689
+    }
+  },
+  "throttledRun": {
+    "cpuThrottle": 4,
+    "viewport": {
+      "width": 1918,
+      "height": 917
+    },
+    "tier": 3,
+    "noiseGenerationMs": 865.8,
+    "patterns": {
+      "patternA_wheelNotches": {
+        "pattern": "Mouse-Wheel Notches (8s)",
+        "frameCount": 438,
+        "durationMs": 44979.2,
+        "fps": 9.7,
+        "p50FrameTimeMs": 62.4,
+        "p95FrameTimeMs": 509.08,
+        "p99FrameTimeMs": 703.18,
+        "maxFrameTimeMs": 1076.5,
+        "framesOver33ms": 248,
+        "framesOver50ms": 231,
+        "longTasks": [
+          {
+            "startTime": 31916.5,
+            "duration": 148,
+            "name": "self"
+          },
+          {
+            "startTime": 32066.099999997765,
+            "duration": 55,
+            "name": "self"
+          },
+          {
+            "startTime": 32195.099999997765,
+            "duration": 103,
+            "name": "self"
+          },
+          {
+            "startTime": 32310.599999997765,
+            "duration": 101,
+            "name": "self"
+          },
+          {
+            "startTime": 32485.099999997765,
+            "duration": 87,
+            "name": "self"
+          },
+          {
+            "startTime": 32597.599999997765,
+            "duration": 76,
+            "name": "self"
+          },
+          {
+            "startTime": 32701.699999999255,
+            "duration": 65,
+            "name": "self"
+          },
+          {
+            "startTime": 32852.099999997765,
+            "duration": 78,
+            "name": "self"
+          },
+          {
+            "startTime": 32986.79999999702,
+            "duration": 86,
+            "name": "self"
+          },
+          {
+            "startTime": 33122.89999999851,
+            "duration": 81,
+            "name": "self"
+          },
+          {
+            "startTime": 33284.29999999702,
+            "duration": 77,
+            "name": "self"
+          },
+          {
+            "startTime": 33362.29999999702,
+            "duration": 487,
+            "name": "self"
+          },
+          {
+            "startTime": 33852.79999999702,
+            "duration": 69,
+            "name": "self"
+          },
+          {
+            "startTime": 33932.599999997765,
+            "duration": 67,
+            "name": "self"
+          },
+          {
+            "startTime": 34001.099999997765,
+            "duration": 68,
+            "name": "self"
+          },
+          {
+            "startTime": 34166,
+            "duration": 77,
+            "name": "self"
+          },
+          {
+            "startTime": 34275.89999999851,
+            "duration": 91,
+            "name": "self"
+          },
+          {
+            "startTime": 34429.699999999255,
+            "duration": 79,
+            "name": "self"
+          },
+          {
+            "startTime": 34543.29999999702,
+            "duration": 68,
+            "name": "self"
+          },
+          {
+            "startTime": 34680.39999999851,
+            "duration": 59,
+            "name": "self"
+          },
+          {
+            "startTime": 34790.699999999255,
+            "duration": 59,
+            "name": "self"
+          },
+          {
+            "startTime": 34860.199999999255,
+            "duration": 65,
+            "name": "self"
+          },
+          {
+            "startTime": 34987,
+            "duration": 69,
+            "name": "self"
+          },
+          {
+            "startTime": 35110.29999999702,
+            "duration": 70,
+            "name": "self"
+          },
+          {
+            "startTime": 35228.79999999702,
+            "duration": 79,
+            "name": "self"
+          },
+          {
+            "startTime": 35360.199999999255,
+            "duration": 72,
+            "name": "self"
+          },
+          {
+            "startTime": 35486.39999999851,
+            "duration": 70,
+            "name": "self"
+          },
+          {
+            "startTime": 35557.39999999851,
+            "duration": 437,
+            "name": "self"
+          },
+          {
+            "startTime": 35995.699999999255,
+            "duration": 104,
+            "name": "self"
+          },
+          {
+            "startTime": 36116.39999999851,
+            "duration": 114,
+            "name": "self"
+          },
+          {
+            "startTime": 36232.5,
+            "duration": 469,
+            "name": "self"
+          },
+          {
+            "startTime": 36702.79999999702,
+            "duration": 161,
+            "name": "self"
+          },
+          {
+            "startTime": 36879.5,
+            "duration": 103,
+            "name": "self"
+          },
+          {
+            "startTime": 36985.29999999702,
+            "duration": 491,
+            "name": "self"
+          },
+          {
+            "startTime": 37479,
+            "duration": 169,
+            "name": "self"
+          },
+          {
+            "startTime": 37663,
+            "duration": 160,
+            "name": "self"
+          },
+          {
+            "startTime": 37936.79999999702,
+            "duration": 119,
+            "name": "self"
+          },
+          {
+            "startTime": 38057.199999999255,
+            "duration": 99,
+            "name": "self"
+          },
+          {
+            "startTime": 38173.199999999255,
+            "duration": 65,
+            "name": "self"
+          },
+          {
+            "startTime": 38252.29999999702,
+            "duration": 71,
+            "name": "self"
+          },
+          {
+            "startTime": 38409,
+            "duration": 79,
+            "name": "self"
+          },
+          {
+            "startTime": 38498.699999999255,
+            "duration": 57,
+            "name": "self"
+          },
+          {
+            "startTime": 38562.599999997765,
+            "duration": 63,
+            "name": "self"
+          },
+          {
+            "startTime": 38648.39999999851,
+            "duration": 77,
+            "name": "self"
+          },
+          {
+            "startTime": 38734.5,
+            "duration": 60,
+            "name": "self"
+          },
+          {
+            "startTime": 38857.5,
+            "duration": 65,
+            "name": "self"
+          },
+          {
+            "startTime": 38936.79999999702,
+            "duration": 65,
+            "name": "self"
+          },
+          {
+            "startTime": 39054,
+            "duration": 61,
+            "name": "self"
+          },
+          {
+            "startTime": 39117.099999997765,
+            "duration": 63,
+            "name": "self"
+          },
+          {
+            "startTime": 39228.79999999702,
+            "duration": 92,
+            "name": "self"
+          },
+          {
+            "startTime": 39322.39999999851,
+            "duration": 442,
+            "name": "self"
+          },
+          {
+            "startTime": 39765.099999997765,
+            "duration": 90,
+            "name": "self"
+          },
+          {
+            "startTime": 39868.79999999702,
+            "duration": 438,
+            "name": "self"
+          },
+          {
+            "startTime": 40307.39999999851,
+            "duration": 127,
+            "name": "self"
+          },
+          {
+            "startTime": 40447.199999999255,
+            "duration": 103,
+            "name": "self"
+          },
+          {
+            "startTime": 40551.39999999851,
+            "duration": 412,
+            "name": "self"
+          },
+          {
+            "startTime": 41031.099999997765,
+            "duration": 149,
+            "name": "self"
+          },
+          {
+            "startTime": 41194.5,
+            "duration": 138,
+            "name": "self"
+          },
+          {
+            "startTime": 41338.29999999702,
+            "duration": 147,
+            "name": "self"
+          },
+          {
+            "startTime": 41508.5,
+            "duration": 127,
+            "name": "self"
+          },
+          {
+            "startTime": 41636.79999999702,
+            "duration": 145,
+            "name": "self"
+          },
+          {
+            "startTime": 41788.29999999702,
+            "duration": 111,
+            "name": "self"
+          },
+          {
+            "startTime": 41901.79999999702,
+            "duration": 116,
+            "name": "self"
+          },
+          {
+            "startTime": 42020.29999999702,
+            "duration": 118,
+            "name": "self"
+          },
+          {
+            "startTime": 42146.39999999851,
+            "duration": 117,
+            "name": "self"
+          },
+          {
+            "startTime": 42265.099999997765,
+            "duration": 827,
+            "name": "self"
+          },
+          {
+            "startTime": 43093.699999999255,
+            "duration": 239,
+            "name": "self"
+          },
+          {
+            "startTime": 43351.099999997765,
+            "duration": 157,
+            "name": "self"
+          },
+          {
+            "startTime": 43527.29999999702,
+            "duration": 179,
+            "name": "self"
+          },
+          {
+            "startTime": 43706.79999999702,
+            "duration": 109,
+            "name": "self"
+          },
+          {
+            "startTime": 43819.699999999255,
+            "duration": 160,
+            "name": "self"
+          },
+          {
+            "startTime": 43996.199999999255,
+            "duration": 75,
+            "name": "self"
+          },
+          {
+            "startTime": 44138,
+            "duration": 324,
+            "name": "self"
+          },
+          {
+            "startTime": 44467.5,
+            "duration": 217,
+            "name": "self"
+          },
+          {
+            "startTime": 44686.699999999255,
+            "duration": 185,
+            "name": "self"
+          },
+          {
+            "startTime": 44878.39999999851,
+            "duration": 180,
+            "name": "self"
+          },
+          {
+            "startTime": 45059.699999999255,
+            "duration": 134,
+            "name": "self"
+          },
+          {
+            "startTime": 45197.199999999255,
+            "duration": 131,
+            "name": "self"
+          },
+          {
+            "startTime": 45329.199999999255,
+            "duration": 577,
+            "name": "self"
+          },
+          {
+            "startTime": 45926.699999999255,
+            "duration": 96,
+            "name": "self"
+          },
+          {
+            "startTime": 46036.89999999851,
+            "duration": 88,
+            "name": "self"
+          },
+          {
+            "startTime": 46141.89999999851,
+            "duration": 93,
+            "name": "self"
+          },
+          {
+            "startTime": 46243.29999999702,
+            "duration": 114,
+            "name": "self"
+          },
+          {
+            "startTime": 46367.599999997765,
+            "duration": 89,
+            "name": "self"
+          },
+          {
+            "startTime": 46459.5,
+            "duration": 87,
+            "name": "self"
+          },
+          {
+            "startTime": 46549.29999999702,
+            "duration": 74,
+            "name": "self"
+          },
+          {
+            "startTime": 46626.29999999702,
+            "duration": 94,
+            "name": "self"
+          },
+          {
+            "startTime": 46723.099999997765,
+            "duration": 86,
+            "name": "self"
+          },
+          {
+            "startTime": 46811.79999999702,
+            "duration": 78,
+            "name": "self"
+          },
+          {
+            "startTime": 46895.199999999255,
+            "duration": 82,
+            "name": "self"
+          },
+          {
+            "startTime": 46979.79999999702,
+            "duration": 92,
+            "name": "self"
+          },
+          {
+            "startTime": 47072.599999997765,
+            "duration": 398,
+            "name": "self"
+          },
+          {
+            "startTime": 47472.79999999702,
+            "duration": 124,
+            "name": "self"
+          },
+          {
+            "startTime": 47608.5,
+            "duration": 109,
+            "name": "self"
+          },
+          {
+            "startTime": 47718.79999999702,
+            "duration": 90,
+            "name": "self"
+          },
+          {
+            "startTime": 47827.29999999702,
+            "duration": 123,
+            "name": "self"
+          },
+          {
+            "startTime": 47958,
+            "duration": 95,
+            "name": "self"
+          },
+          {
+            "startTime": 48055.699999999255,
+            "duration": 130,
+            "name": "self"
+          },
+          {
+            "startTime": 48234.699999999255,
+            "duration": 157,
+            "name": "self"
+          },
+          {
+            "startTime": 48395,
+            "duration": 99,
+            "name": "self"
+          },
+          {
+            "startTime": 48497.89999999851,
+            "duration": 80,
+            "name": "self"
+          },
+          {
+            "startTime": 48583.199999999255,
+            "duration": 87,
+            "name": "self"
+          },
+          {
+            "startTime": 48675.599999997765,
+            "duration": 85,
+            "name": "self"
+          },
+          {
+            "startTime": 48763.199999999255,
+            "duration": 93,
+            "name": "self"
+          },
+          {
+            "startTime": 48901.89999999851,
+            "duration": 79,
+            "name": "self"
+          },
+          {
+            "startTime": 48982.39999999851,
+            "duration": 616,
+            "name": "self"
+          },
+          {
+            "startTime": 49599.79999999702,
+            "duration": 137,
+            "name": "self"
+          },
+          {
+            "startTime": 49752.199999999255,
+            "duration": 515,
+            "name": "self"
+          },
+          {
+            "startTime": 50268.79999999702,
+            "duration": 165,
+            "name": "self"
+          },
+          {
+            "startTime": 50448.79999999702,
+            "duration": 88,
+            "name": "self"
+          },
+          {
+            "startTime": 50538.199999999255,
+            "duration": 434,
+            "name": "self"
+          },
+          {
+            "startTime": 51027.29999999702,
+            "duration": 105,
+            "name": "self"
+          },
+          {
+            "startTime": 51142,
+            "duration": 86,
+            "name": "self"
+          },
+          {
+            "startTime": 51239.199999999255,
+            "duration": 81,
+            "name": "self"
+          },
+          {
+            "startTime": 51354.79999999702,
+            "duration": 76,
+            "name": "self"
+          },
+          {
+            "startTime": 51466.39999999851,
+            "duration": 74,
+            "name": "self"
+          },
+          {
+            "startTime": 51555.5,
+            "duration": 67,
+            "name": "self"
+          },
+          {
+            "startTime": 51625.29999999702,
+            "duration": 60,
+            "name": "self"
+          },
+          {
+            "startTime": 51686.89999999851,
+            "duration": 67,
+            "name": "self"
+          },
+          {
+            "startTime": 51756.79999999702,
+            "duration": 58,
+            "name": "self"
+          },
+          {
+            "startTime": 51818.599999997765,
+            "duration": 59,
+            "name": "self"
+          },
+          {
+            "startTime": 51880.89999999851,
+            "duration": 66,
+            "name": "self"
+          },
+          {
+            "startTime": 51957.79999999702,
+            "duration": 67,
+            "name": "self"
+          },
+          {
+            "startTime": 52027.099999997765,
+            "duration": 79,
+            "name": "self"
+          },
+          {
+            "startTime": 52160.699999999255,
+            "duration": 80,
+            "name": "self"
+          },
+          {
+            "startTime": 52241.699999999255,
+            "duration": 399,
+            "name": "self"
+          },
+          {
+            "startTime": 52641.699999999255,
+            "duration": 80,
+            "name": "self"
+          },
+          {
+            "startTime": 52733.39999999851,
+            "duration": 365,
+            "name": "self"
+          },
+          {
+            "startTime": 53099.89999999851,
+            "duration": 132,
+            "name": "self"
+          },
+          {
+            "startTime": 53243.699999999255,
+            "duration": 82,
+            "name": "self"
+          },
+          {
+            "startTime": 53327.5,
+            "duration": 443,
+            "name": "self"
+          },
+          {
+            "startTime": 53875.5,
+            "duration": 103,
+            "name": "self"
+          },
+          {
+            "startTime": 53989,
+            "duration": 77,
+            "name": "self"
+          },
+          {
+            "startTime": 54067.199999999255,
+            "duration": 61,
+            "name": "self"
+          },
+          {
+            "startTime": 54131.599999997765,
+            "duration": 73,
+            "name": "self"
+          },
+          {
+            "startTime": 54209.199999999255,
+            "duration": 55,
+            "name": "self"
+          },
+          {
+            "startTime": 54266.199999999255,
+            "duration": 57,
+            "name": "self"
+          },
+          {
+            "startTime": 54333.29999999702,
+            "duration": 78,
+            "name": "self"
+          },
+          {
+            "startTime": 54415.89999999851,
+            "duration": 56,
+            "name": "self"
+          },
+          {
+            "startTime": 54478.5,
+            "duration": 61,
+            "name": "self"
+          },
+          {
+            "startTime": 54542.79999999702,
+            "duration": 56,
+            "name": "self"
+          },
+          {
+            "startTime": 54603.199999999255,
+            "duration": 71,
+            "name": "self"
+          },
+          {
+            "startTime": 54693.89999999851,
+            "duration": 55,
+            "name": "self"
+          },
+          {
+            "startTime": 54750.79999999702,
+            "duration": 71,
+            "name": "self"
+          },
+          {
+            "startTime": 54825.5,
+            "duration": 65,
+            "name": "self"
+          },
+          {
+            "startTime": 54891.199999999255,
+            "duration": 355,
+            "name": "self"
+          },
+          {
+            "startTime": 55257.599999997765,
+            "duration": 76,
+            "name": "self"
+          },
+          {
+            "startTime": 55346.39999999851,
+            "duration": 71,
+            "name": "self"
+          },
+          {
+            "startTime": 55418.39999999851,
+            "duration": 381,
+            "name": "self"
+          },
+          {
+            "startTime": 55829.29999999702,
+            "duration": 106,
+            "name": "self"
+          },
+          {
+            "startTime": 55953.199999999255,
+            "duration": 111,
+            "name": "self"
+          },
+          {
+            "startTime": 56065,
+            "duration": 401,
+            "name": "self"
+          },
+          {
+            "startTime": 56503.599999997765,
+            "duration": 93,
+            "name": "self"
+          },
+          {
+            "startTime": 56608.89999999851,
+            "duration": 108,
+            "name": "self"
+          },
+          {
+            "startTime": 56733.099999997765,
+            "duration": 74,
+            "name": "self"
+          },
+          {
+            "startTime": 56842.599999997765,
+            "duration": 92,
+            "name": "self"
+          },
+          {
+            "startTime": 57051,
+            "duration": 105,
+            "name": "self"
+          },
+          {
+            "startTime": 57173.39999999851,
+            "duration": 83,
+            "name": "self"
+          },
+          {
+            "startTime": 57339.099999997765,
+            "duration": 73,
+            "name": "self"
+          },
+          {
+            "startTime": 57422.89999999851,
+            "duration": 80,
+            "name": "self"
+          },
+          {
+            "startTime": 57604.39999999851,
+            "duration": 79,
+            "name": "self"
+          },
+          {
+            "startTime": 57700.39999999851,
+            "duration": 92,
+            "name": "self"
+          },
+          {
+            "startTime": 57917.199999999255,
+            "duration": 111,
+            "name": "self"
+          },
+          {
+            "startTime": 58047.099999997765,
+            "duration": 115,
+            "name": "self"
+          },
+          {
+            "startTime": 58236.39999999851,
+            "duration": 82,
+            "name": "self"
+          },
+          {
+            "startTime": 58331.89999999851,
+            "duration": 91,
+            "name": "self"
+          },
+          {
+            "startTime": 58496.39999999851,
+            "duration": 66,
+            "name": "self"
+          },
+          {
+            "startTime": 58593.39999999851,
+            "duration": 92,
+            "name": "self"
+          },
+          {
+            "startTime": 58753.599999997765,
+            "duration": 91,
+            "name": "self"
+          },
+          {
+            "startTime": 58846.099999997765,
+            "duration": 377,
+            "name": "self"
+          },
+          {
+            "startTime": 59224.39999999851,
+            "duration": 104,
+            "name": "self"
+          },
+          {
+            "startTime": 59343.5,
+            "duration": 456,
+            "name": "self"
+          },
+          {
+            "startTime": 59801.39999999851,
+            "duration": 140,
+            "name": "self"
+          },
+          {
+            "startTime": 59953,
+            "duration": 103,
+            "name": "self"
+          },
+          {
+            "startTime": 60059.599999997765,
+            "duration": 814,
+            "name": "self"
+          },
+          {
+            "startTime": 60965.599999997765,
+            "duration": 167,
+            "name": "self"
+          },
+          {
+            "startTime": 61159.099999997765,
+            "duration": 159,
+            "name": "self"
+          },
+          {
+            "startTime": 61375.5,
+            "duration": 128,
+            "name": "self"
+          },
+          {
+            "startTime": 61526.099999997765,
+            "duration": 199,
+            "name": "self"
+          },
+          {
+            "startTime": 61726.099999997765,
+            "duration": 143,
+            "name": "self"
+          },
+          {
+            "startTime": 61955.39999999851,
+            "duration": 194,
+            "name": "self"
+          },
+          {
+            "startTime": 62150.79999999702,
+            "duration": 146,
+            "name": "self"
+          },
+          {
+            "startTime": 62312.699999999255,
+            "duration": 108,
+            "name": "self"
+          },
+          {
+            "startTime": 62446.099999997765,
+            "duration": 98,
+            "name": "self"
+          },
+          {
+            "startTime": 62552.099999997765,
+            "duration": 97,
+            "name": "self"
+          },
+          {
+            "startTime": 62673.599999997765,
+            "duration": 119,
+            "name": "self"
+          },
+          {
+            "startTime": 62826.79999999702,
+            "duration": 106,
+            "name": "self"
+          },
+          {
+            "startTime": 62934.199999999255,
+            "duration": 125,
+            "name": "self"
+          },
+          {
+            "startTime": 63073.79999999702,
+            "duration": 87,
+            "name": "self"
+          },
+          {
+            "startTime": 63162.099999997765,
+            "duration": 396,
+            "name": "self"
+          },
+          {
+            "startTime": 63570.79999999702,
+            "duration": 82,
+            "name": "self"
+          },
+          {
+            "startTime": 63673.599999997765,
+            "duration": 99,
+            "name": "self"
+          },
+          {
+            "startTime": 63774.29999999702,
+            "duration": 422,
+            "name": "self"
+          },
+          {
+            "startTime": 64255,
+            "duration": 113,
+            "name": "self"
+          },
+          {
+            "startTime": 64384.699999999255,
+            "duration": 98,
+            "name": "self"
+          },
+          {
+            "startTime": 64492,
+            "duration": 782,
+            "name": "self"
+          },
+          {
+            "startTime": 65347.699999999255,
+            "duration": 118,
+            "name": "self"
+          },
+          {
+            "startTime": 65499.79999999702,
+            "duration": 121,
+            "name": "self"
+          },
+          {
+            "startTime": 65629.89999999851,
+            "duration": 91,
+            "name": "self"
+          },
+          {
+            "startTime": 65729.59999999776,
+            "duration": 84,
+            "name": "self"
+          },
+          {
+            "startTime": 65836.89999999851,
+            "duration": 74,
+            "name": "self"
+          },
+          {
+            "startTime": 66014.39999999851,
+            "duration": 126,
+            "name": "self"
+          },
+          {
+            "startTime": 66162.09999999776,
+            "duration": 111,
+            "name": "self"
+          },
+          {
+            "startTime": 66277.89999999851,
+            "duration": 76,
+            "name": "self"
+          },
+          {
+            "startTime": 66367.89999999851,
+            "duration": 87,
+            "name": "self"
+          },
+          {
+            "startTime": 66523.09999999776,
+            "duration": 111,
+            "name": "self"
+          },
+          {
+            "startTime": 66691.79999999702,
+            "duration": 96,
+            "name": "self"
+          },
+          {
+            "startTime": 66791.39999999851,
+            "duration": 377,
+            "name": "self"
+          },
+          {
+            "startTime": 67169.89999999851,
+            "duration": 82,
+            "name": "self"
+          },
+          {
+            "startTime": 67263,
+            "duration": 392,
+            "name": "self"
+          },
+          {
+            "startTime": 67656.29999999702,
+            "duration": 134,
+            "name": "self"
+          },
+          {
+            "startTime": 67799.89999999851,
+            "duration": 90,
+            "name": "self"
+          },
+          {
+            "startTime": 67892.39999999851,
+            "duration": 446,
+            "name": "self"
+          },
+          {
+            "startTime": 68388,
+            "duration": 99,
+            "name": "self"
+          },
+          {
+            "startTime": 68497.29999999702,
+            "duration": 121,
+            "name": "self"
+          },
+          {
+            "startTime": 68639.89999999851,
+            "duration": 86,
+            "name": "self"
+          },
+          {
+            "startTime": 68770.89999999851,
+            "duration": 75,
+            "name": "self"
+          },
+          {
+            "startTime": 68848.19999999925,
+            "duration": 88,
+            "name": "self"
+          },
+          {
+            "startTime": 68944.59999999776,
+            "duration": 74,
+            "name": "self"
+          },
+          {
+            "startTime": 69022.89999999851,
+            "duration": 68,
+            "name": "self"
+          },
+          {
+            "startTime": 69097,
+            "duration": 76,
+            "name": "self"
+          },
+          {
+            "startTime": 69188.39999999851,
+            "duration": 72,
+            "name": "self"
+          },
+          {
+            "startTime": 69271.5,
+            "duration": 69,
+            "name": "self"
+          },
+          {
+            "startTime": 69354.29999999702,
+            "duration": 78,
+            "name": "self"
+          },
+          {
+            "startTime": 69444.79999999702,
+            "duration": 65,
+            "name": "self"
+          },
+          {
+            "startTime": 69520.69999999925,
+            "duration": 62,
+            "name": "self"
+          },
+          {
+            "startTime": 69597.5,
+            "duration": 64,
+            "name": "self"
+          },
+          {
+            "startTime": 69673.79999999702,
+            "duration": 68,
+            "name": "self"
+          },
+          {
+            "startTime": 69751.59999999776,
+            "duration": 69,
+            "name": "self"
+          },
+          {
+            "startTime": 69834.69999999925,
+            "duration": 69,
+            "name": "self"
+          },
+          {
+            "startTime": 69910.09999999776,
+            "duration": 72,
+            "name": "self"
+          },
+          {
+            "startTime": 69995.39999999851,
+            "duration": 76,
+            "name": "self"
+          },
+          {
+            "startTime": 70084.09999999776,
+            "duration": 79,
+            "name": "self"
+          },
+          {
+            "startTime": 70175.19999999925,
+            "duration": 88,
+            "name": "self"
+          },
+          {
+            "startTime": 70279,
+            "duration": 99,
+            "name": "self"
+          },
+          {
+            "startTime": 70389.89999999851,
+            "duration": 87,
+            "name": "self"
+          },
+          {
+            "startTime": 70487.29999999702,
+            "duration": 153,
+            "name": "self"
+          },
+          {
+            "startTime": 70644.09999999776,
+            "duration": 113,
+            "name": "self"
+          },
+          {
+            "startTime": 70759,
+            "duration": 68,
+            "name": "self"
+          },
+          {
+            "startTime": 70828.69999999925,
+            "duration": 61,
+            "name": "self"
+          },
+          {
+            "startTime": 70891.69999999925,
+            "duration": 61,
+            "name": "self"
+          },
+          {
+            "startTime": 70954.29999999702,
+            "duration": 68,
+            "name": "self"
+          },
+          {
+            "startTime": 71024,
+            "duration": 60,
+            "name": "self"
+          },
+          {
+            "startTime": 71085.5,
+            "duration": 59,
+            "name": "self"
+          },
+          {
+            "startTime": 71147,
+            "duration": 61,
+            "name": "self"
+          },
+          {
+            "startTime": 71209.5,
+            "duration": 60,
+            "name": "self"
+          },
+          {
+            "startTime": 71272.89999999851,
+            "duration": 58,
+            "name": "self"
+          },
+          {
+            "startTime": 71331.89999999851,
+            "duration": 68,
+            "name": "self"
+          },
+          {
+            "startTime": 71403.09999999776,
+            "duration": 74,
+            "name": "self"
+          },
+          {
+            "startTime": 71477.69999999925,
+            "duration": 69,
+            "name": "self"
+          },
+          {
+            "startTime": 71574.89999999851,
+            "duration": 60,
+            "name": "self"
+          },
+          {
+            "startTime": 71635.5,
+            "duration": 76,
+            "name": "self"
+          },
+          {
+            "startTime": 71714.59999999776,
+            "duration": 62,
+            "name": "self"
+          },
+          {
+            "startTime": 71799.19999999925,
+            "duration": 62,
+            "name": "self"
+          },
+          {
+            "startTime": 71910.59999999776,
+            "duration": 69,
+            "name": "self"
+          },
+          {
+            "startTime": 72047.5,
+            "duration": 64,
+            "name": "self"
+          },
+          {
+            "startTime": 72304.39999999851,
+            "duration": 56,
+            "name": "self"
+          }
+        ],
+        "longTasksOver50msCount": 257,
+        "maxLongTaskMs": 827,
+        "smoothness": {
+          "medianDeltaPx": 0,
+          "p95JitterPx": 30.126,
+          "maxDeltaRatio": 1,
+          "maxVelocityChangeRatio": 0
+        }
+      },
+      "patternB_constantScroll": {
+        "pattern": "Constant 1200px/s Scroll",
+        "frameCount": 33,
+        "durationMs": 10562.5,
+        "fps": 3.1,
+        "p50FrameTimeMs": 152.7,
+        "p95FrameTimeMs": 626.4,
+        "p99FrameTimeMs": 730.62,
+        "maxFrameTimeMs": 764,
+        "framesOver33ms": 33,
+        "framesOver50ms": 33,
+        "longTasks": [
+          {
+            "startTime": 77407.39999999851,
+            "duration": 381,
+            "name": "self"
+          },
+          {
+            "startTime": 77790,
+            "duration": 128,
+            "name": "self"
+          },
+          {
+            "startTime": 77932.79999999702,
+            "duration": 90,
+            "name": "self"
+          },
+          {
+            "startTime": 78028.59999999776,
+            "duration": 382,
+            "name": "self"
+          },
+          {
+            "startTime": 78412.69999999925,
+            "duration": 159,
+            "name": "self"
+          },
+          {
+            "startTime": 78586.79999999702,
+            "duration": 109,
+            "name": "self"
+          },
+          {
+            "startTime": 78697.29999999702,
+            "duration": 405,
+            "name": "self"
+          },
+          {
+            "startTime": 79103.5,
+            "duration": 205,
+            "name": "self"
+          },
+          {
+            "startTime": 79310,
+            "duration": 450,
+            "name": "self"
+          },
+          {
+            "startTime": 79760.39999999851,
+            "duration": 208,
+            "name": "self"
+          },
+          {
+            "startTime": 79971.89999999851,
+            "duration": 496,
+            "name": "self"
+          },
+          {
+            "startTime": 80468.59999999776,
+            "duration": 261,
+            "name": "self"
+          },
+          {
+            "startTime": 80745,
+            "duration": 130,
+            "name": "self"
+          },
+          {
+            "startTime": 80876.59999999776,
+            "duration": 342,
+            "name": "self"
+          },
+          {
+            "startTime": 81220.19999999925,
+            "duration": 217,
+            "name": "self"
+          },
+          {
+            "startTime": 81448.09999999776,
+            "duration": 141,
+            "name": "self"
+          },
+          {
+            "startTime": 81611.59999999776,
+            "duration": 123,
+            "name": "self"
+          },
+          {
+            "startTime": 81750.5,
+            "duration": 134,
+            "name": "self"
+          },
+          {
+            "startTime": 81887.89999999851,
+            "duration": 121,
+            "name": "self"
+          },
+          {
+            "startTime": 82010.09999999776,
+            "duration": 71,
+            "name": "self"
+          },
+          {
+            "startTime": 82082.29999999702,
+            "duration": 351,
+            "name": "self"
+          },
+          {
+            "startTime": 82433.69999999925,
+            "duration": 138,
+            "name": "self"
+          },
+          {
+            "startTime": 82586.39999999851,
+            "duration": 110,
+            "name": "self"
+          },
+          {
+            "startTime": 82709.89999999851,
+            "duration": 110,
+            "name": "self"
+          },
+          {
+            "startTime": 82820.89999999851,
+            "duration": 378,
+            "name": "self"
+          },
+          {
+            "startTime": 83200,
+            "duration": 134,
+            "name": "self"
+          },
+          {
+            "startTime": 83348.5,
+            "duration": 113,
+            "name": "self"
+          },
+          {
+            "startTime": 83466.59999999776,
+            "duration": 115,
+            "name": "self"
+          },
+          {
+            "startTime": 83582.39999999851,
+            "duration": 408,
+            "name": "self"
+          },
+          {
+            "startTime": 83992.19999999925,
+            "duration": 159,
+            "name": "self"
+          },
+          {
+            "startTime": 84162.59999999776,
+            "duration": 129,
+            "name": "self"
+          },
+          {
+            "startTime": 84308.89999999851,
+            "duration": 107,
+            "name": "self"
+          },
+          {
+            "startTime": 84416.69999999925,
+            "duration": 440,
+            "name": "self"
+          },
+          {
+            "startTime": 84857.69999999925,
+            "duration": 151,
+            "name": "self"
+          },
+          {
+            "startTime": 85026,
+            "duration": 105,
+            "name": "self"
+          },
+          {
+            "startTime": 85131.59999999776,
+            "duration": 374,
+            "name": "self"
+          },
+          {
+            "startTime": 85506.59999999776,
+            "duration": 153,
+            "name": "self"
+          },
+          {
+            "startTime": 85672.79999999702,
+            "duration": 98,
+            "name": "self"
+          },
+          {
+            "startTime": 85772.09999999776,
+            "duration": 415,
+            "name": "self"
+          },
+          {
+            "startTime": 86188.59999999776,
+            "duration": 179,
+            "name": "self"
+          },
+          {
+            "startTime": 86381,
+            "duration": 112,
+            "name": "self"
+          },
+          {
+            "startTime": 86494.19999999925,
+            "duration": 376,
+            "name": "self"
+          },
+          {
+            "startTime": 86871.09999999776,
+            "duration": 161,
+            "name": "self"
+          },
+          {
+            "startTime": 87044.79999999702,
+            "duration": 121,
+            "name": "self"
+          },
+          {
+            "startTime": 87167.29999999702,
+            "duration": 370,
+            "name": "self"
+          },
+          {
+            "startTime": 87538.29999999702,
+            "duration": 166,
+            "name": "self"
+          },
+          {
+            "startTime": 87718.69999999925,
+            "duration": 133,
+            "name": "self"
+          },
+          {
+            "startTime": 87854.39999999851,
+            "duration": 387,
+            "name": "self"
+          },
+          {
+            "startTime": 88243.39999999851,
+            "duration": 217,
+            "name": "self"
+          }
+        ],
+        "longTasksOver50msCount": 49,
+        "maxLongTaskMs": 496,
+        "smoothness": {
+          "medianDeltaPx": 80.992,
+          "p95JitterPx": 482.164,
+          "maxDeltaRatio": 7.43,
+          "maxVelocityChangeRatio": 0
+        }
+      },
+      "patternC_scrollbarJumps": {
+        "pattern": "Scrollbar Drag/Jumps",
+        "frameCount": 22,
+        "durationMs": 7340.3,
+        "fps": 3,
+        "p50FrameTimeMs": 163.1,
+        "p95FrameTimeMs": 691.82,
+        "p99FrameTimeMs": 711.11,
+        "maxFrameTimeMs": 715.5,
+        "framesOver33ms": 22,
+        "framesOver50ms": 22,
+        "longTasks": [
+          {
+            "startTime": 91070.59999999776,
+            "duration": 111,
+            "name": "self"
+          },
+          {
+            "startTime": 91186,
+            "duration": 364,
+            "name": "self"
+          },
+          {
+            "startTime": 91551.69999999925,
+            "duration": 136,
+            "name": "self"
+          },
+          {
+            "startTime": 91694.69999999925,
+            "duration": 424,
+            "name": "self"
+          },
+          {
+            "startTime": 92120.09999999776,
+            "duration": 152,
+            "name": "self"
+          },
+          {
+            "startTime": 92286,
+            "duration": 112,
+            "name": "self"
+          },
+          {
+            "startTime": 92398.69999999925,
+            "duration": 485,
+            "name": "self"
+          },
+          {
+            "startTime": 92885.59999999776,
+            "duration": 217,
+            "name": "self"
+          },
+          {
+            "startTime": 93113.09999999776,
+            "duration": 354,
+            "name": "self"
+          },
+          {
+            "startTime": 93468.59999999776,
+            "duration": 180,
+            "name": "self"
+          },
+          {
+            "startTime": 93665.79999999702,
+            "duration": 98,
+            "name": "self"
+          },
+          {
+            "startTime": 93764.5,
+            "duration": 363,
+            "name": "self"
+          },
+          {
+            "startTime": 94128.89999999851,
+            "duration": 132,
+            "name": "self"
+          },
+          {
+            "startTime": 94275.5,
+            "duration": 121,
+            "name": "self"
+          },
+          {
+            "startTime": 94423.79999999702,
+            "duration": 91,
+            "name": "self"
+          },
+          {
+            "startTime": 94516.09999999776,
+            "duration": 370,
+            "name": "self"
+          },
+          {
+            "startTime": 94887.89999999851,
+            "duration": 100,
+            "name": "self"
+          },
+          {
+            "startTime": 95001.39999999851,
+            "duration": 125,
+            "name": "self"
+          },
+          {
+            "startTime": 95148.29999999702,
+            "duration": 383,
+            "name": "self"
+          },
+          {
+            "startTime": 95532.09999999776,
+            "duration": 164,
+            "name": "self"
+          },
+          {
+            "startTime": 95709.29999999702,
+            "duration": 132,
+            "name": "self"
+          },
+          {
+            "startTime": 95861.5,
+            "duration": 121,
+            "name": "self"
+          },
+          {
+            "startTime": 95982.59999999776,
+            "duration": 381,
+            "name": "self"
+          },
+          {
+            "startTime": 96365,
+            "duration": 131,
+            "name": "self"
+          },
+          {
+            "startTime": 96510.89999999851,
+            "duration": 154,
+            "name": "self"
+          },
+          {
+            "startTime": 96666.89999999851,
+            "duration": 550,
+            "name": "self"
+          },
+          {
+            "startTime": 97218.29999999702,
+            "duration": 159,
+            "name": "self"
+          },
+          {
+            "startTime": 97393.69999999925,
+            "duration": 135,
+            "name": "self"
+          },
+          {
+            "startTime": 97535.79999999702,
+            "duration": 113,
+            "name": "self"
+          },
+          {
+            "startTime": 97652.69999999925,
+            "duration": 119,
+            "name": "self"
+          },
+          {
+            "startTime": 97772.89999999851,
+            "duration": 521,
+            "name": "self"
+          },
+          {
+            "startTime": 98297.5,
+            "duration": 121,
+            "name": "self"
+          },
+          {
+            "startTime": 98430.79999999702,
+            "duration": 89,
+            "name": "self"
+          },
+          {
+            "startTime": 98523.29999999702,
+            "duration": 486,
+            "name": "self"
+          },
+          {
+            "startTime": 99010.19999999925,
+            "duration": 150,
+            "name": "self"
+          }
+        ],
+        "longTasksOver50msCount": 35,
+        "maxLongTaskMs": 550,
+        "smoothness": {
+          "medianDeltaPx": 0,
+          "p95JitterPx": 608.211,
+          "maxDeltaRatio": 1,
+          "maxVelocityChangeRatio": 0
+        }
+      },
+      "patternD_keyboardJumps": {
+        "pattern": "Keyboard Chapter Jumps",
+        "frameCount": 35,
+        "durationMs": 8472.1,
+        "fps": 4.1,
+        "p50FrameTimeMs": 132,
+        "p95FrameTimeMs": 636.17,
+        "p99FrameTimeMs": 664.12,
+        "maxFrameTimeMs": 673.5,
+        "framesOver33ms": 35,
+        "framesOver50ms": 35,
+        "longTasks": [
+          {
+            "startTime": 100590.39999999851,
+            "duration": 136,
+            "name": "self"
+          },
+          {
+            "startTime": 100729.5,
+            "duration": 121,
+            "name": "self"
+          },
+          {
+            "startTime": 100853.19999999925,
+            "duration": 479,
+            "name": "self"
+          },
+          {
+            "startTime": 101339.19999999925,
+            "duration": 177,
+            "name": "self"
+          },
+          {
+            "startTime": 101521.79999999702,
+            "duration": 130,
+            "name": "self"
+          },
+          {
+            "startTime": 101654.19999999925,
+            "duration": 128,
+            "name": "self"
+          },
+          {
+            "startTime": 101794.5,
+            "duration": 116,
+            "name": "self"
+          },
+          {
+            "startTime": 101911.39999999851,
+            "duration": 405,
+            "name": "self"
+          },
+          {
+            "startTime": 102318,
+            "duration": 220,
+            "name": "self"
+          },
+          {
+            "startTime": 102542.19999999925,
+            "duration": 113,
+            "name": "self"
+          },
+          {
+            "startTime": 102659.59999999776,
+            "duration": 113,
+            "name": "self"
+          },
+          {
+            "startTime": 102775,
+            "duration": 468,
+            "name": "self"
+          },
+          {
+            "startTime": 103244.79999999702,
+            "duration": 170,
+            "name": "self"
+          },
+          {
+            "startTime": 103420.09999999776,
+            "duration": 103,
+            "name": "self"
+          },
+          {
+            "startTime": 103527,
+            "duration": 115,
+            "name": "self"
+          },
+          {
+            "startTime": 103676.09999999776,
+            "duration": 380,
+            "name": "self"
+          },
+          {
+            "startTime": 104057,
+            "duration": 180,
+            "name": "self"
+          },
+          {
+            "startTime": 104244.89999999851,
+            "duration": 128,
+            "name": "self"
+          },
+          {
+            "startTime": 104395.39999999851,
+            "duration": 90,
+            "name": "self"
+          },
+          {
+            "startTime": 104494.5,
+            "duration": 73,
+            "name": "self"
+          },
+          {
+            "startTime": 104581.29999999702,
+            "duration": 99,
+            "name": "self"
+          },
+          {
+            "startTime": 104682,
+            "duration": 90,
+            "name": "self"
+          },
+          {
+            "startTime": 104773.19999999925,
+            "duration": 411,
+            "name": "self"
+          },
+          {
+            "startTime": 105196.59999999776,
+            "duration": 110,
+            "name": "self"
+          },
+          {
+            "startTime": 105317.5,
+            "duration": 103,
+            "name": "self"
+          },
+          {
+            "startTime": 105434.39999999851,
+            "duration": 91,
+            "name": "self"
+          },
+          {
+            "startTime": 105527,
+            "duration": 402,
+            "name": "self"
+          },
+          {
+            "startTime": 105931,
+            "duration": 233,
+            "name": "self"
+          },
+          {
+            "startTime": 106170.19999999925,
+            "duration": 169,
+            "name": "self"
+          },
+          {
+            "startTime": 106357.09999999776,
+            "duration": 114,
+            "name": "self"
+          },
+          {
+            "startTime": 106471.29999999702,
+            "duration": 368,
+            "name": "self"
+          },
+          {
+            "startTime": 106841.09999999776,
+            "duration": 167,
+            "name": "self"
+          },
+          {
+            "startTime": 107012.69999999925,
+            "duration": 143,
+            "name": "self"
+          },
+          {
+            "startTime": 107158.39999999851,
+            "duration": 131,
+            "name": "self"
+          },
+          {
+            "startTime": 107303.69999999925,
+            "duration": 110,
+            "name": "self"
+          },
+          {
+            "startTime": 107414.89999999851,
+            "duration": 359,
+            "name": "self"
+          },
+          {
+            "startTime": 107774.89999999851,
+            "duration": 149,
+            "name": "self"
+          },
+          {
+            "startTime": 107928.79999999702,
+            "duration": 95,
+            "name": "self"
+          },
+          {
+            "startTime": 108028.19999999925,
+            "duration": 105,
+            "name": "self"
+          },
+          {
+            "startTime": 108147.5,
+            "duration": 96,
+            "name": "self"
+          },
+          {
+            "startTime": 108244.59999999776,
+            "duration": 394,
+            "name": "self"
+          },
+          {
+            "startTime": 108639.89999999851,
+            "duration": 192,
+            "name": "self"
+          },
+          {
+            "startTime": 108836.29999999702,
+            "duration": 92,
+            "name": "self"
+          },
+          {
+            "startTime": 108931,
+            "duration": 129,
+            "name": "self"
+          },
+          {
+            "startTime": 109072.79999999702,
+            "duration": 107,
+            "name": "self"
+          },
+          {
+            "startTime": 109180.89999999851,
+            "duration": 349,
+            "name": "self"
+          },
+          {
+            "startTime": 109531.59999999776,
+            "duration": 154,
+            "name": "self"
+          }
+        ],
+        "longTasksOver50msCount": 47,
+        "maxLongTaskMs": 479,
+        "smoothness": {
+          "medianDeltaPx": 16.349,
+          "p95JitterPx": 463.346,
+          "maxDeltaRatio": 40.025,
+          "maxVelocityChangeRatio": 0
+        }
+      },
+      "patternE_cometGlides": {
+        "pattern": "Comet-Spawn During Glides",
+        "frameCount": 27,
+        "durationMs": 9513.9,
+        "fps": 2.8,
+        "p50FrameTimeMs": 465.2,
+        "p95FrameTimeMs": 595.24,
+        "p99FrameTimeMs": 617.82,
+        "maxFrameTimeMs": 625,
+        "framesOver33ms": 27,
+        "framesOver50ms": 27,
+        "longTasks": [
+          {
+            "startTime": 111563.09999999776,
+            "duration": 148,
+            "name": "self"
+          },
+          {
+            "startTime": 111719.19999999925,
+            "duration": 359,
+            "name": "self"
+          },
+          {
+            "startTime": 112079.89999999851,
+            "duration": 208,
+            "name": "self"
+          },
+          {
+            "startTime": 112304.79999999702,
+            "duration": 126,
+            "name": "self"
+          },
+          {
+            "startTime": 112433.89999999851,
+            "duration": 365,
+            "name": "self"
+          },
+          {
+            "startTime": 112799.89999999851,
+            "duration": 255,
+            "name": "self"
+          },
+          {
+            "startTime": 113060.5,
+            "duration": 447,
+            "name": "self"
+          },
+          {
+            "startTime": 113508.59999999776,
+            "duration": 112,
+            "name": "self"
+          },
+          {
+            "startTime": 113622.5,
+            "duration": 371,
+            "name": "self"
+          },
+          {
+            "startTime": 113993.69999999925,
+            "duration": 155,
+            "name": "self"
+          },
+          {
+            "startTime": 114162.79999999702,
+            "duration": 96,
+            "name": "self"
+          },
+          {
+            "startTime": 114260.09999999776,
+            "duration": 362,
+            "name": "self"
+          },
+          {
+            "startTime": 114623.39999999851,
+            "duration": 135,
+            "name": "self"
+          },
+          {
+            "startTime": 114772.69999999925,
+            "duration": 133,
+            "name": "self"
+          },
+          {
+            "startTime": 114913.89999999851,
+            "duration": 109,
+            "name": "self"
+          },
+          {
+            "startTime": 115041.29999999702,
+            "duration": 147,
+            "name": "self"
+          },
+          {
+            "startTime": 115191.19999999925,
+            "duration": 197,
+            "name": "self"
+          },
+          {
+            "startTime": 115391.69999999925,
+            "duration": 518,
+            "name": "self"
+          },
+          {
+            "startTime": 115911.19999999925,
+            "duration": 108,
+            "name": "self"
+          },
+          {
+            "startTime": 116040.79999999702,
+            "duration": 90,
+            "name": "self"
+          },
+          {
+            "startTime": 116132.09999999776,
+            "duration": 395,
+            "name": "self"
+          },
+          {
+            "startTime": 116527.69999999925,
+            "duration": 136,
+            "name": "self"
+          },
+          {
+            "startTime": 116702.39999999851,
+            "duration": 139,
+            "name": "self"
+          },
+          {
+            "startTime": 116848.19999999925,
+            "duration": 405,
+            "name": "self"
+          },
+          {
+            "startTime": 117254.79999999702,
+            "duration": 178,
+            "name": "self"
+          },
+          {
+            "startTime": 117454.29999999702,
+            "duration": 96,
+            "name": "self"
+          },
+          {
+            "startTime": 117551.69999999925,
+            "duration": 368,
+            "name": "self"
+          },
+          {
+            "startTime": 117920.79999999702,
+            "duration": 96,
+            "name": "self"
+          },
+          {
+            "startTime": 118039.89999999851,
+            "duration": 366,
+            "name": "self"
+          },
+          {
+            "startTime": 118406.89999999851,
+            "duration": 95,
+            "name": "self"
+          },
+          {
+            "startTime": 118526.69999999925,
+            "duration": 76,
+            "name": "self"
+          },
+          {
+            "startTime": 118603.89999999851,
+            "duration": 451,
+            "name": "self"
+          },
+          {
+            "startTime": 119055.89999999851,
+            "duration": 143,
+            "name": "self"
+          },
+          {
+            "startTime": 119225.39999999851,
+            "duration": 99,
+            "name": "self"
+          },
+          {
+            "startTime": 119337.59999999776,
+            "duration": 412,
+            "name": "self"
+          },
+          {
+            "startTime": 119750.89999999851,
+            "duration": 158,
+            "name": "self"
+          },
+          {
+            "startTime": 119931.39999999851,
+            "duration": 93,
+            "name": "self"
+          },
+          {
+            "startTime": 120034.29999999702,
+            "duration": 347,
+            "name": "self"
+          },
+          {
+            "startTime": 120382.29999999702,
+            "duration": 163,
+            "name": "self"
+          },
+          {
+            "startTime": 120567.79999999702,
+            "duration": 367,
+            "name": "self"
+          },
+          {
+            "startTime": 120935.59999999776,
+            "duration": 198,
+            "name": "self"
+          },
+          {
+            "startTime": 121156.19999999925,
+            "duration": 74,
+            "name": "self"
+          },
+          {
+            "startTime": 121231,
+            "duration": 346,
+            "name": "self"
+          },
+          {
+            "startTime": 121578.29999999702,
+            "duration": 126,
+            "name": "self"
+          }
+        ],
+        "longTasksOver50msCount": 44,
+        "maxLongTaskMs": 518,
+        "smoothness": {
+          "medianDeltaPx": 73.885,
+          "p95JitterPx": 542.754,
+          "maxDeltaRatio": 8.845,
+          "maxVelocityChangeRatio": 0
+        }
+      }
+    },
+    "summary": {
+      "overallP95Ms": 691.82,
+      "overallP99Ms": 730.62,
+      "totalLongTasksOver50ms": 432,
+      "totalFramesOver33ms": 365
+    }
+  }
+}

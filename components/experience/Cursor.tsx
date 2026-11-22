@@ -26,6 +26,7 @@ function getPointerFineSnapshot(): boolean {
 export function Cursor() {
   const innerRef = useRef<HTMLDivElement>(null);
   const outerRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
   const magneticElRef = useRef<HTMLElement | null>(null);
 
   const enabled = useSyncExternalStore(
@@ -100,13 +101,17 @@ export function Cursor() {
 
       if (outerRef.current) {
         const isHovered = state.cursorHovered;
-        const size = isHovered ? 64 : 40;
+        const hasLabel = !!state.cursorLabel;
+        const size = hasLabel ? 72 : isHovered ? 64 : 40;
         const halfSize = size / 2;
         outerRef.current.style.transform = `translate3d(${state.outerCursorX - halfSize}px, ${state.outerCursorY - halfSize}px, 0)`;
         outerRef.current.style.width = `${size}px`;
         outerRef.current.style.height = `${size}px`;
-        outerRef.current.style.backgroundColor = isHovered ? 'rgba(34, 169, 162, 0.12)' : 'transparent';
-        outerRef.current.style.borderColor = isHovered ? 'rgba(34, 169, 162, 0.8)' : 'rgba(255, 255, 255, 0.7)';
+        outerRef.current.style.backgroundColor = isHovered || hasLabel ? 'rgba(34, 169, 162, 0.14)' : 'transparent';
+        outerRef.current.style.borderColor = isHovered || hasLabel ? 'rgba(34, 169, 162, 0.85)' : 'rgba(255, 255, 255, 0.7)';
+        if (labelRef.current) {
+          labelRef.current.textContent = state.cursorLabel || '';
+        }
       }
     });
 
@@ -135,9 +140,14 @@ export function Cursor() {
       {/* Outer Ring lerps at 0.15/frame and expands on hover (§E5) */}
       <div
         ref={outerRef}
-        className="custom-cursor cursor-outer fixed top-0 left-0 w-[40px] h-[40px] rounded-full border-[1.5px] border-white/70 pointer-events-none z-[9998] transition-[width,height,background-color,border-color] duration-300 ease-out will-change-transform"
+        className="custom-cursor cursor-outer fixed top-0 left-0 w-[40px] h-[40px] rounded-full border-[1.5px] border-white/70 pointer-events-none z-[9998] transition-[width,height,background-color,border-color] duration-300 ease-out will-change-transform flex items-center justify-center overflow-hidden"
         aria-hidden="true"
-      />
+      >
+        <span
+          ref={labelRef}
+          className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#65DCD0] select-none pointer-events-none"
+        />
+      </div>
     </>
   );
 }

@@ -142,6 +142,17 @@ const TestimonialPlate = React.memo(function TestimonialPlate({
   const [carouselPaused, setCarouselPaused] = useState(false);
   const testimonialTouchStartXRef = useRef(0);
 
+  // Sync active testimonial with 3D constellation star
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('inkit-constellation-node', {
+          detail: { type: 'testimonials', index: testimonialIdx },
+        })
+      );
+    }
+  }, [testimonialIdx]);
+
   useEffect(() => {
     if (typeof document === 'undefined') return;
 
@@ -843,6 +854,28 @@ export function Slides() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Constellation synchronization for Chapter 2 Milestones
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('inkit-constellation-node', {
+          detail: { type: 'milestones', index: milestoneIdx },
+        })
+      );
+    }
+  }, [milestoneIdx]);
+
+  // Constellation synchronization for Chapter 3 Service Families
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('inkit-constellation-node', {
+          detail: { type: 'families', index: -1, familyIndex: activeFamilyIdx },
+        })
+      );
+    }
+  }, [activeFamilyIdx]);
+
   // Intro Coordination (§D)
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -1541,11 +1574,21 @@ export function Slides() {
                             window.dispatchEvent(
                               new CustomEvent('inkit-satellite-highlight', { detail: { index: idx } })
                             );
+                            window.dispatchEvent(
+                              new CustomEvent('inkit-constellation-node', {
+                                detail: { type: 'families', index: sIdx, familyIndex: idx },
+                              })
+                            );
                           }
                         }}
                         onMouseLeave={() => {
                           if (typeof window !== 'undefined') {
                             window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
+                            window.dispatchEvent(
+                              new CustomEvent('inkit-constellation-node', {
+                                detail: { type: 'families', index: -1, familyIndex: idx },
+                              })
+                            );
                           }
                         }}
                         className="service-row service-row-item chapter-item-row py-1 sm:py-1.5 px-2 sm:px-2.5 rounded-lg border border-white/[0.08] hover:border-[#22A9A2]/50 hover:bg-white/[0.04] transition-all duration-200 group block"

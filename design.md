@@ -1,8 +1,8 @@
 # Ink IT Solutions — Comprehensive Design System & Implementation Architecture ("DESIGN.md")
 
-> **Document Status:** Authoritative Design System Specification & Complete Implementation Dossier (v5.3 "Imprint" Production)  
-> **Design Codename:** "Fingerprint Futurism: Imprint v5.3" (9-Chapter Continuity, C2 Smooth Progression, Grounded Intro Mark & Master IA Footer)  
-> **Source of Truth:** Production codebase (`app/`, `components/experience/`, `components/brand/`, `data/`, `public/brand/`) and verified live crawl (`https://inkitsolutions.com.au`)  
+> **Document Status:** Authoritative Design System Specification & Complete Implementation Dossier (v5.4 "Imprint: Volumetric Deep Space" Production)  
+> **Design Codename:** "Fingerprint Futurism: Imprint v5.4" (Volumetric Deep Space, 9-Chapter Continuity, C2 Smooth Progression, Grounded Intro Mark, Master IA Footer, Global Cross-Route Chrome & Volumetric Sculpted Core)  
+> **Source of Truth:** Production codebase (`app/`, `components/experience/`, `components/brand/`, `components/transition/`, `data/`, `public/brand/`) and verified live crawl (`https://inkitsolutions.com.au`)  
 > **Core Concept:** "Ink meets Architecture" — One cinematic 3D experience with the 16-ridge Ink IT fingerprint planet at its core, orbiting capability satellites, and dark, enterprise-trustworthy luxury across all routes.  
 > **Tech Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS v4 · Three.js (r187) · React Three Fiber (`@react-three/fiber`) · `@react-three/drei` · Motion (`motion/react`) · GSAP.  
 > **Brand Protagonist:** 16-Ridge Ink IT Fingerprint Mark (`#22A9A2`, `/public/brand/ink-fingerprint-mark.svg`, `ridge-00` through `ridge-15`).  
@@ -12,29 +12,33 @@
 
 ## 1. Executive Summary & Design System Identity
 
-The Ink IT Solutions platform represents **"Fingerprint Futurism"** elevated to **"Imprint" (v5.2)** — a single unified cinematic stage where enterprise cloud precision converges with organic biometric warmth.
+The Ink IT Solutions platform represents **"Fingerprint Futurism"** elevated to **"Imprint" (v5.3 Production)** — a single unified cinematic stage where enterprise cloud precision converges with organic biometric warmth.
 
-- **"Ink" (Organic Warmth):** Fluid liquid-ridge wave backdrop shader, organic wave section transitions, and the signature 16-ridge biometric fingerprint planet mark.
-- **"Architecture" (Enterprise Rigor):** Hairline structural grid with scroll-drifting nodes, stories progress bar, razor borders (`1px solid rgba(255, 255, 255, 0.12)`), Keplerian orbital planes, and monospace telemetry strictly isolated to verified metrics.
-- **The Fingerprint as Celestial Planet:** The authentic 16-ridge Ink IT mark is rendered in 3D WebGL as an illuminated planet core with extruded spherical relief ridges, rotating smoothly with mouse tilt and scroll inertia. Ink IT's 4 capability families orbit as physical satellites with real-time colored point-light spill.
-- **Single Canvas, Universal Ambient Layer:** Exactly one `<canvas id="webgl">` mounts across the entire site. On the homepage, it executes the full scroll director (900vh camera sweep). On inner pages, it transitions smoothly (via a 600ms tween without remounting) into **Ambient Mode** — parked top-right ($\approx 18\text{vh}$, 35% emissive) with attenuated motes.
-- **Enterprise Credibility & Document Flow:** Seamless transition from the 900vh scroll-driven 3D stage into normal document flow featuring the **Client Logo Showcase** (22+ verified enterprise client logos), the **Partnerships & Accreditations Showcase** (SAP Gold Partner, SAP Maturity Award 2025, Oracle Partner CoE, ISO 27001 ISMS), and the comprehensive **5-Column Enterprise Footer**.
+- **"Ink" (Organic Warmth):** Fluid liquid-ridge wave backdrop shader, organic wave section transitions, curvilinear ridge crest crowning, and the signature 16-ridge biometric fingerprint planet mark.
+- **"Architecture" (Enterprise Rigor):** Hairline structural grid with GPU `translate3d` drifting nodes, 9-dash stories progress rail, razor borders (`1px solid rgba(255, 255, 255, 0.12)`), Keplerian orbital planes, and monospace telemetry strictly isolated to verified metrics (`[data-numeric]`).
+- **The Fingerprint as Celestial Planet:** The authentic 16-ridge Ink IT mark is rendered in 3D WebGL as an illuminated planet core with volumetric 3D extruded ridges, curvilinear crest crowning, organic convex dome, and baked dual-pass vertex colors (`#01120F → #0FB5A0 → #6EFFF0`). Ink IT's 4 capability families orbit as physical satellites with real-time colored point-light spill.
+- **Single Canvas, Universal Ambient Layer:** Exactly one `<canvas id="webgl">` mounts across the entire site. On the homepage, it executes the full scroll director (1320vh camera sweep across 9 chapters). On inner pages, it transitions smoothly (via a 600ms tween without remounting) into **Ambient Mode** — parked top-right ($\approx 18\text{vh}$, 35% emissive) with attenuated motes.
+- **Continuous 9-Chapter Stage Progression:** The entire narrative sequence is structured as 9 continuous spatial chapters (`CHAPTER_SCREENS`, 12.2 chapter screens, 1320vh total physical height) with $C^2$-continuous quintic polynomial hold-and-glide stage interpolation ($\Delta \le 2\times 10^{-4}$), smoothly pulling client proof (Chapter 7), accredited partnerships (Chapter 8), and consultation CTA (Chapter 9) directly into the 3D WebGL stage before transitioning into the master footer.
+- **Global Cross-Route Header & Chrome Ready Contract:** The unified site header lives directly in the root layout (`app/layout.tsx`), persisting seamlessly across all routes (`/`, `/services`, `/products`, `/case-study`, `/our-story`, `/gcc`, `/blog`, `/contact-us`, legal pages). Header visibility and stage chrome are governed by a robust `data-chrome="pending" → "ready"` contract with a 7.5s failsafe timer and pre-hydration bypass sync script.
+- **Biometric Page Transitions:** Intra-site client route transitions (`TransitionProvider.tsx`, `TransitionOverlay.tsx`) execute a synchronized biometric sequence featuring the 16-ridge SVG path animation, brand lockup, Geist Mono telemetry counter, and circular iris wipe.
+- **Master IA Enterprise Footer:** Seamless transition from the 1320vh stage into normal document flow featuring the **12-Column Master IA Footer** with flat credentials row (SAP Gold, Oracle Partner CoE, ISO 27001 ISMS), 25 verified services across 4 families in 2 sub-columns (with mobile accordion), 6 live office locations (`data/offices.ts`) with click-to-copy toast, rate-limited newsletter API, and 3D canvas horizon arc integration (`FOOTER_STAGE_CONFIG`: $cx=0.5, cy=1.5, \varnothing=1.5, \text{dim}=0.8$).
 - **Absolute Content Truth:** Every string, stat, office address, milestone, and testimonial is programmatically validated against the live website via `scripts/scrape-live.ts` and `data/live/*.json`. Zero invented services, metrics, or testimonials.
-- **Anti-Gimmick Guarantee:** Cartoon characters, mascots, floating disembodied limbs, and playful animation states (`juggle`, `celebrate`, `present`, `think`) are permanently banned across all files, enforced by ESLint and Playwright (`qa/no-mascot.spec.ts`).
+- **Anti-Gimmick Guarantee:** Cartoon characters, mascots, floating disembodied limbs, and playful animation states (`juggle`, `celebrate`, `present`, `think`) are permanently banned across all files, enforced by ESLint (`no-restricted-imports`) and Playwright (`qa/no-mascot.spec.ts`).
 
 ```
        ORGANIC ("Ink")                          ARCHITECTURAL ("Structure")
  ┌───────────────────────────────┐          ┌──────────────────────────────────┐
  │ • Liquid Sine-Ridge Shader    │    +     │ • 5-Line Hairline Grid + Motes   │
  │ • 16-Ridge Biometric Relief   │          │ • Single Fixed WebGL Canvas      │
- │ • Organic Wave Transitions    │          │ • 900vh Inertial Scroll Model    │
+ │ • Curvilinear Crest Crowning  │          │ • 1320vh Inertial Scroll Model   │
+ │ • Organic Wave Transitions    │          │ • 9 Continuous Story Chapters    │
  │ • Chiaroscuro Atmospheric Rim │          │ • Strict Monospace Data Diet     │
  └───────────────────────────────┘          └──────────────────────────────────┘
                  │                                            │
                  └───────────────────────┬────────────────────┘
                                          ▼
-                   "FINGERPRINT FUTURISM: IMPRINT" (v5.2)
-             Spatial Midnight · Planetary Core · Inertial Scroll Sweep
+                   "FINGERPRINT FUTURISM: IMPRINT" (v5.3)
+             Spatial Midnight · Planetary Core · 9-Chapter Continuous Sweep
 ```
 
 ### 1.1 Architecture Evolution Log
@@ -45,17 +49,21 @@ The Ink IT Solutions platform represents **"Fingerprint Futurism"** elevated to 
 | **v3.0** | Fingerprint Futurism Baseline | Introduced 3D fingerprint core, but mixed light cream surfaces with dark canvases, causing visual jarring. |
 | **v4.3** | Spatial Midnight Elevation | Elevated the entire platform to Spatial Midnight (`#050B17`). Implemented content protection zones and Drei `<View>` ports. |
 | **v5.0** | "Imprint" (Scroll-Directed Planet) | Unified the homepage into one cinematic 3D experience: single fixed WebGL canvas, 900vh inertial scroll engine, 324° camera sweep, 4 capability satellites, 7 editorial chapter slides. |
-| **v5.1** | Content Truth, Fidelity & Site-Wide Coverage | Corrected all content against live crawl (`scrape-live.ts`), restored exact sine-ridge shader (`WaveBackdrop.tsx`), eliminated Ch1 glass card (bare type + radial scrim), aligned planet framing (centre $x=27\% \pm 2\%$, diameter $58\text{--}64\%$), restored reference dolly ($r = 4.2 - \sin(\text{scroll}\cdot\pi)\cdot 0.6$, idle spin $0.02\text{ rad/s}$), resolved real nav routes, established shared canvas ambient mode, and integrated live data verification layer (`data/`). |
-| **v5.2** | **"Imprint" v5.2 — UX Repair, Kinetic Typography, Intro Loader & Interaction Layer** | Systematic engineering overhaul across 6 dedicated phases: (A) Contiguous chapter partition $[0, 1]$ with $\pm 0.008$ hysteresis, center-anchored safe area grid, `--fit` font scaling ($\ge 0.72$), 120px header scrim; (B) Plus Jakarta Sans 800 display typography, inline-block word wrappers eliminating mid-word breaks, 4-state kinetic type lifecycle; (C) Screen-space stage placement (`stage.ts`, `SceneRoot.tsx`, locked camera at $(0, 0, 7)$, FOV 38), 16 ridges extruded to depth 0.07 with conformal projection, 0.008 fine orbit ribbons with near-plane guard, dense physical satellite materials ($r=0.065 \implies 2.7\%$ vh), calibrated chiaroscuro lighting eliminating text-zone glare ($L_{95} \le 0.042 \le 0.16$), NCC = 0.6189; (D) Deterministic 4-phase Intro Loader ($\ge 2.5$s, measured 4.4s) using official SVG ridge drawing, radial circular iris transition, server-rendered via `IntroController.tsx` with `useSyncExternalStore`, background focus trap, CLS 0.0000; (E) Complete Interaction Layer: 7-dash story rail (`aria-current="step"`), global numeric keyboard nav (1–7), arrow keys, Command Palette (⌘K / Ctrl+K), 3D planet drag with inertia (0.92) & 1.2s spring-back, capability satellites click-to-sub-beat, interactive capability tabs, 12-milestone scrubber (2014–2026), 9-client testimonial carousel, click-to-copy email with toast; (F) Automated quality gate verification across all 6 reference viewports (1918×917, 1536×730, 1366×657, 1440×900, 768×1024, 390×844), P99 frame duration $\le 50$ms (41.80ms), 0 console errors, 100% pass rate (49/49 checks green). |
-| **v5.3** | **"Imprint" v5.3 — 9-Chapter Continuity, C2 Smooth Progression, Grounded Intro Mark & Master IA Footer** | Architectural evolution across Phases 4–6: (A) 9-Chapter Cinematic Sweep (`CHAPTER_SCREENS`), pulling Our Clients (Ch 7), Partners & Accreditations (Ch 8), and Ready to Imprint Consultation CTA (Ch 9) into the continuous scroll director stage; (B) $C^2$-continuous hold-and-glide transition smoother using quintic polynomial easing $S(u) = 6u^5 - 15u^4 + 10u^3$ with zero velocity and acceleration at boundaries ($\Delta \le 2\times 10^{-4}$), eliminating discrete stage leaps; (C) Intro mark purity: official 16-ridge SVG path animation strictly matching brand geometry (`stroke-dashoffset`) with zero unverified labels or mascots; (D) Master IA 12-column footer redesign: flat single-row credentials (SAP Gold, Oracle Partner CoE, ISO 27001 ISMS) with zero card-in-card, 25 services in 2 sub-columns (collapsible mobile accordion), 6 live office locations (`data/offices.ts`) with click-to-copy toast, 4 centered 44×44px social icon buttons, sliding-window rate-limited newsletter API with honeypot & duplicate detection, and hold-and-glide canvas horizon arc stage integration (`FOOTER_STAGE_CONFIG`: $cx=0.5, cy=1.5, \varnothing=1.5, \text{dim}=0.8$); (E) Comprehensive 5-gate Playwright verification suite passing 100% (SSIM $\ge 0.98$, 0 nested cards, 0 broken links). |
+| **v5.1** | Content Truth, Fidelity & Site-Wide Coverage | Corrected all content against live crawl (`scrape-live.ts`), restored exact sine-ridge shader (`WaveBackdrop.tsx`), eliminated Ch1 glass card (bare type + radial scrim), aligned planet framing (centre $x=27\% \pm 2\%$, diameter $58\text{--}64\%$), restored reference dolly, resolved real nav routes, established shared canvas ambient mode, and integrated live data verification layer (`data/`). |
+| **v5.2** | UX Repair, Kinetic Typography, Intro Loader & Interaction Layer | Systematic engineering overhaul across 6 dedicated phases: (A) Contiguous chapter partition $[0, 1]$ with $\pm 0.008$ hysteresis, center-anchored safe area grid, `--fit` font scaling ($\ge 0.72$), 120px header scrim; (B) Plus Jakarta Sans 800 display typography, inline-block word wrappers eliminating mid-word breaks, 4-state kinetic type lifecycle; (C) Screen-space stage placement (`stage.ts`, `SceneRoot.tsx`, locked camera at $(0, 0, 7)$, FOV 38), 16 ridges extruded to depth 0.07 with conformal projection, 0.008 fine orbit ribbons with near-plane guard, dense physical satellite materials ($r=0.065 \implies 2.7\%$ vh), calibrated chiaroscuro lighting eliminating text-zone glare ($L_{95} \le 0.042 \le 0.16$), NCC = 0.6189; (D) Deterministic 4-phase Intro Loader ($\ge 2.5$s, measured 4.4s) using official SVG ridge drawing, radial circular iris transition, server-rendered via `IntroController.tsx` with `useSyncExternalStore`, background focus trap, CLS 0.0000; (E) Complete Interaction Layer: 7-dash story rail (`aria-current="step"`), global numeric keyboard nav (1–7), arrow keys, Command Palette (⌘K / Ctrl+K), 3D planet drag with inertia (0.92) & 1.2s spring-back, capability satellites click-to-sub-beat, interactive capability tabs, 12-milestone scrubber (2014–2026), 9-client testimonial carousel, click-to-copy email with toast; (F) Automated quality gate verification across all 6 reference viewports (1918×917, 1536×730, 1366×657, 1440×900, 768×1024, 390×844), P99 frame duration $\le 50$ms (41.80ms), 0 console errors, 100% pass rate. |
+| **v5.3 Production** | **9-Chapter Continuity, C2 Smooth Progression, Grounded Intro Mark, Master IA Footer, Global Chrome & Volumetric Core** | Production flagship milestone: (A) 9-Chapter Continuous Story Stage (`CHAPTER_SCREENS`: 12.2 screens, 1320vh container), pulling Our Clients (Ch 7), Partners & Accreditations (Ch 8), and Ready to Imprint Consultation CTA (Ch 9) into the 3D scroll director stage; (B) $C^2$-continuous hold-and-glide transition smoother using quintic polynomial easing $S(u) = 6u^5 - 15u^4 + 10u^3$ with zero velocity and acceleration at boundaries ($\Delta \le 2\times 10^{-4}$); (C) Intro mark purity: official 16-ridge SVG path animation strictly matching brand geometry with SSIM $\ge 0.98$ (measured 0.9803 vs SVG mark) and zero unverified labels or mascots; (D) Global cross-route Header in `app/layout.tsx` with `data-chrome="ready"` state machine, 7.5s failsafe timer, pre-hydration bypass sync script, condensed scroll state (>80px or scroll > 0.08), and 6 desktop nav items: Services, Products, Case Studies, Our story, Media, CoE; (E) Volumetric 3D Sculpted Fingerprint Core (`Planet.tsx`) with curvilinear crest crowning (`distToSegment`, `crownElevation`), global organic convex dome, dual-pass vertex colors (`#01120F → #0FB5A0 → #6EFFF0`), physical clearcoat/iridescence/sheen material, and interactive click ripple wave; (F) Hardware-accelerated GPU `translate3d` grid dots; (G) Biometric page transition overlay (`TransitionOverlay.tsx`) for client-side routing; (H) Master IA 12-column footer redesign: flat credentials row (SAP Gold, Oracle Partner CoE, ISO 27001 ISMS) with zero card-in-card, 25 services in 2 sub-columns (collapsible mobile accordion), 6 live office locations (`data/offices.ts`) with click-to-copy toast, rate-limited newsletter API with honeypot & duplicate detection, and hold-and-glide canvas horizon arc stage integration (`FOOTER_STAGE_CONFIG`: $cx=0.5, cy=1.5, \varnothing=1.5, \text{dim}=0.8$); (I) Comprehensive 5-gate Playwright verification suite passing 100% (Gates 1–4, Gates A–F, zero console errors, 62/62 static routes clean). |
+| **v5.4 Production** | **Volumetric Deep Space (Scroll-Driven Environment)** | Complete real-time cinematic environment replacement: (A) L0–L5 layer architecture with procedural 64³ Perlin-Worley 3D noise volume generated on GPU in 12ms; (B) Half-float raymarched nebula with temporal accumulation, bilateral upsampling, and Beer-Lambert in-scattering lit by planet and cursor; (C) 3-layer parallax star field (5,900 stars), L0 logarithmic spiral galaxy, and dust-lane rift band; (D) Instanced 36-rock asteroid field and dual ion/dust comet tails with Poisson chapter glide triggers; (E) Three data-driven constellations (12 Milestones, 25 Capability Services, 9 Testimonials) with reactive hover/scrub lighting; (F) Single-driver stage synchronization matching planet progress within 0.0000% error; (G) 4-level quality tier ladder (Tiers 3/2/1/0) with automatic step-down and static/high-contrast fallback; (H) Absolute mascot ban green, 100% look-gate compliance (luminance $\le 0.012$, text-zone $\le 0.04$, no purple). |
 
 ---
 
 ## 2. Page Shell, Scroll Engine & Master Layer Stack
 
-### 2.1 900vh Inertial Scroll Architecture
-The homepage operates on a **900vh physical scroll container** where scroll position drives all 3D camera sweeps, satellite orbits, light mote turbulence, and slide activations:
-- **Container Structure:** `<div id="imprint-experience" style="height: 900vh; min-height: 900vh; background: #000; overflow-x: hidden;">` followed by the enterprise credentials showcases and native crawlable enterprise `<footer>` in normal document flow.
+### 2.1 1320vh Physical Scroll Architecture
+The homepage operates on an authoritative **1320vh physical scroll container** where scroll position drives all 3D camera sweeps, satellite orbits, light mote turbulence, and slide activations:
+- **Container Structure:** `<div id="imprint-experience" style="height: 1320vh; min-height: 1320vh; background: transparent; overflow-x: hidden;">` hosting `<GridOverlay />` and `<CinematicContainer />`, followed directly by native crawlable enterprise `<Footer />` in normal document flow.
+- **Mathematical Screen Budget:**
+  $$\text{CHAPTER\_SCREENS} = [1.3, 1.2, 3.2, 1.1, 1.0, 1.3, 1.1, 1.0, 1.0] \implies \sum = 12.2 \text{ screens}$$
+  $$\text{TOTAL\_PAGE\_SCREENS} = 12.2 + 1.0 = 13.2 \text{ screens} \implies 1320\text{vh}$$
 - **Native Scroll with JS Inertial Smoothing:** Lenis smooth-scroll is disabled on `/` (`if (pathname === '/') return;`) to eliminate scroll hijacking. The native wheel/touch scrollbar drives an inertial smoothing engine in `ScrollDirector.ts`:
   $$\text{currentScroll} \leftarrow \text{currentScroll} + (\text{targetScroll} - \text{currentScroll}) \times 0.025$$
 - **Scrollbar Concealment:** Native scrollbars are concealed across WebKit, Firefox, and Chromium:
@@ -72,21 +80,23 @@ The homepage operates on a **900vh physical scroll container** where scroll posi
   ```
 
 ### 2.2 Master Layer Stack (Z-Order)
-Every UI element conforms to the strict z-index hierarchy:
+Every UI element conforms strictly to the z-index hierarchy:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ z = 9998 / 9999 : Dual-Ring Custom Cursor (Outer 40px lerp / Inner 6px snap) │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ z = 9990        : Cinematic Intro Curtain & State Machine (4-Phase GSAP)     │
+│ z = 9990        : Cinematic Intro Curtain & State Machine (Server Controller)│
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ z = 30          : Enterprise Footer (#enterprise-footer, 5-Column, Normal)   │
+│ z = 40          : Global Site Header (.site-header, root layout persistent)  │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ z = 20          : Header (.main-header) / Enterprise Showcase Sections       │
+│ z = 35          : Header Scrim Gradient (120px masked backdrop blur)         │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ z = 10          : Cinematic Container (.slide chapters 1–7 + blur-up titles) │
+│ z = 30          : Master Enterprise Footer (#footer, 12-Column IA, Normal)   │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ z = 5           : Fixed Grid Overlay (70px rule, 5 hairlines, dots, stories) │
+│ z = 10          : Cinematic Container (.slide chapters 1–9 + rail + toast)   │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ z = 5           : Fixed Grid Overlay (70px rule, 5 hairlines, GPU dots)      │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ z = 1           : Fixed WebGL Canvas (#webgl: Shader plane + Planet + Motes) │
 └──────────────────────────────────────────────────────────────────────────────┘
@@ -94,13 +104,33 @@ Every UI element conforms to the strict z-index hierarchy:
 
 | Z-Index | Layer Name | Selector / Component | Description & Pointer Events |
 |:---:|---|---|---|
-| **`1`** | Fixed WebGL Canvas | `#webgl`, `<ExperienceCanvas />` | Single R3F scene. Fixed inset-0. `pointer-events: none` on canvas, satellite raycasting enabled. |
-| **`5`** | Grid Overlay | `<GridOverlay />` | 70px horizontal rule, 5 vertical hairlines with drifting dots, and 7-dash stories progress. `pointer-events: none`. |
-| **`10`** | Cinematic Slides | `<CinematicContainer />`, `<Slides />` | Fixed container hosting 7 chapter slides. Inactive slides `pointer-events: none`, active slide `pointer-events: auto`. |
-| **`20`** | Fixed Header & Showcases | `<Header />`, `<ClientLogoShowcase />`, `<PartnershipShowcase />` | Fixed navigation bar (`Header`), followed below 900vh by enterprise showcases in normal document flow. |
-| **`30`** | Enterprise Footer | `<Footer />`, `#enterprise-footer` | Complete 5-column crawlable enterprise footer in normal document flow. |
-| **`9990`** | Cinematic Intro | `<CinematicIntro />`, `<IntroController />` | 4-phase deterministic loading sequence (>= 2500ms). Suppressed when interactive. |
-| **`9998/9999`** | Dual-Ring Cursor | `<Cursor />` | Inner 6px point (`z: 9999`), Outer 40px/64px ring (`z: 9998`). Hidden on touch / reduced motion. |
+| **`1`** | Fixed WebGL Canvas | `#webgl`, `<ExperienceCanvas />` | Single R3F scene. Fixed inset-0. `pointer-events: none` on canvas, satellite & planet raycasting enabled. |
+| **`5`** | Grid Overlay | `<GridOverlay />` | 70px horizontal rule, 5 vertical hairlines with GPU `translate3d` drifting dots. `pointer-events: none`. |
+| **`10`** | Cinematic Container | `<CinematicContainer />`, `<Slides />` | Fixed container hosting 9 chapter slides, 9-dash stories progress rail, satellite DOM proxies, and clipboard toast. Inactive slides `pointer-events: none`, active slide `pointer-events: auto`. |
+| **`30`** | Enterprise Footer | `<Footer />`, `#footer`, `[data-id="enterprise-footer"]` | Complete 12-column crawlable enterprise footer in normal document flow. |
+| **`35`** | Header Scrim | `.header-scrim` | Fixed 120px linear gradient `rgba(5, 11, 23, 0.88) → 0` with masked backdrop blur. `pointer-events: none`. |
+| **`40`** | Site Header | `<Header />`, `.site-header`, `.main-header` | Global navigation bar mounted in root layout (`app/layout.tsx`), persisting across all routes. Height 72px default, condensed to 60px after Ch1 / 80px scroll. |
+| **`9990`** | Cinematic Intro | `<CinematicIntro />`, `<IntroController />` | 4-phase deterministic loading sequence ($\ge 2500$ms, measured 4.4s). Suppressed when interactive. |
+| **`9998/9999`** | Dual-Ring Cursor | `<Cursor />`, `<CustomCursor />` | Inner 6px point (`z: 9999`), Outer 40px/64px ring (`z: 9998`). Hidden on touch / reduced motion. |
+
+### 2.3 Chrome Ready State Machine (`data-chrome`)
+To eliminate unstyled content flashes, broken navbar states, and layout shifts:
+1. `<html>` initializes with `data-chrome="pending"` from server render.
+2. An inline synchronous pre-hydration script in `<head>` checks session storage (`inkit_intro_v5_seen`), reduced motion preferences, screenshot flags, or inner route pathnames. If bypassed, it instantly promotes `data-chrome="ready"`.
+3. In `IntroController.tsx`, the completion sequence fires `setChromeReady()`, transitioning `data-chrome="ready"` on `<html>`.
+4. A **7.5s failsafe timer** guarantees `data-chrome="ready"` is applied unconditionally, ensuring navigation chrome is never trapped invisible.
+5. All chrome reveals (header, progress rail, counter, hairlines) are CSS-driven:
+   ```css
+   html[data-chrome="ready"] .site-header {
+     opacity: 1;
+     transform: translateY(0);
+   }
+   html[data-chrome="pending"] .site-header {
+     opacity: 0;
+     transform: translateY(-12px);
+     pointer-events: none;
+   }
+   ```
 
 ---
 
@@ -116,10 +146,10 @@ Every UI element conforms to the strict z-index hierarchy:
       powerPreference: 'high-performance',
       outputColorSpace: THREE.SRGBColorSpace,
       toneMapping: THREE.ACESFilmicToneMapping,
-      toneMappingExposure: 1.2, // Calibrated down from 2.0 to eliminate bloom glare (U12, U13)
+      toneMappingExposure: 1.2,
     }}
     dpr={dpr} // Capped at 1.5 desktop, 1.25 mobile
-    camera={{ fov: 38, near: 0.1, far: 100, position: [0, 0, 7.0] }} // Perspective-stable FOV 38 fixed at D=7.0
+    camera={{ fov: 38, near: 0.1, far: 100, position: [0, 0, 7.0] }}
     onCreated={({ gl, scene }) => {
       scene.background = new THREE.Color('#000000');
       scene.fog = new THREE.FogExp2('#000000', 0.012);
@@ -133,46 +163,37 @@ Every UI element conforms to the strict z-index hierarchy:
 - **Lifecycle Optimization:** Frameloop switches dynamically between `"always"` and `"never"` based on document visibility state (`document.visibilityState === 'visible'`).
 - **Gzipped Chunk Budget:** 3D dependencies are loaded dynamically via `next/dynamic` (`ssr: false`). Production bundle analyzer verifies total gzipped size of the 3D chunk is **$\le 300\text{ KB}$**.
 
-### 3.2 Fingerprint Planet Core (`Planet.tsx`)
-The central celestial hero is a ceramic-glass sphere embossed with the 16 extruded ridges of the Ink IT logo:
-1. **Sphere Body ($R = 1.25$):**
-   - High-refraction ceramic-glass physical material (`MeshPhysicalMaterial`).
-   - Color gradient `#0a2a2d → #050b17`, Roughness: `0.28`, Metalness: `0.10`, Clearcoat: `0.65`, Clearcoat Roughness: `0.15`, Transmission: `0.15`.
-   - Procedural latitude/longitude hairlines (14% alpha) generated via an offscreen 1024×512 canvas texture mapped to the sphere.
-   - Back-hemisphere city-light dots (teal `#65DCD0` and amber `#FFB547`) providing depth when the planet yaws.
-   - Additive Fresnel atmosphere shell (`#22A9A2`, rim 0.35 at grazing, falloff power 3) defining the planet limb.
-2. **16 Extruded Biometric Ridges:**
+### 3.2 Volumetric Sculpted Fingerprint Core (`Planet.tsx`)
+The central celestial hero is a sculpted ceramic-glass celestial sphere embossed with the 16 extruded ridges of the Ink IT logo:
+1. **Curvilinear Crest Crowning & Organic Convex Dome:**
    - 16 authentic vector paths (`ridge-00` through `ridge-15`) parsed from `/public/brand/ink-fingerprint-mark.svg` via Three.js `SVGLoader`.
-   - Extruded with subtle architectural relief: `depth: 0.07` (calibrated from 0.36 to eliminate giant blocky shards, U12), `bevel: 0.012`, `bevelSegments: 3`, `curveSegments: 24`.
-   - Filtered for degenerate micro-triangles ($area \ge 1e-9$) to eliminate hairline diagonal rendering artifacts.
-   - Vertices spherically projected over the 110° front hemisphere without wrapping around to the limb:
-     $$\mathbf{P}_{\text{sphere}} = \frac{\mathbf{P}}{\|\mathbf{P}\|} \cdot (R + z_{\text{extrude}})$$
-   - Ridges merged into a single draw-call geometry via `BufferGeometryUtils.mergeGeometries`, embedding an attribute `aRidgeIndex` (0–15).
-   - **Legibility Verification:** Front-on render cross-correlates against official SVG mask with **$\text{NCC} = 0.6189 \ge 0.55$**.
-3. **GPU Emissive Core Pulse Wave:**
-   - Custom GLSL injection in `MeshStandardMaterial.onBeforeCompile`:
+   - Extruded with architectural relief: `depth: 0.36`, `bevel: 0.12`, `bevelThickness: 0.14`, `bevelSegments: 3`, `curveSegments: 24`.
+   - **Global Organic Convex Dome:** Vertices are bowed along an elliptical spherical profile:
+     $$\text{globalBow} = \max\left(0, 1 - \left[\left(\frac{x}{2.5}\right)^2 + \left(\frac{y}{2.8}\right)^2\right] \cdot 0.38\right) \cdot 0.72$$
+   - **Curvilinear Ridge Crest Crowning:** Utilizes point-to-segment distance projection (`distToSegment`) across ridge contour polygons:
+     $$\text{normDist} = \min\left(1.0, \frac{\text{minDist}}{0.045}\right), \quad \text{crownElevation} = \sin\left(\text{normDist} \cdot \frac{\pi}{2}\right) \cdot 0.36 \cdot \text{heightMultiplier}$$
+   - Vertices merged via `BufferGeometryUtils.mergeVertices` ($10^{-4}$ tolerance), filtered for degenerate triangles.
+2. **Baked Dual-Pass Vertex Colors:**
+   - Color interpolation across Z height and normalized contour distance:
+     - Groove Base ($t < 0.35$): Deep Midnight Charcoal/Groove (`#01120F`) to Mid Emerald (`#0FB5A0`).
+     - Crest Peak ($t \ge 0.35$): Mid Emerald (`#0FB5A0`) to Illuminated Mint Crest (`#6EFFF0`).
+   - Scaled to fit inside transparent interaction shell ($R = 1.25$, diameter $2.5$).
+3. **Physical Material & GPU Emissive Wave:**
+   - High-refraction ceramic-glass physical material (`MeshPhysicalMaterial`) with `vertexColors: true`, Roughness `0.24`, Metalness `0.35`, Clearcoat `1.0`, Clearcoat Roughness `0.08`, Iridescence `0.28`, Sheen `0.85` (`#6EFFF0`), Specular Intensity `1.4`.
+   - Custom GLSL injection in `onBeforeCompile` animating an organic pulse wave along `aRidgeIndex` (0–15):
      ```glsl
-     // Vertex Shader
-     uniform float uTime;
-     attribute float aRidgeIndex;
-     varying float vRidgePulse;
-     
-     #include <begin_vertex>
      float ridgePhase = aRidgeIndex * (6.2831853 / 16.0);
      vRidgePulse = 0.5 + 0.5 * sin(uTime * (6.2831853 / 6.0) - ridgePhase);
-     
-     // Fragment Shader
-     varying float vRidgePulse;
-     uniform float uPulseAmp;
-     
-     #include <emissivemap_fragment>
-     totalEmissiveRadiance += emissive * (vRidgePulse * uPulseAmp);
+     totalEmissiveRadiance += emissive * (vRidgePulse * uPulseAmp * 0.35);
      ```
-4. **Interactive Pointer Drag & Idle Spin:**
+4. **Interactive Pointer Drag, Idle Spin & Click Ripple:**
    - Idle continuous rotation: $0.02 \text{ rad/s}$ around the Y-axis.
    - Pointer drag on canvas rotates the planet with inertia damping $0.92$.
    - Automatic spring-back to chapter preset yaw after 1.2s idle ($\Delta \le 0.001$).
+   - **Click Without Drag (Ripple Wave):** Clicking the planet core triggers an instant volumetric ripple wave across the ridges (`uPulseAmp = 2.4`, emissive intensity `0.9` decaying over 800ms).
    - Mouse parallax lerp: Yaw $[-0.15, 0.15] \text{ rad}$, Pitch $[-0.10, 0.10] \text{ rad}$ with damping $0.05$.
+5. **Additive Fresnel Atmosphere Shell:**
+   - Sits at $R = 1.25 \times 1.018$, color `#22A9A2`, rim 0.35 at grazing angle with power 3 falloff, defining the planet limb.
 
 ### 3.3 Keplerian Capability Satellites & Orbit Ribbons (`Satellites.tsx`)
 Four physical capability satellites orbit the fingerprint planet on inclined Keplerian rings, hosting Ink IT's 4 capability families:
@@ -202,11 +223,11 @@ Four physical capability satellites orbit the fingerprint planet on inclined Kep
 | **Data, AI & Supply Chain** | $1.82$ | $+24^\circ$ | $0.32$ | `#9B6BFF` (Violet) | $0.6 \text{ int}$, $2.0 \text{ dist}$ | $2.7\%$ vh ($r=0.065$) | 6 services |
 
 **Satellite Dynamic States & Orbit Architecture:**
-1. **Dense Physical Material (U11):** Eliminated transmissive bubble shaders. Satellites use opaque `MeshPhysicalMaterial` (`transmission: 0`, `metalness: 0.6`, `roughness: 0.25`, `clearcoat: 1.0`), family-specific vector decals, and emissive cores. Apparent diameter is strictly bounded between $2.2\%$ and $3.2\%$ of viewport height.
-2. **Fine Orbit Ribbons & Near-Plane Guard (U10):** Orbit rings are rendered as ultra-fine $0.008$ world unit ribbons with custom traveling light pulses (12% arc segment on a 14s cycle). A custom shader clips ring fragments closer than 1.0 unit from camera ($z_{\text{world}} > 6.0$), eliminating white laser lines across the viewport.
+1. **Dense Physical Material & Procedural Glyphs:** Satellites use opaque `MeshPhysicalMaterial` (`transmission: 0`, `metalness: 0.6`, `roughness: 0.25`, `clearcoat: 1.0`), procedural vector family glyphs (CX Sparkle Diamond, Core ERP Prism Layers, Cloud Arcs, Data/AI Node Network), and emissive cores.
+2. **Fine Orbit Ribbons & Near-Plane Guard:** Orbit rings are rendered as ultra-fine $0.008$ world unit ribbons with custom traveling light pulses (12% arc segment on a 14s cycle). A custom shader clips ring fragments closer than 1.0 unit from camera ($z_{\text{world}} > 6.0$), eliminating visual clipping across the viewport.
 3. **Text-Zone Alpha Attenuation:** Orbit rings, motes, and satellites automatically fade to $\le 12\%$ opacity when entering active text bounding boxes.
 4. **Interactive Family Synchronization (Ch 3):** Clicking an interactive capability tab or 3D satellite smoothly parks the active satellite at screen position $(0.44, 0.50)$ at $1.4\times$ scale, while other satellites attenuate to $0.3\times$ scale and $0.25$ opacity.
-5. **Chapter 7 Radial Convergence:** At scroll $0.92 \to 1.00$, all 4 satellites collapse radially inward toward the planet center, symbolizing the unification of Ink IT's capabilities into the final consultation CTA.
+5. **Radial Convergence (Ch 9 & Footer Horizon Arc):** In Chapter 9 and as scroll transitions into the footer (`footerProgress > 0`), all 4 satellites converge radially inward toward the planet center, unifying the capabilities into the closing consultation portal.
 6. **Focusable DOM Proxies (WCAG 2.2 AA):** Offscreen DOM buttons track satellite screen coordinates, enabling keyboard Tab navigation and screen-reader accessibility for all 3D satellites.
 
 ### 3.4 Liquid Sine-Ridge Wave Backdrop Shader (`WaveBackdrop.tsx`)
@@ -218,15 +239,14 @@ A camera-local quad positioned at $z = -8.0$ executes a layered sine-ridge field
 
 ### 3.5 Light Mote Particle System (`Motes.tsx`)
 - **Particle Count:** 450 additive motes on desktop; 220 motes on mobile.
-- **Deterministic PRNG:** Uses a pure linear congruential generator (LCG) to satisfy React 19 compiler purity standards.
+- **Deterministic PRNG:** Pure linear congruential generator (LCG) satisfying React 19 compiler purity standards.
 - **Palette Split:** 60% Illuminated Teal (`#65DCD0`), 25% Ice Cyan (`#38BDF8`), 15% Warm Amber (`#FFB547`).
 - **Scroll Turbulence:** Motes drift vertically with upward Brownian sway, accelerating and spiraling when scroll velocity spikes.
 
 ### 3.6 Chiaroscuro Lighting Rig & Glare Elimination
-The 3D stage utilizes a high-contrast cinematic lighting rig calibrated to carve the planet's silhouette without spilling glare into text zones (U13):
 1. **Ambient Void Fill:** `intensity: 0.10`, `#ffffff`.
-2. **Key Spotlight:** `intensity: 9.0` (calibrated from 18.0), position `[4, 6, 3]`, angle $\pi/4$, penumbra $0.9$, 2048×2048 soft shadow map.
-3. **Cool Mint Rim:** `intensity: 7.0` (calibrated from 10.0), position `[-5, 3, -4]`, color `#bff7f0` (defines the outer ridge silhouette).
+2. **Key Spotlight:** `intensity: 9.0`, position `[4, 6, 3]`, angle $\pi/4$, penumbra $0.9$, 2048×2048 soft shadow map.
+3. **Cool Mint Rim:** `intensity: 7.0`, position `[-5, 3, -4]`, color `#bff7f0` (defines the outer ridge silhouette).
 4. **Warm Ambient Kicker:** `intensity: 0.8`, position `[-2, -4, 2]`, color `#ffe9cc` (subtle underside fill).
 5. **Counter-Rim Amber Reflection:** `intensity: 2.0`, position `[5, 4, -5]`, color `#FFB547` (recalls SAP Gold Partner heritage).
 6. **Luminance Gate Guarantee:** 95th-percentile text-zone relative luminance $L_{95} \le 0.042 \le 0.16$, guaranteeing zero contrast degradation on editorial copy.
@@ -235,9 +255,9 @@ The 3D stage utilizes a high-contrast cinematic lighting rig calibrated to carve
 
 ## 4. Stage Composition & Screen-Space Placement Architecture (`stage.ts`, `SceneRoot.tsx`, `CameraController.tsx`)
 
-In v5.2, the 3D planetary stage transitions from unstable world-space camera dollies to an exact **screen-space placement architecture**:
+The 3D planetary stage utilizes an exact **screen-space placement architecture**:
 - **Fixed Camera Baseline:** The camera is fixed at $(0, 0, 7.0)$ looking directly at origin $(0, 0, 0)$ with a narrow, perspective-stable field of view ($\text{FOV} = 38^\circ$). This eliminates wide-angle spherical distortion, prevents satellite edge stretch, and ensures celestial orbits remain geometrically stable.
-- **`SceneRoot` Group Matrix (`SceneRoot.tsx`):** All 3D assets (the 16-ridge fingerprint planet, 4 Keplerian capability satellites, and orbital rings) reside inside a single top-level Three.js `<group>`. Per frame, `SceneRoot` translates, scales, and yaws this group using the screen-space targets defined in `stage.ts`.
+- **`SceneRoot` Group Matrix (`SceneRoot.tsx`):** All 3D assets (planet, satellites, orbit rings) reside inside a single top-level Three.js `<group>`. Per frame, `SceneRoot` translates, scales, and yaws this group using the screen-space targets defined in `stage.ts`.
 - **Screen-to-World Projection Math:** Given viewport dimensions $(W, H)$ and camera distance $D = 7.0$:
   $$\text{visibleHeight} = 2 \cdot D \cdot \tan\left(\frac{38^\circ \cdot \pi}{360^\circ}\right) \approx 4.821$$
   $$\text{visibleWidth} = \text{visibleHeight} \cdot \left(\frac{W}{H}\right)$$
@@ -250,69 +270,50 @@ In v5.2, the 3D planetary stage transitions from unstable world-space camera dol
 |---|:---:|:---:|:---:|:---:|:---:|:---:|---|
 | **Ch 1: Hero** | `0.00` | $(0.26, 0.54)$ | **$0.62$** | $0^\circ$ (Front) | $x \in [0.52, 0.94]$, vertical center | $1.0$ | Ambient Keplerian orbit |
 | **Ch 2: Welcome** | `0.16` | $(0.74, 0.52)$ | **$0.56$** | $-28^\circ$ | $x \in [0.06, 0.46]$, vertical center | $1.0$ | Ambient Keplerian orbit |
-| **Ch 3: Sub-beat 1 (CX)** | `0.30` | $(0.22, 0.52)$ | **$0.48$** | $+40^\circ$ | $x \in [0.50, 0.95]$, vertical center | $1.0$ | CX Satellite parked at $(0.44, 0.50)$ |
-| **Ch 3: Sub-beat 2 (ERP)** | `0.37` | $(0.22, 0.52)$ | **$0.48$** | $+90^\circ$ | $x \in [0.50, 0.95]$, vertical center | $1.0$ | ERP Satellite parked at $(0.44, 0.50)$ |
-| **Ch 3: Sub-beat 3 (People)** | `0.44` | $(0.22, 0.52)$ | **$0.48$** | $+140^\circ$ | $x \in [0.50, 0.95]$, vertical center | $1.0$ | People Satellite parked at $(0.44, 0.50)$ |
-| **Ch 3: Sub-beat 4 (Data/AI)** | `0.51` | $(0.22, 0.52)$ | **$0.48$** | $+190^\circ$ | $x \in [0.50, 0.95]$, vertical center | $1.0$ | Data/AI Satellite parked at $(0.44, 0.50)$ |
-| **Ch 4: Packaged** | `0.58` | $(0.76, 0.58)$ | **$0.52$** | $-40^\circ$ | $x \in [0.06, 0.48]$, vertical center | $1.0$ | Ambient Keplerian orbit |
-| **Ch 5: Why Us?** | `0.68` | $(0.80, 0.30)$ | **$0.34$** | $-10^\circ$ | Title $x \in [0.06, 0.50]$; 4 items $y \in [0.50, 0.84]$ | $0.7$ | Ambient Keplerian orbit |
-| **Ch 6: Proof & Telemetry** | `0.77` | $(0.50, 0.22)$ | **$0.30$** | $0^\circ$ | Stats $x \in [0.06, 0.38]$, Quotes $x \in [0.44, 0.94]$ | $0.45$ | Ambient Keplerian orbit |
-| **Ch 7: Our Clients** | `0.85` | $(0.50, 1.12)$ | **$0.95$** | $0^\circ$ | Verified 22+ Client Roster | $0.50$ | Ambient Keplerian orbit |
-| **Ch 8: Partners & Accreditations** | `0.92` | $(0.86, 0.30)$ | **$0.30$** | $-10^\circ$ | SAP Gold, Oracle Partner, ISO 27001 | $0.60$ | Ambient Keplerian orbit |
-| **Ch 9: Consultation CTA** | `0.98` | $(0.26, 0.54)$ | **$0.58$** | $0^\circ$ (Bookend) | $x \in [0.52, 0.94]$, vertical center | $1.0$ | All 4 satellites converge radially to core |
+| **Ch 3: Sub-beat 1 (CX)** | `0.25` | $(0.22, 0.52)$ | **$0.48$** | $+40^\circ$ | $x \in [0.50, 0.95]$, vertical center | $1.0$ | CX Satellite parked at $(0.44, 0.50)$ |
+| **Ch 3: Sub-beat 2 (ERP)** | `0.31` | $(0.22, 0.52)$ | **$0.48$** | $+90^\circ$ | $x \in [0.50, 0.95]$, vertical center | $1.0$ | ERP Satellite parked at $(0.44, 0.50)$ |
+| **Ch 3: Sub-beat 3 (People)** | `0.37` | $(0.22, 0.52)$ | **$0.48$** | $+140^\circ$ | $x \in [0.50, 0.95]$, vertical center | $1.0$ | People Satellite parked at $(0.44, 0.50)$ |
+| **Ch 3: Sub-beat 4 (Data/AI)** | `0.43` | $(0.22, 0.52)$ | **$0.48$** | $+190^\circ$ | $x \in [0.50, 0.95]$, vertical center | $1.0$ | Data/AI Satellite parked at $(0.44, 0.50)$ |
+| **Ch 4: Packaged** | `0.51` | $(0.76, 0.58)$ | **$0.52$** | $-40^\circ$ | $x \in [0.06, 0.48]$, vertical center | $1.0$ | Ambient Keplerian orbit |
+| **Ch 5: Why Us?** | `0.60` | $(0.80, 0.30)$ | **$0.34$** | $-10^\circ$ | Title $x \in [0.06, 0.50]$; 4 items $y \in [0.50, 0.84]$ | $0.7$ | Ambient Keplerian orbit |
+| **Ch 6: Proof & Telemetry** | `0.69` | $(0.50, 0.22)$ | **$0.30$** | $0^\circ$ | Stats $x \in [0.06, 0.38]$, Quotes $x \in [0.44, 0.94]$ | $0.45$ | Ambient Keplerian orbit |
+| **Ch 7: Our Clients** | `0.79` | $(0.50, 1.12)$ | **$0.95$** | $0^\circ$ | Verified 22+ Client Roster | $0.50$ | Ambient Keplerian orbit |
+| **Ch 8: Partners & Accreditations** | `0.88` | $(0.86, 0.30)$ | **$0.30$** | $-10^\circ$ | SAP Gold, Oracle Partner, ISO 27001 | $0.60$ | Ambient Keplerian orbit |
+| **Ch 9: Consultation CTA** | `0.96` | $(0.26, 0.54)$ | **$0.58$** | $0^\circ$ (Bookend) | $x \in [0.52, 0.94]$, vertical center | $1.0$ | All 4 satellites converge radially to core |
 | **Footer Horizon Arc** | `footerProgress > 0` | $(0.50, 1.50)$ | **$1.50$** | $0^\circ$ | 12-Column Master IA | $0.80$ | Satellites converged into horizon glow |
 | **Mobile ($< 768\text{px}$)** | All | $(0.50, 0.24)$ | **$0.34$** | As above | $y \in [0.44, 0.94]$ stacked below | $1.0$ | Orbital radius compressed by $0.75\times$ |
-
-```
-DESKTOP COMPOSITION (CH 1 HERO):
-VIEWPORT 0% ──────── 26% (Planet Core) ──── 52% ────────────────────────── 100%
-┌──────────────────────────┬───────────────────┬──────────────────────────────────┐
-│                          │                   │                                  │
-│   PLANETARY SAFE ZONE    │  BUFFER CHANNEL   │    EDITORIAL CONTENT SAFE ZONE   │
-│                          │                   │                                  │
-│   [16-Ridge Planet Core] │                   │    "Let’s do it Together"        │
-│   Center: (0.26, 0.54)   │                   │    Plus Jakarta Sans 800 display │
-│   Diameter: 0.62 · vh    │                   │    Fluid clamp with --fit scaling│
-│   Front Yaw: 0°          │                   │    Dual primary/secondary CTAs   │
-│                          │                   │    SAP Gold / ISO 27001 badges   │
-│   [Keplerian Orbits]     │                   │                                  │
-│   Fine 0.008 ribbons     │                   │    95th% Luminance L95 <= 0.042  │
-│   Text-zone alpha <= 12% │                   │    Zero visual glare or bleed    │
-└──────────────────────────┴───────────────────┴──────────────────────────────────┘
-```
 
 ---
 
 ## 5. The 9 Contiguous Chapters, C2 Smooth Transitions & Kinetic Type
 
 ### 5.1 9-Chapter Continuous Partition & C2 Smoother
-In v5.3, the entire homepage narrative is structured as a 9-chapter continuous spatial progression (`CHAPTER_SCREENS`), pulling client proof, partnerships, and consultation CTA directly onto the 3D stage before transitioning into the master footer:
+The entire homepage narrative is structured as a 9-chapter continuous spatial progression (`CHAPTER_SCREENS`), pulling client proof, partnerships, and consultation CTA directly onto the 3D stage before transitioning into the master footer:
 
 ```
-SCROLL 0.00 ── 0.16 ── 0.29 ────── 0.54 ── 0.65 ── 0.74 ── 0.82 ── 0.90 ── 0.98 ── 1.00
-         │      │      │            │      │      │      │      │      │      │
-       Ch 1   Ch 2   Ch 3 (4 Subs) Ch 4   Ch 5   Ch 6   Ch 7   Ch 8   Ch 9   Footer
-      (Hero) (About)(Capabilities)(Pack) (WhyUs)(Proof)(Client)(Part)  (CTA)  (12-Col)
+SCROLL 0.00 ── 0.106 ── 0.205 ────── 0.467 ── 0.557 ── 0.639 ── 0.746 ── 0.836 ── 0.918 ── 1.000
+          │       │       │             │       │       │       │       │       │       │
+        Ch 1    Ch 2    Ch 3 (4 Subs)  Ch 4    Ch 5    Ch 6    Ch 7    Ch 8    Ch 9   Footer
+       (Hero)  (About) (Capabilities) (Pack)  (WhyUs) (Proof) (Client) (Part)   (CTA)  (12-Col)
 ```
 
-- **9 Chapter Boundaries (`CHAPTER_STARTS`):**
-  $$\text{Ch 1: } [0.000, 0.160) \quad \text{Ch 2: } [0.160, 0.290) \quad \text{Ch 3: } [0.290, 0.540)$$
-  $$\text{Ch 4: } [0.540, 0.650) \quad \text{Ch 5: } [0.650, 0.740) \quad \text{Ch 6: } [0.740, 0.820)$$
-  $$\text{Ch 7: } [0.820, 0.900) \quad \text{Ch 8: } [0.900, 0.950) \quad \text{Ch 9: } [0.950, 1.000]$$
+- **9 Chapter Boundaries (`CHAPTER_STARTS` derived from `CHAPTER_SCREENS`):**
+  $$\text{Ch 1: } [0.000, 0.106) \quad \text{Ch 2: } [0.106, 0.205) \quad \text{Ch 3: } [0.205, 0.467)$$
+  $$\text{Ch 4: } [0.467, 0.557) \quad \text{Ch 5: } [0.557, 0.639) \quad \text{Ch 6: } [0.639, 0.746)$$
+  $$\text{Ch 7: } [0.746, 0.836) \quad \text{Ch 8: } [0.836, 0.918) \quad \text{Ch 9: } [0.918, 1.000]$$
 
 - **$C^2$-Continuous Quintic Transition Smoother:**
-  To guarantee infinite smoothness and zero abrupt camera jerk across chapter boundaries, stage interpolation uses a quintic polynomial smoother $S(u)$ where $u = \text{clamp}\left(\frac{\text{scroll} - s_i}{s_{i+1} - s_i}, 0, 1\right)$:
+  To guarantee mathematical smoothness and zero abrupt camera jerk across chapter boundaries, stage interpolation uses a quintic polynomial smoother $S(u)$ where $u = \text{clamp}\left(\frac{\text{scroll} - s_i}{s_{i+1} - s_i}, 0, 1\right)$:
   $$S(u) = 6u^5 - 15u^4 + 10u^3$$
-  $$S'(0) = S'(1) = 0, \quad S''(0) = S''(1) = 0$$
-  This mathematical property ensures that both velocity and acceleration are strictly zero at every chapter transition boundary, guaranteeing physical realism and passing continuous derivative tolerance $\le 2\times 10^{-4}$.
+  $$S'(u) = 30u^4 - 60u^3 + 30u^2 = 30u^2(u - 1)^2 \implies S'(0) = 0, \quad S'(1) = 0$$
+  $$S''(u) = 120u^3 - 180u^2 + 60u = 60u(2u - 1)(u - 1) \implies S''(0) = 0, \quad S''(1) = 0$$
+  This ensures both velocity and acceleration are strictly zero at every chapter transition boundary, guaranteeing physical realism and passing continuous derivative tolerance $\le 2\times 10^{-4}$.
 
 - **Hold-and-Glide Window ($W = \frac{0.9}{12.2 \times 2} \approx 0.037$):**
   Around each boundary $B_k$, the stage holds firmly in the center region of a chapter before executing a smooth glide across $B_k \pm W$, preventing premature transition triggers during micro-scrolls.
 
-- **Sub-Beat Slicing (Chapter 3 Capabilities):** Subdivided into 4 capability family slices (CX, ERP, People, Data/AI) driving satellite parking and 3D yaw rotations: $[40^\circ, 90^\circ, 140^\circ, 190^\circ]$.
-
 - **Boundary Hysteresis Guard ($\pm 0.008$):** Eliminates boundary chatter during trackpad micro-movements.
-- **Hero Exclusion Assertion:** Chapter 1 is strictly excluded from activating whenever $\text{scroll} > 0.16$.
+- **Hero Exclusion Assertion:** Chapter 1 is strictly excluded from activating whenever $\text{scroll} > 0.106 + 0.008$.
 
 ### 5.2 Kinetic Type State Machine & Safe Area Constraints
 Each chapter operates under a 4-state lifecycle state machine managing spatial transitions:
@@ -321,49 +322,77 @@ Each chapter operates under a 4-state lifecycle state machine managing spatial t
 3. **`active`:** Full visibility, `opacity: 1`, `pointer-events: auto`, characters crisp at `blur(0px) transform: none`.
 4. **`exiting`:** Smooth blur-fade collapse into background `blur(8px) translateY(-16px)` ($250\text{ms}$).
 
-**Safe Area Grid Anchoring (U3):**
+**Safe Area Grid Anchoring:**
 - Header Scrim Height: `--hdr-h: 72px`.
 - Inset Boundaries: `--safe-top: calc(var(--hdr-h) + 28px); --safe-bottom: 44px; --safe-x: clamp(24px, 4.2vw, 80px)`.
 - Container Layout: `position: fixed; inset: var(--safe-top) var(--safe-x) var(--safe-bottom); display: grid; align-content: center;` — **strictly center-anchored, never bottom-anchored**.
-- Runtime `--fit` Guard: Computes $\text{fit} = \min(1.0, \text{clientHeight} / \text{scrollHeight})$ on resize and chapter change, scaling typography dynamically. The design system guarantees $\text{fit} \ge 0.72$ across all reference viewports down to $1366\times 657$.
+- Runtime `--fit` Guard: Computes $\text{fit} = \min(1.0, \text{clientHeight} / \text{scrollHeight})$ on resize and chapter change, scaling typography dynamically ($\text{fit} \ge 0.72$ guaranteed across all viewports).
 
 ### 5.3 Word-Wrapped Fluid Typography System (`SplitTitle.tsx`)
-Slide headings utilize viewport-aware fluid clamp scales driven by both viewport height and width (`cqw` and `cqh`), guaranteeing headlines never overwhelm the viewport or collide with header chrome:
+Slide headings utilize viewport-aware fluid clamp scales driven by both viewport width and container query height (`cqh`), ensuring headlines never collide with header chrome or clip descenders:
 
 ```typescript
-export type SplitTitleSize = 'hero' | 'display' | 'h2' | 'compact' | 'h3';
+export type SplitTitleSize =
+  | 'display-xl'
+  | 'display-l'
+  | 'display-m'
+  | 'hero'
+  | 'display'
+  | 'h2'
+  | 'compact'
+  | 'h3';
 
-const SIZE_STYLES: Record<SplitTitleSize, { fontSize: string; lineHeight: string; letterSpacing: string }> = {
-  hero: {
-    fontSize: 'clamp(2.0rem, 3.8vw + 1.2vh, 3.85rem)',
-    lineHeight: '1.05',
-    letterSpacing: '-0.03em',
-  },
-  display: {
-    fontSize: 'clamp(1.75rem, 3.2vw + 1.0vh, 3.25rem)',
-    lineHeight: '1.08',
-    letterSpacing: '-0.025em',
-  },
-  h2: {
-    fontSize: 'clamp(1.55rem, 2.6vw + 0.8vh, 2.65rem)',
-    lineHeight: '1.10',
+const SIZE_STYLES: Record<SplitTitleSize, React.CSSProperties> = {
+  'display-xl': {
+    fontSize: 'clamp(2.75rem, min(6.4vw, 13cqh), 6.5rem)',
+    lineHeight: '1.04',
     letterSpacing: '-0.02em',
+    fontFamily: 'var(--font-display), "Plus Jakarta Sans", sans-serif',
+    fontWeight: '800',
+    fontOpticalSizing: 'auto',
+    textWrap: 'balance',
+    overflowWrap: 'normal',
+    wordBreak: 'keep-all',
+  },
+  'display-l': {
+    fontSize: 'clamp(2.25rem, min(5.2vw, 10.5cqh), 5rem)',
+    lineHeight: '1.04',
+    letterSpacing: '-0.02em',
+    fontFamily: 'var(--font-display), "Plus Jakarta Sans", sans-serif',
+    fontWeight: '800',
+    textWrap: 'balance',
+    overflowWrap: 'normal',
+    wordBreak: 'keep-all',
+  },
+  'display-m': {
+    fontSize: 'clamp(2rem, min(3.9vw, 8.5cqh), 3.75rem)',
+    lineHeight: '1.04',
+    letterSpacing: '-0.015em',
+    fontFamily: 'var(--font-display), "Plus Jakarta Sans", sans-serif',
+    fontWeight: '800',
+    textWrap: 'balance',
+    overflowWrap: 'normal',
+    wordBreak: 'keep-all',
   },
   compact: {
-    fontSize: 'clamp(1.35rem, 2.0vw + 0.6vh, 2.15rem)',
+    fontSize: 'clamp(1.65rem, min(3.0vw, 7cqh), 2.5rem)',
     lineHeight: '1.14',
     letterSpacing: '-0.015em',
+    fontFamily: 'var(--font-display), "Plus Jakarta Sans", sans-serif',
+    fontWeight: '800',
   },
   h3: {
-    fontSize: 'clamp(1.15rem, 1.5vw + 0.5vh, 1.65rem)',
+    fontSize: 'clamp(1.25rem, min(2.0vw, 5.5cqh), 1.85rem)',
     lineHeight: '1.20',
     letterSpacing: '-0.01em',
+    fontFamily: 'var(--font-display), "Plus Jakarta Sans", sans-serif',
+    fontWeight: '800',
   },
 };
 ```
 
-**Word-Wrapped Character Integrity Architecture (U2):**
-To eliminate awkward mid-word breaks (e.g. *"Discover W / hat We Do"*), `SplitTitle.tsx` decomposes text into structured word tokens. Each word is enclosed within an `inline-block whitespace-nowrap` container, within which individual characters animate smoothly:
+**Word-Wrapped Character Integrity Architecture:**
+To eliminate mid-word breaks, `SplitTitle.tsx` decomposes text into structured word tokens. Each word is enclosed within an `inline-block whitespace-nowrap` container, within which individual characters animate smoothly:
 ```tsx
 <span className="word inline-block whitespace-nowrap mr-[0.28em]">
   {word.split('').map((char, charIdx) => (
@@ -380,20 +409,22 @@ To eliminate awkward mid-word breaks (e.g. *"Discover W / hat We Do"*), `SplitTi
 </span>
 ```
 
-### 5.4 The 7 Editorial Chapter Specifications (`Slides.tsx`)
+### 5.4 The 9 Editorial Chapter Specifications (`Slides.tsx`)
 
 | Chapter # & ID | Scroll Range | Composition $(cx, cy, \varnothing)$ | Editorial Headline & Copy | Architecture & Layout | Key Interactive Elements |
 |:---:|:---:|:---:|---|---|---|
-| **Ch 1**<br>`#slide-ch1-hero-left` | `[0.00, 0.14)` | $(0.26, 0.54, 0.62)$ | **"Let’s do it Together"**<br>Display font: Plus Jakarta Sans 800.<br>Eyebrow: *"Enterprise Digital Transformation"* | 2-Zone Balanced Layout: Left planet, right editorial with soft radial scrim. $L_{95} \le 0.012$. | Dual CTAs (`/services`, `/contact-us`), trust badge row (SAP Gold, ISO 27001, Oracle). |
-| **Ch 2**<br>`#slide-ch2-clean-core` | `[0.14, 0.28)` | $(0.74, 0.52, 0.56)$ | **"Hello, Welcome to INK IT SOLUTIONS"**<br>Heritage from 2014 founding in Melbourne. | Staggered 12-column open architectural composition with hairline dividers. | 12-milestone scrubber (2014–2026), stat pills, link to `/our-story`. |
-| **Ch 3**<br>`#slide-ch3-capability-constellation` | `[0.28, 0.58)` | $(0.22, 0.52, 0.48)$ | **"Discover What We Do"**<br>4 Keplerian satellite families across enterprise cloud. | Subdivided into 4 equal 0.075 sub-beats. Left planet with focused satellite at $(0.44, 0.50)$, right 2-col service list. | 4-family tab selector synched with 3D satellites, Prev/Next buttons, **25 real services**. |
-| **Ch 4**<br>`#slide-ch4-transformation-engine` | `[0.58, 0.70)` | $(0.76, 0.58, 0.52)$ | **"PREMIUM PACKAGED SOLUTIONS"**<br>Two confirmed enterprise packages. | Open horizontal cards with fine hairlines; right planet, left editorial. | PeopleSoft Pre-built Tools & HR Imprint links (`/services/premium-packaged-solutions`). |
-| **Ch 5**<br>`#slide-ch5-trusted-enterprise` | `[0.70, 0.80)` | $(0.80, 0.30, 0.34)$ | **"Why Choose Us?"**<br>Verbatim enterprise value drivers. | 4-column balanced architectural value grid. Top title, 4 horizontal cards ($y \in [0.50, 0.84]$). | Around the Clock Support, Swift Implementation, ROI Driven Strategy, Customer Driven Focus. |
-| **Ch 6**<br>`#slide-ch6-verified-scale` | `[0.80, 0.92)` | $(0.50, 0.22, 0.30)$ | **"Telemetry & Credibility"**<br>Verified enterprise scale metrics and client testimonials. | Split 12-column synchronized grid: live count-up stats left, quote carousel right. | 300 Consultants, 30+ Packages, 45 POCs, 50+ Clients (`data-numeric`), **9 Testimonials**. |
-| **Ch 7**<br>`#slide-ch7-final-imprint` | `[0.92, 1.00+]` | $(0.26, 0.54, 0.58)$ | **"Experience Premium and Personalised Consultations"** | Centered consultation portal; bookend with hero; 4 satellites converge radially to planet core. | Magnetic Contact CTA, email click-to-copy (`sales@inkitsolutions.com.au`) with `<Toast />`. |
+| **Ch 1**<br>`#slide-ch1-hero-left` | `[0.000, 0.106)` | $(0.26, 0.54, 0.62)$ | **"Let’s do it Together"**<br>Display font: Plus Jakarta Sans 800.<br>Eyebrow: *"Enterprise Digital Transformation"* | 2-Zone Balanced Layout: Left planet, right editorial with soft radial scrim. $L_{95} \le 0.012$. | Dual CTAs (`/services`, `/contact-us`), trust badge row (SAP Gold, ISO 27001, Oracle). |
+| **Ch 2**<br>`#slide-ch2-clean-core` | `[0.106, 0.205)` | $(0.74, 0.52, 0.56)$ | **"Hello, Welcome to INK IT SOLUTIONS"**<br>Heritage from 2014 founding in Melbourne. | Staggered 12-column open architectural composition with hairline dividers. | 12-milestone scrubber (2014–2026), stat pills, link to `/our-story`. |
+| **Ch 3**<br>`#slide-ch3-capability-constellation` | `[0.205, 0.467)` | $(0.22, 0.52, 0.48)$ | **"Discover What We Do"**<br>4 Keplerian satellite families across enterprise cloud. | Subdivided into 4 equal sub-beats. Left planet with focused satellite at $(0.44, 0.50)$, right 2-col service list. | 4-family tab selector synched with 3D satellites, Prev/Next buttons, **25 real services**. |
+| **Ch 4**<br>`#slide-ch4-transformation-engine` | `[0.467, 0.557)` | $(0.76, 0.58, 0.52)$ | **"PREMIUM PACKAGED SOLUTIONS"**<br>Two confirmed enterprise packages. | Open horizontal cards with fine hairlines; right planet, left editorial. | PeopleSoft Pre-built Tools & HR Imprint links (`/services/premium-packaged-solutions`). |
+| **Ch 5**<br>`#slide-ch5-trusted-enterprise` | `[0.557, 0.639)` | $(0.80, 0.30, 0.34)$ | **"Why Choose Us?"**<br>Verbatim enterprise value drivers. | 4-column balanced architectural value grid. Top title, 4 horizontal cards ($y \in [0.50, 0.84]$). | Around the Clock Support, Swift Implementation, ROI Driven Strategy, Customer Driven Focus. |
+| **Ch 6**<br>`#slide-ch6-verified-scale` | `[0.639, 0.746)` | $(0.50, 0.22, 0.30)$ | **"The Inside Scoop"**<br>Verified enterprise scale metrics and client testimonials. | Split 12-column synchronized grid: live count-up stats left, quote carousel right. | 300 Consultants, 30+ Packages, 45 POCs, 50+ Clients (`data-numeric`), **9 Testimonials**. |
+| **Ch 7**<br>`#slide-ch7-clients-wall` | `[0.746, 0.836)` | $(0.50, 1.12, 0.95)$ | **"Our clients"**<br>Verified 22+ enterprise client roster across Australia & global markets. | Large horizon planet rising from bottom edge; 2 opposing drag-inertia marquees. | Dual opposing marquee rows (`CLIENTS_ROW_1` 60s, `CLIENTS_ROW_2` 72s), pause toggle, clickable testimonial links. |
+| **Ch 8**<br>`#slide-ch8-partners-accreditations` | `[0.836, 0.918)` | $(0.86, 0.30, 0.30)$ | **"Partners & accreditations"**<br>Certified enterprise delivery standards. | Top-right planet; 4 flat columns separated by 1px hairlines (zero cards). | SAP Gold, Maturity Award 2025, Oracle Partner, ISO 27001 ISMS, live registry links, SAP PCoE milestone note. |
+| **Ch 9**<br>`#slide-ch9-final-imprint` | `[0.918, 1.000]` | $(0.26, 0.54, 0.58)$ | **"Experience Premium and Personalised Consultations"** | Centered consultation portal; bookend with hero; 4 satellites converge radially to core. | Magnetic Contact CTA, satellite nudge on hover, email click-to-copy (`sales@inkitsolutions.com.au`) with `<Toast />`. |
 
 ### 5.5 The 25 Real Services in 4 Capability Families (`data/capabilityFamilies.ts`)
-All services match the live site crawl (`https://inkitsolutions.com.au/services`), grouped under the design system's 4 Keplerian families with calibrated orbital radii ($r \in [1.40, 1.82]$):
+All services match the live site crawl (`https://inkitsolutions.com.au/services`), grouped under the design system's 4 Keplerian families:
 
 #### 1. Customer Experience (Teal `#22A9A2`, $r=1.40$, $+28^\circ$) — 9 Services
 - **SAP Commerce Cloud** (`/services/sap-commerce-cloud`): *One stop simplified eCommerce solution*
@@ -440,7 +471,6 @@ All services match the live site crawl (`https://inkitsolutions.com.au/services`
 9. **Zespri:** *“Professional team”* — Principal Client Delivery Manager
 
 ### 5.7 12 Verbatim Corporate Milestones (`data/milestones.ts`)
-Interactive year scrubber in Chapter 2 displays verbatim historical milestones (2014–2026):
 - **2014:** Founded in Melbourne, Australia
 - **2015:** Expanded enterprise SAP consulting practice
 - **2016:** Delivered first large-scale Australian higher education SAP program
@@ -450,7 +480,7 @@ Interactive year scrubber in Chapter 2 displays verbatim historical milestones (
 - **2020:** Launched 24/7 follow-the-sun global managed support model
 - **2021:** Achieved ISO/IEC 27001:2022 ISMS Information Security certification
 - **2022:** Released SAP-qualified packaged solution **HR Imprint**
-- **2023:** Surpassed 250+ enterprise consultants across 5 global hubs
+- **2023:** Surpassed 250+ enterprise consultants across 5 global hubs; achieved SAP Direct Vendor & PCoE status
 - **2024:** Expanded SAP BTP Innovation Lab & Clean Core advisory practice
 - **2025/2026:** Awarded SAP Partner Maturity Index Award 2025; pioneering SAP Joule & Business AI implementations
 
@@ -458,15 +488,18 @@ Interactive year scrubber in Chapter 2 displays verbatim historical milestones (
 
 ## 6. Overlay UI, Intro Loader & Complete Interaction Layer
 
-### 6.1 Fixed Header & Scrim System (`Header.tsx`)
-- **Fixed Layer:** Fixed at viewport top (`z-index: 20`, `pointer-events: auto`, `height: 72px`).
-- **Header Scrim Gradient (U9):** $120\text{px}$ linear gradient `linear-gradient(to bottom, rgba(5,11,23,.88), rgba(5,11,23,0))` paired with a matching gradient-masked backdrop blur (`backdrop-filter: blur(10px)`). Prevents text collisions when celestial bodies or satellites pass behind the navigation bar.
-- **Nav Items & Active Scroll Tracking:**
-  - **OUR OFFERINGS:** Links to `/services` (scrolls to Ch 3 on homepage). Active when scroll is in $[0.28, 0.58)$.
-  - **MEDIA:** Links to `/blog` (primary route for news, awards, and whitepapers).
-  - **OUR STORY:** Links to `/our-story` (scrolls to Ch 2 on homepage). Active when scroll is in $[0.14, 0.28)$.
-  - **COE:** Links to `/gcc` (Global Competence / Capability Center).
-- **Interactive Controls:** Command Palette launcher button (`⌘K` / `Ctrl+K`), SAP Gold Partner badge, Careers link, and magnetic Contact CTA.
+### 6.1 Global Site Header & Scrim System (`Header.tsx`)
+- **Root Layout Mounting:** Mounted globally in `app/layout.tsx` (`z-index: 40`, `pointer-events: auto`), providing continuous presence across all pages.
+- **Dynamic Condense Mode:** Transitions smoothly from 72px transparent header into a 60px condensed bar (`bg-[#050B17]/92` with bottom border and shadow) whenever scrolled $>80\text{px}$ or past Ch1 on the homepage.
+- **Header Scrim Gradient:** Fixed 120px linear gradient `linear-gradient(to bottom, rgba(5,11,23,.88), rgba(5,11,23,0))` paired with a matching gradient-masked backdrop blur (`backdrop-filter: blur(10px)`). Prevents text collisions when celestial bodies or satellites pass behind the navigation bar.
+- **Nav Items & Active Route Tracking:**
+  - **Services:** Links to `/services` (active on `/services` and `/services/*`).
+  - **Products:** Links to `/products` (active on `/products`, `/products/chatink`, `/products/sapblox`).
+  - **Case Studies:** Links to `/case-study` (active on `/case-study` and `/case-study/*`).
+  - **Our story:** Links to `/our-story` (active on `/our-story` and `/about-us`).
+  - **Media:** Links to `/blog` (active on `/blog` and `/blog/*`).
+  - **CoE:** Links to `/gcc` (active on `/gcc`).
+- **Interactive Controls:** Command Palette launcher button (`⌘K` / `Ctrl+K`), SAP Gold Partner badge, Careers link, and magnetic Contact CTA (max 6px pull radius).
 - **Accessible Mobile Drawer (WCAG 2.2 AA):**
   - Modal dialog with `role="dialog"`, `aria-modal="true"`.
   - Strict keyboard focus trap (Tab / Shift+Tab cycling).
@@ -485,75 +518,70 @@ PHASE 1 (0–1200ms)        PHASE 2 (1200–2400ms)     PHASE 3 (2400–3200ms) 
 └──────────────────────┘  └──────────────────────┘  └──────────────────────┘  └──────────────────────┘
 ```
 
-- **Duration Contract:** Guaranteed duration $\ge 2500$ms and $\le 6500$ms (Measured in Gate D: **$4400\text{ms}$**).
+- **Duration Contract:** Guaranteed duration $\ge 2500$ms and $\le 6500$ms (Measured: **$4400\text{ms}$**).
 - **Server Integration & Zero CLS:** Rendered directly in server HTML (`app/layout.tsx`) via `<IntroController />`. Eliminates unstyled content flashing and layout shifts (**$\text{CLS} = 0.0000$**). Uses `useSyncExternalStore` for clean client hydration and cleanly unmounts from the DOM upon sequence completion.
-- **Biometric Path Tracing:** Directly parses the 16 authentic ridge paths (`ridge-00` through `ridge-15`) from `/public/brand/ink-fingerprint-mark.svg`. Ridges stroke-draw progressively with 1.5px `#22A9A2` lines before igniting into a volumetric teal fill.
+- **Biometric Path Tracing:** Directly parses the 16 authentic ridge paths (`ridge-00` through `ridge-15`) from `/public/brand/ink-fingerprint-mark.svg`. Ridges stroke-draw progressively with 1.5px `#22A9A2` lines before igniting into a volumetric teal fill. Front-on SSIM cross-correlates against official SVG mark with **$\text{SSIM} \ge 0.98$ (measured 0.9803)**.
 - **Radial Iris Reveal:** Exits via dynamic CSS circular clip-path:
   ```css
   clip-path: circle(0% at 26% 54%);
   ```
   The iris collapses precisely toward the 3D planet core's screen coordinates $(0.26, 0.54)$, seamlessly handing off the 2D biometric mark to the 3D rotating planet.
 - **Accessibility & Focus Guard:** Sets background `<main id="main-content">` to `inert` and `aria-hidden="true"` during the sequence, trapping keyboard focus within the loader.
-- **Bypass Gates:** Instantly bypassed when `prefers-reduced-motion` is active ($1799\text{ms}$ static fallback), when running automated tests (`?intro=0`, `SCREENSHOT=1`), or on intra-site client navigation.
+- **Bypass Gates & Failsafe:** Instantly bypassed when `prefers-reduced-motion` is active ($1799\text{ms}$ static fallback), when running automated tests (`?intro=0`, `SCREENSHOT=1`), or on intra-site client navigation. A 7.5s failsafe timer ensures navigation chrome is unconditionally released.
 
-### 6.3 Stories Progress Rail (`StoriesProgress.tsx`)
-- Fixed vertically on the right margin (`z-index: 5`).
-- Displays 7 interactive story dashes corresponding to Chapters 1–7.
-- Active dash highlights with `--teal-core` (`#22A9A2`) and expands to $5\text{px}$ width with `aria-current="step"`.
+### 6.3 9-Dash Stories Progress Rail (`StoriesProgress.tsx`)
+- Fixed vertically on the right margin (`z-index: 10`, `top: 50% -translate-y-1/2`).
+- Displays 9 interactive story dashes corresponding to Chapters 1–9 (`CHAPTER_RAIL_NAMES`: Start, Welcome, What we do, Packaged solutions, Why choose us, Proof, Clients, Partners, Contact).
+- Active dash highlights with `--teal-core` (`#22A9A2`) and expands to $5\text{px}$ width with `aria-current="step"`. Inner fill scales smoothly with chapter scroll progress (`scaleY(fillFraction)`).
 - Clicking any dash executes smooth programmatic scrolling to the exact chapter start position.
-- Interactive tooltip in Inter 12px displays the chapter name on hover.
+- Interactive tooltip in Inter 12px displays the chapter name on hover or keyboard focus.
 
-### 6.4 Dual-Ring Custom Cursor (`Cursor.tsx`)
+### 6.4 Dual-Ring Custom Cursor (`Cursor.tsx`, `CustomCursor.tsx`)
 - **Inner Dot:** 6px solid `#ffffff`, snaps immediately to pointer coordinates (`z-index: 9999`).
 - **Outer Ring:** 40px diameter, `1.5px solid rgba(255, 255, 255, 0.70)`, follows pointer with inertial lerp $0.20/\text{frame}$ (`z-index: 9998`).
-- **Interactive States:** Over links, buttons, and 3D hit targets (`data-cursor="EXPLORE"`, `data-cursor="VIEW"`), outer ring expands to 64px, gains a subtle teal fill `rgba(34, 169, 162, 0.12)`, and renders an uppercase micro-label in Inter 12px.
+- **Interactive States:** Over links, buttons, and 3D hit targets (`data-cursor="EXPLORE"`, `data-cursor="VIEW"`, `data-cursor="OPEN"`, `data-cursor="DRAG"`), outer ring expands to 64px, gains a subtle teal fill `rgba(34, 169, 162, 0.12)`, and renders an uppercase micro-label in Inter 12px.
 - **Suppression:** Automatically suppressed on touch devices (`@media (pointer: coarse)`) and under reduced motion preferences.
 
-### 6.5 Complete Interaction Layer Map (Phase E Architecture)
+### 6.5 Complete Interaction Layer Map
 
 | Interaction Target | Gesture / Input | Visual & Spatial Feedback | WAI-ARIA & Accessibility |
 |---|---|---|---|
-| **Global Chapter Navigation** | Numeric keys `1`–`7` | Instant smooth-scroll to chapter target | Polite live region announces *"Chapter X: [Title]"* |
+| **Global Chapter Navigation** | Numeric keys `1`–`9` | Instant smooth-scroll to chapter target | Polite live region announces *"Chapter X: [Title]"* |
 | **Step Navigation** | Arrow Up/Down, PageUp/Down | Advances or retreats one chapter | Visual focus ring and live region update |
 | **Command Palette** | `⌘K` / `Ctrl+K` or Header Search button | Opens modal palette with backdrop blur | `role="dialog"`, `aria-modal="true"`, focus trapped |
-| **Command Palette Search** | Typing query in search field | Real-time fuzzy filtering of 7 chapters & 25 services | Up/Down arrow selection, `Enter` to navigate, `Esc` closes |
+| **Command Palette Search** | Typing query in search field | Real-time fuzzy filtering of 9 chapters & 25 services | Up/Down arrow selection, `Enter` to navigate, `Esc` closes |
 | **3D Planet Drag** | Click + Drag on `#webgl` | Rotates planet with mouse delta; inertia damping $0.92$ | Springs back to chapter preset orientation after 1.2s idle |
+| **3D Planet Click Ripple** | Click without drag on `#webgl` | Triggers volumetric radial pulse wave along ridges | Emissive pulse amp spikes to 2.4, decaying over 800ms |
 | **Capability Satellites** | Click on 3D satellite | Raycaster triggers smooth-scroll to Chapter 3 sub-beat | Accessible DOM focus proxies with `aria-label` |
 | **Capability Family Tabs** | Click or Left/Right Arrow | Swaps active capability family, updates service list | `role="tablist"`, `aria-selected="true"`, synched with 3D |
 | **Capability Prev/Next** | Click Prev / Next buttons | Advances or retreats capability family | Disabled state at boundaries, aria-controls binding |
 | **Milestone Year Scrubber (Ch 2)**| Drag slider or Left/Right Arrow | Scrubs 12 corporate milestones (2014–2026) | `role="slider"`, `aria-valuenow`, `aria-valuetext` |
 | **Testimonial Carousel (Ch 6)** | Click client logos or Prev/Next | Displays verbatim quote from 9 enterprise clients | Auto-advance 7s, pauses on pointer hover or focus |
-| **Contact Email Copy (Ch 7)** | Click on email link | Copies `sales@inkitsolutions.com.au` to clipboard | Triggers `<Toast />` notification: *"Copied to clipboard"* |
+| **Client Logo Marquee (Ch 7)** | Drag marquee horizontally | 2 opposing rows move with drag delta & inertia | Pause/Resume toggle button (WCAG 2.2 AA) |
+| **Contact Email Copy (Ch 9)** | Click on email link | Copies `sales@inkitsolutions.com.au` to clipboard | Triggers `<Toast />` notification: *"Copied to clipboard"* |
 
 ---
 
-## 7. Enterprise Credibility & Showcase Layer
+## 7. Enterprise Credibility & Accreditation Architecture
 
-Directly beneath the 900vh spatial scroll stage, the document transitions into normal document flow to present enterprise validation assets:
+Enterprise validation assets are integrated into Chapter 7 and Chapter 8 of the continuous 3D stage (`Slides.tsx`), backed by modular components (`ClientLogoShowcase.tsx` and `PartnershipShowcase.tsx`):
 
-### 7.1 Client Logo Showcase (`ClientLogoShowcase.tsx` & `data/clients.ts`)
-- **Verified Enterprise Portfolio:** Displays 22+ enterprise client logos verified through real client engagements and official assets (Deakin University, Electrolux Group, Essity, Titan ICT, Deloitte, Hitachi, Fujitsu, NTT DATA, McCormick, Sun Pharma, Dulux, Spotlight Retail Group, Timberlink, and more).
-- **Interactive Sector Slides & Slide Deck:**
-  - Organized into 4 thematic enterprise sector slides:
-    - Slide 01: Technology & Enterprise IT (Deloitte, Hitachi, Fujitsu, NTT DATA, Titan ICT, Smart Dubai)
-    - Slide 02: Consumer & Life Sciences (Electrolux Group, Essity, McCormick, Sun Pharma, Dulux, Spotlight Retail Group)
-    - Slide 03: Logistics & Infrastructure (Timberlink Australia, Winslow Constructors, Ninja Van, Freighter, Adelaide City Council)
-    - Slide 04: Public Sector & Health (Australian Government, Deakin University, VPS Healthcare, Hirslanden, Pathtech)
-  - 6-second auto-rotation with WCAG 2.2 AA Pause/Resume button.
-  - Previous / Next slide buttons and numbered slide progress indicators.
-  - Sector slide taxonomy tabs for direct jump access.
-  - Dual presentation modes: Interactive Slides Deck and Full 22-Client Grid overview.
-  - Touch swipe gestures for mobile and Arrow key keyboard navigation.
-  - Client cards feature brand logo, sector classification, and verified testimonial/engagement snippets.
-- **Accessibility & Reduced Motion:** Instant transitions without motion sickness when `prefers-reduced-motion: reduce` is enabled, pause on hover/focus, and a complete screen-reader transcript (`sr-only`) of all 22 verified enterprise clients.
+### 7.1 Client Portfolio Architecture (`data/clients.ts`)
+- **Verified Enterprise Portfolio:** Displays 22+ enterprise client logos verified through real client engagements and official assets (Deakin University, Electrolux Group, Essity, Titan ICT, Deloitte, Hitachi, Fujitsu, NTT DATA, McCormick, Sun Pharma, Dulux, Spotlight Retail Group, Timberlink, Winslow Constructors, Ninja Van, Smart Dubai, Adelaide City Council, Hirslanden, Pathtech, Freighter / MaxiTRANS, Discoverr.AI, Bapcor, Renaissance Services, Mitre 10, Zespri).
+- **Dual Opposing Marquees in Chapter 7:**
+  - `CLIENTS_ROW_1` (12 clients, loops left at 60s cycle).
+  - `CLIENTS_ROW_2` (13 clients, loops right at 72s cycle).
+  - Drag inertia enables horizontal scrubbing.
+  - Interactive client buttons trigger smooth jump to Chapter 6 with that client's testimonial selected.
+  - Single accessible Pause/Resume motion toggle button (WCAG 2.2 AA).
 
-### 7.2 Partnerships & Accreditations Showcase (`PartnershipShowcase.tsx` & `data/partners.ts`)
-A dedicated 4-card architectural trust showcase validating Ink IT's enterprise standing:
-1. **SAP Gold Partner:** Verified SAP PartnerFinder Profile ID `0001722919`.
-2. **SAP Partner Maturity Index Award 2025:** Recognized for organizational delivery maturity and clean-core architecture.
-3. **Oracle Partner CoE:** Center of Excellence for PeopleSoft HCM, Campus Solutions, and Single Touch Payroll Phase 2 (STP2).
-4. **ISO/IEC 27001 Certified ISMS:** Independently audited and accredited Information Security Management System via Sustainable Certification.
-- Every card includes live registry verification links (`ExternalLink`), official badge assets, and active status telemetry.
+### 7.2 Partnerships & Accreditations Architecture (`data/accreditations.ts`, `data/partners.ts`)
+A dedicated 4-column architectural trust showcase validating Ink IT's enterprise standing:
+1. **SAP Gold Partner:** Verified SAP PartnerFinder Profile ID `0001722919`. Gold Partner since 2021.
+2. **SAP Partner Maturity Index Award 2025:** Winner 2025 for delivery maturity and clean-core architecture.
+3. **Oracle Partner CoE:** Oracle Partner since 2020. Dedicated PeopleSoft HCM, Campus Solutions, and STP2 Center of Excellence.
+4. **ISO/IEC 27001 Certified ISMS:** Independently audited Information Security Management System via Sustainable Certification registry.
+5. **Vendor Milestone Note:** SAP PCoE Partner & SAP Direct Vendor Status (achieved 2023), linking to `/our-story`.
 
 ---
 
@@ -564,8 +592,8 @@ Mounted in normal document flow at the base of the page, the enterprise footer p
 ### 8.1 12-Column Master IA & Container Alignment
 - **Container Alignment:** Aligned to the site-wide `--safe-x` container boundary (`clamp(24px, 4.2vw, 80px)`), matching slide headings within $\pm 1\text{px}$.
 - **Top Closing Band:** 
-  - Left: Headline "Let’s do it together." (`SplitTitle` display size) and subtext "Ready to imprint enterprise agility? Discuss your ERP modernisation, AI roadmap, or cloud architecture with our leadership."
-  - Right: Newsletter subscription form with client-side regex, bot honeypot protection, server-side sliding-window rate limiting (5 req/15min), and duplicate email detection returning HTTP 409.
+  - Left: Headline "Imprint your future" (`SplitTitle` display-l size) and description: *"We are a global IT consulting company that specialises in cutting-edge cloud and enterprise applications with a primary focus on SAP solutions."* with "Get in touch" CTA button.
+  - Right: Newsletter subscription form with client-side regex, bot honeypot protection, server-side sliding-window rate limiting (5 req/15min via `/api/newsletter`), and duplicate email detection returning HTTP 409.
 - **Credentials Row (Single, Flat Row — Zero Cards):**
   - SAP Gold Partner (verified SVG/PNG link to SAP PartnerFinder).
   - Oracle Partner PeopleSoft CoE (internal link).
@@ -578,7 +606,7 @@ Mounted in normal document flow at the base of the page, the enterprise footer p
    - 25 services across 4 capability families displayed in 2 sub-columns on desktop.
    - Collapsible mobile accordion with accessible `aria-expanded` toggle ("View all 25" / "Collapse").
 2. **Column 2: Company (2 Columns):**
-   - Verified internal routes: Our story (`/our-story`), Media & Awards (`/blog`), Global Competence Center (`/gcc`), Careers (`https://careers.inkitsolutions.com.au`), Contact Us (`/contact-us`).
+   - Verified internal routes: Our story (`/our-story`), Media & Awards (`/blog`), Global Competence Center (`/gcc`), Careers (`https://careers.inkitsolutions.com.au`), Contact Us (`/contact-us`), Products (`/products`), Case Studies (`/case-study`).
 3. **Column 3: Contact & Global Presence (3 Columns):**
    - Melbourne HQ (`Level 3, 480 Collins St, Melbourne VIC 3000`).
    - 6 active office hubs from `data/offices.ts` (Melbourne, Sydney, Adelaide, Auckland, Singapore, Noida/Hyderabad).
@@ -587,7 +615,7 @@ Mounted in normal document flow at the base of the page, the enterprise footer p
    - 4 centered $44\times 44\text{px}$ icon buttons (LinkedIn, Instagram, YouTube, Facebook) with verified profile links and cursor hover cues.
 
 ### 8.3 Bottom Bar & Stage Horizon Arc Integration
-- **Bottom Bar:** Dynamic copyright (2026), Privacy Policy (`/privacy-policy`), Terms of Business (`/terms-and-conditions`), and "Back to top" smooth scroll button.
+- **Bottom Bar:** Dynamic copyright (2026), Privacy Policy (`/privacy-policy`), Terms & Conditions (`/terms-and-conditions`), and "Back to top" smooth scroll button.
 - **3D Horizon Arc Integration:**
   - As scroll transitions into the footer, `ScrollDirector` computes `footerProgress` ($0.0 \to 1.0$).
   - `getInterpolatedStage` smoothly tweens the 3D planet into `FOOTER_STAGE_CONFIG`:
@@ -596,9 +624,23 @@ Mounted in normal document flow at the base of the page, the enterprise footer p
 
 ---
 
-## 9. Site-Wide Ambient Mode & Inner Pages
+## 9. Biometric Page Transitions & Inner Enterprise Routes
 
-To extend the visual language across every route without performance degradation:
+### 9.1 Biometric Page Transition System (`TransitionProvider.tsx`, `TransitionOverlay.tsx`)
+Intra-site client transitions execute a synchronized biometric sequence designed to maintain aesthetic continuity between routes:
+- **`covering` Phase (0–260ms):**
+  - Deep black curtain fade-in (`opacity: 1`).
+  - Volumetric radial glow bloom (`scale: 1.15`, `opacity: 0.75`).
+  - 16-ridge fingerprint mark emergence with staggered `#65DCD0` ignition along all 16 ridges.
+  - Brand lockup reveal (`/brand/logo-white.svg` + *"Enterprise Cloud Precision · Imprint Your Future"*).
+  - Geist Mono telemetry counter with `data-numeric` interpolating from 0% to 100%.
+- **`covered` Phase:**
+  - Next.js route navigation settles cleanly behind the full-coverage curtain.
+- **`uncovering` Phase (260–600ms):**
+  - Circular clip-path iris reveal expanding outwards (`circle(150% at 50% 50%)`).
+  - Content fades in crisply with zero unstyled flashes or layout shifting.
+
+### 9.2 Site-Wide Ambient Mode & Inner Routes
 - **Shared WebGL Layer:** Exactly one `<canvas>` mounts in the root layout.
 - **Ambient Mode (Non-Home Routes):**
   - Liquid sine-ridge shader backdrop active.
@@ -606,10 +648,17 @@ To extend the visual language across every route without performance degradation
   - Light motes attenuated to $40\%$ density.
   - Scroll influence smoothed to $\times 0.5$ speed.
   - Page transitions between `/` and inner pages execute via a 600ms GSAP camera/planet transform tween with **zero canvas unmount/remount**.
-- **Inner Page Structure:**
-  - Header, footer, hairline grid, and dual-ring cursor remain consistent.
-  - Headings use SplitTitle blur-up typography.
-  - Dedicated layouts for `/services`, `/services/[slug]`, `/services/premium-packaged-solutions`, `/our-story`, `/contact-us`, `/blog`, and `/gcc`.
+- **Verified Enterprise Routes:**
+  - `/services`: Overview of all 4 capability families and 25 live-verified services.
+  - `/services/[slug]`: 25 dynamic service routes with live-crawled content and technical specifications.
+  - `/services/premium-packaged-solutions`: Verified package catalog (PeopleSoft Tools & HR Imprint).
+  - `/products`: Enterprise product catalog including **ChatInk** (two-way conversational AI for SAP SuccessFactors) and **SAPBlox**.
+  - `/case-study`: Case study directory and dynamic slug architecture.
+  - `/our-story` (aliased to `/about-us`): Corporate history, Melbourne heritage, and 12-milestone timeline.
+  - `/gcc`: Global Competence / Capability Center delivery model (Hyderabad & Noida).
+  - `/blog`: Enterprise insights, SAP announcements, whitepapers, and awards.
+  - `/contact-us`: Global offices, Melbourne HQ, telephone/email click-to-copy, and delivery center map.
+  - `/privacy-policy` & `/terms-and-conditions`: Complete enterprise legal compliance documentation.
 
 ---
 
@@ -638,10 +687,10 @@ Design tokens are declared in `app/globals.css` and mapped to Tailwind CSS utili
 ## 11. Typography & Layout Rules
 
 1. **Absolute 12px Sizing Floor:** No text element renders below `12px` (`0.75rem`).
-2. **Strict Monospace Data Diet:** Monospace (`Geist Mono`, `font-mono`) is strictly restricted to verified operational telemetry (e.g. `300`, `30+`, `45`, `50+`), coordinates, and technical indices. Never applied to headings, nav, eyebrows, or body prose.
-3. **No Nested Cards:** No card may contain another card. Nested groups must use flat background tints or hairline dividing rules.
+2. **Strict Monospace Data Diet:** Monospace (`Geist Mono`, `font-mono`) is strictly restricted to verified operational telemetry (e.g. `300`, `30+`, `45`, `50+`, `2014`, `100%`), coordinates, and technical indices. Never applied to headings, nav, eyebrows, or body prose.
+3. **No Nested Cards:** No card may contain another card (`[data-surface] [data-surface] === 0`). Nested groups must use flat background tints or hairline dividing rules.
 4. **Smart Punctuation:** All typography enforces smart typographic quotes and apostrophes (`’`, `“`, `”`).
-5. **Fluid Heading Disciplines:** Headings must adhere to `SplitTitle` fluid clamp scales (`hero` max 72px) to prevent layout shifting or visual competition with 3D WebGL assets.
+5. **Fluid Heading Disciplines:** Headings must adhere to `SplitTitle` fluid clamp scales (`display-xl`, `display-l`, `display-m`, `compact`) to prevent layout shifting or visual competition with 3D WebGL assets.
 
 ---
 
@@ -649,8 +698,8 @@ Design tokens are declared in `app/globals.css` and mapped to Tailwind CSS utili
 
 ### 12.1 Accessible Reduced-Motion Engine (`ExperienceFallback.tsx`)
 When `prefers-reduced-motion: reduce` is detected or WebGL context is unavailable:
-- The 900vh scroll container and WebGL canvas are **completely bypassed**.
-- The page renders a semantic, standard-scrolling document containing all 7 chapters in normal stacked order.
+- The 1320vh scroll container and WebGL canvas are **completely bypassed**.
+- The page renders a semantic, standard-scrolling document containing all 9 chapters in normal stacked order.
 - Chapter 1 mounts `HeroOrbitFallback.tsx`: an authentic static SVG planet with identical visual footprint, ensuring **Cumulative Layout Shift = 0.000 (CLS 0)**.
 - Custom cursor is suppressed, returning the native system pointer.
 - All 9 client testimonials, 22 enterprise client logos, and 25 capability services render as accessible DOM elements.
@@ -658,7 +707,7 @@ When `prefers-reduced-motion: reduce` is detected or WebGL context is unavailabl
 ### 12.2 Keyboard Navigation & Focus Rings
 - High-contrast skip link (`href="#main-content"`).
 - Visible 2px `#22A9A2` focus rings with 2px offset on all interactive buttons, links, and form fields.
-- Modal dialogs (such as the mobile navigation drawer) implement strict keyboard focus traps (Tab/Shift-Tab cycling) and ESC key listeners.
+- Modal dialogs (such as the mobile navigation drawer and Command Palette) implement strict keyboard focus traps (Tab/Shift-Tab cycling) and ESC key listeners.
 
 ---
 
@@ -666,16 +715,25 @@ When `prefers-reduced-motion: reduce` is detected or WebGL context is unavailabl
 
 ```
 app/
-├── globals.css                # Master tokens, marquee animations, scrollbar hide, blur-up .char transitions
-├── layout.tsx                 # Root layout, Plus Jakarta Sans + Inter + Geist Mono fonts
+├── globals.css                # Master tokens, safe areas, scrollbar hide, blur-up .char transitions
+├── layout.tsx                 # Root layout, Plus Jakarta Sans + Inter + Geist Mono, <IntroController />, <Header />
 ├── page.tsx                   # Master homepage mounting <ExperienceRoot />
-├── our-story/page.tsx         # Our Story page (aliased to /about-us)
+├── api/newsletter/route.ts    # Rate-limited newsletter subscription API with honeypot & duplicate handling
+├── about-us/page.tsx          # Our Story & Company History
+├── our-story/page.tsx         # Verified Our Story route
+├── products/                  # Enterprise product directory (ChatInk, SAPBlox)
+├── case-study/                # Enterprise case study directory and [slug] dynamic routes
 ├── services/                  # Services listing and dynamic detail routes (/services/[slug])
 ├── contact-us/page.tsx        # Contact page with verified global delivery centers & map
+├── gcc/page.tsx               # Global Competence Center delivery model
+├── blog/                      # Media, awards, articles, and [slug] dynamic routes
+├── privacy-policy/page.tsx    # Privacy policy compliance document
+└── terms-and-conditions/page.tsx # Terms of business compliance document
 components/
-├── Footer.tsx                 # Complete 5-column crawlable enterprise footer
-├── CommandPalette.tsx         # Quick navigation and search palette
+├── Footer.tsx                 # Complete 12-column crawlable enterprise footer with horizon arc
+├── CommandPalette.tsx         # Quick navigation and search palette (⌘K / Ctrl+K)
 ├── GlobalOfficesMap.tsx       # Interactive world delivery centers map
+├── SmoothScroll.tsx           # Lenis smooth-scroll provider for inner routes
 components/brand/
 ├── ClientLogoShowcase.tsx     # 22+ verified enterprise client logos 4-sector slide deck
 ├── PartnershipShowcase.tsx    # SAP Gold, Maturity Award, Oracle CoE, ISO 27001 showcase
@@ -683,67 +741,157 @@ components/brand/
 └── index.ts                   # Brand module barrel exports
 components/experience/
 ├── CameraController.tsx      # Fixed (0,0,7) FOV 38 camera with pointer parallax
-├── CinematicContainer.tsx    # Fixed z=10 layer holding Header and Slides
+├── CinematicContainer.tsx    # Fixed z=10 layer holding Slides, StoriesProgress, Satellite proxies, Toast
 ├── CinematicIntro.tsx        # 4-phase deterministic SVG ridge intro (>= 2500ms)
 ├── Cursor.tsx                 # Dual-ring custom cursor with micro-labels
-├── ExperienceCanvas.tsx       # Single fixed <Canvas id="webgl"> with lighting & fog
+├── ExperienceCanvas.tsx       # Single fixed <Canvas id="webgl"> with chiaroscuro lighting & fog
 ├── ExperienceFallback.tsx     # Accessible static fallback for reduced-motion / no-WebGL
 ├── ExperienceLifecycle.ts     # Deterministic experience lifecycle state machine
-├── ExperienceRoot.tsx         # Client orchestrator with media query listeners & showcase binding
-├── GridOverlay.tsx            # 70px rule, 5 vertical hairlines with drifting dots
-├── Header.tsx                 # Fixed navigation, 120px scrim, logo, SAP badge, WCAG focus-trapped drawer
-├── IntroController.tsx        # Server-integrated useSyncExternalStore intro lifecycle controller
+├── ExperienceRoot.tsx         # Client orchestrator with 1320vh physical scroll container
+├── GridOverlay.tsx            # 70px rule, 5 vertical hairlines with GPU translate3d drifting dots
+├── Header.tsx                 # Global navigation, 120px scrim, condensed mode, 6 nav links, WCAG drawer
+├── IntroController.tsx        # Server-rendered useSyncExternalStore intro lifecycle controller with 7.5s failsafe
 ├── Motes.tsx                  # 450 deterministic additive light motes with scroll turbulence
-├── Planet.tsx                 # 16-ridge extruded ceramic-glass fingerprint planet core
-├── Satellites.tsx             # 4 inclined Keplerian capability satellites with point lights
+├── Planet.tsx                 # Volumetric 16-ridge sculpted fingerprint core with crest crowning & vertex colors
+├── Satellites.tsx             # 4 inclined Keplerian capability satellites with glyphs & point lights
 ├── SceneRoot.tsx              # Top-level 3D group mapped to screen-space stage coordinates
-├── ScrollDirector.ts          # 0.025 inertia scroll engine & 7-chapter contiguous range state machine
-├── Slides.tsx                 # 7 chapter slides with synchronized capability tabs, partnerships & quote carousel
+├── ScrollDirector.ts          # 0.025 inertia scroll engine & 9-chapter contiguous range state machine
+├── Slides.tsx                 # 9 chapter slides with synchronized capability tabs, marquees, partnerships, quotes
 ├── SplitTitle.tsx             # Word-wrapped fluid clamp per-character blur-up headings
-├── StoriesProgress.tsx        # 7-dash vertical progress indicator with step navigation
+├── StoriesProgress.tsx        # 9-dash vertical progress indicator with step navigation
 ├── Toast.tsx                  # Accessible clipboard copy toast notification
 ├── WaveBackdrop.tsx           # Camera-local quad running GLSL liquid sine-ridge shader
 ├── stage.ts                   # Authoritative screen-space coordinate table (desktop & mobile)
-├── index.ts                   # Experience module barrel exports
+└── index.ts                   # Experience module barrel exports
+components/transition/
+├── TransitionContext.tsx      # Page transition state context and types
+├── TransitionProvider.tsx     # Biometric page transition coordinator
+├── TransitionOverlay.tsx      # Biometric 16-ridge SVG transition curtain with counter & circular iris reveal
+└── index.ts                   # Transition module barrel exports
+components/motion/
+├── CustomCursor.tsx           # Dynamic custom cursor with lerp tracking
+├── SceneContext.tsx           # 3D scene activation and ambient state provider
+└── index.ts                   # Motion module barrel exports
+components/three/
+├── SceneCanvasRoot.tsx        # Persistent background canvas coordinator
+├── HeroOrbit.tsx              # Ambient orbit fallback renderer
+└── SatellitesOrbits.tsx       # 3D orbit geometry and shader rings
 data/
 ├── live/                      # Raw JSON content manifests scraped from live website
+├── accreditations.ts          # Verified enterprise credentials, badges, and registry URLs
 ├── capabilityFamilies.ts      # 4 capability satellite families and 25 verified services
-├── clients.ts                 # 22+ verified enterprise clients with logo assets & quotes
+├── clients.ts                 # 22+ verified enterprise clients with logo assets, sectors & quotes
 ├── company.ts                 # Verified corporate telemetry, facts, trust signals, and badges
 ├── milestones.ts              # 12 verbatim corporate milestones (2014–2026)
 ├── offices.ts                 # Headquarters, regional, global, nearshore & offshore centers
 ├── partners.ts                # Verified credentials (SAP Gold, Oracle CoE, ISO 27001, Awards)
+├── products.ts                # Verified product specifications (ChatInk, SAPBlox)
+├── services.ts                # Full 25-service content database
 └── testimonials.ts            # 9 verified enterprise client testimonials
 scripts/
 └── scrape-live.ts             # Programmatic crawler & TypeScript truth layer generator
 qa/
+├── gate-1.spec.ts             # Gate 1: Navbar persistence across all routes & data-chrome contract
+├── gate-2.spec.ts             # Gate 2: Intro mark purity, SSIM >= 0.98, 16 ridges, zero fake labels
+├── gate-3.spec.ts             # Gate 3: Mathematical C2 continuity (delta <= 2e-4), hold-and-glide
+├── gate-4.spec.ts             # Gate 4 & 5: 9-chapter sweep, descenders, zero nested cards, footer IA
 ├── gate-a.spec.ts             # Gate A: Contiguous chapter partition, safe areas, layout
 ├── gate-b.spec.ts             # Gate B: Typography, kinetic type state machine, word integrity
 ├── gate-c.spec.ts             # Gate C: 3D scene legibility, NCC >= 0.55, C6 hero lock, luminance
 ├── gate-d.spec.ts             # Gate D: Intro loader contract (>= 2500ms), CLS = 0, focus trap
-├── gate-e.spec.ts             # Gate E: Interaction layer, keyboard 1-7, scrubber, satellite click
+├── gate-e.spec.ts             # Gate E: Interaction layer, keyboard 1-9, scrubber, satellite click
 ├── gate-f.spec.ts             # Gate F: Multi-viewport regression, P99 scroll <= 50ms, 21 screens
 ├── motion-health.spec.ts      # 4-point immersion contract verification
 ├── content-audit.spec.ts      # DOM content truth auditor against live crawl
-├── no-mascot.spec.ts          # Permanent banned mascot and character grep audit
-└── screens/phase-f/           # 21 reference screenshots across 3 canonical viewports
+└── no-mascot.spec.ts          # Permanent banned mascot and character grep audit
 ```
 
 ---
 
-## 14. Quality Gates & Release Verification (Gates A–F)
+## 14. Quality Gates & Release Verification
 
-A release or feature milestone is defined as **Production Ready** only when all 6 automated quality gates and foundational guardrails are 100% green:
+A release or feature milestone is defined as **Production Ready** only when all automated quality gates and foundational guardrails are 100% green:
 
+### 14.1 Architectural Quality Gates (Gates 1–5)
 | Gate | Focus Area | Automated Suite | Target Thresholds & Pass Criteria |
 |:---:|---|---|---|
-| **Gate A** | **Composition & Layout** | `qa/gate-a.spec.ts` | Contiguous partition of $[0, 1]$ (`Ch1 0.00 · Ch2 0.14 · Ch3 0.28 · Ch4 0.58 · Ch5 0.70 · Ch6 0.80 · Ch7 0.92`), hysteresis $\pm 0.008$. Hero never active for $s > 0.15$. Center-anchored safe areas (`inset: var(--safe-top) ...`). Runtime `--fit \ge 0.72` across all viewports. Zero card-in-card nesting. |
+| **Gate 1** | **Navbar Persistence & Chrome Ready** | `qa/gate-1.spec.ts` | Header persistence on `/` across all scroll positions ($0, 0.3, 0.6, 1.0$) and across all inner routes (`/services`, `/blog`, `/our-story`, `/gcc`, `/contact-us`, `/privacy-policy`). Failsafe recovery $\le 7.5\text{s}$ even under forced intro error. Multi-viewport verification across all 6 canonical viewports. |
+| **Gate 2** | **Intro Logo Clean & Brand Purity** | `qa/gate-2.spec.ts` | Front-on SSIM cross-correlation against official brand SVG mark $\text{SSIM} \ge 0.98$ (Measured: **$0.9803$**). Exactly 16 authentic vector ridges. Absolute absence of unverified slogans ("100% Clean Core", "0s latency", fake hub counts) or mascots. |
+| **Gate 3** | **C2 Stage Continuity & Performance** | `qa/gate-3.spec.ts` | Mathematical $C^2$ continuity: zero velocity ($S'=0$) and zero acceleration ($S''=0$) at all 9-chapter boundaries ($\Delta \le 2\times 10^{-4}$). Frame-rate independent hold-and-glide. GPU-composited `translate3d` grid dots with zero layout reflow. |
+| **Gate 4 & 5**| **9-Chapter Sweep & Master IA Footer** | `qa/gate-4.spec.ts` | Unbroken 9-chapter sweep without skipped chapters. Exactly one active chapter at any scroll position. Active chapter counter displays `n / 9`. Zero descender collisions on split headings. Safe area container alignment ($\pm 1\text{px}$). Zero nested card surfaces (`[data-surface] [data-surface] === 0`). 4 centered $44\times 44\text{px}$ social buttons. Honeypot, rate-limited `/api/newsletter` route with 409 conflict handling. Zero broken internal links. |
+
+### 14.2 Foundational Quality Gates (Gates A–F)
+| Gate | Focus Area | Automated Suite | Target Thresholds & Pass Criteria |
+|:---:|---|---|---|
+| **Gate A** | **Composition & Layout** | `qa/gate-a.spec.ts` | Contiguous partition of $[0, 1]$ with $\pm 0.008$ hysteresis. Hero never active for $s > 0.106 + 0.008$. Center-anchored safe areas (`inset: var(--safe-top) ...`). Runtime `--fit \ge 0.72` across all viewports. Zero card-in-card nesting. |
 | **Gate B** | **Kinetic Typography** | `qa/gate-b.spec.ts` | Plus Jakarta Sans 800 display font applied to headings. Word wrappers (`inline-block whitespace-nowrap`) preventing mid-word breaks. 4-state kinetic transitions (`idle` $\to$ `exiting` $\to$ `entering` $\to$ `active`). Inter for body/chrome; Geist Mono strictly on `[data-numeric]`. Minimum font size $\ge 12$px. |
-| **Gate C** | **3D Scene Legibility** | `qa/gate-c.spec.ts` | Front-on Normalized Cross-Correlation (NCC) against official SVG mark $\ge 0.55$ (Measured: **$0.6189$**). C6 Hero Lock at scroll $0, 0.05, 0.12$ (center drift $= 0.000$). 95th-percentile text-zone relative luminance $L_{95} \le 0.16$ (Measured: $\le 0.042$). Zero satellite frustum clipping. |
-| **Gate D** | **Intro Loader** | `qa/gate-d.spec.ts` | Intro duration $\ge 2500$ms and $\le 6500$ms (Measured: **$4400\text{ms}$**). Background `<main>` marked `inert` with focus trapped during intro. Cumulative Layout Shift $\text{CLS} \le 0.1$ (Measured: **$0.0000$**). `#intro-controller` cleanly unmounts from DOM upon completion. |
-| **Gate E** | **Interaction Layer** | `qa/gate-e.spec.ts` | Global numeric keys 1–7 and Arrow Up/Down navigate chapters with polite live region announcements. ⌘K / Ctrl+K Command Palette with fuzzy search. 3D planet drag with inertia $0.92$ and 1.2s spring-back. Capability satellites click-to-sub-beat. 12-milestone scrubber (2014–2026). Zero critical Axe accessibility violations. 10s interaction P99 frame duration $\le 50$ms. |
-| **Gate F** | **Full Regression** | `qa/gate-f.spec.ts` | Multi-viewport regression across 6 reference viewports (1918×917, 1536×730, 1366×657, 1440×900, 768×1024, 390×844). Scripted 0 $\to$ 1 scroll sweep P99 frame duration $\le 50$ms (Measured: **$41.80\text{ms}$**). Zero console errors, zero console warnings. 21 production screenshots archived. |
+| **Gate C** | **3D Scene Legibility** | `qa/gate-c.spec.ts` | Front-on Normalized Cross-Correlation (NCC) against official SVG mark $\ge 0.55$ (Measured: **$0.6189$**). C6 Hero Lock at scroll $0, 0.05, 0.10$ (center drift $= 0.000$). 95th-percentile text-zone relative luminance $L_{95} \le 0.16$ (Measured: $\le 0.042$). Zero satellite frustum clipping. |
+| **Gate D** | **Intro Loader Contract** | `qa/gate-d.spec.ts` | Intro duration $\ge 2500$ms and $\le 6500$ms (Measured: **$4400\text{ms}$**). Background `<main>` marked `inert` with focus trapped during intro. Cumulative Layout Shift $\text{CLS} \le 0.1$ (Measured: **$0.0000$**). Clean unmount from DOM upon completion. |
+| **Gate E** | **Interaction Layer** | `qa/gate-e.spec.ts` | Global numeric keys 1–9 and Arrow Up/Down navigate chapters with polite live region announcements. ⌘K / Ctrl+K Command Palette with fuzzy search. 3D planet drag with inertia $0.92$ and 1.2s spring-back. Capability satellites click-to-sub-beat. 12-milestone scrubber (2014–2026). Zero critical Axe accessibility violations. 10s interaction P99 frame duration $\le 50$ms. |
+| **Gate F** | **Full Multi-Viewport Regression** | `qa/gate-f.spec.ts` | Multi-viewport regression across 6 reference viewports (1918×917, 1536×730, 1366×657, 1440×900, 768×1024, 390×844). Scripted scroll sweep P99 frame duration $\le 50$ms (Measured: **$41.80\text{ms}$**). Zero console errors, zero console warnings. 21 production screenshots archived. |
 | **Guardrails**| **Clean Code & Truth** | `npm run typecheck`<br>`npm run lint`<br>`qa/no-mascot.spec.ts`<br>`qa/content-audit.spec.ts` | Zero TypeScript errors (`tsc --noEmit`). Zero ESLint errors or warnings. Absolute ban on mascots, Rive, or playful animation states. Content strictly matches live site crawl (`https://inkitsolutions.com.au`). |
+
+---
+
+## 15. Volumetric Deep Space Architecture (v5.4 Specification)
+
+The v5.4 release replaces the near-flat background with an immersive, scroll-driven **Volumetric Deep Space** environment built directly into the unified `<Canvas id="webgl">` pipeline.
+
+### 15.1 Layer Architecture (L0–L5) & Parallax Ladder
+Deep Space organizes 6 distinct depth layers situated behind and in front of the planetary stage:
+
+| Layer | Content | Parallax Ratio | Render Mode & Draw Calls | Depth Plane |
+|---|---|:---:|---|---|
+| **L0** | Galaxy haze & diagonal dust-lane rift | $0.01\times$ | Procedural shader quad (1 draw call) | $z = -48$ |
+| **L1** | 3 Star layers (4,000 Far / 1,500 Mid / 400 Near) | $0.02 / 0.05 / 0.10\times$ | 3 `Points` draw calls, magnitude power-law | $z \in [-45, -16]$ |
+| **L2** | Data-driven Constellations (Nodes & Lines) | $0.05\times$ | 2 draw calls (instanced sprites + line segments) | $z = -38$ |
+| **L3** | Volumetric Nebula (Raymarch / Slabs) | $0.25\times$ | Low-res half-float target + bilateral upsample | $z \in [-10, +60]$ |
+| **L4** | Asteroids (36 rocks) & Comets (Dual Tails) | $0.60\text{--}1.00\times$ | 6 instanced rock meshes + ribbon triangle strips | $z \in [-4, -60]$ |
+| **L5** | Near-field Wisps (8 ribbons) & Near Rocks | $1.40\text{--}1.80\times$ | Camera-facing noise ribbons in front of planet | $z \in [-3, +3]$ |
+
+Travel through space is linked to scroll: $\text{spaceZ} = 70.0 \times \text{smoothedScroll}$. Pointer parallax dampens across the ladder: Far ($0.20$), Mid ($0.35$), Near ($0.50$), Constellations ($0.35$), Nebula ($0.60$), Asteroids ($0.80$), Near Field ($1.00$) via `THREE.MathUtils.damp(pos, target, 5.0, delta)`.
+
+### 15.2 Per-Chapter Space Zones Specification Table
+All zone parameters are stored in `spaceZones.ts` and evaluated by `stage.ts` using the single hold-and-glide quintic smootherstep with 0.0000% timing divergence from the planet:
+
+| Chapter | density | lightGain | greenMix | stars | comets/min | asteroids | galaxy | constellation |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
+| **1. Hero** | 0.55 | 1.00 | 0.60 | 1.00 | 2 | 0.50 | 0.00 | — |
+| **2. Welcome** | 0.65 | 1.00 | 0.60 | 1.00 | 2 | 0.50 | 0.00 | **milestones (12)** |
+| **3. What we do** | 0.70 | 1.10 | 0.62 | 0.90 | 3 | 1.00 (belt) | 0.00 | **families (4 sub-beats)** |
+| **4. Packaged** | 0.85 | 0.90 | 0.58 | 0.80 | 1 | 0.50 | 0.00 | — |
+| **5. Why us** | 0.40 | 0.80 | 0.55 | 1.00 | 1 | 0.30 | **0.60** | — |
+| **6. Proof** | 0.60 | 1.00 | 0.60 | 1.00 | 3 burst | 0.50 | 0.00 | **testimonials (9)** |
+| **7. Clients** | 0.50 | 1.20 | 0.60 | 0.90 | 1 | 0.80 (belt) | 0.00 | — |
+| **8. Partners** | 0.45 | 0.90 | 0.55 | 1.00 | 1 | 0.30 | **0.60** | — |
+| **9. CTA** | 0.80 | **1.35** | 0.62 | 1.10 | 2 | 0.50 | 0.00 | — |
+| **Footer** | 0.35 | 1.10 | 0.58 | 1.10 | 1 | 0.20 | 0.00 | — |
+
+### 15.3 Quality Tier Ladder (Tiers 3, 2, 1, 0)
+The environment dynamically tunes fidelity based on an intro benchmark and runtime frame budgets:
+
+| Tier | Nebula Technique | Scale & Steps | Objects & Effects | Budget & Selection Criteria |
+|:---:|---|---|---|---|
+| **Tier 3 (High)** | Raymarch + 3-step light march | $0.50\times$, 32 steps, temporal reprojection | 36 rocks, 5 comets, cursor light, all wisps | Desktop GPU $\le 2.2\text{ms}$ nebula, $\le 3.0\text{ms}$ total |
+| **Tier 2 (Mid)** | Raymarch + density gradient lighting | $0.40\times$, 20 steps, temporal reprojection | 24 rocks, 3 comets, cursor light | Mobile primary or fallback if Tier 3 $> 2.2\text{ms}$ |
+| **Tier 1 (Low)** | 16 depth-sorted noise slabs (No raymarch) | $0.50\times$, additive blending, true parallax | 14 rocks, 2 comets, 1 active constellation | Stepped down if p95 $> 18\text{ms}$ for $2\text{s}$ |
+| **Tier 0 (Static)** | Single offscreen baked frame (`bake.ts`) | 1 canvas texture + static stars (no rocks/comets) | Static canvas stars, reduced-motion fallback | Triggered by `prefers-reduced-motion` or low GPU |
+
+### 15.4 Data-Driven Constellations Graph Specification
+Constellations are mapped from verified data records with zero invented nodes or copy (`data/constellations.ts`):
+1. **Milestones Constellation (12 Nodes):** Sourced from `data/milestones.ts` (2014–2026). Scrubbing the milestone scrubber illuminates the matching node and traces preceding edges.
+2. **Capability Families Constellations (25 Nodes):** Sourced from `data/capabilityFamilies.ts` matching exact service counts: Customer Experience (9), Core ERP & Platform (6), People & Workforce (4), Data/AI & Supply Chain (6). Hovering a service item highlights the corresponding star with a 12px Inter tooltip.
+3. **Testimonials Constellation (9 Nodes):** Sourced from `data/testimonials.ts` (9 verified enterprise clients). Active testimonial carousel selection lights the node and animates edge pulses.
+
+### 15.5 Accessibility, High Contrast & Look Gates
+- **A11y Presentation Contract:** `<Canvas id="webgl">` and WebGL container are marked `aria-hidden="true"`, `role="presentation"`, `tabIndex={-1}`.
+- **Forced-Colors Mode:** Under `@media (forced-colors: active)`, all volumetric dust, slabs, haze, and wisps are disabled; stars render as high-contrast point sources against space void.
+- **Photometric & Look Guardrails:**
+  - Background average relative luminance outside planet: $\le 0.012$ (Measured: $\le 0.0022$).
+  - Peak diffuse dust luminance: $\le 0.06$ (Measured: $\le 0.0600$).
+  - Text-zone 95th percentile background luminance: $\le 0.04$ (Measured: $\le 0.0024$).
+  - Mean hue: $H \in [150^\circ, 195^\circ]$ (strict emerald/teal palette).
+  - Absolute zero purple/magenta nebula.
 
 ---
 
@@ -778,4 +926,4 @@ Documented for client alignment and verification tracking:
 
 ---
 
-*Ink IT Solutions — Design System v5.2 ("Fingerprint Futurism: Imprint"). Authoritative specification.*
+*Ink IT Solutions — Design System v5.3 Production ("Fingerprint Futurism: Imprint"). Authoritative specification.*

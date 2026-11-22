@@ -133,215 +133,133 @@ export function Header() {
       />
 
       <header
-        className={`site-header main-header fixed top-0 left-0 right-0 z-40 w-full flex items-center justify-between px-5 sm:px-10 lg:px-[60px] pointer-events-auto transition-all duration-300 ${
+        className={`site-header main-header fixed top-0 left-0 right-0 z-40 w-full flex items-center justify-between px-4 sm:px-8 lg:px-12 pointer-events-auto transition-all duration-300 ease-out ${
           isCondensed
-            ? 'h-[60px] bg-[#050B17]/92 border-b border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.5)]'
-            : 'h-[72px] bg-transparent'
+            ? 'h-[64px] bg-[#02050A]/85 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_12px_36px_rgba(0,0,0,0.65)]'
+            : 'h-[80px] bg-transparent'
         }`}
       >
-        {/* Left: Official Ink IT White Logo */}
+        {/* Left: Official Ink IT White Logo with Radiant Biometric Aura */}
         <Link
           href="/"
-          className="flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-lg"
+          className="flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-xl p-1.5 -m-1.5 transition-transform duration-300"
           aria-label="Ink IT Solutions Homepage"
         >
-          <Image
-            src="/brand/logo-white.svg"
-            alt="Ink IT Solutions"
-            width={150}
-            height={32}
-            priority
-            unoptimized
-            className={`w-auto object-contain transition-all duration-300 group-hover:opacity-90 ${
-              isCondensed ? 'h-5 sm:h-6 scale-90' : 'h-6 sm:h-7 scale-100'
-            }`}
-          />
+          <div className="relative flex items-center">
+            {/* Subtle Brand Light Halo */}
+            <div
+              className="absolute -inset-2 rounded-2xl bg-gradient-to-r from-[#22A9A2]/25 via-[#5BFCE8]/20 to-transparent blur-md opacity-60 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+              aria-hidden="true"
+            />
+            <Image
+              src="/brand/logo-white.svg"
+              alt="Ink IT Solutions"
+              width={168}
+              height={38}
+              priority
+              unoptimized
+              className={`relative w-auto object-contain transition-all duration-300 drop-shadow-[0_0_12px_rgba(34,169,162,0.6)] drop-shadow-[0_0_24px_rgba(91,252,232,0.3)] group-hover:drop-shadow-[0_0_20px_rgba(34,169,162,0.95)] group-hover:scale-[1.03] ${
+                isCondensed ? 'h-7 sm:h-8' : 'h-8 sm:h-9'
+              }`}
+            />
+          </div>
         </Link>
 
-        {/* Centre Nav (Desktop >=1024px: Services · Products · Case Studies · Our story · Media · CoE) */}
+        {/* Centre Nav (Desktop >=1024px: Sleek Floating Glass Capsule Dock) */}
         <nav
           aria-label="Main Navigation"
-          className="hidden lg:flex items-center gap-3.5 xl:gap-5 px-4 xl:px-5 py-2 rounded-full bg-white/[0.04] backdrop-blur-md border border-white/[0.08]"
+          className="hidden lg:flex items-center gap-1 xl:gap-1.5 p-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.06] backdrop-blur-2xl border border-white/[0.09] shadow-[0_4px_24px_rgba(0,0,0,0.45)] transition-all duration-300"
         >
-          <Link
-            href="/services"
-            className={`relative text-[12px] uppercase tracking-[0.14em] font-medium transition-colors duration-200 py-1 group [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] ${
-              isServicesActive ? 'text-[#65DCD0]' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            <span>Services</span>
-            <span
-              className={`absolute bottom-0 left-0 h-[2px] bg-[#22A9A2] transition-all duration-300 ${
-                isServicesActive
-                  ? 'w-full shadow-[0_0_8px_rgba(34,169,162,0.6)]'
-                  : 'w-0 group-hover:w-full'
+          {[
+            { href: '/services', label: 'Services', active: isServicesActive },
+            { href: '/products', label: 'Products', active: isProductsActive },
+            { href: '/case-study', label: 'Case Studies', active: isCaseStudiesActive },
+            { href: '/our-story', label: 'Our Story', active: isStoryActive },
+            { href: '/blog', label: 'Media', active: isMediaActive },
+            { href: '/gcc', label: 'CoE', active: isCoEActive },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`relative px-4 py-1.5 rounded-full text-[13px] font-medium tracking-[0.02em] transition-all duration-200 group flex items-center gap-1.5 ${
+                item.active
+                  ? 'text-[#4EECD8] bg-[#22A9A2]/20 border border-[#22A9A2]/35 shadow-[0_0_14px_rgba(34,169,162,0.3)] font-semibold'
+                  : 'text-slate-300 hover:text-white hover:bg-white/[0.08]'
               }`}
-            />
-          </Link>
-
-          <span className="w-[3px] h-[3px] rounded-full bg-white/20 shrink-0" aria-hidden="true" />
-
-          <Link
-            href="/products"
-            className={`relative text-[12px] uppercase tracking-[0.14em] font-medium transition-colors duration-200 py-1 group [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] ${
-              isProductsActive ? 'text-[#65DCD0]' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            <span>Products</span>
-            <span
-              className={`absolute bottom-0 left-0 h-[2px] bg-[#22A9A2] transition-all duration-300 ${
-                isProductsActive
-                  ? 'w-full shadow-[0_0_8px_rgba(34,169,162,0.6)]'
-                  : 'w-0 group-hover:w-full'
-              }`}
-            />
-          </Link>
-
-          <span className="w-[3px] h-[3px] rounded-full bg-white/20 shrink-0" aria-hidden="true" />
-
-          <Link
-            href="/case-study"
-            className={`relative text-[12px] uppercase tracking-[0.14em] font-medium transition-colors duration-200 py-1 group [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] ${
-              isCaseStudiesActive ? 'text-[#65DCD0]' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            <span>Case Studies</span>
-            <span
-              className={`absolute bottom-0 left-0 h-[2px] bg-[#22A9A2] transition-all duration-300 ${
-                isCaseStudiesActive
-                  ? 'w-full shadow-[0_0_8px_rgba(34,169,162,0.6)]'
-                  : 'w-0 group-hover:w-full'
-              }`}
-            />
-          </Link>
-
-          <span className="w-[3px] h-[3px] rounded-full bg-white/20 shrink-0" aria-hidden="true" />
-
-          <Link
-            href="/our-story"
-            className={`relative text-[12px] uppercase tracking-[0.14em] font-medium transition-colors duration-200 py-1 group [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] ${
-              isStoryActive ? 'text-[#65DCD0]' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            <span>Our story</span>
-            <span
-              className={`absolute bottom-0 left-0 h-[2px] bg-[#22A9A2] transition-all duration-300 ${
-                isStoryActive
-                  ? 'w-full shadow-[0_0_8px_rgba(34,169,162,0.6)]'
-                  : 'w-0 group-hover:w-full'
-              }`}
-            />
-          </Link>
-
-          <span className="w-[3px] h-[3px] rounded-full bg-white/20 shrink-0" aria-hidden="true" />
-
-          <Link
-            href="/blog"
-            className={`relative text-[12px] uppercase tracking-[0.14em] font-medium transition-colors duration-200 py-1 group [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] ${
-              isMediaActive ? 'text-[#65DCD0]' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            <span>Media</span>
-            <span
-              className={`absolute bottom-0 left-0 h-[2px] bg-[#22A9A2] transition-all duration-300 ${
-                isMediaActive
-                  ? 'w-full shadow-[0_0_8px_rgba(34,169,162,0.6)]'
-                  : 'w-0 group-hover:w-full'
-              }`}
-            />
-          </Link>
-
-          <span className="w-[3px] h-[3px] rounded-full bg-white/20 shrink-0" aria-hidden="true" />
-
-          <Link
-            href="/gcc"
-            className={`relative text-[12px] uppercase tracking-[0.14em] font-medium transition-colors duration-200 py-1 group [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] ${
-              isCoEActive ? 'text-[#65DCD0]' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            <span>CoE</span>
-            <span
-              className={`absolute bottom-0 left-0 h-[2px] bg-[#22A9A2] transition-all duration-300 ${
-                isCoEActive
-                  ? 'w-full shadow-[0_0_8px_rgba(34,169,162,0.6)]'
-                  : 'w-0 group-hover:w-full'
-              }`}
-            />
-          </Link>
+            >
+              {item.active && (
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4EECD8] shadow-[0_0_8px_#4EECD8]" aria-hidden="true" />
+              )}
+              <span>{item.label}</span>
+            </Link>
+          ))}
         </nav>
 
-        {/* Right Side: Badges + Careers + CommandPalette Search + Pill Contact Button */}
-        <div className="flex items-center gap-3 sm:gap-5">
+        {/* Right Side: Badges + Careers + CommandPalette Search + Biometric Glowing Pill CTA */}
+        <div className="flex items-center gap-2.5 sm:gap-4">
           {/* SAP Gold Partner badge */}
           <a
             href="https://partnerfinder.sap.com/profile/0001722919"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="SAP Gold Partner Profile (opens in new tab)"
-            className="hidden xl:flex items-center px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-all"
+            className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/40 transition-all duration-200 group"
           >
             <Image
               src="/brand/sap-gold-logo.png"
               alt="SAP Gold Partner"
               width={64}
               height={26}
-              className="h-5 w-auto object-contain brightness-110"
+              className="h-4.5 w-auto object-contain brightness-110 group-hover:scale-105 transition-transform"
             />
+            <span className="text-[11px] font-medium tracking-wide text-amber-200/90 group-hover:text-amber-100 hidden 2xl:inline">Gold Partner</span>
           </a>
 
-          {/* LinkedIn icon */}
-          <a
-            href="https://www.linkedin.com/company/ink-it-solutions/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Ink IT Solutions LinkedIn Profile (opens in new tab)"
-            className="hidden lg:flex items-center text-slate-300 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-white/5"
+          {/* Search Trigger (⌘K) */}
+          <button
+            onClick={openCommandPalette}
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-[#22A9A2]/40 transition-all duration-200 text-slate-300 hover:text-white group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2]"
+            aria-label="Open command palette (Ctrl+K)"
+            title="Search (⌘K / Ctrl+K)"
           >
-            <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.79v8.37H6.46v-8.37M7.86 6.88a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26Z" />
-            </svg>
-          </a>
+            <Search className="w-3.5 h-3.5 text-slate-400 group-hover:text-white transition-colors" />
+            <span className="text-[12px] font-medium text-slate-300 group-hover:text-white hidden md:inline">Search</span>
+            <kbd className="hidden sm:inline-flex items-center text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-400 font-mono border border-white/10">⌘K</kbd>
+          </button>
 
-          {/* Careers external link with fixed icon size */}
+          {/* Careers external link */}
           <a
             href="https://careers.inkitsolutions.com.au/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Careers (opens in new tab)"
-            className="group hidden sm:inline-flex items-center gap-1.5 text-[12px] uppercase tracking-[0.14em] font-medium text-slate-300 hover:text-white transition-colors"
+            className="group hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.06] transition-all"
           >
             <span>Careers</span>
-            <ExternalLink className="w-3.5 h-3.5 opacity-80 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" aria-hidden="true" />
+            <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" aria-hidden="true" />
           </a>
 
-          {/* Search button (⌘K / Ctrl+K trigger) */}
-          <button
-            onClick={openCommandPalette}
-            className="p-2 rounded-full text-slate-300 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2]"
-            aria-label="Open command palette (Ctrl+K)"
-            title="Search (⌘K / Ctrl+K)"
-          >
-            <Search className="w-4 h-4" />
-          </button>
-
-          {/* Contact Pill Button */}
+          {/* Biometric Glowing Contact Pill Button */}
           <Link
             ref={contactBtnRef}
             href="/contact-us"
             data-cursor="EXPLORE"
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
-            className="magnetic-cta hidden sm:inline-flex items-center gap-2.5 px-5 lg:px-6 py-2 rounded-full bg-white text-black text-xs font-semibold uppercase tracking-[1px] shadow-sm hover:bg-[#f0f0f0] transition-colors duration-200 will-change-transform cursor-pointer"
+            className="magnetic-cta hidden sm:inline-flex items-center gap-2.5 px-5 lg:px-6 py-2 rounded-full bg-gradient-to-r from-[#1DA19A] via-[#22A9A2] to-[#36CFC9] text-white text-xs font-semibold uppercase tracking-[0.08em] shadow-[0_0_20px_rgba(34,169,162,0.45)] hover:shadow-[0_0_32px_rgba(34,169,162,0.8)] hover:brightness-110 active:scale-95 transition-all duration-200 cursor-pointer border border-[#52F2DF]/30"
           >
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-200" />
+            </span>
             <span>Contact</span>
-            <span className="w-[5px] h-[5px] rounded-full bg-black inline-block" aria-hidden="true" />
           </Link>
 
           {/* Mobile Hamburger Button (<1024px) */}
           <button
             ref={hamburgerBtnRef}
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden w-10 h-10 flex items-center justify-center text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-lg bg-white/5 border border-white/10"
+            className="lg:hidden w-10 h-10 flex items-center justify-center text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-xl bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 transition-colors"
             aria-label={mobileOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
             aria-expanded={mobileOpen}
           >

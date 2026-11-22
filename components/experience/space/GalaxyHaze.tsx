@@ -1,0 +1,215 @@
+'use client';
+
+import React, { useRef, useMemo } from 'react';
+import * as THREE from 'three';
+import { useThree, useFrame } from '@react-three/fiber';
+import {
+  SPACE_RGB_UNIFORMS,
+  SPACE_TRAVEL,
+  POINTER_PARALLAX_DEPTH,
+  calculatePointerParallaxShift,
+  isForcedColors,
+} from '@/lib/spaceConfig';
+import { scrollDirector } from '../ScrollDirector';
+import { getInterpolatedStage } from '../stage';
+import { qualityManager } from './quality';
+
+const GALAXY_VERTEX_SHADER = /* glsl */ `
+  in vec3 position;
+  in vec2 uv;
+  out vec2 vUv;
+  uniform mat4 modelMatrix;
+  uniform mat4 viewMatrix;
+  uniform mat4 projectionMatrix;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0);
+  }
+`;
+
+const GALAXY_FRAGMENT_SHADER = /* glsl */ `
+  precision highp float;
+
+  in vec2 vUv;
+  out vec4 fragColor;
+
+  uniform vec2 uResolution;
+  uniform float uAspect;
+  uniform float uGalaxyWeight;
+  uniform float uStarsWeight;
+  uniform float uTime;
+
+  uniform vec3 uSpaceVoid;
+  uniform vec3 uDustDark;
+  uniform vec3 uStarNeutral;
+  uniform vec3 uStarGreen;
+
+  // Pseudo-random 2D hash
+  float hash21(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+  }
+
+  void main() {
+    // 1. Foundation: base deep space void
+    vec3 color = uSpaceVoid;
+
+    // 2. Diagonal Dust-Lane Band with micro-stars (L0)
+    // Tilted diagonal coordinate (approx 35 degrees)
+    float angle = 0.61; // ~35 deg
+    mat2 rotBand = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
+    vec2 bandUv = rotBand * (vUv - vec2(0.5, 0.45));
+
+    float bandDist = abs(bandUv.y);
+    float bandEnvelope = exp(-bandDist * bandDist * 22.0);
+
+    // Procedural dense micro-stars in the band
+    vec2 gridId = floor(vUv * 650.0);
+    float starRand = hash21(gridId);
+    float microStar = step(0.984, starRand) * pow(fract(starRand * 97.0), 3.0) * bandEnvelope;
+
+    // Dark central absorbing lane cutting through the micro-stars
+    float darkLane = 1.0 - 0.75 * exp(-bandDist * bandDist * 120.0);
+    vec3 microStarCol = uStarNeutral * (microStar * 0.045 * darkLane * uStarsWeight);
+
+    // Subtle dark dust-lane attenuation
+    float dustRift = (1.0 - darkLane) * bandEnvelope * 0.35 * uStarsWeight;
+    color = mix(color, uDustDark, dustRift);
+    color += microStarCol;
+
+    // 3. Logarithmic Spiral Galaxy (L0)
+    // Positioned in upper-right quadrant, tilted 55 degrees, 2 arms
+    if (uGalaxyWeight > 0.001) {
+      vec2 galCenter = vec2(0.72, 0.74);
+      vec2 galUv = (vUv - galCenter) * vec2(uAspect, 1.0);
+
+      // Tilt 55 degrees (0.96 rad)
+      float rad55 = 0.96;
+      mat2 rot55 = mat2(cos(rad55), -sin(rad55), sin(rad55), cos(rad55));
+      galUv = rot55 * galUv;
+
+      // Flattened disc aspect ratio
+      galUv.y *= 2.2;
+
+      float r = length(galUv);
+      float theta = atan(galUv.y, galUv.x);
+
+      // 2-arm logarithmic spiral
+      float armPhase = fract((theta - log(max(0.012, r)) * 1.85) / 3.14159265);
+      float armDist = abs(armPhase - 0.5) * 2.0;
+      float armIntensity = smoothstep(0.68, 0.12, armDist);
+
+      // Radial envelope & core
+      float core = exp(-r * 22.0) * 0.030;
+      float disk = exp(-r * 5.2) * armIntensity * 0.022;
+
+      // Subtle arm noise clumpiness
+      float clumpNoise = hash21(floor(galUv * 80.0));
+      disk *= (0.75 + 0.5 * clumpNoise);
+
+      float galaxyIntensity = (core + disk) * uGalaxyWeight;
+
+      // Subtle cool-white core to teal-tinted edge
+      vec3 galCol = mix(uStarNeutral, uStarGreen, smoothstep(0.03, 0.22, r)) * galaxyIntensity;
+
+      // Strict relative luminance clamp <= 3% (0.03)
+      float galLum = dot(galCol, vec3(0.2126, 0.7152, 0.0722));
+      if (galLum > 0.03) {
+        galCol *= (0.03 / galLum);
+      }
+
+      color += galCol;
+    }
+
+    fragColor = vec4(color, 1.0);
+  }
+`;
+
+export function GalaxyHaze() {
+  const meshRef = useRef<THREE.Mesh>(null);
+  const size = useThree((state) => state.size);
+
+  const material = useMemo(() => {
+    return new THREE.RawShaderMaterial({
+      glslVersion: THREE.GLSL3,
+      vertexShader: GALAXY_VERTEX_SHADER,
+      fragmentShader: GALAXY_FRAGMENT_SHADER,
+      uniforms: {
+        uResolution: { value: new THREE.Vector2(1920, 1080) },
+        uAspect: { value: 1.0 },
+        uGalaxyWeight: { value: 0.0 },
+        uStarsWeight: { value: 1.0 },
+        uTime: { value: 0 },
+        uSpaceVoid: { value: new THREE.Vector3(...SPACE_RGB_UNIFORMS.spaceVoid) },
+        uDustDark: { value: new THREE.Vector3(...SPACE_RGB_UNIFORMS.dustDark) },
+        uStarNeutral: { value: new THREE.Vector3(...SPACE_RGB_UNIFORMS.starNeutral) },
+        uStarGreen: { value: new THREE.Vector3(...SPACE_RGB_UNIFORMS.starGreen) },
+      },
+      depthTest: false,
+      depthWrite: false,
+    });
+  }, []);
+
+  useFrame((state, delta) => {
+    if (!meshRef.current) return;
+
+    const elapsed = state.clock.getElapsedTime();
+    const { currentScroll, mouseX, mouseY, footerProgress } = scrollDirector.state;
+    const isMobile = size.width < 768;
+    const stage = getInterpolatedStage(currentScroll, isMobile, footerProgress);
+
+    const spaceZ = SPACE_TRAVEL * currentScroll;
+    const aspect = size.width / Math.max(1, size.height);
+
+    material.uniforms.uResolution.value.set(size.width, size.height);
+    material.uniforms.uAspect.value = aspect;
+    material.uniforms.uTime.value = elapsed;
+
+    // Smoothly damp galaxy and stars zone weights
+    const targetGalaxy = stage.space.galaxy;
+    const targetStars = stage.space.stars;
+    material.uniforms.uGalaxyWeight.value = THREE.MathUtils.damp(
+      material.uniforms.uGalaxyWeight.value,
+      targetGalaxy,
+      6.0,
+      delta
+    );
+    material.uniforms.uStarsWeight.value = THREE.MathUtils.damp(
+      material.uniforms.uStarsWeight.value,
+      targetStars,
+      6.0,
+      delta
+    );
+
+    // Check forced-colors: high contrast mode disables dust and haze
+    const forcedColorsActive = isForcedColors();
+    if (forcedColorsActive) {
+      meshRef.current.visible = false;
+      return;
+    }
+    meshRef.current.visible = true;
+
+    // Parallax 0.01 relative to scroll travel & pointer parallax with shared damp helper
+    const { x: pShiftX, y: pShiftY } = calculatePointerParallaxShift(
+      mouseX || 0,
+      mouseY || 0,
+      POINTER_PARALLAX_DEPTH.L0_GALAXY,
+      size.height
+    );
+    const targetZ = -48.0 + spaceZ * 0.01;
+
+    meshRef.current.position.x = THREE.MathUtils.damp(meshRef.current.position.x, pShiftX, 5.0, delta);
+    meshRef.current.position.y = THREE.MathUtils.damp(meshRef.current.position.y, pShiftY, 5.0, delta);
+    meshRef.current.position.z = targetZ;
+  });
+
+  const tier = qualityManager.getActiveTier();
+  if (tier === 0) return null;
+
+  return (
+    <mesh ref={meshRef} position={[0, 0, -48]} renderOrder={-70} material={material}>
+      <planeGeometry args={[160, 95]} />
+    </mesh>
+  );
+}
