@@ -39,10 +39,10 @@ export function MilestoneTimeline() {
           <button
             key={tag}
             onClick={() => setSelectedTag(tag)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer ${
+            className={`px-3 py-1 rounded-lg text-xs font-medium tracking-normal transition-all cursor-pointer ${
               selectedTag === tag
-                ? 'bg-[#22A9A2] text-[#050B17] font-bold shadow-[0_0_15px_rgba(34,169,162,0.35)]'
-                : 'bg-black/60 border border-white/10 text-slate-300 hover:text-white hover:border-[#22A9A2]/40 hover:bg-black/80 backdrop-blur-md'
+                ? 'bg-[#22A9A2] text-[#050B17] font-semibold shadow-xs'
+                : 'bg-white/[0.03] border border-white/10 text-slate-300 hover:text-white hover:border-white/20'
             }`}
           >
             {tag === 'all' ? 'All Eras' : tag}
@@ -51,7 +51,7 @@ export function MilestoneTimeline() {
       </div>
 
       {/* Interactive Path Pipeline */}
-      <div className="relative border-l-2 border-[#22A9A2]/30 ml-4 md:ml-28 space-y-8 pl-6 md:pl-10">
+      <div className="relative border-l border-[#22A9A2]/30 ml-4 md:ml-24 space-y-4 pl-5 md:pl-8">
         <AnimatePresence>
           {filtered.map((m, idx) => {
             const isCurrent = expandedYear === m.year;
@@ -59,45 +59,45 @@ export function MilestoneTimeline() {
               <motion.div 
                 key={m.year + idx}
                 layout
-                initial={{ opacity: 0, x: -10 }}
+                initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -10 }}
+                exit={{ opacity: 0, x: -8 }}
                 transition={{ duration: MOTION.durations.base, ease: MOTION.easings.smooth }}
                 className="relative group cursor-pointer"
                 onClick={() => setExpandedYear(m.year)}
               >
                 {/* Year Badge on Left Rail */}
-                <div className="absolute -left-[37px] md:-left-[88px] top-1.5 flex items-center gap-2">
-                  <span className="hidden md:inline text-xs font-mono font-bold text-slate-400 group-hover:text-[#65DCD0] transition-colors">
+                <div className="absolute -left-[29px] md:-left-[70px] top-4 flex items-center gap-2">
+                  <span className="hidden md:inline text-xs font-bold text-slate-400 group-hover:text-[#54F0E4] transition-colors">
                     {m.year}
                   </span>
-                  <div className={`w-3.5 h-3.5 rounded-full border-2 transition-all ${
+                  <div className={`w-2.5 h-2.5 rounded-full border transition-all ${
                     isCurrent 
-                      ? 'bg-[#22A9A2] border-[#050B17] ring-4 ring-[#22A9A2]/40 scale-125' 
-                      : 'bg-black border-[#22A9A2] group-hover:bg-[#22A9A2]'
+                      ? 'bg-[#22A9A2] border-[#22A9A2] ring-3 ring-[#22A9A2]/30 scale-125' 
+                      : 'bg-[#050B17] border-slate-500 group-hover:border-[#22A9A2]'
                   }`} />
                 </div>
 
                 {/* Milestone Detail Card */}
-                <div className={`p-5 rounded-2xl border transition-all ${
+                <div className={`p-4 sm:p-5 rounded-xl border transition-all ${
                   isCurrent 
-                    ? 'bg-black/90 border-[#22A9A2]/50 shadow-[0_0_30px_rgba(34,169,162,0.15)] ring-1 ring-[#22A9A2]/30' 
-                    : 'bg-black/60 border border-white/10 hover:bg-black/80 hover:border-[#22A9A2]/40 backdrop-blur-xl'
+                    ? 'bg-white/[0.04] border-[#22A9A2]/60 ring-1 ring-[#22A9A2]/30' 
+                    : 'bg-white/[0.015] border-white/10 hover:border-white/20 hover:bg-white/[0.03]'
                 }`}>
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#22A9A2]/15 text-[#65DCD0] font-bold">
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#22A9A2]/15 text-[#54F0E4] border border-[#22A9A2]/30">
                       {m.tag}
                     </span>
-                    <span className="md:hidden text-xs font-mono font-bold text-slate-400">
+                    <span className="md:hidden text-xs font-bold text-slate-400">
                       {m.year}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#F4F7FA] group-hover:text-[#65DCD0] transition-colors">
+                  <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-[#54F0E4] transition-colors">
                     {m.title}
                   </h3>
 
-                  <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed font-normal">
                     {m.description}
                   </p>
                 </div>

@@ -155,7 +155,10 @@ const RAYMARCH_FRAGMENT_SHADER = /* glsl */ `
 
       // Cloud density: R channel (Perlin-Worley) eroded by G channel (Worley FBM)
       float rawDensity = max(0.0, nSample.r - (1.0 - nSample.g) * 0.38);
-      float density = smoothstep(0.16, 0.74, rawDensity) * nSample.a * uDensity * textAttenuation;
+      // Planet spatial exclusion zone: prevents volumetric cloud/haze from covering or wrapping the 3D logo
+      float distPlanetXY = length(p.xy - uPlanetPos.xy);
+      float planetExclusion = smoothstep(1.5, 3.8, distPlanetXY);
+      float density = smoothstep(0.16, 0.74, rawDensity) * nSample.a * uDensity * textAttenuation * planetExclusion;
 
       if (density > 0.001) {
         // 1. Primary emitter: The Planet
@@ -384,7 +387,10 @@ const SLAB_FRAGMENT_SHADER = /* glsl */ `
     float maskX = smoothstep(uTextZone.x - edge, uTextZone.x, vUv.x) * (1.0 - smoothstep(uTextZone.y, uTextZone.y + edge, vUv.x));
     float textAtten = 1.0 - 0.65 * maskX;
 
-    float density = smoothstep(0.2, 0.7, rawDensity) * nSample.a * uDensity * textAtten;
+    // Planet spatial exclusion zone
+    float distPlanetXY = length(p.xy - uPlanetPos.xy);
+    float planetExclusion = smoothstep(1.5, 3.8, distPlanetXY);
+    float density = smoothstep(0.2, 0.7, rawDensity) * nSample.a * uDensity * textAtten * planetExclusion;
     if (density < 0.005) discard;
 
     // Lighting from planet

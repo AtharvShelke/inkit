@@ -7,7 +7,7 @@ import {
   CHAPTER_RAIL_NAMES,
 } from './ScrollDirector';
 
-const CHAPTER_COUNT = 9;
+const CHAPTER_COUNT = 8;
 
 export function StoriesProgress() {
   const fillRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -76,7 +76,7 @@ export function StoriesProgress() {
               onFocus={() => setFocusedIdx(idx)}
               onBlur={() => setFocusedIdx(null)}
               aria-current={isActive ? 'step' : undefined}
-              aria-label={`Go to ${chapterName} (Chapter ${idx + 1} of 9)`}
+              aria-label={`Go to ${chapterName} (Chapter ${idx + 1} of 8)`}
               className={`stories-progress-dash relative h-[38px] rounded-[2px] cursor-pointer overflow-hidden p-0 border-none transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] ${
                 isActive
                   ? 'w-[5px] bg-[#22A9A2]/40 shadow-[0_0_8px_rgba(34,169,162,0.6)]'

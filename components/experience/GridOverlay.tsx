@@ -6,6 +6,7 @@ import { scrollDirector } from './ScrollDirector';
 export function GridOverlay() {
   const dotRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [gridDrawn, setGridDrawn] = useState(false);
+  const [isHeroSlide, setIsHeroSlide] = useState(true);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -39,6 +40,7 @@ export function GridOverlay() {
   useEffect(() => {
     const unsubscribe = scrollDirector.subscribe((state) => {
       const scroll = state.currentScroll;
+      setIsHeroSlide(scroll < 0.12);
 
       // Dots drift formula from §4.3:
       // startY = (i * 17) % 80 + 10;
@@ -102,13 +104,19 @@ export function GridOverlay() {
           />
         </div>
 
-        {/* Line 2 (Mid-Left, hidden below 768px) */}
+        {/* Line 2 (Mid-Left, hidden below 768px; masked on Slide 1 so it never cuts across the 3D fingerprint core) */}
         <div
           className="hidden md:block relative w-[1px] h-full bg-white/[0.12]"
           style={{
             transform: gridDrawn ? 'scaleY(1)' : 'scaleY(0)',
             transformOrigin: 'top',
             transition: 'transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 60ms',
+            maskImage: isHeroSlide
+              ? 'linear-gradient(to bottom, black 0%, black 22%, transparent 30%, transparent 78%, black 86%, black 100%)'
+              : undefined,
+            WebkitMaskImage: isHeroSlide
+              ? 'linear-gradient(to bottom, black 0%, black 22%, transparent 30%, transparent 78%, black 86%, black 100%)'
+              : undefined,
           }}
         >
           <div

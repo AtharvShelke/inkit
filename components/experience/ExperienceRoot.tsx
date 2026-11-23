@@ -89,13 +89,13 @@ export function ExperienceRoot() {
         <Noise3DDebug />
       )}
 
-      {/* 1320vh Spatial Stage (§4.1: (sum + 1) * 100vh = 13.2 * 100vh) */}
+      {/* 1240vh Spatial Stage ((11.4 + 1) * 100vh = 12.4 * 100vh) */}
       <div
         id="imprint-experience"
         className="relative w-full"
         style={{
-          height: '1320vh',
-          minHeight: '1320vh',
+          height: '1240vh',
+          minHeight: '1240vh',
           backgroundColor: 'transparent',
           overflowX: 'hidden',
         }}

@@ -665,9 +665,9 @@ export function Slides() {
     'idle',
     'idle',
     'idle',
-    'idle',
   ]);
   const [activeFamilyIdx, setActiveFamilyIdx] = useState<number>(0);
+  const [activeServiceIdx, setActiveServiceIdx] = useState<number>(0);
   const [milestoneIdx, setMilestoneIdx] = useState<number>(0);
   const [showScrollCue, setShowScrollCue] = useState<boolean>(true);
   const [hoveredProduct, setHoveredProduct] = useState<string | null>(null);
@@ -697,7 +697,7 @@ export function Slides() {
         setActiveChapter(ch);
       }
 
-      // Chapter 3 sub-beat synchronization
+      // Chapter 3 sub-beat synchronization (pillar & spotlight service)
       const ch3Start = CHAPTER_STARTS[2] ?? 0.205;
       const ch3End = CHAPTER_STARTS[3] ?? 0.467;
       if (scroll >= ch3Start && scroll < ch3End) {
@@ -706,7 +706,16 @@ export function Slides() {
         if (activeFamilyIdxRef.current !== beat) {
           activeFamilyIdxRef.current = beat;
           setActiveFamilyIdx(beat);
+          if (typeof window !== 'undefined') {
+            window.dispatchEvent(
+              new CustomEvent('inkit-satellite-highlight', { detail: { index: beat } })
+            );
+          }
         }
+        const famServices = CAPABILITY_FAMILIES[beat].services;
+        const subP = (beatProgress * 4) - beat;
+        const sIdx = Math.min(famServices.length - 1, Math.max(0, Math.floor(subP * famServices.length)));
+        setActiveServiceIdx(sIdx);
       }
 
       // Scroll cue visibility: hides after scroll > 0.02
@@ -816,7 +825,7 @@ export function Slides() {
         (key === ' ' && !e.shiftKey)
       ) {
         e.preventDefault();
-        const nextCh = Math.min(8, currentCh + 1);
+        const nextCh = Math.min(7, currentCh + 1);
         scrollDirector.scrollToChapter(nextCh);
         return;
       }
@@ -842,10 +851,10 @@ export function Slides() {
         return;
       }
 
-      // End: Chapter 9
+      // End: Chapter 8
       if (key === 'End') {
         e.preventDefault();
-        scrollDirector.scrollToChapter(8);
+        scrollDirector.scrollToChapter(7);
         return;
       }
     };
@@ -885,7 +894,7 @@ export function Slides() {
     };
 
     const handleComplete = () => {
-      setChapterStates(['active', 'idle', 'idle', 'idle', 'idle', 'idle', 'idle', 'idle', 'idle']);
+      setChapterStates(['active', 'idle', 'idle', 'idle', 'idle', 'idle', 'idle', 'idle']);
     };
 
     if (
@@ -917,7 +926,7 @@ export function Slides() {
 
     if (prev === -1) {
       setChapterStates((states) =>
-        states.map((s, i) => (i === activeChapter ? 'active' : 'idle'))
+        states.map((_, i) => (i === activeChapter ? 'active' : 'idle'))
       );
       return;
     }
@@ -1078,7 +1087,7 @@ export function Slides() {
     scrollDirector.scrollToPosition(target);
   }, []);
 
-  // Capability family tab keyboard navigation
+  // Capability family tab keyboard navigation (left/right for pillars, up/down for services)
   const handleFamilyKeyDown = (e: React.KeyboardEvent, currentIdx: number) => {
     if (e.key === 'ArrowRight') {
       e.preventDefault();
@@ -1088,6 +1097,13 @@ export function Slides() {
       e.preventDefault();
       const prevIdx = (currentIdx - 1 + CAPABILITY_FAMILIES.length) % CAPABILITY_FAMILIES.length;
       handleFamilySelect(prevIdx);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      const services = CAPABILITY_FAMILIES[currentIdx].services;
+      setActiveServiceIdx((prev) => Math.min(services.length - 1, prev + 1));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveServiceIdx((prev) => Math.max(0, prev - 1));
     }
   };
 
@@ -1131,7 +1147,7 @@ export function Slides() {
     <div className="slides-container fixed inset-0 pointer-events-none overflow-hidden z-10">
       {/* Polite Live Region for Screen Readers Announcing Chapter Transitions */}
       <div role="status" aria-live="polite" className="sr-only">
-        {`Chapter ${activeChapter + 1} of 9: ${CHAPTER_TITLES[activeChapter]}`}
+        {`Chapter ${activeChapter + 1} of 8: ${CHAPTER_TITLES[activeChapter]}`}
       </div>
 
       {/* Global Bottom-Left Chapter Counter (Inter, Tabular Figures) */}
@@ -1144,7 +1160,7 @@ export function Slides() {
         </span>
         <span className="text-white/30 text-xs">/</span>
         <span data-numeric className="tabular-nums tracking-wider text-xs text-slate-400">
-          9
+          8
         </span>
       </div>
 
@@ -1175,7 +1191,7 @@ export function Slides() {
         data-chapter="0"
         data-state={chapterStates[0]}
         className={`slide chapter-safe-wrapper fixed inset-0 pointer-events-none transition-opacity duration-300 ease-out ${
-          chapterStates[0] !== 'idle' ? 'active opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
+          chapterStates[0] !== 'idle' ? 'active opacity-100 z-10' : 'opacity-0 z-0'
         }`}
         style={{
           top: 'var(--safe-top)',
@@ -1185,10 +1201,11 @@ export function Slides() {
           containerType: 'size',
           display: 'grid',
           alignContent: 'center',
+          pointerEvents: 'none',
         }}
       >
         <div
-          className="chapter-content-box w-full flex justify-end"
+          className="chapter-content-box w-full flex justify-end pointer-events-none"
           style={{
             transform:
               'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
@@ -1197,7 +1214,7 @@ export function Slides() {
           }}
         >
           <div
-            className="w-full lg:w-[48%] xl:w-[46%] space-y-4 sm:space-y-5 p-4 sm:p-6 rounded-2xl"
+            className="w-full lg:w-[48%] xl:w-[46%] space-y-4 sm:space-y-5 p-4 sm:p-6 rounded-2xl pointer-events-auto"
             style={{
               background:
                 'radial-gradient(ellipse at center, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0.38) 55%, transparent 78%)',
@@ -1418,7 +1435,61 @@ export function Slides() {
               </div>
             </div>
 
-            <div className="chapter-actions pt-1">
+            {/* Accreditations & Partnerships Strip (Full-Color Badges on Frosted Chips) */}
+            <div className="pt-2 border-t border-white/10 space-y-2">
+              <div className="flex items-center justify-between text-[11px] font-sans">
+                <span className="font-semibold text-[#65DCD0] uppercase tracking-wider">
+                  Partners &amp; Accreditations
+                </span>
+                <span className="text-slate-400 font-light hidden sm:inline text-[11px]">
+                  {VENDOR_STATUS_NOTE.text}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {ACCREDITATIONS.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.destinationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="OPEN"
+                    title={`${item.title} — ${item.factLine}`}
+                    className="p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 backdrop-blur-md flex flex-col justify-between group transition-all duration-200 hover:-translate-y-0.5"
+                  >
+                    <div className="h-7 w-full flex items-center justify-start bg-white/95 rounded px-2 py-0.5 mb-1.5 shadow-sm">
+                      <Image
+                        src={item.badgeSrc}
+                        alt={item.badgeAlt}
+                        width={item.badgeWidth}
+                        height={item.badgeHeight}
+                        className="max-h-5 w-auto object-contain"
+                      />
+                    </div>
+                    <div>
+                      <div className="text-[11px] font-bold text-white group-hover:text-[#65DCD0] transition-colors truncate">
+                        {item.title}
+                      </div>
+                      <div className="text-[10px] text-slate-300 font-light truncate">
+                        {item.factLine}
+                      </div>
+                    </div>
+                    <div className="mt-1 flex items-center justify-end text-[10px] text-[#21C9BE] group-hover:text-[#65DCD0] font-medium">
+                      <span>View</span>
+                      <ExternalLink className="w-2.5 h-2.5 ml-0.5" />
+                    </div>
+                  </a>
+                ))}
+              </div>
+
+              {/* Sourced status note for mobile */}
+              <div className="flex sm:hidden items-center gap-1.5 text-[10px] text-slate-400">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shrink-0" />
+                <span className="truncate">{VENDOR_STATUS_NOTE.text}</span>
+              </div>
+            </div>
+
+            <div className="chapter-actions pt-1 flex items-center justify-between">
               <Link
                 href="/our-story"
                 data-cursor="VIEW"
@@ -1552,72 +1623,156 @@ export function Slides() {
               })}
             </div>
 
-            {/* Active Family Service Grid — Unclipped, fits inside safe area */}
+            {/* Active Family Services: Focused Spotlight Card + Surrounding Dimmed Track */}
             {CAPABILITY_FAMILIES.map((family, idx) => {
               const isCurrent = activeFamilyIdx === idx;
+              const safeSvcIdx = Math.min(activeServiceIdx, family.services.length - 1);
+              const activeSvc = family.services[safeSvcIdx] || family.services[0];
+
               return (
                 <div
                   key={family.id}
                   id={`family-panel-${family.id}`}
                   role="tabpanel"
                   aria-labelledby={`tab-${family.id}`}
-                  className={isCurrent ? 'block' : 'hidden'}
+                  className={isCurrent ? 'space-y-3 sm:space-y-4' : 'hidden'}
                 >
-                  <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
-                    {family.services.map((svc, sIdx) => (
+                  {/* Focused Spotlight Card (Current large, high contrast, prominent CTA) */}
+                  <div
+                    className="p-4 sm:p-6 rounded-2xl border transition-all duration-300 relative overflow-hidden backdrop-blur-xl group"
+                    style={{
+                      background: 'radial-gradient(ellipse at top left, rgba(34, 169, 162, 0.12) 0%, rgba(5, 11, 23, 0.85) 65%)',
+                      borderColor: family.color,
+                      boxShadow: `0 0 30px ${family.color}25, 0 16px 36px rgba(0,0,0,0.5)`,
+                    }}
+                  >
+                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className="w-2.5 h-2.5 rounded-full shrink-0 shadow-sm"
+                          style={{ backgroundColor: family.color }}
+                        />
+                        <span className="text-xs font-semibold uppercase tracking-wider text-[#65DCD0]">
+                          {family.name}
+                        </span>
+                      </div>
+                      {/* Sub-counter & Within-Pillar Prev/Next Arrows */}
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-xs text-slate-300 font-sans font-medium px-2 py-0.5 rounded-full bg-white/5 border border-white/10">
+                          {safeSvcIdx + 1} / {family.services.length}
+                        </span>
+                        <button
+                          type="button"
+                          aria-label="Previous capability"
+                          disabled={safeSvcIdx === 0}
+                          onClick={() => setActiveServiceIdx((prev) => Math.max(0, prev - 1))}
+                          className="w-6 h-6 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer"
+                        >
+                          <ChevronLeft className="w-3 h-3" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="Next capability"
+                          disabled={safeSvcIdx === family.services.length - 1}
+                          onClick={() => setActiveServiceIdx((prev) => Math.min(family.services.length - 1, prev + 1))}
+                          className="w-6 h-6 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer"
+                        >
+                          <ChevronRight className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="pt-3 space-y-2">
+                      <h3 className="text-lg sm:text-2xl font-bold text-white tracking-tight leading-snug">
+                        {activeSvc.name}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-normal line-clamp-2">
+                        {activeSvc.description}
+                      </p>
+                    </div>
+
+                    <div className="pt-4 flex items-center justify-between">
                       <Link
-                        key={svc.name}
-                        href={svc.href}
-                        data-cursor="VIEW"
-                        onMouseEnter={() => {
-                          if (typeof window !== 'undefined') {
-                            window.dispatchEvent(
-                              new CustomEvent('inkit-satellite-highlight', { detail: { index: idx } })
-                            );
-                            window.dispatchEvent(
-                              new CustomEvent('inkit-constellation-node', {
-                                detail: { type: 'families', index: sIdx, familyIndex: idx },
-                              })
-                            );
-                          }
-                        }}
-                        onMouseLeave={() => {
-                          if (typeof window !== 'undefined') {
-                            window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
-                            window.dispatchEvent(
-                              new CustomEvent('inkit-constellation-node', {
-                                detail: { type: 'families', index: -1, familyIndex: idx },
-                              })
-                            );
-                          }
-                        }}
-                        className="service-row service-row-item chapter-item-row py-1 sm:py-1.5 px-2 sm:px-2.5 rounded-lg border border-white/[0.08] hover:border-[#22A9A2]/50 hover:bg-white/[0.04] transition-all duration-200 group block"
-                        style={
-                          {
-                            '--item-delay': `${Math.min(0.5, sIdx * 0.04).toFixed(3)}s`,
-                          } as React.CSSProperties
-                        }
+                        href={activeSvc.href}
+                        data-cursor="EXPLORE"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-semibold text-xs tracking-wide shadow-[0_0_20px_rgba(34,169,162,0.35)] hover:scale-[1.02] transition-all cursor-pointer"
                       >
-                        <div className="chapter-row-title text-[12px] sm:text-[13px] font-semibold text-white group-hover:text-[#65DCD0] transition-colors flex items-center justify-between">
-                          <span className="truncate">{svc.name}</span>
-                          <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#65DCD0] group-hover:translate-x-0.5 transition-transform shrink-0 ml-1" />
-                        </div>
-                        <p className="chapter-row-desc text-xs text-[#CBD5E1] line-clamp-1 group-hover:line-clamp-none font-light leading-tight mt-0.5 transition-all">
-                          {svc.description}
-                        </p>
+                        <span>Explore capability</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
-                    ))}
+
+                      <span className="text-[11px] text-slate-400 font-sans hidden sm:inline">
+                        Use ↑ / ↓ arrow keys to step
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Surrounding Services Track (Neighbours dimmed, clickable to spotlight) */}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between text-[11px] text-slate-400 px-1">
+                      <span>Other {family.name} Capabilities</span>
+                      <span className="hidden sm:inline">Click any capability to spotlight</span>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                      {family.services.map((svc, sIdx) => {
+                        const isSvcActive = safeSvcIdx === sIdx;
+                        return (
+                          <button
+                            key={svc.name}
+                            type="button"
+                            onClick={() => {
+                              setActiveServiceIdx(sIdx);
+                              if (typeof window !== 'undefined') {
+                                window.dispatchEvent(
+                                  new CustomEvent('inkit-satellite-highlight', { detail: { index: idx } })
+                                );
+                                window.dispatchEvent(
+                                  new CustomEvent('inkit-constellation-node', {
+                                    detail: { type: 'families', index: sIdx, familyIndex: idx },
+                                  })
+                                );
+                              }
+                            }}
+                            onMouseEnter={() => {
+                              if (typeof window !== 'undefined') {
+                                window.dispatchEvent(
+                                  new CustomEvent('inkit-satellite-highlight', { detail: { index: idx } })
+                                );
+                                window.dispatchEvent(
+                                  new CustomEvent('inkit-constellation-node', {
+                                    detail: { type: 'families', index: sIdx, familyIndex: idx },
+                                  })
+                                );
+                              }
+                            }}
+                            className={`p-2 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
+                              isSvcActive
+                                ? 'bg-white/15 border-[#22A9A2] text-white shadow-[0_0_12px_rgba(34,169,162,0.25)] opacity-100 scale-[1.01]'
+                                : 'bg-white/[0.03] border-white/[0.08] text-slate-300 hover:text-white hover:bg-white/[0.07] opacity-60 hover:opacity-100'
+                            }`}
+                          >
+                            <div className="text-[11px] sm:text-xs font-semibold truncate flex items-center justify-between">
+                              <span className="truncate">{svc.name}</span>
+                              {isSvcActive && (
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shrink-0 ml-1 shadow-[0_0_6px_#22A9A2]" />
+                              )}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
               );
             })}
 
             {/* Action Link: View all services */}
-            <div className="chapter-actions pt-1 flex items-center justify-between">
+            <div className="chapter-actions pt-2 flex items-center justify-between border-t border-white/10">
               <Link
                 href="/services"
                 data-cursor="VIEW"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#21C9BE] hover:underline uppercase tracking-wider"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#21C9BE] hover:text-[#65DCD0] hover:underline uppercase tracking-wider transition-colors"
               >
                 <span>View all services</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -1686,7 +1841,7 @@ export function Slides() {
                 data-cursor="VIEW"
                 onMouseEnter={() => setHoveredProduct('peoplesoft')}
                 onMouseLeave={() => setHoveredProduct(null)}
-                className="chapter-item-row p-3 rounded-xl border border-white/[0.08] hover:border-[#38BDF8]/50 hover:bg-white/[0.04] transition-all duration-300 group block"
+                className="chapter-item-row p-3.5 sm:p-4 rounded-xl border border-white/[0.08] hover:border-[#38BDF8]/60 bg-white/[0.03] hover:bg-white/[0.07] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(56,189,248,0.25)] transition-all duration-300 group block"
                 style={{ '--item-delay': '0.04s' } as React.CSSProperties}
               >
                 <div className="flex items-center justify-between">
@@ -1722,7 +1877,7 @@ export function Slides() {
                 data-cursor="VIEW"
                 onMouseEnter={() => setHoveredProduct('hr-imprint')}
                 onMouseLeave={() => setHoveredProduct(null)}
-                className="chapter-item-row p-3 rounded-xl border border-white/[0.08] hover:border-[#22A9A2]/50 hover:bg-white/[0.04] transition-all duration-300 group block"
+                className="chapter-item-row p-3.5 sm:p-4 rounded-xl border border-white/[0.08] hover:border-[#22A9A2]/60 bg-white/[0.03] hover:bg-white/[0.07] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(34,169,162,0.25)] transition-all duration-300 group block"
                 style={{ '--item-delay': '0.08s' } as React.CSSProperties}
               >
                 <div className="flex items-center justify-between">
@@ -2136,133 +2291,19 @@ export function Slides() {
       </section>
 
       {/* ============================================================
-          CHAPTER 8: PARTNERS & ACCREDITATIONS (§4.4)
-          Range: [CHAPTER_STARTS[7], CHAPTER_STARTS[8])
-          Planet: Top Right (cx: 0.86, cy: 0.30, ⌀: 0.30, yaw: -10°, dim: 0.6)
-          Text Zone: heading x 0.06 - 0.50; four flat columns across y 0.50 - 0.86
-          Separated by 1px vertical hairlines (NO CARDS, equal min-height)
-          ============================================================ */}
-      <section
-        id="slide-ch8-partners-accreditations"
-        aria-label="Chapter 8: Partners & accreditations"
-        data-chapter="7"
-        data-state={chapterStates[7]}
-        className={`slide chapter-safe-wrapper fixed inset-0 pointer-events-none transition-opacity duration-300 ease-out ${
-          chapterStates[7] !== 'idle' ? 'active opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
-        }`}
-        style={{
-          top: 'var(--safe-top)',
-          bottom: 'var(--safe-bottom)',
-          left: 'var(--safe-x)',
-          right: 'var(--safe-x)',
-          containerType: 'size',
-          display: 'grid',
-          alignContent: 'center',
-        }}
-      >
-        <div
-          className="chapter-content-box w-full space-y-4 sm:space-y-5"
-          style={{
-            transform:
-              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
-            transformOrigin: 'center center',
-            opacity: 'var(--progress-opacity, 1)',
-          }}
-        >
-          {/* Header (Text Zone x: 0.06 - 0.50) */}
-          <div
-            className="max-w-xl space-y-1 p-3 sm:p-4 rounded-xl"
-            style={{
-              background:
-                'radial-gradient(ellipse at left, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0.38) 55%, transparent 78%)',
-            }}
-          >
-            <SplitTitle text="Partners & accreditations" size="display-l" />
-            <p className="slide-desc chapter-lead">
-              Certified enterprise delivery standards governed by global software leaders and accredited auditing bodies.
-            </p>
-          </div>
-
-          {/* 4 Flat Columns separated by 1px vertical hairlines (NO CARDS, equal min-height, link on its own line) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 border-t border-b border-white/10 py-2 sm:py-4">
-            {ACCREDITATIONS.map((item, idx) => (
-              <div
-                key={item.id}
-                className="chapter-item-row p-4 sm:p-5 flex flex-col justify-between space-y-3 min-h-[190px] sm:min-h-[220px]"
-                style={{ '--item-delay': `${(0.04 * (idx + 1)).toFixed(2)}s` } as React.CSSProperties}
-              >
-                <div className="space-y-3">
-                  {/* Badge Artwork (grayscale 70% -> full color on hover) */}
-                  <div className="h-9 flex items-center justify-start">
-                    <Image
-                      src={item.badgeSrc}
-                      alt={item.badgeAlt}
-                      width={item.badgeWidth}
-                      height={item.badgeHeight}
-                      className="max-h-7 sm:max-h-8 w-auto object-contain transition-all duration-300 filter grayscale opacity-75 hover:grayscale-0 hover:opacity-100"
-                    />
-                  </div>
-
-                  <div>
-                    <h4 className="chapter-row-title text-sm sm:text-base font-bold text-white tracking-wide">
-                      {item.title}
-                    </h4>
-                    <p className="chapter-row-desc text-xs text-slate-300 font-light leading-relaxed mt-1">
-                      {item.factLine}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Verification Link on its own line, eliminating S4 collision */}
-                <div className="pt-3 border-t border-white/[0.08] mt-auto">
-                  <a
-                    href={item.destinationUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor="OPEN"
-                    aria-label={`${item.destinationLabel} (opens in new tab)`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#21C9BE] hover:text-[#65DCD0] hover:underline transition-colors"
-                  >
-                    <span>View</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Sourced Milestone Row: SAP PCoE & Direct Vendor (§4.4) */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs text-slate-400">
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] animate-pulse" />
-              <span className="text-slate-300 font-medium">{VENDOR_STATUS_NOTE.text}</span>
-            </div>
-            <Link
-              href={VENDOR_STATUS_NOTE.linkUrl}
-              data-cursor="VIEW"
-              className="text-xs font-semibold text-[#21C9BE] hover:underline inline-flex items-center gap-1"
-            >
-              <span>{VENDOR_STATUS_NOTE.linkLabel}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          CHAPTER 9: CONSULTATION CTA (§4.2)
-          Range: [CHAPTER_STARTS[8], 1.00]
+          CHAPTER 8: CONSULTATION CTA (§4.2)
+          Range: [CHAPTER_STARTS[7], 1.00]
           Planet: Left (cx: 0.26, cy: 0.54, ⌀: 0.58) — Bookend with Hero
           Text: Right (x: 0.52 - 0.94), Satellites converge
           Magnetic CTA, satellite nudge on hover, email copy + toast, quick links
           ============================================================ */}
       <section
-        id="slide-ch9-final-imprint"
-        aria-label="Chapter 9: Experience Premium and Personalised Consultations"
-        data-chapter="8"
-        data-state={chapterStates[8]}
+        id="slide-ch8-final-cta"
+        aria-label="Chapter 8: Experience Premium and Personalised Consultations"
+        data-chapter="7"
+        data-state={chapterStates[7]}
         className={`slide chapter-safe-wrapper fixed inset-0 pointer-events-none transition-opacity duration-300 ease-out ${
-          chapterStates[8] !== 'idle' ? 'active opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
+          chapterStates[7] !== 'idle' ? 'active opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
         }`}
         style={{
           top: 'var(--safe-top)',

@@ -11,6 +11,14 @@ import { getInterpolatedStage } from './stage';
 // Rescaled orbit radii (§C4) so outermost orbit stays strictly inside 0.46*W of root centre
 export const RESCALED_ORBIT_RADII = [1.40, 1.55, 1.70, 1.82];
 
+// Satellite orbital parameters (distinct speeds, directions, base angles & slow idle drift)
+export const SATELLITE_ORBIT_CONFIGS = [
+  { baseAngle: 0.35, speed: 3.8, dir: 1, idleDrift: 0.14 },    // 0: Customer Experience
+  { baseAngle: 2.10, speed: 3.2, dir: -1, idleDrift: -0.11 },  // 1: Core ERP & Platform
+  { baseAngle: 3.85, speed: 4.5, dir: 1, idleDrift: 0.16 },    // 2: People & Workforce
+  { baseAngle: 5.30, speed: 3.6, dir: -1, idleDrift: -0.12 },  // 3: Data, AI & Supply Chain
+];
+
 // Store current world positions of satellites for camera focus and QA bridge
 export const satelliteWorldPositions: THREE.Vector3[] = [
   new THREE.Vector3(),
@@ -134,6 +142,7 @@ export function Satellites() {
   const haloMeshRefs = useRef<(THREE.Mesh | null)[]>([]);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const { camera } = useThree();
+  const easedScrollRef = useRef(0);
 
   const isDebugFront = typeof window !== 'undefined' && window.location.search.includes('debug=planetfront');
 
@@ -142,7 +151,7 @@ export function Satellites() {
 
   // Ring geometries
   const ringGeometries = useMemo(() => {
-    return CAPABILITY_FAMILIES.map((fam, idx) => {
+    return CAPABILITY_FAMILIES.map((_fam, idx) => {
       const r = RESCALED_ORBIT_RADII[idx];
       const inner = r - ribbonWidth / 2;
       const outer = r + ribbonWidth / 2;
@@ -238,6 +247,8 @@ export function Satellites() {
         map: glyphTextures[idx],
         transparent: true,
         opacity: 1.0,
+        depthTest: true,
+        depthWrite: true,
       });
     });
   }, [glyphTextures]);
@@ -308,13 +319,18 @@ export function Satellites() {
     };
   }, [ringGeometries, ringMaterials, glyphTextures, haloTexture, satelliteMaterials, sphereGeometry, haloGeometry, haloMaterial]);
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     if (isDebugFront) return;
 
     const elapsed = state.clock.getElapsedTime();
     const { currentScroll, satellitesNudged, footerProgress } = scrollDirector.state;
     const isMobile = window.innerWidth < 768;
     const stage = getInterpolatedStage(currentScroll, isMobile, footerProgress);
+
+    // Eased scroll progress with frame-rate independent dampening
+    const clampedDelta = Math.max(0.001, Math.min(0.05, delta));
+    easedScrollRef.current = THREE.MathUtils.damp(easedScrollRef.current, currentScroll, 6.0, clampedDelta);
+    const easedScroll = easedScrollRef.current;
 
     // Update ring uniforms
     ringMaterials.forEach((mat) => {
@@ -359,9 +375,10 @@ export function Satellites() {
       const baseR = RESCALED_ORBIT_RADII[idx];
       const r = baseR * radialMultiplier;
 
-      // Orbit angles
-      const scrollRevolution = currentScroll * Math.PI * 2.4;
-      const angle = (elapsed / fam.orbitPeriodSec) * Math.PI * 2 + scrollRevolution + (idx * Math.PI * 0.5);
+      // Orbit angles along static ellipses (base + easedScroll * speed * direction + idle drift)
+      const orbCfg = SATELLITE_ORBIT_CONFIGS[idx] || { baseAngle: idx * 1.5, speed: 3.5, dir: 1, idleDrift: 0.1 };
+      const scrollRevolution = easedScroll * Math.PI * 2 * orbCfg.speed * orbCfg.dir;
+      const angle = orbCfg.baseAngle + scrollRevolution + (elapsed * orbCfg.idleDrift);
 
       const planeX = r * Math.cos(angle);
       const planeZ = r * Math.sin(angle);
@@ -445,6 +462,7 @@ export function Satellites() {
               material={ringMaterials[idx]}
               rotation={[Math.PI / 2 + incRad, 0, 0]}
               position={[0, 0, 0]}
+              renderOrder={5}
             />
 
             {/* Satellite body (§C4) */}
@@ -454,6 +472,7 @@ export function Satellites() {
               }}
               geometry={sphereGeometry}
               material={satelliteMaterials[idx]}
+              renderOrder={10}
               castShadow
               onPointerOver={(e) => {
                 e.stopPropagation();

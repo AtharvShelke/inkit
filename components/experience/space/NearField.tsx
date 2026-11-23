@@ -13,7 +13,6 @@ import {
 } from '@/lib/spaceConfig';
 import { scrollDirector } from '../ScrollDirector';
 
-import { qualityManager } from './quality';
 
 // Camera-facing wisp vertex shader
 const WISP_VERTEX_SHADER = /* glsl */ `

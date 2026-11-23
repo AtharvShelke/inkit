@@ -5,11 +5,6 @@ import * as THREE from 'three';
 import { useThree, useFrame } from '@react-three/fiber';
 import {
   ALL_CONSTELLATIONS,
-  ConstellationGraph,
-  ConstellationNode,
-  getMilestonesConstellation,
-  getServiceFamilyConstellations,
-  getTestimonialsConstellation,
 } from '@/data/constellations';
 import {
   SPACE_RGB_UNIFORMS,
@@ -22,7 +17,6 @@ import { getInterpolatedStage, CAMERA_FOV } from '../stage';
 
 // Pre-allocated scratch variables for zero-allocation useFrame loops
 const _vA = new THREE.Vector3();
-const _vB = new THREE.Vector3();
 const _vProj = new THREE.Vector3();
 
 // Edge line vertex shader
@@ -172,10 +166,6 @@ export function Constellations() {
   // Tooltip hover state
   const [hoveredNode, setHoveredNode] = useState<{ label: string; x: number; y: number } | null>(null);
 
-  // Constellation data
-  const milestoneGraph = useMemo(() => getMilestonesConstellation(), []);
-  const familyGraphs = useMemo(() => getServiceFamilyConstellations(), []);
-  const testimonialGraph = useMemo(() => getTestimonialsConstellation(), []);
 
   // Listen to UI interaction events from Slides.tsx
   useEffect(() => {

@@ -97,7 +97,7 @@ export function ConsultationSection() {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       id="consultation" 
-      className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto select-none overflow-hidden"
+      className="relative border-t border-white/10 pt-16 sm:pt-20 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto select-none overflow-hidden"
       aria-label="Executive Architecture Consultation"
     >
       {/* 6 Floating Brand Blobs with Pointer Parallax (depth 8-24px) - Keep 2 max on <768px */}
@@ -105,7 +105,7 @@ export function ConsultationSection() {
         <div
           key={item.id}
           aria-hidden="true"
-          className={`absolute pointer-events-none transition-transform duration-300 ease-out z-0 opacity-40 hover:opacity-75 ${
+          className={`absolute pointer-events-none transition-transform duration-300 ease-out z-0 opacity-30 hover:opacity-60 ${
             idx >= 2 ? 'hidden md:block' : 'block'
           }`}
           style={{
@@ -119,67 +119,55 @@ export function ConsultationSection() {
           <Blob
             color={item.color}
             shape={item.shape}
-            size={70}
+            size={60}
             morph={false}
           />
         </div>
       ))}
 
-      {/* Main Glass Card */}
-      <div className="relative z-10 rounded-3xl bg-black/75 backdrop-blur-2xl border border-white/10 p-8 sm:p-12 lg:p-16 shadow-[0_25px_60px_rgba(0,0,0,0.8)] overflow-hidden text-center max-w-4xl mx-auto space-y-8 text-white">
-        {/* Top rim highlight */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none"
-        />
-
-        {/* Ambient Volumetric Focal Aura */}
-        <div
-          aria-hidden="true"
-          className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-[#22A9A2]/20 blur-3xl pointer-events-none"
-        />
-        
+      {/* Open, unboxed content area */}
+      <div className="relative z-10 text-center space-y-6 text-white max-w-3xl mx-auto">
         {/* Fingerprint Mark Centerpiece / 3D CtaConvergence View */}
-        <div className="relative inline-flex items-center justify-center w-36 h-36 sm:w-44 sm:h-44 mx-auto z-10">
+        <div className="relative inline-flex items-center justify-center w-28 h-28 sm:w-36 sm:h-36 mx-auto z-10">
           <CtaConvergence isHovered={isCtaHovered} />
         </div>
 
-        {/* Big H2 Headline per spec */}
-        <div className="space-y-4 relative z-10">
+        {/* Headline & Description */}
+        <div className="space-y-3 relative z-10">
           <Eyebrow className="justify-center" variant="dark">
             Strategic client advisory
           </Eyebrow>
-          <MaskLines as="h2" className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#F4F7FA] leading-tight text-balance">
+          <MaskLines as="h2" className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F4F7FA] leading-tight text-balance">
             Experience Premium and Personalised Consultations
           </MaskLines>
-          <p className="text-base sm:text-lg text-slate-300 font-sans leading-relaxed max-w-[58ch] mx-auto">
+          <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-[56ch] mx-auto">
             Meet directly with our Senior Enterprise Architects in Melbourne, Adelaide, or via our Global Delivery Centers to evaluate Clean Core readiness, AI roadmap feasibility, and migration blueprints.
           </p>
         </div>
 
         {/* Trust Badges Row */}
-        <div className="flex flex-wrap items-center justify-center gap-6 pt-2 text-xs font-semibold text-slate-300 relative z-10">
+        <div className="flex flex-wrap items-center justify-center gap-5 pt-1 text-xs font-medium text-slate-300 relative z-10">
           <span className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#22A9A2]" />
-            Direct Access to Senior Enterprise Architects
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#22A9A2]" />
+            Direct Access to Senior Architects
           </span>
           <span className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#22A9A2]" />
-            Zero-Obligation Transition Assessment
+            <ShieldCheck className="w-3.5 h-3.5 text-[#22A9A2]" />
+            Zero-Obligation Assessment
           </span>
           <span className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-[#22A9A2]" />
-            Rapid 48-Hour Consultation Scheduling
+            <Clock className="w-3.5 h-3.5 text-[#22A9A2]" />
+            Rapid 48-Hour Scheduling
           </span>
         </div>
 
         {/* Primary InkButton CTA */}
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10">
+        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5 relative z-10">
           <div onMouseEnter={handleButtonMouseEnter} onMouseLeave={handleButtonMouseLeave}>
             <InkButton
               href="/contact-us"
               variant="primary"
-              className="group px-8 py-4 text-base font-bold tracking-wide shadow-md"
+              className="group px-7 py-3 text-sm font-semibold tracking-wide shadow-md"
             >
               <span>Get in touch</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -190,7 +178,7 @@ export function ConsultationSection() {
             <InkButton
               href="/services"
               variant="outline"
-              className="px-6 py-4 text-base font-semibold tracking-wide text-white hover:bg-white/10"
+              className="px-6 py-3 text-sm font-semibold tracking-wide text-white hover:bg-white/10"
             >
               <span>Explore all services</span>
             </InkButton>

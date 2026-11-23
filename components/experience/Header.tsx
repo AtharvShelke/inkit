@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -11,10 +11,11 @@ import { openCommandPalette } from '../CommandPalette';
 
 export function Header() {
   const pathname = usePathname() || '/';
+  if (pathname.startsWith('/admin')) return null;
+
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [isCondensed, setIsCondensed] = useState(false);
-  const [activeChapter, setActiveChapter] = useState(0);
 
   useEffect(() => {
     setMounted(true);
@@ -43,8 +44,6 @@ export function Header() {
 
     const unsubscribe = scrollDirector.subscribe((state) => {
       const scroll = state.currentScroll;
-      const ch = state.activeChapter;
-      setActiveChapter(ch);
       // Condense after Ch1 (~0.08 scroll)
       setIsCondensed(scroll > 0.08);
     });
@@ -113,6 +112,8 @@ export function Header() {
   const isServicesActive = pathname.startsWith('/services');
   const isProductsActive = pathname.startsWith('/products');
   const isCaseStudiesActive = pathname.startsWith('/case-study');
+  const isGalleryActive = pathname.startsWith('/gallery');
+  const isLifeActive = pathname.startsWith('/life-at-inkit');
   const isStoryActive =
     pathname.startsWith('/our-story') || pathname.startsWith('/about-us');
   const isMediaActive = pathname.startsWith('/blog');
@@ -134,8 +135,8 @@ export function Header() {
 
       <header
         className={`site-header main-header fixed top-0 left-0 right-0 z-40 w-full flex items-center justify-between px-4 sm:px-8 lg:px-12 pointer-events-auto transition-all duration-300 ease-out ${
-          isCondensed
-            ? 'h-[64px] bg-[#02050A]/85 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_12px_36px_rgba(0,0,0,0.65)]'
+          isCondensed || pathname !== '/'
+            ? 'h-[72px] sm:h-[76px] bg-[#050B17]/92 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.6)]'
             : 'h-[80px] bg-transparent'
         }`}
       >
@@ -174,8 +175,10 @@ export function Header() {
             { href: '/services', label: 'Services', active: isServicesActive },
             { href: '/products', label: 'Products', active: isProductsActive },
             { href: '/case-study', label: 'Case Studies', active: isCaseStudiesActive },
+            { href: '/gallery', label: 'Gallery', active: isGalleryActive },
+            { href: '/blog', label: 'Insights', active: isMediaActive },
+            { href: '/life-at-inkit', label: 'Life', active: isLifeActive },
             { href: '/our-story', label: 'Our Story', active: isStoryActive },
-            { href: '/blog', label: 'Media', active: isMediaActive },
             { href: '/gcc', label: 'CoE', active: isCoEActive },
           ].map((item) => (
             <Link
@@ -334,13 +337,13 @@ export function Header() {
                   Case Studies
                 </Link>
                 <Link
-                  href="/our-story"
+                  href="/gallery"
                   onClick={() => setMobileOpen(false)}
                   className={`text-xl uppercase tracking-[2px] font-semibold transition-colors ${
-                    isStoryActive ? 'text-[#65DCD0]' : 'text-white hover:text-[#22A9A2]'
+                    isGalleryActive ? 'text-[#65DCD0]' : 'text-white hover:text-[#22A9A2]'
                   }`}
                 >
-                  Our story
+                  Gallery
                 </Link>
                 <Link
                   href="/blog"
@@ -349,7 +352,16 @@ export function Header() {
                     isMediaActive ? 'text-[#65DCD0]' : 'text-white hover:text-[#22A9A2]'
                   }`}
                 >
-                  Media
+                  Insights &amp; Blog
+                </Link>
+                <Link
+                  href="/life-at-inkit"
+                  onClick={() => setMobileOpen(false)}
+                  className={`text-xl uppercase tracking-[2px] font-semibold transition-colors ${
+                    isLifeActive ? 'text-[#65DCD0]' : 'text-white hover:text-[#22A9A2]'
+                  }`}
+                >
+                  Life at INKIT
                 </Link>
                 <Link
                   href="/gcc"

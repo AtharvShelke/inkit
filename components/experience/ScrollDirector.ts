@@ -19,23 +19,22 @@ export interface ScrollState {
 
 /**
  * Chapter screen allocations (§4.1)
- * Single authoritative source of truth for the 9-chapter architecture.
- * Total chapter screens: 12.2. Page height: (12.2 + 1) * 100vh = 1320vh.
+ * Single authoritative source of truth for the 8-chapter architecture (Partners merged into Slide 2).
+ * Total chapter screens: 11.4. Page height: (11.4 + 1) * 100vh = 1240vh.
  */
 export const CHAPTER_SCREENS = [
   1.3, // 1: Hero
-  1.2, // 2: Welcome
+  1.4, // 2: Welcome & Accreditations
   3.2, // 3: What we do (4 sub-beats × 0.8)
   1.1, // 4: Premium packaged solutions
   1.0, // 5: Why choose us
   1.3, // 6: Proof (stats + testimonials)
   1.1, // 7: Clients (logo wall)
-  1.0, // 8: Partners & accreditations
-  1.0, // 9: Consultation CTA
+  1.0, // 8: Consultation CTA
 ];
 
-export const TOTAL_CHAPTER_SCREENS = CHAPTER_SCREENS.reduce((a, b) => a + b, 0); // 12.2
-export const TOTAL_PAGE_SCREENS = TOTAL_CHAPTER_SCREENS + 1; // 13.2
+export const TOTAL_CHAPTER_SCREENS = CHAPTER_SCREENS.reduce((a, b) => a + b, 0); // 11.4
+export const TOTAL_PAGE_SCREENS = TOTAL_CHAPTER_SCREENS + 1; // 12.4
 
 export const CHAPTER_TITLES = [
   'Let’s do it Together',
@@ -45,7 +44,6 @@ export const CHAPTER_TITLES = [
   'Why Choose Us?',
   'The Inside Scoop',
   'Our clients',
-  'Partners & accreditations',
   'Experience Premium and Personalised Consultations',
 ];
 
@@ -57,12 +55,11 @@ export const CHAPTER_RAIL_NAMES = [
   'Why choose us',
   'Proof',
   'Clients',
-  'Partners',
   'Contact',
 ];
 
 /**
- * Derived starts for the 9 chapters across [0, 1]:
+ * Derived starts for the 8 chapters across [0, 1]:
  * Starts ≈ 0 · .106 · .205 · .467 · .557 · .639 · .746 · .836 · .918
  */
 export const CHAPTER_STARTS: number[] = (() => {

@@ -1,4 +1,4 @@
-// Prisma schema for Ink IT Solutions Enterprise Website
+// Prisma schema for Ink IT Solutions Enterprise Website & CMS Platform
 
 generator client {
   provider = "prisma-client-js"
@@ -8,6 +8,432 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+// -------------------------------------------------------------
+// 1. ADMIN AUTHENTICATION & RBAC
+// -------------------------------------------------------------
+
+enum AdminRole {
+  SUPER_ADMIN
+  CONTENT_ADMIN
+  MARKETING_ADMIN
+  ANALYST
+  EDITOR
+}
+
+model AdminUser {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  passwordHash String
+  name         String
+  role         AdminRole      @default(EDITOR)
+  avatar       String?
+  isActive     Boolean        @default(true)
+  lastLoginAt  DateTime?
+  sessions     AdminSession[]
+  auditLogs    AdminAuditLog[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@index([email])
+  @@index([role])
+}
+
+model AdminSession {
+  id        String    @id @default(cuid())
+  token     String    @unique
+  userId    String
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime  @default(now())
+
+  @@index([token])
+  @@index([userId])
+}
+
+model AdminAuditLog {
+  id         String     @id @default(cuid())
+  userId     String?
+  user       AdminUser? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     String     // e.g. "CREATE", "UPDATE", "DELETE", "LOGIN", "PUBLISH"
+  entityType String     // e.g. "BlogPost", "CaseStudy", "MediaAsset", "AdminUser"
+  entityId   String?
+  details    Json?
+  ipAddress  String?
+  createdAt  DateTime   @default(now())
+
+  @@index([entityType, entityId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+// -------------------------------------------------------------
+// 2. CONTENT MANAGEMENT
+// -------------------------------------------------------------
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model BlogPost {
+  id              String        @id @default(cuid())
+  legacyId        Int?          @unique
+  title           String
+  slug            String        @unique
+  author          String?       @default("INK IT Team")
+  excerpt         String?
+  content         String        // Full rich HTML or markdown
+  thumbnailImage  String?
+  mainImage       String?
+  readingTime     String?       @default("5 min read")
+  isFeatured      Boolean       @default(false)
+  status          ContentStatus @default(PUBLISHED)
+  publishDate     DateTime?     @default(now())
+  categoryId      String?
+  category        BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  categoryName    String?
+  tags            String[]      @default([])
+  metaTitle       String?
+  metaDescription String?
+  metaKeywords    String?
+  views           Int           @default(0)
+  likes           Int           @default(0)
+  displayOrder    Int           @default(0)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([slug])
+  @@index([status])
+  @@index([isFeatured])
+  @@index([categoryId])
+}
+
+model BlogCategory {
+  id           String     @id @default(cuid())
+  legacyId     Int?       @unique
+  name         String     @unique
+  slug         String     @unique
+  description  String?
+  displayOrder Int        @default(0)
+  isActive     Boolean    @default(true)
+  posts        BlogPost[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([slug])
+}
+
+model BlogTag {
+  id        String   @id @default(cuid())
+  legacyId  Int?     @unique
+  name      String   @unique
+  slug      String   @unique
+  createdAt DateTime @default(now())
+
+  @@index([slug])
+}
+
+model CaseStudy {
+  id              String        @id @default(cuid())
+  legacyId        Int?          @unique
+  title           String
+  slug            String        @unique
+  client          String?
+  industry        String?
+  category        String?       // "peoplesoft", "sap-fsm", "successfactors", "ink-it-products", "s4hana"
+  clientOverview  String?
+  challenges      String?       // Rich HTML
+  solution        String?       // Rich HTML
+  modulesDeployed String?
+  outcome         String?       // Rich HTML
+  results         Json?         // Array of { metric, label }
+  technologies    String[]      @default([])
+  pdfUrl          String?
+  mainImage       String?
+  thumbnailImage  String?
+  isFeatured      Boolean       @default(false)
+  status          ContentStatus @default(PUBLISHED)
+  metaTitle       String?
+  metaDescription String?
+  metatag         String?
+  likes           Int           @default(0)
+  displayOrder    Int           @default(0)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([slug])
+  @@index([category])
+  @@index([status])
+}
+
+model GalleryItem {
+  id             String   @id @default(cuid())
+  legacyId       Int?     @unique
+  eventId        Int?
+  eventName      String
+  category       String?  @default("Celebrations & Culture")
+  galleryImages  String[] @default([])
+  thumbnailImage String?
+  caption        String?
+  description    String?
+  enable         Boolean  @default(true)
+  displayOrder   Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([eventName])
+  @@index([enable])
+}
+
+model LifeAtInkit {
+  id               String   @id @default(cuid())
+  legacyId         Int?     @unique
+  title            String
+  slug             String   @unique
+  eventType        String?  // "Go Live", "Celebration", "CSR", "Hackathon", "Award"
+  shortDescription String?
+  longDescription  String?
+  location         String?
+  eventDateTime    DateTime?
+  mainImage        String?
+  thumbnailImage   String?
+  galleryImages    String[] @default([])
+  speakerImages    String[] @default([])
+  tags             String?
+  enable           Boolean  @default(true)
+  displayOrder     Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([slug])
+  @@index([enable])
+}
+
+model ServiceItem {
+  id               String        @id @default(cuid())
+  title            String
+  slug             String        @unique
+  familyId         String?       // e.g. "customer-experience", "core-erp", "people-workforce", "data-ai"
+  shortDescription String
+  fullDescription  String?
+  featuredImage    String?
+  icon             String?
+  category         String?
+  technologies     String[]      @default([])
+  benefits         String[]      @default([])
+  features         String[]      @default([])
+  status           ContentStatus @default(PUBLISHED)
+  displayOrder     Int           @default(0)
+  seoTitle         String?
+  seoDescription   String?
+  ogImage          String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([slug])
+  @@index([familyId])
+  @@index([status])
+}
+
+model TestimonialItem {
+  id           String        @id @default(cuid())
+  client       String
+  role         String
+  quoteTitle   String
+  quote        String
+  author       String?
+  company      String?
+  avatar       String?
+  rating       Int           @default(5)
+  isFeatured   Boolean       @default(true)
+  displayOrder Int           @default(0)
+  status       ContentStatus @default(PUBLISHED)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([client])
+  @@index([status])
+}
+
+// -------------------------------------------------------------
+// 3. MEDIA MANAGEMENT
+// -------------------------------------------------------------
+
+model MediaAsset {
+  id           String       @id @default(cuid())
+  fileName     String
+  originalName String
+  mimeType     String
+  fileSize     Int
+  publicUrl    String       @unique
+  sourceUrl    String?
+  hash         String?
+  folder       String?      @default("general") // "blogs", "case-studies", "galleries", "events", "documents"
+  category     String?
+  altText      String?
+  caption      String?
+  width        Int?
+  height       Int?
+  usageCount   Int          @default(0)
+  usages       MediaUsage[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([publicUrl])
+  @@index([hash])
+  @@index([folder])
+}
+
+model MediaUsage {
+  id           String     @id @default(cuid())
+  mediaAssetId String
+  mediaAsset   MediaAsset @relation(fields: [mediaAssetId], references: [id], onDelete: Cascade)
+  entityType   String     // "BlogPost", "CaseStudy", "GalleryItem", "LifeAtInkit", "Service"
+  entityId     String
+  fieldName    String     // "mainImage", "thumbnailImage", "galleryImages", "content"
+  createdAt    DateTime   @default(now())
+
+  @@index([mediaAssetId])
+  @@index([entityType, entityId])
+}
+
+// -------------------------------------------------------------
+// 4. WEBSITE CONFIGURATION & SETTINGS
+// -------------------------------------------------------------
+
+model SiteSetting {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String   // JSON string or plain text
+  description String?
+  updatedAt   DateTime @updatedAt
+
+  @@index([key])
+}
+
+model NavigationMenu {
+  id        String   @id @default(cuid())
+  name      String   @unique // "main-header", "footer-services", "footer-company"
+  items     Json     // Tree of navigation links with title, href, children
+  isActive  Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+}
+
+model Announcement {
+  id        String    @id @default(cuid())
+  message   String
+  link      String?
+  linkText  String?
+  badgeText String?   @default("NEW")
+  isActive  Boolean   @default(false)
+  type      String    @default("info") // "info", "success", "warning"
+  startDate DateTime?
+  endDate   DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+// -------------------------------------------------------------
+// 5. FIRST-PARTY VISITOR & BEHAVIOR ANALYTICS
+// -------------------------------------------------------------
+
+model AnalyticsVisitor {
+  id           String             @id @default(cuid())
+  visitorToken String             @unique // Pseudonymous hash of client signature
+  ipHash       String?            // SHA256 of IP with rotating salt for privacy
+  country      String?            @default("Unknown")
+  region       String?
+  city         String?
+  browser      String?
+  browserVer   String?
+  os           String?
+  deviceType   String?            @default("desktop") // "desktop", "mobile", "tablet"
+  firstSeen    DateTime           @default(now())
+  lastSeen     DateTime           @default(now())
+  sessions     AnalyticsSession[]
+  events       AnalyticsEvent[]
+
+  @@index([visitorToken])
+  @@index([country])
+  @@index([deviceType])
+}
+
+model AnalyticsSession {
+  id              String           @id @default(cuid())
+  sessionToken    String           @unique
+  visitorId       String
+  visitor         AnalyticsVisitor @relation(fields: [visitorId], references: [id], onDelete: Cascade)
+  startedAt       DateTime         @default(now())
+  endedAt         DateTime?
+  durationSeconds Int              @default(0)
+  pageViewCount   Int              @default(1)
+  entryPage       String?
+  exitPage        String?
+  referrer        String?
+  referrerDomain  String?
+  trafficSource   String?          @default("direct") // "direct", "organic", "social", "referral", "campaign"
+  utmSource       String?
+  utmMedium       String?
+  utmCampaign     String?
+  utmContent      String?
+  isBot           Boolean          @default(false)
+  events          AnalyticsEvent[]
+
+  @@index([sessionToken])
+  @@index([visitorId])
+  @@index([trafficSource])
+  @@index([startedAt])
+}
+
+model AnalyticsEvent {
+  id          String            @id @default(cuid())
+  sessionId   String?
+  session     AnalyticsSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  visitorId   String?
+  visitor     AnalyticsVisitor? @relation(fields: [visitorId], references: [id], onDelete: SetNull)
+  eventType   String            // "page_view", "cta_click", "form_submit", "download", "contact_click"
+  eventName   String
+  pagePath    String
+  pageTitle   String?
+  targetText  String?
+  targetUrl   String?
+  metadata    Json?
+  createdAt   DateTime          @default(now())
+
+  @@index([eventType])
+  @@index([pagePath])
+  @@index([createdAt])
+  @@index([sessionId])
+}
+
+model AnalyticsDailyAggregate {
+  id               String   @id @default(cuid())
+  date             DateTime @unique // Truncated to start of day
+  totalVisitors    Int      @default(0)
+  uniqueVisitors   Int      @default(0)
+  pageViews        Int      @default(0)
+  sessions         Int      @default(0)
+  bounceRate       Float    @default(0)
+  avgDuration      Float    @default(0)
+  ctaClicks        Int      @default(0)
+  formSubmissions  Int      @default(0)
+  countryBreakdown Json?    // { "AU": 150, "US": 80, ... }
+  sourceBreakdown  Json?    // { "direct": 100, "organic": 90, ... }
+  deviceBreakdown  Json?    // { "desktop": 180, "mobile": 50, ... }
+  topPages         Json?    // [ { path: "/", views: 120 }, ... ]
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([date])
+}
+
+// -------------------------------------------------------------
+// 6. INQUIRIES & LEAD MANAGEMENT (PRESERVED & EXTENDED)
+// -------------------------------------------------------------
 
 model ContactInquiry {
   id                String   @id @default(cuid())
@@ -66,4 +492,3 @@ model NewsletterSubscriber {
   active    Boolean  @default(true)
   createdAt DateTime @default(now())
 }
-

@@ -11,7 +11,6 @@ import { scrollDirector } from './ScrollDirector';
 import { getInterpolatedStage } from './stage';
 import { SpaceController } from './space/SpaceController';
 import { DeepSpace } from './space/DeepSpace';
-import { NearField } from './space/NearField';
 
 // C3: Dynamic Lights placing specular highlight on the limb AWAY from the text zone
 function DynamicLights() {
@@ -67,16 +66,16 @@ function DynamicLights() {
 
   return (
     <>
-      <ambientLight color="#ffffff" intensity={0.25} />
+      <ambientLight color="#ffffff" intensity={0.20} />
 
-      {/* Front camera fill light for brilliant 3D logo illumination */}
-      <directionalLight color="#9afff5" intensity={1.8} position={[0, 0, 7]} />
+      {/* Soft camera-aligned fill preserving chromatic shadow depths without flattening */}
+      <directionalLight color="#7EFFF3" intensity={0.6} position={[0, 0, 7]} />
 
-      {/* C3: Key spot light intensity 10.0 (was 18.0) */}
+      {/* Key spot light: soft cyan-mint tint to preserve chromatic teal highlights under ACES */}
       <spotLight
         ref={spotLightRef}
-        color="#ffffff"
-        intensity={10.0}
+        color="#E0FFFC"
+        intensity={5.0}
         position={[-5.5, 4.5, 4.0]}
         angle={Math.PI / 4}
         penumbra={0.8}
@@ -88,11 +87,11 @@ function DynamicLights() {
         shadow-bias={-0.001}
       />
 
-      {/* C3: Cool mint rim defines silhouette away from key light, intensity 7.0 (was 10.0) */}
+      {/* Cool mint rim defines silhouette away from key light */}
       <directionalLight
         ref={rimLightRef}
-        color="#bff7f0"
-        intensity={7.0}
+        color="#54F0E4"
+        intensity={4.5}
         position={[5.5, -2.5, -4]}
       />
 
@@ -145,8 +144,8 @@ export function ExperienceCanvas() {
         alpha: false,
         powerPreference: 'high-performance',
         outputColorSpace: THREE.SRGBColorSpace,
-        toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: 1.2, // C3: Exposure 2.0 -> 1.2
+        toneMapping: THREE.NeutralToneMapping,
+        toneMappingExposure: 1.05,
       }}
       dpr={dpr}
       shadows={{ type: THREE.PCFShadowMap }}
@@ -159,7 +158,7 @@ export function ExperienceCanvas() {
       }}
       onCreated={({ gl, scene }) => {
         scene.background = new THREE.Color('#000000');
-        scene.fog = new THREE.FogExp2('#000000', 0.012);
+        
         gl.setClearColor(0x000000, 1);
         gl.domElement.id = 'webgl';
         gl.domElement.setAttribute('aria-hidden', 'true');
@@ -171,12 +170,13 @@ export function ExperienceCanvas() {
         gl.domElement.style.width = '100vw';
         gl.domElement.style.height = '100vh';
         gl.domElement.style.zIndex = '1';
+        gl.domElement.style.pointerEvents = 'auto';
 
         // Notify state machine that WebGL shaders, context, and scene are initialized
         experienceLifecycle.notifyAssetsReady();
       }}
-      className="fixed inset-0 pointer-events-none z-[1]"
-      style={{ position: 'fixed', inset: 0, zIndex: 1, pointerEvents: 'none' }}
+      className="fixed inset-0 z-[1]"
+      style={{ position: 'fixed', inset: 0, zIndex: 1, pointerEvents: 'auto' }}
     >
       <DynamicLights />
 

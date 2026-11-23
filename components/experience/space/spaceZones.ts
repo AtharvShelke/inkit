@@ -17,9 +17,9 @@ export interface SpaceZoneConfig {
 }
 
 export const SPACE_ZONE_CONFIGS: SpaceZoneConfig[] = [
-  // Chapter 1: Hero
+  // Chapter 1: Hero — Pristine deep space without cloud/fog overlay covering the fingerprint planet
   {
-    density: 0.55,
+    density: 0.0,
     lightGain: 1.0,
     greenMix: 0.60,
     stars: 1.0,
@@ -94,18 +94,7 @@ export const SPACE_ZONE_CONFIGS: SpaceZoneConfig[] = [
     galaxy: 0.0,
     constellation: 'none',
   },
-  // Chapter 8: Partners & accreditations
-  {
-    density: 0.45,
-    lightGain: 0.9,
-    greenMix: 0.55,
-    stars: 1.0,
-    cometsPerMin: 1,
-    asteroids: 0.3,
-    galaxy: 0.6,
-    constellation: 'none',
-  },
-  // Chapter 9: Consultation CTA
+  // Chapter 8: Consultation CTA
   {
     density: 0.80, // Converging glow
     lightGain: 1.35,

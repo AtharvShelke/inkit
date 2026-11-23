@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import {
   MapPin,
   Phone,
@@ -20,6 +21,9 @@ import { showToast } from '@/components/experience/Toast';
 import { scrollDirector } from '@/components/experience/ScrollDirector';
 
 export function Footer() {
+  const pathname = usePathname();
+  if (pathname?.startsWith('/admin')) return null;
+
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -249,7 +253,7 @@ export function Footer() {
             </a>
 
             {/* Oracle Partner */}
-            <a
+            <Link
               href="/services/peoplesoft"
               aria-label="Oracle Partner PeopleSoft CoE Services"
               onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
@@ -263,7 +267,7 @@ export function Footer() {
                 height={30}
                 className="h-7 w-auto object-contain grayscale-[0.7] opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-200"
               />
-            </a>
+            </Link>
 
             {/* ISO 27001 Certified ISMS */}
             <a
@@ -385,13 +389,23 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/gcc" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
-                  Centre of Excellence
+                <Link href="/gallery" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
+                  Gallery
                 </Link>
               </li>
               <li>
                 <Link href="/blog" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
-                  Media
+                  Insights &amp; Blog
+                </Link>
+              </li>
+              <li>
+                <Link href="/life-at-inkit" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
+                  Life at INKIT
+                </Link>
+              </li>
+              <li>
+                <Link href="/gcc" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
+                  Centre of Excellence
                 </Link>
               </li>
               <li>

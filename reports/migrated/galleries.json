@@ -1,0 +1,450 @@
+[
+  {
+    "id": 3,
+    "event_id": 38,
+    "event_name": "Power Of Partnership Panel Discussion SAP GTMKOM",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/2.png",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/3.png",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/7.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/4.png",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/5.png",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/6.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/8.png"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/1.png",
+    "enable": true
+  },
+  {
+    "id": 9,
+    "event_id": 30,
+    "event_name": "Sydney CX SAP innovation Day",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/1736818964015.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20241211-WA0123.jpg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/1736818964015_thumbnail_1280x720.jpg",
+    "enable": true
+  },
+  {
+    "id": 7,
+    "event_id": 32,
+    "event_name": "CSR 2025 - A visit to SOS Village - Danang",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/5_6080100500450056685.mp4",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/shared_image_1.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/VAN07069.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/VAN06947.jpg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/shared_image_1.jpeg",
+    "enable": true
+  },
+  {
+    "id": 2,
+    "event_id": 39,
+    "event_name": "Arise Global Multi Country Kick Off",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/arise6.png",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/arise5.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/arise4.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/arise3.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/arise2.jpeg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/arise6.png",
+    "enable": true
+  },
+  {
+    "id": 8,
+    "event_id": 31,
+    "event_name": "Mothers Day 2025",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/Happy_Mothers_Day.png",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/WhatsApp_Video_2025-08-07_at_5.16.58_PM.mp4"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/Happy_Mothers_Day.png",
+    "enable": true
+  },
+  {
+    "id": 6,
+    "event_id": 33,
+    "event_name": "INKlusive - 2025",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/shared_image_2.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/INKlusive_2025.mp4",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/VAN05500.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/shared_image_6.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/shared_image_4.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/shared_image_1_MsQEFkR.jpeg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/shared_image_6.jpeg",
+    "enable": true
+  },
+  {
+    "id": 4,
+    "event_id": 37,
+    "event_name": "Corporate Deal of the Year at SAP GTMKOM Singapore",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/SAP_GTMKOM_img_2_Xcfmtt2.png"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/SAP_GTMKOM_Singapore.png",
+    "enable": true
+  },
+  {
+    "id": 1,
+    "event_id": 40,
+    "event_name": "Wilson & Bradley Website Go Live",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/golive_img_1.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/golive_img_2.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/golive_img_3.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/golive_img_4.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/golive_img_5.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/golive_img_6.jpg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/golive_img_1.jpg",
+    "enable": true
+  },
+  {
+    "id": 5,
+    "event_id": 34,
+    "event_name": "END OF YEAR CELEBRATIONS 2025",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/photo_6154338701383764990_y.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/photo_6154338701383764991_y.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/photo_6154338701383764994_y.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/photo_6154338701383764997_y.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/photo_6154338701383765006_y.jpg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/photo_6154338701383764990_y.jpg",
+    "enable": true
+  },
+  {
+    "id": 16,
+    "event_id": 23,
+    "event_name": "SAP Partner - Farm to Fork",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20250304-WA0028.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20250304-WA0031.jpg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/IMG-20250304-WA0028.jpg",
+    "enable": true
+  },
+  {
+    "id": 17,
+    "event_id": 22,
+    "event_name": "Team Meets",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20250130-WA0124.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20250130-WA0122.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20241226-WA0160_1.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20240823-WA0034_9P9RFoA.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20240822-WA0108.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20240909-WA0109.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20241017-WA0039.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20240913-WA0117.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20250207-WA00431.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/Media_1.jpg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/IMG-20240823-WA0034_AQaP9Y1.jpg",
+    "enable": true
+  },
+  {
+    "id": 11,
+    "event_id": 28,
+    "event_name": "Celebrations - Partner Maturity Index Award",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/a2557e3d-2c07-4263-80c4-400fcc363b8e_1.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/a5be2f69-3249-48df-b142-873c97026ec7.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/0713beae-94ac-4aec-99b4-696e54f4925b_1.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/72be43b9-d02b-4a2b-82ba-e1283d26082a_1.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/Celebrating_Success_19.mp4"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/thumbnail-101.jpeg",
+    "enable": true
+  },
+  {
+    "id": 15,
+    "event_id": 24,
+    "event_name": "Partner maturity Award - SAP PKOM 2025",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/1741838171595.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20250311-WA0080.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20250311-WA0081.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/1741838177801.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/1741838176561.jpeg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/1741838171595.jpeg",
+    "enable": true
+  },
+  {
+    "id": 14,
+    "event_id": 25,
+    "event_name": "SAP Partner Workshop Series - 2025",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20250312-WA0046.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/VID-20250312-WA0045.mp4"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/IMG-20250312-WA0046.jpg",
+    "enable": true
+  },
+  {
+    "id": 12,
+    "event_id": 27,
+    "event_name": "IWD 2025",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/WhatsApp_Image_2025-02-28_at_3.42.02_PM_2.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/Screenshot_2025-02-26_at_3.34.12PM_1.png",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/1741446564505.mp4"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/WhatsApp_Image_2025-02-28_at_3.42.02_PM_2.jpeg",
+    "enable": true
+  },
+  {
+    "id": 13,
+    "event_id": 26,
+    "event_name": "SAP PKOM 2025",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20250311-WA0057.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20250311-WA0165.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20250311-WA0012.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/VID-20250311-WA0011.mp4"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/IMG-20250311-WA0057.jpg",
+    "enable": true
+  },
+  {
+    "id": 10,
+    "event_id": 29,
+    "event_name": "Christmas event 2024",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20241206-WA0093-1.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20241206-WA0136-1.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20241206-WA0137-1.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20241206-WA0138-1.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20241206-WA0139-1.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20241206-WA0140-1.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20241206-WA0142-1.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20241206-WA0143-1.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20241206-WA0092-1.jpg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/IMG-20241206-WA0139-1_nvUFQeS.jpg",
+    "enable": true
+  },
+  {
+    "id": 18,
+    "event_id": 21,
+    "event_name": "Melbourne Cup 2024",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/Melbourne_Cup_2024.jpg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/Melbourne_Cup_2024.jpg",
+    "enable": true
+  },
+  {
+    "id": 24,
+    "event_id": 14,
+    "event_name": "Maxitrans Site Visit",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20240816-WA0078.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20240816-WA0079.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20240816-WA0080.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20240816-WA0097.jpg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/Group_2.png",
+    "enable": true
+  },
+  {
+    "id": 27,
+    "event_id": 10,
+    "event_name": "Modibodi Project success party 2023",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/original-28070EE8-EB73-4950-9C85-DF298F8BEAE7_ckyYiSP.mp4",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/Skype_Picture_2023_07_03T02_40_28_694Z_VwsePLL.jpeg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/Modibodi_Project_success_party_2023.png",
+    "enable": true
+  },
+  {
+    "id": 22,
+    "event_id": 16,
+    "event_name": "Emarsys Power to the marketer event 2022",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/Sneak_Peek_Of_-_frame_at_0m0s.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/Sneak_Peek_Of.mp4",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/The_festival_is_running_with_great_success_2.mp4",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/Powering_the_Marketer_Marketing_Innovators_Share_Rare_Insights.mp4",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/Avail_a_complimentary_data_profiling_session_today.mp4"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/Screenshot_1_KSw8JMq.png",
+    "enable": true
+  },
+  {
+    "id": 25,
+    "event_id": 12,
+    "event_name": "INK IT  JNEC PrePlacement Drive 2024",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/image_2024_09_04T09_45_32_922Z_1.png"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/INK_IT_JNEC_PrePlacement_Drive_rilgMNQ.png",
+    "enable": true
+  },
+  {
+    "id": 21,
+    "event_id": 17,
+    "event_name": "Christmas party 2023",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/1_0oRhbW0.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/3_6lDo1fI.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/4.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/5.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/6.jpg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/2.jpeg",
+    "enable": true
+  },
+  {
+    "id": 23,
+    "event_id": 15,
+    "event_name": "International Womens day 2024",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/International_Womens_day_2024_g9KaZB3.webp",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IWD_INK__IT_Solutions_1.mp4"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/International_Womens_day_2024_g9KaZB3.png",
+    "enable": true
+  },
+  {
+    "id": 19,
+    "event_id": 20,
+    "event_name": "INKREDIBLE 2024",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/DSC04900_1.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20241219-WA00112.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/photo_6224468160044712215_y3.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20241219-WA00124.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/IMG-20240722-WA00156.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/photo_6195151563685739354_y_1.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/photo_6224468160044712216_y.jpg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/DSC04900_1.jpg",
+    "enable": true
+  },
+  {
+    "id": 26,
+    "event_id": 11,
+    "event_name": "SAP PKOM 2024",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/7AF1978D-E361-43D0-B280-7BDC6338873F.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/Unleashing_the_Power_5.mp4"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/SAP_PKOM_2024_08PCmjn.png",
+    "enable": true
+  },
+  {
+    "id": 20,
+    "event_id": 19,
+    "event_name": "RedKite Regatta 2024",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/1730698300551.jpg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/1730698300551.jpg",
+    "enable": true
+  },
+  {
+    "id": 28,
+    "event_id": 9,
+    "event_name": "INK IT BALI - INKspire 2023",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/DSC02787.JPG",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/DSC022011.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/DSC02322.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/csr1.mp4",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/inkbali1.mp4"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/INK_IT_BALI_-_INKspire_2023_96TmEss.png",
+    "enable": true
+  },
+  {
+    "id": 31,
+    "event_id": 5,
+    "event_name": "Sydney Access Event 2023",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/95702CB8-AA72-49EE-97E1-F60D30C2C23E.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/B76A8D0E-499D-4EF1-9908-3606C9CBDF0A.png",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/C6A4C98E-7545-4FB7-8361-5DB28108DC8B.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/D031B7F7-8950-4C27-9725-938EA329CFEB.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/E3201840-C150-48F2-A1C6-135D7B36AA4B.jpg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/Sydney_Access_Event_2023.png",
+    "enable": true
+  },
+  {
+    "id": 33,
+    "event_id": 2,
+    "event_name": "FSM Qualification certification ceremony 2022",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/1655880059142.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/Skype_Picture_2022_06_22T10_05_40_553Z.jpeg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/Skype_Picture_2022_07_01T21_05_55_766Z.jpeg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/Frame_1171274971.jpg",
+    "enable": true
+  },
+  {
+    "id": 30,
+    "event_id": 7,
+    "event_name": "Mastering SAP Nov 2023",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/1686122272974.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/1686122270660.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/1686118977260.mp4",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/photo_6237646047421773810_y_ILdObGp.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/photo_6242095959957944210_y_ojKPDVI.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/Ink4_wlHh7is.jpg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/Mastering_SAP_Nov_2023.png",
+    "enable": true
+  },
+  {
+    "id": 29,
+    "event_id": 8,
+    "event_name": "HR Strategy Summit NSW 2023",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/02472174-EC1C-4593-B0DB-CA4E591960E1.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/4F0C4FE6-01AF-4578-A54A-067993008A60.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/49466000-7E20-4E0B-9171-C3F2FB2B5A72.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/Untitled_design_-_2023-03-15T150936.825.mp4",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/67590A1D-B15A-4F6F-A194-41D59F184521.jpg"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/HR_Strategy_Summit_NSW_2023.png",
+    "enable": true
+  },
+  {
+    "id": 32,
+    "event_id": 3,
+    "event_name": "HR Connect 2022",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/5DFA9319-616D-43F0-A635-4B0DDC16FA38.png",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/ECC3BF26-7F2A-4A8D-A277-D65CE57A67A1.png",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/2.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/Work_Play_Repeat.mp4",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/The_stage_is_set_for_some_game-changing_conversations_2.mp4"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/HR_Connect_2022.png",
+    "enable": true
+  },
+  {
+    "id": 34,
+    "event_id": 1,
+    "event_name": "Mastering SAP Connect 2024",
+    "gallery_images": [
+      "https://careers.inkitsolutions.com.au/media/events/gallery/Screenshot_7.png",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/1731280231688.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/1731280588647.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/1731303795596.jpg",
+      "https://careers.inkitsolutions.com.au/media/events/gallery/ac3bb433-6cad-4a3c-94d1-47d050b81f3d.JPEG"
+    ],
+    "thumbnail_image": "https://careers.inkitsolutions.com.au/media/events/thumbnails/1731280231688.jpg",
+    "enable": true
+  }
+]

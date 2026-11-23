@@ -10,7 +10,6 @@ import { TESTIMONIALS } from '@/data/testimonials';
 import { ExternalLink } from 'lucide-react';
 import { CLIENTS_ROW_1, CLIENTS_ROW_2 } from '@/data/clients';
 import { ACCREDITATIONS, VENDOR_STATUS_NOTE } from '@/data/accreditations';
-import { Header } from './Header';
 
 export function ExperienceFallback() {
   return (
@@ -18,7 +17,7 @@ export function ExperienceFallback() {
       id="experience-fallback"
       className="experience-fallback reduced-motion-fallback min-h-screen bg-black text-[#F4F7FA] px-5 sm:px-12 lg:px-20 py-8 space-y-24"
     >
-// Header is rendered globally in root layout (§Phase 1.4)
+      {/* Header is rendered globally in root layout (§Phase 1.4) */}
 
       {/* Chapter 1 Hero Fallback */}
       <section className="min-h-[75vh] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border-b border-white/10 pb-16">

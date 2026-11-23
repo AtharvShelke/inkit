@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Suspense } from 'react';
 import { Plus_Jakarta_Sans, Inter, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/experience/Header';
@@ -13,6 +14,7 @@ import { CustomCursor } from '@/components/motion/CustomCursor';
 import { TransitionProvider } from '@/components/transition';
 import { IntroController } from '@/components/experience/IntroController';
 import { SceneCanvasRoot } from '@/components/three/SceneCanvasRoot';
+import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -137,21 +139,24 @@ export default function RootLayout({
         {/* Phase D Intro Loader (Server HTML, >= 2.5s timing contract, zero flash) */}
         <IntroController />
 
-        <SceneProvider>
-          <TransitionProvider>
-            <SmoothScroll />
-            <CustomCursor />
-            <ScrollProgress />
-            <CommandPalette />
-            <Header />
-            <main id="main-content" role="main" tabIndex={-1} className="flex-1 w-full relative focus:outline-none">
-              <PageTransition>{children}</PageTransition>
-            </main>
-            <Footer />
-            <ToastContainer />
-          </TransitionProvider>
-          <SceneCanvasRoot />
-        </SceneProvider>
+        <Suspense fallback={null}>
+          <SceneProvider>
+            <TransitionProvider>
+              <SmoothScroll />
+              <CustomCursor />
+              <ScrollProgress />
+              <CommandPalette />
+              <Header />
+              <main id="main-content" role="main" tabIndex={-1} className="flex-1 w-full relative focus:outline-none">
+                <PageTransition>{children}</PageTransition>
+              </main>
+              <Footer />
+              <ToastContainer />
+              <AnalyticsTracker />
+            </TransitionProvider>
+            <SceneCanvasRoot />
+          </SceneProvider>
+        </Suspense>
       </body>
     </html>
   );

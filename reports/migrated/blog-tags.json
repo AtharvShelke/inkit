@@ -1,0 +1,306 @@
+[
+  {
+    "id": 1,
+    "name": "LMS"
+  },
+  {
+    "id": 2,
+    "name": "wfh"
+  },
+  {
+    "id": 3,
+    "name": "sapcx"
+  },
+  {
+    "id": 4,
+    "name": "titanic"
+  },
+  {
+    "id": 5,
+    "name": "sapservice"
+  },
+  {
+    "id": 6,
+    "name": "sapcloud"
+  },
+  {
+    "id": 7,
+    "name": "SAP"
+  },
+  {
+    "id": 8,
+    "name": "remoteservice"
+  },
+  {
+    "id": 9,
+    "name": "sales"
+  },
+  {
+    "id": 10,
+    "name": "e3cxcloud"
+  },
+  {
+    "id": 11,
+    "name": "e3"
+  },
+  {
+    "id": 12,
+    "name": "Onlinetraining"
+  },
+  {
+    "id": 13,
+    "name": "Onlinelearning"
+  },
+  {
+    "id": 14,
+    "name": "Learningmadesimple"
+  },
+  {
+    "id": 15,
+    "name": "Inkitlms"
+  },
+  {
+    "id": 16,
+    "name": "Elearning"
+  },
+  {
+    "id": 17,
+    "name": "covid"
+  },
+  {
+    "id": 18,
+    "name": "Courses"
+  },
+  {
+    "id": 19,
+    "name": "Compliancetraining"
+  },
+  {
+    "id": 20,
+    "name": "australia"
+  },
+  {
+    "id": 21,
+    "name": "Field Service Analytics"
+  },
+  {
+    "id": 22,
+    "name": "crowd service"
+  },
+  {
+    "id": 23,
+    "name": "CRM Mobile Sales & Service"
+  },
+  {
+    "id": 24,
+    "name": "Analytics & Reports"
+  },
+  {
+    "id": 25,
+    "name": "Sapmarketingcloud"
+  },
+  {
+    "id": 26,
+    "name": "SAPEmarsys"
+  },
+  {
+    "id": 27,
+    "name": "Sap Hybris"
+  },
+  {
+    "id": 28,
+    "name": "omnichannel marketing strategy"
+  },
+  {
+    "id": 29,
+    "name": "Marketers"
+  },
+  {
+    "id": 30,
+    "name": "Emarsys tech"
+  },
+  {
+    "id": 31,
+    "name": "Emarsys Martech"
+  },
+  {
+    "id": 32,
+    "name": "Workforce Scheduling"
+  },
+  {
+    "id": 33,
+    "name": "Work Order Management"
+  },
+  {
+    "id": 34,
+    "name": "SAP Field Service Management mobile app"
+  },
+  {
+    "id": 35,
+    "name": "SAP Field Service Management for Windows Mobile"
+  },
+  {
+    "id": 36,
+    "name": "SAP Field Service Management"
+  },
+  {
+    "id": 37,
+    "name": "SAP Field Service"
+  },
+  {
+    "id": 38,
+    "name": "SAP CRM"
+  },
+  {
+    "id": 39,
+    "name": "SAP"
+  },
+  {
+    "id": 40,
+    "name": "Reports & Dashboards"
+  },
+  {
+    "id": 41,
+    "name": "Planning & Dispatching"
+  },
+  {
+    "id": 42,
+    "name": "fsm"
+  },
+  {
+    "id": 43,
+    "name": "field-service-management"
+  },
+  {
+    "id": 44,
+    "name": "Field Service Dispatching Software"
+  },
+  {
+    "id": 45,
+    "name": "Field Service Analytics"
+  },
+  {
+    "id": 46,
+    "name": "customer self-service"
+  },
+  {
+    "id": 47,
+    "name": "crowd service"
+  },
+  {
+    "id": 48,
+    "name": "CRM Service"
+  },
+  {
+    "id": 49,
+    "name": "CRM Mobile Sales & Service"
+  },
+  {
+    "id": 50,
+    "name": "Analytics & Reports"
+  },
+  {
+    "id": 51,
+    "name": "Sap sales and service cloud"
+  },
+  {
+    "id": 52,
+    "name": "Artificial Intelligence"
+  },
+  {
+    "id": 53,
+    "name": "operational efficiency"
+  },
+  {
+    "id": 54,
+    "name": "bot"
+  },
+  {
+    "id": 55,
+    "name": "australia"
+  },
+  {
+    "id": 56,
+    "name": "remoteservice"
+  },
+  {
+    "id": 57,
+    "name": "ChatBot"
+  },
+  {
+    "id": 58,
+    "name": "learning"
+  },
+  {
+    "id": 59,
+    "name": "SAPLMS"
+  },
+  {
+    "id": 60,
+    "name": "SAPLITMOS"
+  },
+  {
+    "id": 61,
+    "name": "learningmanagementsystem"
+  },
+  {
+    "id": 62,
+    "name": "trainings"
+  },
+  {
+    "id": 63,
+    "name": "digitalmarketing automation"
+  },
+  {
+    "id": 64,
+    "name": "marketing"
+  },
+  {
+    "id": 65,
+    "name": "digitalmarketing"
+  },
+  {
+    "id": 66,
+    "name": "customerservice"
+  },
+  {
+    "id": 67,
+    "name": "society"
+  },
+  {
+    "id": 68,
+    "name": "cancer"
+  },
+  {
+    "id": 69,
+    "name": "redkite"
+  },
+  {
+    "id": 70,
+    "name": "inkitsolutions"
+  },
+  {
+    "id": 71,
+    "name": "inkit"
+  },
+  {
+    "id": 72,
+    "name": "SAP FSM"
+  },
+  {
+    "id": 73,
+    "name": "Standard"
+  },
+  {
+    "id": 77,
+    "name": "masteringsap"
+  },
+  {
+    "id": 78,
+    "name": "Partner maturity Award"
+  },
+  {
+    "id": 79,
+    "name": "Award SAP PKOM"
+  }
+]

@@ -116,21 +116,9 @@ export const STAGE_CONFIGS: StageConfig[] = [
     textZone: [0.06, 0.50],
     sceneDim: 0.5,
   },
-  // Chapter 8: Partners & accreditations (§4.2)
+  // Chapter 8: Consultation CTA (§4.2)
   {
     chapterIndex: 7,
-    name: 'Partners',
-    cx: 0.86,
-    cy: 0.30,
-    diam: 0.30,
-    yawDeg: -10,
-    pitchDeg: 0,
-    textZone: [0.06, 0.50],
-    sceneDim: 0.6,
-  },
-  // Chapter 9: Consultation CTA (§4.2)
-  {
-    chapterIndex: 8,
     name: 'CTA',
     cx: 0.26,
     cy: 0.54,

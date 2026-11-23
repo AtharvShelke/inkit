@@ -593,7 +593,7 @@ export function Asteroids() {
   const groupRef = useRef<THREE.Group>(null);
 
   // Function to spawn a comet conforming to all PROMPT.md §4 & Phase 6 rules
-  const spawnComet = (force: boolean = false, isSlow: boolean = false) => {
+  const spawnComet = (_force: boolean = false, isSlow: boolean = false) => {
     const tier = qualityManager.getActiveTier();
     const spec = qualityManager.getTierSpec(tier);
     const maxActive = spec.cometCount;
@@ -973,7 +973,6 @@ export function Asteroids() {
 
       const ionLength = 6.8;
       const ionWidth = 0.09;
-      const dustLength = ionLength * 0.60;
       const dustWidth = 0.22;
 
       _vA.subVectors(camera.position, comet.pos).normalize();

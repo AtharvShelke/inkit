@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useSyncExternalStore } from 'react'
 import { FINGERPRINT_RIDGES } from '@/components/brand/FingerprintMark';
 import { scrollDirector } from './ScrollDirector';
 
-// Designated Brand Assets (§Phase 2)
+// Designated Brand Assets
 export const INTRO_MARK_SRC = '/brand/ink-fingerprint-mark.svg';
 export const INTRO_LOCKUP_SRC = '/brand/logo-white.svg';
 
@@ -61,7 +61,7 @@ function setChromeReady() {
   }
 }
 
-export function IntroController() {
+export function IntroController({ onIntroComplete }: { onIntroComplete?: () => void }) {
   const isDone = useSyncExternalStore(
     subscribeIntro,
     getClientIntroSnapshot,
@@ -80,14 +80,88 @@ export function IntroController() {
   const [isExiting, setIsExiting] = useState(false);
   const [exitRadius, setExitRadius] = useState(150);
 
+  // Route transition state (for unified page-to-page navigation)
+  const [routeStage, setRouteStage] = useState<'idle' | 'covering' | 'covered' | 'revealing'>('idle');
+
   const containerRef = useRef<HTMLDivElement>(null);
 
+  // 1. Listen for route transition events
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    let routeAnimId: number;
+
+    const handleRouteStart = () => {
+      setRouteStage('covering');
+      setIsExiting(false);
+      setExitRadius(150);
+      setMarkOffset({ x: 0, scale: 1.0 });
+      setWordmarkWipe('0%');
+      setTaglineOpacity(1);
+      setPulseScale(1.0);
+      setRidgeStops(FINGERPRINT_RIDGES.map(() => ({ s1: '100%', s2: '100%' })));
+      setPercent(0);
+
+      const startTime = performance.now();
+      const duration = 320; // 320ms rapid numeric counter to peak coverage
+
+      const step = (now: number) => {
+        const p = Math.min(1.0, (now - startTime) / duration);
+        const eased = easeInOutCubic(p);
+        setPercent(Math.floor(eased * 100));
+
+        if (p < 1.0) {
+          routeAnimId = requestAnimationFrame(step);
+        } else {
+          setPercent(100);
+          setRouteStage('covered');
+          window.dispatchEvent(new CustomEvent('inkit-route-coverage-peak'));
+        }
+      };
+      routeAnimId = requestAnimationFrame(step);
+    };
+
+    const handleRouteReveal = () => {
+      setRouteStage('revealing');
+      setIsExiting(true);
+
+      const startTime = performance.now();
+      const duration = 320; // 320ms iris reveal
+
+      const step = (now: number) => {
+        const p = Math.min(1.0, (now - startTime) / duration);
+        const eased = easeInOutCubic(p);
+        setExitRadius(150 * (1 - eased));
+
+        if (p < 1.0) {
+          routeAnimId = requestAnimationFrame(step);
+        } else {
+          setExitRadius(0);
+          setRouteStage('idle');
+          setIsExiting(false);
+          window.dispatchEvent(new CustomEvent('inkit-route-transition-settled'));
+        }
+      };
+      routeAnimId = requestAnimationFrame(step);
+    };
+
+    window.addEventListener('inkit-route-transition-start', handleRouteStart);
+    window.addEventListener('inkit-route-transition-reveal', handleRouteReveal);
+
+    return () => {
+      cancelAnimationFrame(routeAnimId);
+      window.removeEventListener('inkit-route-transition-start', handleRouteStart);
+      window.removeEventListener('inkit-route-transition-reveal', handleRouteReveal);
+    };
+  }, []);
+
+  // 2. Initial site load sequence (minimum 2.5s contract)
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
     const mainEl = document.getElementById('main-content');
 
-    // 7.5s Failsafe timer: absolute guarantee that chrome becomes ready (§Phase 1.2)
+    // 7.5s Failsafe timer: absolute guarantee that chrome becomes ready
     const failsafeTimer = setTimeout(() => {
       setChromeReady();
       if (mainEl) {
@@ -95,27 +169,6 @@ export function IntroController() {
         mainEl.removeAttribute('aria-hidden');
       }
     }, 7500);
-
-    // QA Forced error simulation flag for Gate 1 testing
-    const searchParams = new URLSearchParams(window.location.search);
-    const forceError =
-      (window as unknown as { __FORCE_INTRO_ERROR?: boolean }).__FORCE_INTRO_ERROR === true ||
-      searchParams.get('force_intro_error') === '1';
-
-    if (forceError) {
-      try {
-        throw new Error('[QA Gate 1] Forced intro error simulation');
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setChromeReady();
-        if (mainEl) {
-          mainEl.removeAttribute('inert');
-          mainEl.removeAttribute('aria-hidden');
-        }
-      }
-      return () => clearTimeout(failsafeTimer);
-    }
 
     // Immediate bypass for ?intro=0, SCREENSHOT=1, or client navigation back to '/'
     if (isDone) {
@@ -128,12 +181,13 @@ export function IntroController() {
       scrollDirector.unfreeze();
       document.documentElement.style.overflow = '';
       window.dispatchEvent(new CustomEvent('inkit-intro-complete'));
+      onIntroComplete?.();
       return () => clearTimeout(failsafeTimer);
     }
 
     const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Freeze scroll & trap during intro (§D)
+    // Freeze scroll & trap during intro
     scrollDirector.freeze();
     document.documentElement.style.overflow = 'hidden';
     if ('scrollRestoration' in history) {
@@ -184,6 +238,7 @@ export function IntroController() {
                 mainEl.removeAttribute('aria-hidden');
                 mainEl.focus({ preventScroll: true });
               }
+              onIntroComplete?.();
             } finally {
               setChromeReady();
             }
@@ -207,7 +262,7 @@ export function IntroController() {
     let animId: number;
     let qaFrozenTime: number | null = null;
 
-    // Check if query param intro_time is set
+    const searchParams = new URLSearchParams(window.location.search);
     const paramTime = searchParams.get('intro_time');
     if (paramTime) {
       qaFrozenTime = parseFloat(paramTime);
@@ -223,7 +278,6 @@ export function IntroController() {
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
-    // Readiness factors
     let fontsReady = false;
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
@@ -272,12 +326,10 @@ export function IntroController() {
           scale: 2.0 - 1.0 * flipEase,
         });
 
-        // Wordmark wipe from left (clip-path, 450ms)
         const wipeP = Math.min(1.0, (sec - 1.95) / 0.45);
         const wipeEase = 1 - Math.pow(1 - wipeP, 3);
         setWordmarkWipe(((1 - wipeEase) * 100).toFixed(1) + '%');
 
-        // Tagline fade in
         const tagP = Math.min(1.0, (sec - 2.05) / 0.4);
         setTaglineOpacity(Math.max(0, Math.min(1.0, tagP)));
       }
@@ -292,7 +344,6 @@ export function IntroController() {
       }
     };
 
-    // QA Hook for deterministic Gate testing
     (window as unknown as { __introSetTime?: (ms: number) => void }).__introSetTime = (ms: number) => {
       qaFrozenTime = ms;
       applyFrame(ms);
@@ -301,7 +352,6 @@ export function IntroController() {
     };
 
     const tick = (now: number) => {
-      // If QA time is frozen, hold exact time
       if (qaFrozenTime !== null) {
         applyFrame(qaFrozenTime);
         const timeFrac = Math.min(1.0, qaFrozenTime / 2500);
@@ -317,7 +367,6 @@ export function IntroController() {
         elapsed += Math.min(100, dt);
       }
 
-      // Check weighted readiness factors
       let realProgress = 0;
       if (fontsReady || (document.fonts && document.fonts.check('800 64px "Plus Jakarta Sans"'))) {
         realProgress += 0.2;
@@ -332,22 +381,18 @@ export function IntroController() {
         realProgress += 0.3;
       }
 
-      // Guard timeout (3.6s)
       if (elapsed >= 3600) {
         realProgress = 1.0;
       }
 
-      // Progress calculation: displayed = min(realProgress, timeProgress)
       const timeFrac = Math.min(1.0, elapsed / 2500);
       const timeProgress = easeInOutCubic(timeFrac);
       const displayed = Math.min(realProgress, timeProgress);
 
       setPercent(Math.min(100, Math.floor(displayed * 100)));
 
-      // Apply animation frame
       applyFrame(elapsed);
 
-      // Exit trigger at t >= 2500ms when displayed === 1.0
       if (elapsed >= 2500 && displayed >= 0.999 && !exitTriggered) {
         exitTriggered = true;
         setIsExiting(true);
@@ -364,6 +409,9 @@ export function IntroController() {
           try {
             (window as unknown as { __inkit_intro_done?: boolean }).__inkit_intro_done = true;
             (window as unknown as { __inkit_spa_active?: boolean }).__inkit_spa_active = true;
+            sessionStorage.setItem('inkit_intro_v5_seen', '1');
+            sessionStorage.setItem('inkit_hero_intro_seen', '1');
+            document.documentElement.classList.add('ink-intro-bypassed');
             window.dispatchEvent(new CustomEvent('inkit-intro-done'));
             window.dispatchEvent(new CustomEvent('inkit-intro-complete'));
 
@@ -375,6 +423,7 @@ export function IntroController() {
               mainEl.removeAttribute('aria-hidden');
               mainEl.focus({ preventScroll: true });
             }
+            onIntroComplete?.();
           } finally {
             setChromeReady();
           }
@@ -394,9 +443,10 @@ export function IntroController() {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       setChromeReady();
     };
-  }, [isDone]);
+  }, [isDone, onIntroComplete]);
 
-  if (isDone) return null;
+  // If neither initial intro nor route transition is active, do not render anything
+  if (isDone && routeStage === 'idle') return null;
 
   return (
     <div
@@ -408,9 +458,9 @@ export function IntroController() {
       className="fixed inset-0 z-[10000] bg-black flex flex-col items-center justify-center pointer-events-auto select-none"
       style={{
         clipPath: isExiting
-          ? `circle(${exitRadius.toFixed(1)}% at 26% 54%)`
+          ? `circle(${exitRadius.toFixed(1)}% at 50% 50%)`
           : 'circle(150% at 50% 50%)',
-        transition: isExiting ? 'none' : 'none',
+        transition: 'none',
         willChange: 'clip-path',
       }}
     >
@@ -559,8 +609,8 @@ export function IntroController() {
         </div>
       </div>
 
-      {/* Counter 0-100% in Geist Mono (data-numeric) */}
-      <div className="mt-6 flex flex-col items-center min-h-[24px]">
+      {/* Counter 0-100% in Geist Mono with +32px extra gap (mt-14 instead of mt-6) to prevent crowding */}
+      <div className="mt-14 flex flex-col items-center min-h-[24px]">
         <span
           data-numeric
           className="font-mono text-sm tracking-widest text-[#22A9A2] font-semibold"

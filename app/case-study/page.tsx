@@ -1,187 +1,356 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { caseStudiesData } from '@/data/case-studies';
 import { 
   BarChart3, 
   ArrowRight, 
-  Search
+  ShieldCheck, 
+  Quote, 
+  FileCheck,
+  Download,
+  Building2,
+  Cpu,
+  Layers,
+  ChevronRight
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
-import { LiquidRippleCanvas } from '@/components/LiquidRippleCanvas';
+import { TESTIMONIALS } from '@/data/testimonials';
 import { ConsultationSection } from '@/components/ConsultationSection';
 import { Eyebrow } from '@/components/brand/Eyebrow';
 import { AtmosphericBackground } from '@/components/brand';
-import { MOTION } from '@/lib/motion';
+
+interface CaseStudyRecord {
+  id: string;
+  slug: string;
+  title: string;
+  client: string | null;
+  industry: string | null;
+  category: string | null;
+  clientOverview: string | null;
+  challenges: string | null;
+  solution: string | null;
+  outcome: string | null;
+  modulesDeployed: string | null;
+  technologies: string[];
+  pdfUrl: string | null;
+  mainImage: string | null;
+  thumbnailImage: string | null;
+  isFeatured: boolean;
+}
 
 export default function CaseStudiesPage() {
-  const [selectedIndustry, setSelectedIndustry] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [studies, setStudies] = useState<CaseStudyRecord[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
-  const industries = [
-    { id: 'all', label: 'All Sectors' },
-    { id: 'Higher Education', label: 'Higher Education' },
-    { id: 'Heavy Commercial Transport & Manufacturing', label: 'Transport & Manufacturing' },
-    { id: 'Healthcare & Private Hospitals', label: 'Healthcare' },
-    { id: 'Facilities Management & Oil & Gas Logistics', label: 'Facilities & Logistics' },
-    { id: 'Aviation & Aerospace', label: 'Aviation' },
-    { id: 'Water, Power & Heavy Industrial Infrastructure', label: 'Energy & Infrastructure' },
+  useEffect(() => {
+    async function loadStudies() {
+      try {
+        const res = await fetch('/api/public/case-studies');
+        if (res.ok) {
+          const data = await res.json();
+          setStudies(data);
+        }
+      } catch (err) {
+        console.error('Failed to load case studies:', err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadStudies();
+  }, []);
+
+  const categories = useMemo(() => {
+    const cats = new Set<string>();
+    studies.forEach((s) => {
+      if (s.category) cats.add(s.category);
+    });
+    return ['All', ...Array.from(cats)];
+  }, [studies]);
+
+  const filteredStudies = useMemo(() => {
+    if (selectedCategory === 'All') return studies;
+    return studies.filter((s) => s.category === selectedCategory);
+  }, [studies, selectedCategory]);
+
+  const verifiedStats = [
+    { value: '300', label: 'Consultants Worldwide', sub: 'Certified enterprise specialists' },
+    { value: '30+', label: 'Packaged Solutions', sub: 'SAP-qualified accelerators' },
+    { value: '45', label: 'POCs Delivered', sub: 'De-risked prototypes & pilots' },
+    { value: '50+', label: 'Enterprise Clients', sub: 'Across APAC, US & Middle East' },
   ];
 
-  const filteredStudies = caseStudiesData.filter((study) => {
-    const matchesIndustry =
-      selectedIndustry === 'all' || study.industry.toLowerCase().includes(selectedIndustry.toLowerCase());
-    const matchesSearch =
-      study.client.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      study.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      study.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      study.technologies.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
-    return matchesIndustry && matchesSearch;
-  });
-
-  if (caseStudiesData.length === 0) {
-    return (
-      <div className="relative min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 bg-transparent text-[#F4F7FA]">
-        <AtmosphericBackground variant="subtle" />
-        <div className="text-center max-w-3xl mx-auto space-y-4 relative z-10">
-          <Eyebrow variant="dark" icon={<BarChart3 className="w-3.5 h-3.5 text-[#22A9A2]" />}>Client stories</Eyebrow>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#F4F7FA] tracking-tight leading-tight">Case studies</h1>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Public case studies are not currently available. Contact INK IT Solutions to discuss its services and experience.
-          </p>
-        </div>
-        <div className="relative z-10">
-          <ConsultationSection />
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="relative min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 bg-transparent text-[#F4F7FA]">
+    <div className="relative min-h-screen bg-[#050B17] text-[#F4F7FA] overflow-x-hidden">
       <AtmosphericBackground variant="subtle" />
 
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-4 relative z-10">
-        <div>
-          <Eyebrow variant="dark" icon={<BarChart3 className="w-3.5 h-3.5 text-[#22A9A2]" />}>
-            Client stories
-          </Eyebrow>
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-[#F4F7FA] tracking-tight leading-tight">
-          Enterprise Transformation Case Studies
-        </h1>
-        <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Explore how INK IT Solutions delivers de-risked SAP S/4HANA migrations, field service optimizations, PeopleSoft HCM compliance, and automated conversational hiring across the globe.
-        </p>
-      </div>
+      {/* Main Expansive Container */}
+      <div className="relative z-10 w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 pt-28 sm:pt-32 pb-24 space-y-12 sm:space-y-16">
+        
+        {/* 1. HERO HEADER */}
+        <section className="text-center max-w-4xl mx-auto space-y-4 relative z-10">
+          <div>
+            <Eyebrow variant="dark" icon={<BarChart3 className="w-3.5 h-3.5 text-[#22A9A2]" />}>
+              Verified Enterprise Track Record
+            </Eyebrow>
+          </div>
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.08]">
+            Outcomes We Deliver
+          </h1>
+          <p className="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed font-normal max-w-3xl mx-auto">
+            Explore our publicly approved case studies and architectural implementations across higher education, public sector, and commercial enterprises.
+          </p>
+        </section>
 
-      {/* Filter and Search Bar */}
-      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4 p-3.5 rounded-2xl bg-black/70 border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-xl">
-        <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
-          {industries.map((ind) => (
-            <button
-              key={ind.id}
-              onClick={() => setSelectedIndustry(ind.id)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer ${
-                selectedIndustry === ind.id
-                  ? 'bg-[#22A9A2] text-[#050B17] font-bold shadow-[0_0_15px_rgba(34,169,162,0.35)]'
-                  : 'text-slate-300 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] border border-white/5'
-              }`}
-            >
-              {ind.label}
-            </button>
+        {/* 2. VERIFIED SCALE METRICS */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 border-y border-white/10 py-6 sm:py-8 relative z-10 text-center">
+          {verifiedStats.map((stat, idx) => (
+            <div key={idx} className="py-4 sm:py-0 px-4 space-y-1.5">
+              <span className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#54F0E4] block tracking-tight font-mono" data-numeric="true">
+                {stat.value}
+              </span>
+              <h3 className="text-sm sm:text-base font-bold text-white">{stat.label}</h3>
+              <p className="text-xs text-slate-400 font-normal">{stat.sub}</p>
+            </div>
           ))}
         </div>
 
-        <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search client, technology..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl bg-black/60 border border-white/10 text-[#F4F7FA] text-xs placeholder-slate-500 focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
-          />
-        </div>
-      </div>
+        {/* 3. CASE STUDIES GRID WITH FILTER */}
+        <section className="space-y-8 relative z-10">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white">
+                Featured Case Studies
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                Real transformation outcomes delivered by INK IT Solutions
+              </p>
+            </div>
 
-      {/* Case Studies Dossier Grid */}
-      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
-        <AnimatePresence>
-          {filteredStudies.map((study) => (
-            <motion.div
-              layout
-              key={study.slug}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: MOTION.durations.base, ease: MOTION.easings.smooth }}
-              className="relative p-7 rounded-2xl bg-black/65 border border-white/10 hover:border-[#22A9A2]/50 backdrop-blur-xl transition-all flex flex-col justify-between group shadow-[0_15px_35px_rgba(0,0,0,0.7)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.9)] overflow-hidden"
-            >
-              <LiquidRippleCanvas color="#22A9A2" />
-              <div className="space-y-4 relative z-10">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#65DCD0] font-semibold px-2 py-0.5 rounded bg-[#22A9A2]/10 border border-[#22A9A2]/30">
-                    {study.industry}
-                  </span>
-                  <span className="text-xs font-mono text-slate-400">
-                    {study.location}
-                  </span>
-                </div>
+            {/* Filter Tabs */}
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium tracking-normal transition-all whitespace-nowrap cursor-pointer shrink-0 ${
+                    selectedCategory === cat
+                      ? 'bg-[#22A9A2] text-[#050B17] font-semibold shadow-[0_0_12px_rgba(34,169,162,0.35)]'
+                      : 'text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/5'
+                  }`}
+                >
+                  {cat.toUpperCase()}
+                </button>
+              ))}
+            </div>
+          </div>
 
-                <div>
-                  <span className="text-xs font-bold text-[#65DCD0] uppercase tracking-wider block font-mono">
-                    {study.client}
-                  </span>
-                  <h2 className="text-xl font-bold text-[#F4F7FA] group-hover:text-[#65DCD0] transition-colors mt-1">
-                    {study.title}
-                  </h2>
-                </div>
+          {loading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[...Array(6)].map((_, i) => (
+                <div key={i} className="h-96 rounded-2xl bg-white/[0.03] animate-pulse border border-white/5" />
+              ))}
+            </div>
+          ) : filteredStudies.length === 0 ? (
+            <div className="text-center py-16 p-8 rounded-2xl bg-white/[0.02] border border-white/10">
+              <FileCheck className="w-12 h-12 text-slate-500 mx-auto mb-3" />
+              <h3 className="text-lg font-bold text-white">No case studies in this category</h3>
+              <p className="text-xs text-slate-400 mt-1">Select another category or explore our confidential briefing options below.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredStudies.map((study) => (
+                <article
+                  key={study.id}
+                  className="rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/50 hover:bg-white/[0.03] transition-all duration-300 flex flex-col justify-between overflow-hidden group shadow-lg"
+                >
+                  <div>
+                    {/* Thumbnail Image */}
+                    {study.thumbnailImage && (
+                      <div className="relative aspect-[16/9] w-full bg-slate-900/60 overflow-hidden border-b border-white/10">
+                        <img
+                          src={study.thumbnailImage}
+                          alt={study.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#050B17]/85 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-[#54F0E4] uppercase">
+                          {study.category || 'Enterprise Transformation'}
+                        </div>
+                      </div>
+                    )}
 
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  {study.summary}
-                </p>
+                    <div className="p-5 sm:p-6 space-y-4">
+                      {study.client && (
+                        <div className="flex items-center gap-2 text-xs text-[#22A9A2] font-semibold uppercase tracking-wider">
+                          <Building2 className="w-3.5 h-3.5" />
+                          <span>{study.client}</span>
+                        </div>
+                      )}
 
-                {/* Quantified Metrics Grid */}
-                <div className="grid grid-cols-3 gap-3 p-4 rounded-xl bg-black/60 border border-white/10 shadow-lg">
-                  {study.results.map((r, i) => (
-                    <div key={i} className="text-center">
-                      <span className="text-base sm:text-lg font-bold font-mono text-[#65DCD0] block">
-                        {r.metric}
-                      </span>
-                      <span className="text-xs text-slate-300 block leading-tight mt-0.5">
-                        {r.label}
-                      </span>
+                      <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-[#54F0E4] transition-colors leading-snug line-clamp-2">
+                        {study.title}
+                      </h3>
+
+                      {study.clientOverview && (
+                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal line-clamp-3">
+                          {study.clientOverview}
+                        </p>
+                      )}
+
+                      {study.modulesDeployed && (
+                        <div className="p-3 rounded-lg bg-white/[0.03] border border-white/5 space-y-1">
+                          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block font-mono">
+                            Modules Deployed
+                          </span>
+                          <span className="text-xs text-white font-medium line-clamp-2">
+                            {study.modulesDeployed}
+                          </span>
+                        </div>
+                      )}
                     </div>
-                  ))}
-                </div>
+                  </div>
+
+                  <div className="p-5 sm:p-6 pt-0 border-t border-white/[0.06] flex items-center justify-between mt-4">
+                    <Link
+                      href={`/case-study/${study.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#22A9A2] group-hover:text-[#54F0E4] transition-colors cursor-pointer"
+                    >
+                      <span>Read Full Study</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    </Link>
+
+                    {study.pdfUrl && (
+                      <a
+                        href={study.pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-white px-2.5 py-1 rounded bg-white/[0.04] border border-white/10 hover:border-white/20 transition-all"
+                        title="Download PDF"
+                      >
+                        <Download className="w-3 h-3 text-[#22A9A2]" />
+                        <span>PDF</span>
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* 4. CONFIDENTIAL BRIEFING HERO */}
+        <div className="relative z-10 border-t border-white/10 pt-10 sm:pt-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            
+            <div className="lg:col-span-8 space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/15 border border-[#22A9A2]/30 text-[#54F0E4] text-xs font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#22A9A2]" />
+                <span>Confidential Architecture Review</span>
               </div>
 
-              <div className="pt-6 mt-4 border-t border-white/8 flex items-center justify-between relative z-10">
-                <div className="flex flex-wrap gap-1.5">
-                  {study.technologies.slice(0, 2).map((t, i) => (
-                    <span key={i} className="text-xs font-mono text-slate-400 px-2 py-0.5 rounded bg-white/[0.04] border border-white/8">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <Link
-                  href={`/case-study/${study.slug}`}
-                  className="text-xs font-semibold text-[#22A9A2] group-hover:text-[#65DCD0] inline-flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer"
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
+                Request a Relevant Case Study &amp; Architecture Briefing
+              </h2>
+
+              <p className="text-xs sm:text-base text-slate-300 leading-relaxed font-normal max-w-3xl">
+                Under NDA, our Managing Architects can present targeted architectural blueprints, migration timelines, and quantified ROI benchmarks from comparable transformations in your industry—spanning SAP S/4HANA Clean Core, CX Suite, and PeopleSoft HCM modernization.
+              </p>
+
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <a
+                  href="#consultation"
+                  className="inline-flex items-center gap-2 h-11 px-6 rounded-lg bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-semibold text-xs sm:text-sm shadow-[0_0_20px_rgba(34,169,162,0.3)] transition-all cursor-pointer"
                 >
-                  <span>Read Full Case Study</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
+                  <span>Request Briefing</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 h-11 px-5 rounded-lg border border-white/15 hover:border-white/30 bg-white/[0.03] text-white font-medium text-xs sm:text-sm transition-all cursor-pointer"
+                >
+                  <span>Explore Capabilities</span>
                 </Link>
               </div>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+            </div>
 
-      <div className="relative z-10">
-        <ConsultationSection />
+            <div className="lg:col-span-4 p-6 sm:p-7 rounded-2xl bg-white/[0.02] border border-white/10 space-y-4 text-xs sm:text-sm text-slate-300">
+              <div className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                <FileCheck className="w-4 h-4 text-[#22A9A2]" />
+                <span>What We Share in Briefings</span>
+              </div>
+              <ul className="space-y-3 font-normal">
+                <li className="flex items-start gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] mt-2 shrink-0" />
+                  <span>Reference architectures &amp; Clean Core transition maps</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] mt-2 shrink-0" />
+                  <span>Quantified TCO reduction data from enterprise peers</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] mt-2 shrink-0" />
+                  <span>14-week rapid deployment milestone plans</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] mt-2 shrink-0" />
+                  <span>Compliance frameworks for STP Phase 2 &amp; ISO 27001</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        {/* 5. VERIFIED CLIENT VOICES */}
+        <section className="space-y-8 relative z-10 border-t border-white/10 pt-10 sm:pt-14">
+          <div className="max-w-3xl space-y-2">
+            <Eyebrow variant="dark" icon={<Quote className="w-3.5 h-3.5 text-[#22A9A2]" />}>
+              Client Testimonials
+            </Eyebrow>
+            <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+              Hear Directly from Our Partners
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 font-normal">
+              Real feedback from digital transformation leaders across Australia and global enterprises.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-6 gap-5">
+            {TESTIMONIALS.slice(0, 6).map((t) => (
+              <div
+                key={t.id}
+                className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/40 transition-all flex flex-col justify-between space-y-4"
+              >
+                <div className="space-y-2.5">
+                  <div className="text-xs font-semibold text-[#54F0E4] tracking-wide uppercase">
+                    {t.client}
+                  </div>
+                  <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
+                    {t.quoteTitle}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+                    &ldquo;{t.quote}&rdquo;
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between">
+                  <div>
+                    <div className="text-xs font-semibold text-white">{t.role}</div>
+                    <div className="text-xs text-slate-400">{t.client}</div>
+                  </div>
+                  <Quote className="w-4 h-4 text-[#22A9A2]/40 shrink-0" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 6. CONSULTATION FORM */}
+        <section id="consultation" className="relative z-10 pt-6">
+          <ConsultationSection />
+        </section>
+
       </div>
     </div>
   );

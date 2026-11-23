@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "name": "SAP CUSTOMER DATA CLOUD - INKIT SOLUTIONS",
+    "position_no": 1,
+    "count": 1,
+    "is_active": true
+  },
+  {
+    "id": 14,
+    "name": "SAP Supply Chain Management",
+    "position_no": 1,
+    "count": 0,
+    "is_active": true
+  },
+  {
+    "id": 2,
+    "name": "PEOPLESOFT HCM",
+    "position_no": 2,
+    "count": 2,
+    "is_active": true
+  },
+  {
+    "id": 3,
+    "name": "SAP CUSTOMER EXPERIENCE (CX)",
+    "position_no": 3,
+    "count": 2,
+    "is_active": true
+  },
+  {
+    "id": 4,
+    "name": "SAP SALES AND SERVICE CLOUD",
+    "position_no": 4,
+    "count": 1,
+    "is_active": true
+  },
+  {
+    "id": 5,
+    "name": "INTELLIGENT AUTOMATION – INKIT SOLUTIONS",
+    "position_no": 5,
+    "count": 1,
+    "is_active": true
+  },
+  {
+    "id": 6,
+    "name": "DIGITAL TRANSFORMATION",
+    "position_no": 6,
+    "count": 1,
+    "is_active": true
+  },
+  {
+    "id": 7,
+    "name": "LITMOS - INKIT SOLUTIONS",
+    "position_no": 7,
+    "count": 3,
+    "is_active": true
+  },
+  {
+    "id": 8,
+    "name": "SAP EMARSYS – INKIT SOLUTIONS",
+    "position_no": 8,
+    "count": 1,
+    "is_active": true
+  },
+  {
+    "id": 9,
+    "name": "CUSTOMER EXPERIENCE",
+    "position_no": 9,
+    "count": 1,
+    "is_active": true
+  },
+  {
+    "id": 10,
+    "name": "CSR ACTIVITIES",
+    "position_no": 10,
+    "count": 0,
+    "is_active": true
+  },
+  {
+    "id": 11,
+    "name": "PARTNERSHIP",
+    "position_no": 11,
+    "count": 0,
+    "is_active": true
+  },
+  {
+    "id": 12,
+    "name": "SAP FSM",
+    "position_no": 12,
+    "count": 4,
+    "is_active": true
+  },
+  {
+    "id": 13,
+    "name": "ABOUT INKIT",
+    "position_no": 13,
+    "count": 0,
+    "is_active": true
+  },
+  {
+    "id": 15,
+    "name": "Press Release",
+    "position_no": 15,
+    "count": 4,
+    "is_active": true
+  },
+  {
+    "id": 16,
+    "name": "Awards & Recognitions",
+    "position_no": 22,
+    "count": 2,
+    "is_active": true
+  }
+]

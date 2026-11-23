@@ -69,7 +69,7 @@ export function SceneRoot() {
     }
 
     const elapsed = state.clock.getElapsedTime();
-    const { currentScroll, mouseY, footerProgress } = scrollDirector.state;
+    const { currentScroll, footerProgress } = scrollDirector.state;
     const isMobile = size.width < 768;
     const isDebugFront = typeof window !== 'undefined' && window.location.search.includes('debug=planetfront');
 
@@ -109,14 +109,8 @@ export function SceneRoot() {
     const scale = (stage.diam * H) / (2 * PLANET_RADIUS);
     rootRef.current.scale.setScalar(scale);
 
-    // Root rotations
-    // drift = sin(t * 0.1) * 0.05
-    const drift = Math.sin(elapsed * 0.1) * 0.05;
-    const yawRad = (stage.yawDeg * Math.PI) / 180 + drift;
-    const pitchRad = (stage.pitchDeg * Math.PI) / 180 + (mouseY || 0) * 0.15;
-
-    rootRef.current.rotation.y = yawRad;
-    rootRef.current.rotation.x = pitchRad;
+    // Orbit group maintains a fixed orientation in space (static orbit rings, zero tumble on scroll)
+    rootRef.current.rotation.set(0, 0, 0);
 
     // Update QA bridge stage reference
     if (typeof window !== 'undefined') {

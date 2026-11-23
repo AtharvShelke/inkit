@@ -30,6 +30,8 @@ function getFinePointerServerSnapshot(): boolean {
 
 export function CustomCursor() {
   const pathname = usePathname() || '/';
+  if (pathname.startsWith('/admin')) return null;
+
   const containerRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
@@ -129,29 +131,14 @@ export function CustomCursor() {
       );
 
       if (interactive) {
+        const isBreadcrumbOrNav = Boolean(target.closest('nav, [aria-label="Breadcrumb"], header, .breadcrumb'));
         setIsHovered(true);
 
         const explicitLabel = interactive.getAttribute('data-cursor') || interactive.dataset.cursor;
-        if (explicitLabel) {
+        if (explicitLabel && !isBreadcrumbOrNav) {
           setCursorLabel(explicitLabel.toUpperCase());
         } else {
-          const href = interactive.getAttribute('href') || '';
-          const className = interactive.className || '';
-          const text = (interactive.textContent || '').toLowerCase();
-
-          if (href.includes('/case-study') || className.includes('case-') || text.includes('dossier')) {
-            setCursorLabel('VIEW');
-          } else if (href.includes('/blog') || text.includes('read') || text.includes('article')) {
-            setCursorLabel('READ');
-          } else if (className.includes('slider') || className.includes('rail') || interactive.getAttribute('type') === 'range' || text.includes('drag')) {
-            setCursorLabel('DRAG');
-          } else if (href.includes('/services') || text.includes('service')) {
-            setCursorLabel('EXPLORE');
-          } else if (text.includes('open') || text.includes('filter') || text.includes('search') || interactive.getAttribute('aria-haspopup') === 'dialog') {
-            setCursorLabel('OPEN');
-          } else {
-            setCursorLabel(null);
-          }
+          setCursorLabel(null);
         }
       } else {
         setIsHovered(false);

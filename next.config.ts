@@ -24,11 +24,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/gallery",
-        destination: "/about-us",
-        permanent: true,
-      },
-      {
         source: "/events",
         destination: "/blog",
         permanent: true,

@@ -6,8 +6,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { getReducedMotion } from '@/lib/motion';
 import { TransitionContext, TransitionStage } from './TransitionContext';
-import { TransitionOverlay } from './TransitionOverlay';
-import { IntroController } from './IntroController';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -80,6 +78,9 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
     }
     pendingRevealRef.current = false;
     setStage('revealing');
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('inkit-route-transition-reveal'));
+    }
   }, []);
 
   // Peak coverage reached: screen is 100% masked
@@ -125,6 +126,27 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
       setTimeout(triggerReveal, 80);
     }
   }, [triggerReveal]);
+
+  // Listen for unified route transition events from IntroController
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const handlePeak = () => {
+      handlePeakCoverage();
+    };
+
+    const handleSettled = () => {
+      handleTransitionSettled();
+    };
+
+    window.addEventListener('inkit-route-coverage-peak', handlePeak);
+    window.addEventListener('inkit-route-transition-settled', handleSettled);
+
+    return () => {
+      window.removeEventListener('inkit-route-coverage-peak', handlePeak);
+      window.removeEventListener('inkit-route-transition-settled', handleSettled);
+    };
+  }, [handlePeakCoverage, handleTransitionSettled]);
 
   // Signal from PageTransition that incoming content has mounted
   const signalRouteReady = useCallback(() => {
@@ -180,15 +202,16 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
         handleTransitionSettled();
       }, 3500);
 
-      // Transition into Phase B fluid wipe
+      // Transition into Phase B unified intro loader wipe
       setTimeout(() => {
         setStage('covering');
+        window.dispatchEvent(new CustomEvent('inkit-route-transition-start'));
         if (options?.replace) {
           router.replace(href);
         } else {
           router.push(href);
         }
-      }, 100);
+      }, 80);
     },
     [router, clearSafetyTimeout, handleTransitionSettled]
   );
@@ -198,7 +221,6 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
     if (typeof window === 'undefined') return;
 
     const handleDocumentClick = (e: MouseEvent) => {
-      // Ignore clicks with modifier keys (new tab/window) or non-primary buttons
       if (e.button !== 0) return;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 
@@ -208,7 +230,6 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
       const href = target.getAttribute('href');
       if (!href) return;
 
-      // Exclude special link schemes and attributes
       if (
         target.target &&
         target.target !== '_self' &&
@@ -223,7 +244,6 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
       )
         return;
 
-      // Check for external URLs
       let targetUrl: URL;
       try {
         targetUrl = new URL(href, window.location.href);
@@ -233,25 +253,21 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
 
       if (targetUrl.origin !== window.location.origin) return;
 
-      // Hash links on same page: smooth scroll, no transition wipe
       if (targetUrl.pathname === window.location.pathname) {
         if (href.startsWith('#') || targetUrl.hash) {
           return;
         }
-        // Exact same route click: prevent default, do nothing
         if (targetUrl.search === window.location.search) {
           e.preventDefault();
           return;
         }
       }
 
-      // If already transitioning, block duplicate clicks
       if (isTransitioningRef.current) {
         e.preventDefault();
         return;
       }
 
-      // Intercept internal link navigation
       e.preventDefault();
       navigate(href);
     };
@@ -274,6 +290,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
       isTransitioningRef.current = true;
       pendingRevealRef.current = false;
       setStage('covering');
+      window.dispatchEvent(new CustomEvent('inkit-route-transition-start'));
 
       clearSafetyTimeout();
       safetyTimeoutRef.current = setTimeout(() => {
@@ -287,7 +304,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
     };
   }, [clearSafetyTimeout, handleTransitionSettled]);
 
-  // Watch for pathname changes (e.g. back/forward or programmatic)
+  // Watch for pathname changes
   useEffect(() => {
     if (isTransitioningRef.current && stageRef.current === 'covered') {
       triggerReveal();
@@ -306,14 +323,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
 
   return (
     <TransitionContext.Provider value={contextValue}>
-      <IntroController onIntroComplete={markIntroSeen} />
-      <TransitionOverlay
-        stage={stage}
-        onPeakCoverage={handlePeakCoverage}
-        onTransitionSettled={handleTransitionSettled}
-      />
       {children}
     </TransitionContext.Provider>
   );
 }
-
