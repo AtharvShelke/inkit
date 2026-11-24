@@ -3,10 +3,10 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
+import { ImageUploader } from '@/components/admin/ImageUploader';
 import {
   ArrowLeft,
   Save,
-  Briefcase,
   Sparkles,
   Eye,
   CheckCircle2,
@@ -121,12 +121,12 @@ export default function CaseStudyEditorPage() {
         throw new Error(errData.error || 'Failed to save case study');
       }
 
-      setMessage({ type: 'success', text: 'Case study saved successfully!' });
+      setMessage({ type: 'success', text: 'Case study saved successfully.' });
       setTimeout(() => {
         router.push('/admin/case-studies');
       }, 800);
     } catch (err: any) {
-      setMessage({ type: 'error', text: err.message || 'Error saving case study' });
+      setMessage({ type: 'error', text: err.message || 'Error saving case study.' });
     } finally {
       setSaving(false);
     }
@@ -136,24 +136,24 @@ export default function CaseStudyEditorPage() {
     return (
       <div className="p-12 text-center text-xs text-slate-500">
         <div className="w-6 h-6 border-2 border-[#22A9A2] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-        Loading case study editor...
+        Loading case study editor…
       </div>
     );
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="max-w-4xl mx-auto space-y-4">
       {/* Top Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-slate-200">
-        <div className="flex items-center gap-3">
+      <div className="flex items-center justify-between pb-3 border-b border-slate-200/80">
+        <div className="flex items-center gap-2.5">
           <Link
             href="/admin/case-studies"
-            className="p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-colors"
+            className="p-1.5 rounded-md border border-slate-200/80 text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-lg font-semibold tracking-tight text-slate-900">
               {isNew ? 'New Case Study' : 'Edit Case Study'}
             </h1>
             <p className="text-xs text-slate-500">
@@ -167,48 +167,48 @@ export default function CaseStudyEditorPage() {
             <Link
               href={`/case-study/${slug}`}
               target="_blank"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 transition-colors"
+              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md text-xs font-medium text-slate-600 bg-white border border-slate-200/80 hover:bg-slate-50 transition-colors shadow-2xs"
             >
               <Eye className="w-3.5 h-3.5 text-slate-400" />
-              Preview Live
+              <span>Preview</span>
             </Link>
           )}
           <button
             type="button"
             onClick={handleSubmit}
             disabled={saving}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#22A9A2] hover:bg-[#1b8c86] transition-colors shadow-xs disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md text-xs font-medium text-white bg-[#22A9A2] hover:bg-[#1b8c86] transition-colors shadow-2xs disabled:opacity-50"
           >
-            <Save className="w-4 h-4" />
-            {saving ? 'Saving...' : 'Save Case Study'}
+            <Save className="w-3.5 h-3.5" />
+            <span>{saving ? 'Saving…' : 'Save Case Study'}</span>
           </button>
         </div>
       </div>
 
       {message && (
         <div
-          className={`p-3 rounded-lg text-xs flex items-center gap-2 border ${
+          className={`p-2.5 rounded-md text-xs flex items-center gap-2 border ${
             message.type === 'success'
-              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-              : 'bg-red-50 text-red-700 border-red-200'
+              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+              : 'bg-red-50 text-red-800 border-red-200'
           }`}
         >
           {message.type === 'success' ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-emerald-600" />
           ) : (
-            <AlertCircle className="w-4 h-4 shrink-0" />
+            <AlertCircle className="w-3.5 h-3.5 shrink-0 text-red-600" />
           )}
           <span>{message.text}</span>
         </div>
       )}
 
       {/* Main Form */}
-      <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-xs space-y-4">
-          <h2 className="text-sm font-bold text-slate-900">Project Identity</h2>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="bg-white rounded-lg border border-slate-200/80 p-4 shadow-2xs space-y-3">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-800">Project Identity</h2>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-slate-700 mb-1">
               Project Title <span className="text-red-500">*</span>
             </label>
             <input
@@ -217,25 +217,25 @@ export default function CaseStudyEditorPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. S/4HANA Cloud Transformation for Leading APAC Utilities Provider"
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 bg-white"
+              className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 bg-white"
             />
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-xs font-semibold text-slate-700">
+              <label className="text-xs font-medium text-slate-700">
                 Slug <span className="text-red-500">*</span>
               </label>
               <button
                 type="button"
                 onClick={generateSlug}
-                className="text-[11px] text-teal-600 hover:text-teal-700 font-semibold flex items-center gap-1"
+                className="text-xs text-[#22A9A2] hover:text-[#1b8c86] font-medium flex items-center gap-1"
               >
                 <Sparkles className="w-3 h-3" /> Auto from title
               </button>
             </div>
             <div className="flex items-center">
-              <span className="px-3 py-2 text-xs text-slate-400 bg-slate-50 border border-r-0 border-slate-200 rounded-l-lg font-mono">
+              <span className="px-2.5 py-1.5 text-xs text-slate-400 bg-slate-50 border border-r-0 border-slate-200 rounded-l-md font-mono">
                 /case-study/
               </span>
               <input
@@ -244,40 +244,40 @@ export default function CaseStudyEditorPage() {
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
                 placeholder="s4hana-cloud-apac-utilities"
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-r-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 font-mono bg-white"
+                className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-r-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 font-mono bg-white"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Client Name</label>
+              <label className="block text-xs font-medium text-slate-700 mb-1">Client Name</label>
               <input
                 type="text"
                 value={client}
                 onChange={(e) => setClient(e.target.value)}
                 placeholder="e.g. Tier-1 Utilities"
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 bg-white"
+                className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 bg-white"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Industry</label>
+              <label className="block text-xs font-medium text-slate-700 mb-1">Industry</label>
               <input
                 type="text"
                 value={industry}
                 onChange={(e) => setIndustry(e.target.value)}
                 placeholder="e.g. Utilities & Energy, Retail, Mining"
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 bg-white"
+                className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 bg-white"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Category Domain</label>
+              <label className="block text-xs font-medium text-slate-700 mb-1">Category Domain</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 bg-white font-medium"
+                className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 bg-white font-medium"
               >
                 <option value="s4hana">SAP S/4HANA</option>
                 <option value="sap-fsm">SAP Field Service Management</option>
@@ -289,121 +289,129 @@ export default function CaseStudyEditorPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Client Overview</label>
+            <label className="block text-xs font-medium text-slate-700 mb-1">Client Overview</label>
             <textarea
               rows={2}
               value={clientOverview}
               onChange={(e) => setClientOverview(e.target.value)}
-              placeholder="Background of the organization, employee scale, and geographic operations..."
-              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 bg-white"
+              placeholder="Background of the organization, employee scale, and geographic operations…"
+              className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 bg-white"
             />
           </div>
         </div>
 
         {/* Narrative & Solutions Section */}
-        <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-xs space-y-4">
-          <h2 className="text-sm font-bold text-slate-900">Project Execution & Architecture</h2>
+        <div className="bg-white rounded-lg border border-slate-200/80 p-4 shadow-2xs space-y-3">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-800">Project Execution & Architecture</h2>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Business Challenges</label>
+            <label className="block text-xs font-medium text-slate-700 mb-1">Business Challenges</label>
             <textarea
-              rows={4}
+              rows={3}
               value={challenges}
               onChange={(e) => setChallenges(e.target.value)}
-              placeholder="Legacy bottlenecks, manual reconciliation delays, disparate ERP silos..."
-              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 font-mono bg-white"
+              placeholder="Legacy bottlenecks, manual reconciliation delays, disparate ERP silos…"
+              className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 font-mono bg-white"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Architectural Solution</label>
+            <label className="block text-xs font-medium text-slate-700 mb-1">Architectural Solution</label>
             <textarea
-              rows={4}
+              rows={3}
               value={solution}
               onChange={(e) => setSolution(e.target.value)}
-              placeholder="Deployment of Clean Core S/4HANA Cloud, BTP Integration Suite, Joule copilot..."
-              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 font-mono bg-white"
+              placeholder="Deployment of Clean Core S/4HANA Cloud, BTP Integration Suite, Joule copilot…"
+              className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 font-mono bg-white"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Measurable Business Outcomes</label>
+            <label className="block text-xs font-medium text-slate-700 mb-1">Measurable Business Outcomes</label>
             <textarea
-              rows={4}
+              rows={3}
               value={outcome}
               onChange={(e) => setOutcome(e.target.value)}
-              placeholder="40% faster financial close, 99.98% SLA uptime, automated compliance..."
-              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 font-mono bg-white"
+              placeholder="40% faster financial close, 99.98% SLA uptime, automated compliance…"
+              className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 font-mono bg-white"
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Modules Deployed</label>
+              <label className="block text-xs font-medium text-slate-700 mb-1">Modules Deployed</label>
               <input
                 type="text"
                 value={modulesDeployed}
                 onChange={(e) => setModulesDeployed(e.target.value)}
                 placeholder="FICO, SD, MM, SuccessFactors EC, BTP"
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 bg-white"
+                className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 bg-white"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Technologies (Comma separated)</label>
+              <label className="block text-xs font-medium text-slate-700 mb-1">Technologies (Comma separated)</label>
               <input
                 type="text"
                 value={technologies}
                 onChange={(e) => setTechnologies(e.target.value)}
                 placeholder="SAP S/4HANA, BTP, Fiori, Azure, Joule"
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 bg-white"
+                className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 bg-white"
               />
             </div>
           </div>
         </div>
 
         {/* Media & Deliverables */}
-        <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-xs space-y-4">
-          <h2 className="text-sm font-bold text-slate-900">Assets & Deliverables</h2>
+        <div className="bg-white rounded-lg border border-slate-200/80 p-4 shadow-2xs space-y-3">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-800">Assets & Deliverables</h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Thumbnail Image Path</label>
-              <input
-                type="text"
-                value={thumbnailImage}
-                onChange={(e) => setThumbnailImage(e.target.value)}
-                placeholder="/media/case-study/example.webp"
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 font-mono bg-white"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Downloadable PDF Deck Path</label>
-              <input
-                type="text"
-                value={pdfUrl}
-                onChange={(e) => setPdfUrl(e.target.value)}
-                placeholder="/media/document/case-study-deck.pdf"
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 font-mono bg-white"
-              />
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <ImageUploader
+              label="Thumbnail Card Image"
+              value={thumbnailImage}
+              onChange={setThumbnailImage}
+              folder="case-study"
+              placeholder="/media/case-study/example.webp"
+              helperText="Card preview image shown on Case Studies index"
+            />
+            <ImageUploader
+              label="Hero Banner Image (Optional)"
+              value={mainImage}
+              onChange={setMainImage}
+              folder="case-study"
+              placeholder="/media/case-study/example-hero.webp"
+              helperText="Full-width header image for study detail view"
+            />
+          </div>
+
+          <div className="pt-2 border-t border-slate-100">
+            <ImageUploader
+              label="Downloadable Executive PDF Deck"
+              value={pdfUrl}
+              onChange={setPdfUrl}
+              folder="document"
+              accept=".pdf,application/pdf"
+              placeholder="/media/document/case-study-deck.pdf"
+              helperText="Optional enterprise case study PDF deck for client download"
+            />
           </div>
         </div>
 
         {/* Submit */}
-        <div className="flex items-center justify-end gap-3 pb-8">
+        <div className="flex items-center justify-end gap-2 pb-6">
           <Link
             href="/admin/case-studies"
-            className="px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+            className="h-8 px-3 rounded-md border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors inline-flex items-center"
           >
             Cancel
           </Link>
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-xs font-semibold text-white bg-[#22A9A2] hover:bg-[#1b8c86] transition-colors shadow-xs disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 h-8 px-4 rounded-md text-xs font-medium text-white bg-[#22A9A2] hover:bg-[#1b8c86] transition-colors shadow-2xs disabled:opacity-50"
           >
-            <Save className="w-4 h-4" />
-            {saving ? 'Saving...' : 'Save Case Study'}
+            <Save className="w-3.5 h-3.5" />
+            <span>{saving ? 'Saving…' : 'Save Case Study'}</span>
           </button>
         </div>
       </form>

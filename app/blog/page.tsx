@@ -82,30 +82,30 @@ export default function BlogPage() {
       <AtmosphericBackground variant="subtle" />
 
       {/* Main Expansive Container */}
-      <div className="relative z-10 w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 pt-28 sm:pt-32 pb-24 space-y-12 sm:space-y-16">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 space-y-10 sm:space-y-12">
         
         {/* Header */}
-        <div className="text-center max-w-4xl mx-auto space-y-4 relative z-10">
+        <div className="text-center max-w-3xl mx-auto space-y-3 relative z-10">
           <div>
             <Eyebrow variant="dark" icon={<BookOpen className="w-3.5 h-3.5 text-[#22A9A2]" />}>
               Editorial Perspectives &amp; Market Insights
             </Eyebrow>
           </div>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.08]">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
             Enterprise Perspectives &amp; Awards
           </h1>
-          <p className="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed font-normal max-w-3xl mx-auto">
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal max-w-2xl mx-auto">
             Deep dives on SAP Clean Core migrations, embedded generative AI, Single Touch Payroll Phase 2 compliance, and award recognitions from our global team.
           </p>
         </div>
 
         {/* Featured Lead Post */}
         {featuredPost && (
-          <div className="relative z-10 p-6 sm:p-10 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/40 transition-all group overflow-hidden">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
-              <div className="lg:col-span-7 space-y-4">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#54F0E4] px-3 py-1 rounded-full bg-[#22A9A2]/15 border border-[#22A9A2]/30">
+          <div className="relative z-10 p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/40 transition-all group overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
+              <div className="lg:col-span-7 space-y-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#54F0E4] px-2.5 py-0.5 rounded-full bg-[#22A9A2]/15 border border-[#22A9A2]/30">
                     Featured · {featuredPost.categoryName || 'Insight'}
                   </span>
                   <span className="text-xs text-slate-300 flex items-center gap-1.5 font-medium">
@@ -122,21 +122,21 @@ export default function BlogPage() {
                   </span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white group-hover:text-[#54F0E4] transition-colors leading-tight">
+                <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#54F0E4] transition-colors leading-tight">
                   {featuredPost.title}
                 </h2>
 
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal line-clamp-3">
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal line-clamp-3">
                   {featuredPost.excerpt}
                 </p>
 
-                <div className="pt-2">
+                <div className="pt-1">
                   <Link
                     href={`/blog/${featuredPost.slug}`}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-semibold text-xs sm:text-sm transition-all shadow-[0_0_15px_rgba(34,169,162,0.3)] cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-semibold text-xs transition-all shadow-[0_0_15px_rgba(34,169,162,0.3)] cursor-pointer"
                   >
                     <span>Read Full Article</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" />
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                   </Link>
                 </div>
               </div>
@@ -155,13 +155,13 @@ export default function BlogPage() {
         )}
 
         {/* Full-Width Filter and Search Bar */}
-        <div className="relative z-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-3 sm:p-4 rounded-xl bg-white/[0.02] border border-white/10 backdrop-blur-md">
+        <div className="relative z-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/10 backdrop-blur-md">
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
             {categoryNames.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-2 rounded-lg text-xs font-medium tracking-normal transition-all whitespace-nowrap cursor-pointer shrink-0 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium tracking-normal transition-all whitespace-nowrap cursor-pointer shrink-0 ${
                   selectedCategory === cat
                     ? 'bg-[#22A9A2] text-[#050B17] font-semibold shadow-[0_0_15px_rgba(34,169,162,0.35)]'
                     : 'text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/5'
@@ -207,15 +207,15 @@ export default function BlogPage() {
             <p className="text-xs text-slate-400 mt-1">Try another category or search keyword.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6 relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 relative z-10">
             {filteredPosts.map((post) => (
               <article
                 key={post.id}
-                className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/50 hover:bg-white/[0.04] transition-all duration-300 flex flex-col justify-between group overflow-hidden"
+                className="p-4 rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/50 hover:bg-white/[0.04] transition-all duration-300 flex flex-col justify-between group overflow-hidden"
               >
-                <div className="space-y-3.5 relative z-10">
+                <div className="space-y-3 relative z-10">
                   {post.thumbnailImage && (
-                    <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-slate-900/60 mb-2">
+                    <div className="relative aspect-[16/9] w-full rounded-lg overflow-hidden bg-slate-900/60 mb-1.5">
                       <img
                         src={post.thumbnailImage}
                         alt={post.title}
@@ -226,7 +226,7 @@ export default function BlogPage() {
                   )}
 
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#22A9A2]/15 text-[#54F0E4] border border-[#22A9A2]/30">
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#22A9A2]/15 text-[#54F0E4] border border-[#22A9A2]/30">
                       {post.categoryName || 'Insight'}
                     </span>
                     <span className="text-xs text-slate-400 font-sans">
@@ -234,16 +234,16 @@ export default function BlogPage() {
                     </span>
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-[#54F0E4] transition-colors leading-snug line-clamp-2">
+                  <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-[#54F0E4] transition-colors leading-snug line-clamp-2">
                     {post.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal line-clamp-3">
+                  <p className="text-xs text-slate-300 leading-relaxed font-normal line-clamp-3">
                     {post.excerpt}
                   </p>
 
                   {post.tags && post.tags.length > 0 && (
-                    <div className="pt-2.5 flex flex-wrap gap-1.5 border-t border-white/[0.08]">
+                    <div className="pt-2 flex flex-wrap gap-1.5 border-t border-white/[0.08]">
                       {post.tags.slice(0, 3).map((tag, i) => (
                         <span key={i} className="text-xs text-slate-400 font-sans px-2 py-0.5 rounded bg-white/[0.04]">
                           #{tag}
@@ -253,7 +253,7 @@ export default function BlogPage() {
                   )}
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-white/[0.08] flex items-center justify-between relative z-10">
+                <div className="pt-3 mt-3 border-t border-white/[0.08] flex items-center justify-between relative z-10">
                   <span className="text-xs text-slate-400 font-sans">
                     {new Date(post.publishDate).toLocaleDateString('en-US', {
                       month: 'short',

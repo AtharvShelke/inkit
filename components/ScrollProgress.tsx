@@ -6,7 +6,7 @@ import { useScene } from '@/components/motion/SceneContext';
 
 export function ScrollProgress() {
   const pathname = usePathname();
-  if (pathname?.startsWith('/admin')) return null;
+  if (pathname?.startsWith('/admin') || pathname?.startsWith('/docs')) return null;
 
   const [scrollProgress, setScrollProgress] = useState(0);
   const { scenes, activeSceneIndex, activeSceneId } = useScene();

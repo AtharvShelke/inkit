@@ -8,7 +8,7 @@ import { CinematicContainer } from './CinematicContainer';
 import { Cursor } from './Cursor';
 import { ExperienceFallback } from './ExperienceFallback';
 import { Noise3DDebug } from './space/Noise3DDebug';
-import { ConstellationTooltipOverlay, ConstellationsDebugOverlay } from './space/Constellations';
+import { ConstellationsDebugOverlay } from './space/Constellations';
 
 // Lazy-load the WebGL canvas after LCP with ssr: false
 const ExperienceCanvas = dynamic(
@@ -77,9 +77,6 @@ export function ExperienceRoot() {
 
       {/* Dual-Ring Custom Cursor */}
       <Cursor />
-
-      {/* Constellation Star Tooltip Overlay */}
-      <ConstellationTooltipOverlay />
 
       {/* Constellations Debug HUD (?debug=constellations) */}
       <ConstellationsDebugOverlay />

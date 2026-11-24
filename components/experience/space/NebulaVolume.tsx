@@ -155,10 +155,8 @@ const RAYMARCH_FRAGMENT_SHADER = /* glsl */ `
 
       // Cloud density: R channel (Perlin-Worley) eroded by G channel (Worley FBM)
       float rawDensity = max(0.0, nSample.r - (1.0 - nSample.g) * 0.38);
-      // Planet spatial exclusion zone: prevents volumetric cloud/haze from covering or wrapping the 3D logo
-      float distPlanetXY = length(p.xy - uPlanetPos.xy);
-      float planetExclusion = smoothstep(1.5, 3.8, distPlanetXY);
-      float density = smoothstep(0.16, 0.74, rawDensity) * nSample.a * uDensity * textAttenuation * planetExclusion;
+      // Volumetric cloud density (unobstructed behind planet to allow back-illumination shine)
+      float density = smoothstep(0.06, 0.60, rawDensity) * nSample.a * uDensity * textAttenuation;
 
       if (density > 0.001) {
         // 1. Primary emitter: The Planet
@@ -387,10 +385,8 @@ const SLAB_FRAGMENT_SHADER = /* glsl */ `
     float maskX = smoothstep(uTextZone.x - edge, uTextZone.x, vUv.x) * (1.0 - smoothstep(uTextZone.y, uTextZone.y + edge, vUv.x));
     float textAtten = 1.0 - 0.65 * maskX;
 
-    // Planet spatial exclusion zone
-    float distPlanetXY = length(p.xy - uPlanetPos.xy);
-    float planetExclusion = smoothstep(1.5, 3.8, distPlanetXY);
-    float density = smoothstep(0.2, 0.7, rawDensity) * nSample.a * uDensity * textAtten * planetExclusion;
+    // Volumetric density calculation (unobstructed behind planet)
+    float density = smoothstep(0.2, 0.7, rawDensity) * nSample.a * uDensity * textAtten;
     if (density < 0.005) discard;
 
     // Lighting from planet
@@ -540,7 +536,7 @@ export function NebulaVolume() {
         uAccumTexture: { value: null },
         uResolution: { value: new THREE.Vector2(1920, 1080) },
       },
-      depthTest: false,
+      depthTest: true,
       depthWrite: false,
       transparent: true,
       blending: THREE.CustomBlending,
@@ -762,6 +758,9 @@ export function NebulaVolume() {
 
     // Apply pointer parallax to composite quad
     if (compositeMeshRef.current) {
+      if (compositeMaterialRef.current && compositeMeshRef.current.material !== compositeMaterialRef.current) {
+        compositeMeshRef.current.material = compositeMaterialRef.current;
+      }
       const { x: targetShiftX, y: targetShiftY } = calculatePointerParallaxShift(
         mouseX || 0,
         mouseY || 0,

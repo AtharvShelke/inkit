@@ -22,7 +22,7 @@ import { scrollDirector } from '@/components/experience/ScrollDirector';
 
 export function Footer() {
   const pathname = usePathname();
-  if (pathname?.startsWith('/admin')) return null;
+  if (pathname?.startsWith('/admin') || pathname?.startsWith('/docs')) return null;
 
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [honeypot, setHoneypot] = useState('');
@@ -216,7 +216,7 @@ export function Footer() {
                 </div>
               )}
 
-              <p className="text-[11px] text-slate-400 font-sans">
+              <p className="text-xs text-slate-400 font-sans">
                 By subscribing, you agree to our{' '}
                 <Link
                   href="/privacy-policy"
@@ -409,17 +409,12 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a
-                  href="https://careers.inkitsolutions.com.au/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
-                  onMouseLeave={() => scrollDirector.setCursor('', false)}
+                <Link
+                  href="/careers"
                   className="group text-slate-400 hover:text-teal-300 text-xs inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>Careers</span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-80 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
-                </a>
+                </Link>
               </li>
               <li>
                 <Link href="/contact-us" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">

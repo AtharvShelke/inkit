@@ -66,12 +66,12 @@ function DynamicLights() {
 
   return (
     <>
-      <ambientLight color="#ffffff" intensity={0.20} />
+      <ambientLight color="#ffffff" intensity={0.45} />
 
       {/* Soft camera-aligned fill preserving chromatic shadow depths without flattening */}
-      <directionalLight color="#7EFFF3" intensity={0.6} position={[0, 0, 7]} />
+      <directionalLight color="#7EFFF3" intensity={1.2} position={[0, 0, 7]} />
 
-      {/* Key spot light: soft cyan-mint tint to preserve chromatic teal highlights under ACES */}
+      {/* Key spot light: soft cyan-mint tint to illuminate the planet core */}
       <spotLight
         ref={spotLightRef}
         color="#E0FFFC"
@@ -79,12 +79,6 @@ function DynamicLights() {
         position={[-5.5, 4.5, 4.0]}
         angle={Math.PI / 4}
         penumbra={0.8}
-        castShadow
-        shadow-mapSize-width={2048}
-        shadow-mapSize-height={2048}
-        shadow-camera-near={1.0}
-        shadow-camera-far={15}
-        shadow-bias={-0.001}
       />
 
       {/* Cool mint rim defines silhouette away from key light */}

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getAdminSessionFromCookies } from '@/lib/auth';
+import { safeDecode } from '@/lib/geo';
 
 export async function GET(req: Request) {
   const session = await getAdminSessionFromCookies();
@@ -147,11 +148,14 @@ export async function GET(req: Request) {
     const browserMap: Record<string, number> = {};
 
     for (const v of visitorsData) {
-      const c = v.country || 'Australia';
-      countryMap[c] = (countryMap[c] || 0) + 1;
+      const rawCountry = v.country ? safeDecode(v.country) : '';
+      if (rawCountry && rawCountry !== 'Unknown') {
+        countryMap[rawCountry] = (countryMap[rawCountry] || 0) + 1;
+      }
 
-      if (v.city) {
-        cityMap[v.city] = (cityMap[v.city] || 0) + 1;
+      const rawCity = v.city ? safeDecode(v.city) : '';
+      if (rawCity && rawCity !== 'Unknown') {
+        cityMap[rawCity] = (cityMap[rawCity] || 0) + 1;
       }
 
       const d = v.deviceType || 'desktop';
@@ -211,17 +215,22 @@ export async function GET(req: Request) {
         title: p.pageTitle || p.pagePath,
         views: p._count.id,
       })),
-      recentEvents: recentEvents.map((e) => ({
-        id: e.id,
-        eventType: e.eventType,
-        eventName: e.eventName,
-        pagePath: e.pagePath,
-        targetText: e.targetText,
-        time: e.createdAt,
-        country: e.visitor?.country || 'Australia',
-        city: e.visitor?.city || 'Melbourne',
-        device: e.visitor?.deviceType || 'desktop',
-      })),
+      recentEvents: recentEvents.map((e) => {
+        const rawCountry = e.visitor?.country ? safeDecode(e.visitor.country) : '';
+        const rawCity = e.visitor?.city ? safeDecode(e.visitor.city) : '';
+
+        return {
+          id: e.id,
+          eventType: e.eventType,
+          eventName: e.eventName,
+          pagePath: e.pagePath,
+          targetText: e.targetText,
+          time: e.createdAt,
+          country: rawCountry && rawCountry !== 'Unknown' ? rawCountry : 'Unknown',
+          city: rawCity && rawCity !== 'Unknown' ? rawCity : '',
+          device: e.visitor?.deviceType || 'desktop',
+        };
+      }),
     });
   } catch (err: any) {
     return NextResponse.json({ error: err.message }, { status: 500 });

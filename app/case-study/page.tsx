@@ -85,44 +85,44 @@ export default function CaseStudiesPage() {
       <AtmosphericBackground variant="subtle" />
 
       {/* Main Expansive Container */}
-      <div className="relative z-10 w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 pt-28 sm:pt-32 pb-24 space-y-12 sm:space-y-16">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 space-y-10 sm:space-y-12">
         
         {/* 1. HERO HEADER */}
-        <section className="text-center max-w-4xl mx-auto space-y-4 relative z-10">
+        <section className="text-center max-w-3xl mx-auto space-y-3 relative z-10">
           <div>
             <Eyebrow variant="dark" icon={<BarChart3 className="w-3.5 h-3.5 text-[#22A9A2]" />}>
               Verified Enterprise Track Record
             </Eyebrow>
           </div>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.08]">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
             Outcomes We Deliver
           </h1>
-          <p className="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed font-normal max-w-3xl mx-auto">
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal max-w-2xl mx-auto">
             Explore our publicly approved case studies and architectural implementations across higher education, public sector, and commercial enterprises.
           </p>
         </section>
 
         {/* 2. VERIFIED SCALE METRICS */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 border-y border-white/10 py-6 sm:py-8 relative z-10 text-center">
+        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 border-y border-white/10 py-4 sm:py-5 relative z-10 text-center">
           {verifiedStats.map((stat, idx) => (
-            <div key={idx} className="py-4 sm:py-0 px-4 space-y-1.5">
-              <span className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#54F0E4] block tracking-tight font-mono" data-numeric="true">
+            <div key={idx} className="py-3 sm:py-0 px-4 space-y-1">
+              <span className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#54F0E4] block tracking-tight font-mono" data-numeric="true">
                 {stat.value}
               </span>
-              <h3 className="text-sm sm:text-base font-bold text-white">{stat.label}</h3>
+              <h3 className="text-xs sm:text-sm font-bold text-white">{stat.label}</h3>
               <p className="text-xs text-slate-400 font-normal">{stat.sub}</p>
             </div>
           ))}
         </div>
 
         {/* 3. CASE STUDIES GRID WITH FILTER */}
-        <section className="space-y-8 relative z-10">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
+        <section className="space-y-6 relative z-10">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-white/10 pb-3">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white">
+              <h2 className="text-xl sm:text-2xl font-bold text-white">
                 Featured Case Studies
               </h2>
-              <p className="text-xs sm:text-sm text-slate-400 mt-1">
+              <p className="text-xs text-slate-400 mt-0.5">
                 Real transformation outcomes delivered by INK IT Solutions
               </p>
             </div>
@@ -133,7 +133,7 @@ export default function CaseStudiesPage() {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium tracking-normal transition-all whitespace-nowrap cursor-pointer shrink-0 ${
+                  className={`px-2.5 py-1 rounded-lg text-xs font-medium tracking-normal transition-all whitespace-nowrap cursor-pointer shrink-0 ${
                     selectedCategory === cat
                       ? 'bg-[#22A9A2] text-[#050B17] font-semibold shadow-[0_0_12px_rgba(34,169,162,0.35)]'
                       : 'text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/5'
@@ -146,23 +146,23 @@ export default function CaseStudiesPage() {
           </div>
 
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {[...Array(6)].map((_, i) => (
-                <div key={i} className="h-96 rounded-2xl bg-white/[0.03] animate-pulse border border-white/5" />
+                <div key={i} className="h-80 rounded-xl bg-white/[0.03] animate-pulse border border-white/5" />
               ))}
             </div>
           ) : filteredStudies.length === 0 ? (
-            <div className="text-center py-16 p-8 rounded-2xl bg-white/[0.02] border border-white/10">
-              <FileCheck className="w-12 h-12 text-slate-500 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-white">No case studies in this category</h3>
+            <div className="text-center py-12 p-6 rounded-xl bg-white/[0.02] border border-white/10">
+              <FileCheck className="w-10 h-10 text-slate-500 mx-auto mb-2" />
+              <h3 className="text-base font-bold text-white">No case studies in this category</h3>
               <p className="text-xs text-slate-400 mt-1">Select another category or explore our confidential briefing options below.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredStudies.map((study) => (
                 <article
                   key={study.id}
-                  className="rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/50 hover:bg-white/[0.03] transition-all duration-300 flex flex-col justify-between overflow-hidden group shadow-lg"
+                  className="rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/50 hover:bg-white/[0.03] transition-all duration-300 flex flex-col justify-between overflow-hidden group shadow-lg"
                 >
                   <div>
                     {/* Thumbnail Image */}
@@ -173,33 +173,33 @@ export default function CaseStudiesPage() {
                           alt={study.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
-                        <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#050B17]/85 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-[#54F0E4] uppercase">
+                        <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-[#050B17]/85 backdrop-blur-md border border-white/15 text-xs font-semibold text-[#54F0E4] uppercase">
                           {study.category || 'Enterprise Transformation'}
                         </div>
                       </div>
                     )}
 
-                    <div className="p-5 sm:p-6 space-y-4">
+                    <div className="p-4 sm:p-5 space-y-3">
                       {study.client && (
-                        <div className="flex items-center gap-2 text-xs text-[#22A9A2] font-semibold uppercase tracking-wider">
+                        <div className="flex items-center gap-1.5 text-xs text-[#22A9A2] font-semibold uppercase tracking-wider">
                           <Building2 className="w-3.5 h-3.5" />
                           <span>{study.client}</span>
                         </div>
                       )}
 
-                      <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-[#54F0E4] transition-colors leading-snug line-clamp-2">
+                      <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-[#54F0E4] transition-colors leading-snug line-clamp-2">
                         {study.title}
                       </h3>
 
                       {study.clientOverview && (
-                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal line-clamp-3">
+                        <p className="text-xs text-slate-300 leading-relaxed font-normal line-clamp-3">
                           {study.clientOverview}
                         </p>
                       )}
 
                       {study.modulesDeployed && (
-                        <div className="p-3 rounded-lg bg-white/[0.03] border border-white/5 space-y-1">
-                          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block font-mono">
+                        <div className="p-2.5 rounded-lg bg-white/[0.03] border border-white/5 space-y-0.5">
+                          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 block font-mono">
                             Modules Deployed
                           </span>
                           <span className="text-xs text-white font-medium line-clamp-2">
@@ -210,7 +210,7 @@ export default function CaseStudiesPage() {
                     </div>
                   </div>
 
-                  <div className="p-5 sm:p-6 pt-0 border-t border-white/[0.06] flex items-center justify-between mt-4">
+                  <div className="p-4 sm:p-5 pt-0 border-t border-white/[0.06] flex items-center justify-between mt-3">
                     <Link
                       href={`/case-study/${study.slug}`}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#22A9A2] group-hover:text-[#54F0E4] transition-colors cursor-pointer"
@@ -224,7 +224,7 @@ export default function CaseStudiesPage() {
                         href={study.pdfUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-white px-2.5 py-1 rounded bg-white/[0.04] border border-white/10 hover:border-white/20 transition-all"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-white px-2 py-0.5 rounded bg-white/[0.04] border border-white/10 hover:border-white/20 transition-all"
                         title="Download PDF"
                       >
                         <Download className="w-3 h-3 text-[#22A9A2]" />
@@ -239,61 +239,61 @@ export default function CaseStudiesPage() {
         </section>
 
         {/* 4. CONFIDENTIAL BRIEFING HERO */}
-        <div className="relative z-10 border-t border-white/10 pt-10 sm:pt-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="relative z-10 border-t border-white/10 pt-8 sm:pt-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             
-            <div className="lg:col-span-8 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/15 border border-[#22A9A2]/30 text-[#54F0E4] text-xs font-semibold">
+            <div className="lg:col-span-8 space-y-4">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#22A9A2]/15 border border-[#22A9A2]/30 text-[#54F0E4] text-xs font-semibold">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#22A9A2]" />
                 <span>Confidential Architecture Review</span>
               </div>
 
-              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-tight leading-tight">
                 Request a Relevant Case Study &amp; Architecture Briefing
               </h2>
 
-              <p className="text-xs sm:text-base text-slate-300 leading-relaxed font-normal max-w-3xl">
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal max-w-2xl">
                 Under NDA, our Managing Architects can present targeted architectural blueprints, migration timelines, and quantified ROI benchmarks from comparable transformations in your industry—spanning SAP S/4HANA Clean Core, CX Suite, and PeopleSoft HCM modernization.
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-3">
+              <div className="pt-1 flex flex-wrap items-center gap-2.5">
                 <a
                   href="#consultation"
-                  className="inline-flex items-center gap-2 h-11 px-6 rounded-lg bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-semibold text-xs sm:text-sm shadow-[0_0_20px_rgba(34,169,162,0.3)] transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-semibold text-xs shadow-[0_0_20px_rgba(34,169,162,0.3)] transition-all cursor-pointer"
                 >
                   <span>Request Briefing</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </a>
 
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 h-11 px-5 rounded-lg border border-white/15 hover:border-white/30 bg-white/[0.03] text-white font-medium text-xs sm:text-sm transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border border-white/15 hover:border-white/30 bg-white/[0.03] text-white font-medium text-xs transition-all cursor-pointer"
                 >
                   <span>Explore Capabilities</span>
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-4 p-6 sm:p-7 rounded-2xl bg-white/[0.02] border border-white/10 space-y-4 text-xs sm:text-sm text-slate-300">
-              <div className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+            <div className="lg:col-span-4 p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/10 space-y-3 text-xs sm:text-sm text-slate-300">
+              <div className="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
                 <FileCheck className="w-4 h-4 text-[#22A9A2]" />
                 <span>What We Share in Briefings</span>
               </div>
-              <ul className="space-y-3 font-normal">
-                <li className="flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] mt-2 shrink-0" />
+              <ul className="space-y-2 text-xs font-normal">
+                <li className="flex items-start gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] mt-1.5 shrink-0" />
                   <span>Reference architectures &amp; Clean Core transition maps</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] mt-2 shrink-0" />
+                <li className="flex items-start gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] mt-1.5 shrink-0" />
                   <span>Quantified TCO reduction data from enterprise peers</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] mt-2 shrink-0" />
+                <li className="flex items-start gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] mt-1.5 shrink-0" />
                   <span>14-week rapid deployment milestone plans</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] mt-2 shrink-0" />
+                <li className="flex items-start gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] mt-1.5 shrink-0" />
                   <span>Compliance frameworks for STP Phase 2 &amp; ISO 27001</span>
                 </li>
               </ul>
@@ -303,43 +303,43 @@ export default function CaseStudiesPage() {
         </div>
 
         {/* 5. VERIFIED CLIENT VOICES */}
-        <section className="space-y-8 relative z-10 border-t border-white/10 pt-10 sm:pt-14">
-          <div className="max-w-3xl space-y-2">
+        <section className="space-y-6 relative z-10 border-t border-white/10 pt-8 sm:pt-10">
+          <div className="max-w-2xl space-y-1.5">
             <Eyebrow variant="dark" icon={<Quote className="w-3.5 h-3.5 text-[#22A9A2]" />}>
               Client Testimonials
             </Eyebrow>
-            <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-tight">
               Hear Directly from Our Partners
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 font-normal">
+            <p className="text-xs text-slate-400 font-normal">
               Real feedback from digital transformation leaders across Australia and global enterprises.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-6 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-6 gap-4">
             {TESTIMONIALS.slice(0, 6).map((t) => (
               <div
                 key={t.id}
-                className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/40 transition-all flex flex-col justify-between space-y-4"
+                className="p-4 rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/40 transition-all flex flex-col justify-between space-y-3"
               >
-                <div className="space-y-2.5">
+                <div className="space-y-2">
                   <div className="text-xs font-semibold text-[#54F0E4] tracking-wide uppercase">
                     {t.client}
                   </div>
-                  <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
+                  <h3 className="text-xs sm:text-sm font-bold text-white leading-snug">
                     {t.quoteTitle}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+                  <p className="text-xs text-slate-300 leading-relaxed font-normal">
                     &ldquo;{t.quote}&rdquo;
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between">
+                <div className="pt-2.5 border-t border-white/[0.08] flex items-center justify-between">
                   <div>
                     <div className="text-xs font-semibold text-white">{t.role}</div>
                     <div className="text-xs text-slate-400">{t.client}</div>
                   </div>
-                  <Quote className="w-4 h-4 text-[#22A9A2]/40 shrink-0" />
+                  <Quote className="w-3.5 h-3.5 text-[#22A9A2]/40 shrink-0" />
                 </div>
               </div>
             ))}

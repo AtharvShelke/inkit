@@ -92,107 +92,53 @@ export default function ServicesPage() {
       <AtmosphericBackground variant="subtle" />
 
       {/* Main Expansive Page Container — Utilizes Full Viewport Width */}
-      <div className="relative z-10 w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 pt-28 sm:pt-32 pb-24 space-y-12 sm:space-y-16">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 space-y-10 sm:space-y-12">
         
         {/* Architectural Panoramic Hero Section */}
-        <section className="relative z-10 border-b border-white/[0.08] pb-10 sm:pb-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+        <section className="relative z-10 border-b border-white/[0.08] pb-8 sm:pb-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
             
             {/* Left: Master Narrative & Positioning */}
-            <div className="lg:col-span-7 xl:col-span-8 space-y-5">
+            <div className="lg:col-span-7 xl:col-span-8 space-y-4">
               <div className="inline-flex items-center gap-2">
                 <Eyebrow variant="dark" icon={<Workflow className="w-3.5 h-3.5 text-[#22A9A2]" />}>
                   Enterprise Engineering &amp; Advisory
                 </Eyebrow>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.08]">
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
                 Services &amp; Architecture Matrix
               </h1>
 
-              <p className="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed font-normal max-w-4xl">
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal max-w-3xl">
                 Architecting resilient, clean-core SAP ecosystems, hyper-personalized commerce, and sovereign enterprise AI solutions designed for sustained operational velocity across the entire enterprise lifecycle.
               </p>
 
               {/* Verified Trust & Compliance Rail */}
-              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2 text-xs text-slate-300">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/10">
-                  <span className="w-2 h-2 rounded-full bg-[#22A9A2] shrink-0" />
+              <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-1 text-xs text-slate-300">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/10">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shrink-0" />
                   <span className="font-medium text-white">SAP Gold Partner</span>
                   <span className="text-slate-400">CoE</span>
                 </div>
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/10">
-                  <span className="w-2 h-2 rounded-full bg-[#54F0E4] shrink-0" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/10">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#54F0E4] shrink-0" />
                   <span className="font-medium text-white">100% Clean Core</span>
                   <span className="text-slate-400">Methodology</span>
                 </div>
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/10">
-                  <span className="w-2 h-2 rounded-full bg-[#38E8C6] shrink-0" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/10">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#38E8C6] shrink-0" />
                   <span className="font-medium text-white">ISO/IEC 27001</span>
                   <span className="text-slate-400">ISMS Certified</span>
                 </div>
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/10">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/10">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
                   <span className="font-medium text-white">Multi-Cloud Native</span>
                 </div>
               </div>
             </div>
 
-            {/* Right: Architectural Telemetry HUD Panel */}
-            <div className="lg:col-span-5 xl:col-span-4">
-              <div className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-md relative overflow-hidden group">
-                <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 mb-4">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
-                    <Activity className="w-3.5 h-3.5 text-[#22A9A2] animate-pulse" />
-                    <span>SYSTEM CAPABILITY TELEMETRY</span>
-                  </div>
-                  <span className="font-mono text-xs text-[#22A9A2] font-semibold" data-numeric="true">
-                    [SYS.ENG // V5.4]
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <div className="text-2xl sm:text-3xl font-extrabold text-white font-mono" data-numeric="true">
-                      18+
-                    </div>
-                    <div className="text-xs text-slate-400 font-medium leading-tight">
-                      Enterprise Capabilities Verified
-                    </div>
-                  </div>
-                  <div className="space-y-1">
-                    <div className="text-2xl sm:text-3xl font-extrabold text-[#54F0E4] font-mono" data-numeric="true">
-                      4
-                    </div>
-                    <div className="text-xs text-slate-400 font-medium leading-tight">
-                      Specialized Practice Orbits
-                    </div>
-                  </div>
-                  <div className="space-y-1">
-                    <div className="text-2xl sm:text-3xl font-extrabold text-white font-mono" data-numeric="true">
-                      100%
-                    </div>
-                    <div className="text-xs text-slate-400 font-medium leading-tight">
-                      Clean Core Extensibility
-                    </div>
-                  </div>
-                  <div className="space-y-1">
-                    <div className="text-2xl sm:text-3xl font-extrabold text-[#38E8C6] font-mono" data-numeric="true">
-                      6
-                    </div>
-                    <div className="text-xs text-slate-400 font-medium leading-tight">
-                      Global Delivery Hubs
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-slate-400">
-                  <span>Architecture Standard:</span>
-                  <span className="text-slate-200 font-medium">BTP Extension Suite &amp; Joule AI</span>
-                </div>
-              </div>
-            </div>
-
+            
           </div>
         </section>
 
@@ -346,7 +292,7 @@ export default function ServicesPage() {
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: MOTION.durations.base, ease: MOTION.easings.smooth }}
                     className={`rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/60 hover:bg-white/[0.04] transition-all duration-300 flex flex-col justify-between group overflow-hidden relative ${
-                      isFeatured ? 'col-span-1 md:col-span-2 xl:col-span-2 p-6 sm:p-7' : 'col-span-1 p-5 sm:p-6'
+                      isFeatured ? 'col-span-1 md:col-span-2 xl:col-span-2 p-4 sm:p-5' : 'col-span-1 p-4'
                     }`}
                   >
                     {/* Top Accent Gradient Bar for Featured */}
@@ -354,11 +300,11 @@ export default function ServicesPage() {
                       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#22A9A2] via-[#54F0E4] to-transparent opacity-80" />
                     )}
 
-                    <div className="space-y-4 relative z-10">
+                    <div className="space-y-3 relative z-10">
                       
                       {/* Badge Row */}
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#22A9A2]/15 text-[#54F0E4] border border-[#22A9A2]/30">
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#22A9A2]/15 text-[#54F0E4] border border-[#22A9A2]/30">
                           {service.categoryLabel}
                         </span>
 
@@ -375,14 +321,14 @@ export default function ServicesPage() {
                       </div>
 
                       {/* Title & Tagline */}
-                      <div className="space-y-1.5">
+                      <div className="space-y-1">
                         <h2 className={`font-bold text-white group-hover:text-[#54F0E4] transition-colors leading-snug ${
-                          isFeatured ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg'
+                          isFeatured ? 'text-base sm:text-lg' : 'text-sm sm:text-base'
                         }`}>
                           {service.title}
                         </h2>
                         {isFeatured && (
-                          <p className="text-xs sm:text-sm text-[#22A9A2] font-medium leading-relaxed">
+                          <p className="text-xs text-[#22A9A2] font-medium leading-relaxed">
                             {service.tagline}
                           </p>
                         )}
@@ -506,27 +452,27 @@ export default function ServicesPage() {
                 initial={{ opacity: 0, x: 8 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: MOTION.durations.base, ease: MOTION.easings.smooth }}
-                className="p-6 sm:p-8 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-md space-y-6 relative overflow-hidden h-full flex flex-col justify-between"
+                className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-md space-y-4 relative overflow-hidden h-full flex flex-col justify-between"
               >
-                <div className="space-y-6">
+                <div className="space-y-4">
                   
                   {/* Dossier Header */}
-                  <div className="space-y-3 border-b border-white/[0.08] pb-6">
+                  <div className="space-y-2 border-b border-white/[0.08] pb-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#22A9A2]/20 text-[#54F0E4] border border-[#22A9A2]/30">
+                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#22A9A2]/20 text-[#54F0E4] border border-[#22A9A2]/30">
                         {activeService.categoryLabel}
                       </span>
                       <div className="flex items-center gap-2 text-xs text-slate-400">
-                        <span className="w-2 h-2 rounded-full bg-[#22A9A2]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2]" />
                         <span>VERIFIED ENTERPRISE DOSSIER</span>
                       </div>
                     </div>
 
-                    <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                    <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-tight leading-tight">
                       {activeService.title}
                     </h2>
 
-                    <p className="text-sm sm:text-base text-[#22A9A2] font-medium leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#22A9A2] font-medium leading-relaxed">
                       {activeService.tagline}
                     </p>
 

@@ -52,30 +52,37 @@ const GALAXY_FRAGMENT_SHADER = /* glsl */ `
   }
 
   void main() {
-    // 1. Foundation: base deep space void
-    vec3 color = uSpaceVoid;
+    // 1. Foundation: spherical cosmic void gradient
+    // Deep starry oceanic navy in core, luminous interstellar depth at periphery
+    float vignette = length((vUv - vec2(0.50, 0.50)) * vec2(uAspect * 0.7, 1.0));
+    vec3 cosmicVoid = mix(uSpaceVoid, vec3(0.012, 0.028, 0.048), 0.75); // Rich deep oceanic navy
+    vec3 oceanicHorizon = mix(uDustDark, vec3(0.018, 0.052, 0.068), 0.75); // Subtle atmospheric depth
+    vec3 color = mix(cosmicVoid, oceanicHorizon, smoothstep(0.18, 0.95, vignette) * 0.65);
 
-    // 2. Diagonal Dust-Lane Band with micro-stars (L0)
+    // 2. Diagonal Dust-Lane Band with diffuse galactic haze and micro-stars (L0)
     // Tilted diagonal coordinate (approx 35 degrees)
     float angle = 0.61; // ~35 deg
     mat2 rotBand = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
     vec2 bandUv = rotBand * (vUv - vec2(0.5, 0.45));
 
     float bandDist = abs(bandUv.y);
-    float bandEnvelope = exp(-bandDist * bandDist * 22.0);
+    float bandEnvelope = exp(-bandDist * bandDist * 16.0);
 
-    // Procedural dense micro-stars in the band
+    // Diffuse ambient galactic plane glow in deep teal-emerald
+    vec3 galacticGlow = vec3(0.024, 0.076, 0.072) * bandEnvelope * 0.55 * uStarsWeight;
+    color += galacticGlow;
+
+    // Procedural dense micro-stars in the band with organic slow twinkle
     vec2 gridId = floor(vUv * 650.0);
     float starRand = hash21(gridId);
-    float microStar = step(0.984, starRand) * pow(fract(starRand * 97.0), 3.0) * bandEnvelope;
+    float microTwinkle = 0.88 + 0.12 * sin(uTime * 1.8 + starRand * 45.0);
+    float microStar = step(0.980, starRand) * pow(fract(starRand * 97.0), 3.0) * bandEnvelope * microTwinkle;
 
     // Dark central absorbing lane cutting through the micro-stars
     float darkLane = 1.0 - 0.75 * exp(-bandDist * bandDist * 120.0);
-    vec3 microStarCol = uStarNeutral * (microStar * 0.045 * darkLane * uStarsWeight);
+    vec3 microStarCol = uStarNeutral * (microStar * 0.075 * darkLane * uStarsWeight);
 
-    // Subtle dark dust-lane attenuation
-    float dustRift = (1.0 - darkLane) * bandEnvelope * 0.35 * uStarsWeight;
-    color = mix(color, uDustDark, dustRift);
+    // Micro-stars along the galactic plane without dark absorbing dust-lane attenuation
     color += microStarCol;
 
     // 3. Logarithmic Spiral Galaxy (L0)

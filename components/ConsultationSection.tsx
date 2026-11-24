@@ -97,7 +97,7 @@ export function ConsultationSection() {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       id="consultation" 
-      className="relative border-t border-white/10 pt-16 sm:pt-20 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto select-none overflow-hidden"
+      className="relative border-t border-white/10 pt-10 sm:pt-14 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto select-none overflow-hidden"
       aria-label="Executive Architecture Consultation"
     >
       {/* 6 Floating Brand Blobs with Pointer Parallax (depth 8-24px) - Keep 2 max on <768px */}
@@ -119,34 +119,34 @@ export function ConsultationSection() {
           <Blob
             color={item.color}
             shape={item.shape}
-            size={60}
+            size={50}
             morph={false}
           />
         </div>
       ))}
 
       {/* Open, unboxed content area */}
-      <div className="relative z-10 text-center space-y-6 text-white max-w-3xl mx-auto">
+      <div className="relative z-10 text-center space-y-4 sm:space-y-5 text-white max-w-2xl mx-auto">
         {/* Fingerprint Mark Centerpiece / 3D CtaConvergence View */}
-        <div className="relative inline-flex items-center justify-center w-28 h-28 sm:w-36 sm:h-36 mx-auto z-10">
+        <div className="relative inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 mx-auto z-10">
           <CtaConvergence isHovered={isCtaHovered} />
         </div>
 
         {/* Headline & Description */}
-        <div className="space-y-3 relative z-10">
+        <div className="space-y-2.5 relative z-10">
           <Eyebrow className="justify-center" variant="dark">
             Strategic client advisory
           </Eyebrow>
-          <MaskLines as="h2" className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F4F7FA] leading-tight text-balance">
+          <MaskLines as="h2" className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#F4F7FA] leading-tight text-balance">
             Experience Premium and Personalised Consultations
           </MaskLines>
-          <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-[56ch] mx-auto">
+          <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed max-w-[52ch] mx-auto">
             Meet directly with our Senior Enterprise Architects in Melbourne, Adelaide, or via our Global Delivery Centers to evaluate Clean Core readiness, AI roadmap feasibility, and migration blueprints.
           </p>
         </div>
 
         {/* Trust Badges Row */}
-        <div className="flex flex-wrap items-center justify-center gap-5 pt-1 text-xs font-medium text-slate-300 relative z-10">
+        <div className="flex flex-wrap items-center justify-center gap-4 pt-1 text-xs font-medium text-slate-300 relative z-10">
           <span className="flex items-center gap-2">
             <CheckCircle2 className="w-3.5 h-3.5 text-[#22A9A2]" />
             Direct Access to Senior Architects
@@ -162,15 +162,15 @@ export function ConsultationSection() {
         </div>
 
         {/* Primary InkButton CTA */}
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5 relative z-10">
+        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 relative z-10">
           <div onMouseEnter={handleButtonMouseEnter} onMouseLeave={handleButtonMouseLeave}>
             <InkButton
               href="/contact-us"
               variant="primary"
-              className="group px-7 py-3 text-sm font-semibold tracking-wide shadow-md"
+              className="group px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wide shadow-md"
             >
               <span>Get in touch</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </InkButton>
           </div>
 
@@ -178,7 +178,7 @@ export function ConsultationSection() {
             <InkButton
               href="/services"
               variant="outline"
-              className="px-6 py-3 text-sm font-semibold tracking-wide text-white hover:bg-white/10"
+              className="px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wide text-white hover:bg-white/10"
             >
               <span>Explore all services</span>
             </InkButton>

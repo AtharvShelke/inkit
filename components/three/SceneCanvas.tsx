@@ -45,9 +45,8 @@ export default function SceneCanvas() {
 
   const pathname = usePathname();
 
-  // If on homepage ('/'), the Imprint experience renders its own dedicated single canvas
-  // If 3D is disabled (reduced motion, saveData, no WebGL) or not yet idle-mounted, render 0 canvas
-  if (pathname === '/' || !mounted || !canRender3D()) {
+  // If on homepage ('/') or admin routes, or if 3D is disabled (reduced motion, saveData, no WebGL), render 0 canvas
+  if (pathname === '/' || pathname?.startsWith('/admin') || !mounted || !canRender3D()) {
     return null;
   }
 

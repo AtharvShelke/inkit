@@ -58,13 +58,13 @@ export function ContactForm({ defaultService }: ContactFormProps) {
   };
 
   return (
-    <div className="p-6 sm:p-7 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-xl">
+    <div className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-xl">
       <div className="mb-2">
         <Eyebrow variant="dark" icon={<Sparkles className="w-3.5 h-3.5 text-[#22A9A2]" />}>
           Executive advisory
         </Eyebrow>
       </div>
-      <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-5">
+      <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight mb-4">
         Initiate a Confidential Project Consultation
       </h3>
 

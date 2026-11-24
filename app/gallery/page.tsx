@@ -113,31 +113,31 @@ export default function GalleryPage() {
       <AtmosphericBackground variant="subtle" />
 
       {/* Main Expansive Container */}
-      <div className="relative z-10 w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 pt-28 sm:pt-32 pb-24 space-y-12 sm:space-y-16">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 space-y-10 sm:space-y-12">
         
         {/* Header */}
-        <div className="text-center max-w-4xl mx-auto space-y-4 relative z-10">
+        <div className="text-center max-w-3xl mx-auto space-y-3 relative z-10">
           <div>
             <Eyebrow variant="dark" icon={<Images className="w-3.5 h-3.5 text-[#22A9A2]" />}>
               Corporate Moments &amp; Celebrations
             </Eyebrow>
           </div>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.08]">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
             Life, Culture &amp; Milestones
           </h1>
-          <p className="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed font-normal max-w-3xl mx-auto">
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal max-w-2xl mx-auto">
             Explore authentic moments from our project go-lives, annual galas, global leadership summits, and team culture across Australia, APAC, and North America.
           </p>
         </div>
 
         {/* Filter and Search Bar */}
-        <div className="relative z-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-3 sm:p-4 rounded-xl bg-white/[0.02] border border-white/10 backdrop-blur-md">
+        <div className="relative z-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/10 backdrop-blur-md">
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-2 rounded-lg text-xs font-medium tracking-normal transition-all whitespace-nowrap cursor-pointer shrink-0 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium tracking-normal transition-all whitespace-nowrap cursor-pointer shrink-0 ${
                   selectedCategory === cat
                     ? 'bg-[#22A9A2] text-[#050B17] font-semibold shadow-[0_0_15px_rgba(34,169,162,0.35)]'
                     : 'text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/5'
@@ -183,7 +183,7 @@ export default function GalleryPage() {
             <p className="text-xs text-slate-400 mt-1">Try adjusting your search query or category filter.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 relative z-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 relative z-10">
             {filteredItems.map((item) => {
               const displayImage = item.thumbnailImage || item.galleryImages[0] || '/brand/wave.svg';
               const imageCount = item.galleryImages.length;
@@ -192,7 +192,7 @@ export default function GalleryPage() {
                 <div
                   key={item.id}
                   onClick={() => openLightbox(item, 0)}
-                  className="group relative rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/50 overflow-hidden cursor-pointer transition-all duration-300 flex flex-col justify-between hover:shadow-[0_0_25px_rgba(34,169,162,0.15)]"
+                  className="group relative rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/50 overflow-hidden cursor-pointer transition-all duration-300 flex flex-col justify-between hover:shadow-[0_0_25px_rgba(34,169,162,0.15)]"
                 >
                   {/* Image container */}
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900/40">
@@ -205,26 +205,26 @@ export default function GalleryPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#050B17] via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
                     
                     {/* Badge: Photo count */}
-                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#050B17]/80 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-[#54F0E4] flex items-center gap-1.5 shadow-lg">
+                    <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#050B17]/80 backdrop-blur-md border border-white/15 text-xs font-semibold text-[#54F0E4] flex items-center gap-1.5 shadow-lg">
                       <Images className="w-3 h-3 text-[#22A9A2]" />
                       <span>{imageCount} {imageCount === 1 ? 'Photo' : 'Photos'}</span>
                     </div>
 
                     {/* Hover expand overlay icon */}
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                      <div className="w-10 h-10 rounded-full bg-[#22A9A2] text-[#050B17] flex items-center justify-center shadow-lg transform scale-90 group-hover:scale-100 transition-transform">
-                        <Maximize2 className="w-5 h-5" />
+                      <div className="w-9 h-9 rounded-full bg-[#22A9A2] text-[#050B17] flex items-center justify-center shadow-lg transform scale-90 group-hover:scale-100 transition-transform">
+                        <Maximize2 className="w-4 h-4" />
                       </div>
                     </div>
                   </div>
 
                   {/* Caption & details */}
-                  <div className="p-4 sm:p-5 space-y-2 border-t border-white/[0.06]">
-                    <div className="flex items-center justify-between text-[11px] text-[#22A9A2] font-semibold uppercase tracking-wider">
+                  <div className="p-3.5 sm:p-4 space-y-1.5 border-t border-white/[0.06]">
+                    <div className="flex items-center justify-between text-xs text-[#22A9A2] font-semibold uppercase tracking-wider">
                       <span>{item.category || 'Event'}</span>
                       <span className="text-slate-500">#{item.displayOrder}</span>
                     </div>
-                    <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-[#54F0E4] transition-colors line-clamp-2 leading-snug">
+                    <h3 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#54F0E4] transition-colors line-clamp-2 leading-snug">
                       {item.eventName}
                     </h3>
                     {item.caption && (

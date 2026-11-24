@@ -13,33 +13,33 @@ export default function PrivacyPolicyPage() {
       <AtmosphericBackground variant="subtle" />
 
       {/* Main Expansive Container */}
-      <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 md:px-10 lg:px-12 pt-28 sm:pt-32 pb-24 space-y-10">
+      <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 space-y-8">
         
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="relative z-10 flex items-center gap-2 text-xs sm:text-sm text-slate-400 font-sans">
+        <nav aria-label="Breadcrumb" className="relative z-10 flex items-center gap-2 text-xs text-slate-400 font-sans">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
           <span className="text-[#54F0E4] font-medium">Privacy Policy</span>
         </nav>
 
         {/* Header */}
-        <div className="relative z-10 space-y-3.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/15 border border-[#22A9A2]/30 text-[#54F0E4] text-xs font-semibold">
+        <div className="relative z-10 space-y-2.5">
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#22A9A2]/15 border border-[#22A9A2]/30 text-[#54F0E4] text-xs font-semibold">
             <ShieldCheck className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
             <span>Australian Privacy Principles (APPs) · ISO/IEC 27001 Certified</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.08]">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-[1.15]">
             Privacy Policy
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 font-sans">
+          <p className="text-xs text-slate-400 font-sans">
             Last Updated: 2026 · Governed by Privacy Act 1988 (Cth)
           </p>
         </div>
 
         {/* Body — Clean Editorial Flow */}
-        <div className="relative z-10 text-slate-300 text-xs sm:text-sm leading-relaxed space-y-8 border-t border-white/10 pt-8">
-          <section className="space-y-3">
-            <h2 className="text-base sm:text-lg font-bold text-[#F4F7FA]">1. Introduction</h2>
+        <div className="relative z-10 text-slate-300 text-xs sm:text-sm leading-relaxed space-y-6 border-t border-white/10 pt-6">
+          <section className="space-y-2">
+            <h2 className="text-sm sm:text-base font-bold text-[#F4F7FA]">1. Introduction</h2>
             <p>
               INK IT Solutions Pty Ltd (&quot;INK IT Solutions&quot;, &quot;we&quot;, &quot;our&quot;, &quot;us&quot;) is committed to protecting your privacy and complying with the <em>Privacy Act 1988 (Cth)</em>, the <em>Australian Privacy Principles (APPs)</em>, and applicable information security standards. This policy outlines how we collect, use, store, and disclose personal and corporate information.
             </p>

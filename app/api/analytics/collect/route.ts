@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import crypto from 'node:crypto';
+import { safeDecode } from '@/lib/geo';
 
 // Fast device/browser parser
 function parseUserAgent(ua: string) {
@@ -42,21 +43,36 @@ export async function POST(req: Request) {
     const headers = req.headers;
 
     const userAgent = headers.get('user-agent') || '';
-    const ip = headers.get('x-forwarded-for')?.split(',')[0].trim() ||
+    const ip = headers.get('cf-connecting-ip') ||
                headers.get('x-real-ip') ||
+               headers.get('x-forwarded-for')?.split(',')[0].trim() ||
                '127.0.0.1';
 
-    // Geolocation from CDN headers or default to Australia
-    const country = headers.get('cf-ipcountry') ||
-                    headers.get('x-vercel-ip-country') ||
-                    headers.get('x-country') ||
-                    (rawBody.country || 'Australia');
-    const region = headers.get('cf-region') ||
-                   headers.get('x-vercel-ip-country-region') ||
-                   (rawBody.region || 'Victoria');
-    const city = headers.get('cf-ipcity') ||
-                 headers.get('x-vercel-ip-city') ||
-                 (rawBody.city || 'Melbourne');
+    // 1. Geolocation from CDN edge headers
+    const headerCountry = headers.get('cf-ipcountry') ||
+                          headers.get('x-vercel-ip-country') ||
+                          headers.get('cloudfront-viewer-country-name') ||
+                          headers.get('cloudfront-viewer-country') ||
+                          headers.get('x-country');
+
+    const headerRegion = headers.get('cf-region') ||
+                         headers.get('x-vercel-ip-country-region') ||
+                         headers.get('cloudfront-viewer-country-region-name');
+
+    const headerCityRaw = headers.get('cf-ipcity') ||
+                          headers.get('x-vercel-ip-city') ||
+                          headers.get('cloudfront-viewer-city') ||
+                          headers.get('x-city');
+    const headerCity = headerCityRaw ? safeDecode(headerCityRaw) : null;
+
+    // 2. Fallback to client-provided payload (from browser IP lookup or timezone)
+    const clientCountry = rawBody.country && rawBody.country !== 'Unknown' ? safeDecode(rawBody.country) : null;
+    const clientRegion = rawBody.region ? safeDecode(rawBody.region) : '';
+    const clientCity = rawBody.city && rawBody.city !== 'Unknown' ? safeDecode(rawBody.city) : '';
+
+    const country = headerCountry ? safeDecode(headerCountry) : (clientCountry || 'Unknown');
+    const region = headerRegion ? safeDecode(headerRegion) : clientRegion;
+    const city = headerCity || clientCity || '';
 
     const { isBot, deviceType, browser, os } = parseUserAgent(userAgent);
 
@@ -77,20 +93,30 @@ export async function POST(req: Request) {
         browser,
         os,
         deviceType,
-        country: country !== 'Unknown' ? country : undefined,
-        city: city !== 'Unknown' ? city : undefined,
+        ...(country && country !== 'Unknown' ? { country } : {}),
+        ...(city ? { city } : {}),
+        ...(region ? { region } : {}),
       },
       create: {
         visitorToken,
         ipHash,
-        country,
-        region,
-        city,
+        country: country || 'Unknown',
+        region: region || '',
+        city: city || '',
         browser,
         os,
         deviceType,
       },
     });
+
+    // Handle dedicated location sync event
+    if (rawBody.eventType === 'location_sync') {
+      return NextResponse.json({
+        success: true,
+        visitorToken,
+        updated: true,
+      });
+    }
 
     // Session token
     let sessionToken = rawBody.sessionToken;

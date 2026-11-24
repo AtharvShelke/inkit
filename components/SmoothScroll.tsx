@@ -16,8 +16,8 @@ export function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    // No Lenis / no scroll hijack on homepage ('/') per Imprint scroll model spec
-    if (pathname === '/' || getReducedMotion()) {
+    // No Lenis / no scroll hijack on homepage ('/') or docs portal per Imprint scroll model spec
+    if (pathname === '/' || pathname?.startsWith('/docs') || getReducedMotion()) {
       return;
     }
 

@@ -41,7 +41,20 @@ function getClientIntroSnapshot(): boolean {
     return true;
   }
   const searchParams = new URLSearchParams(window.location.search);
+  const force = searchParams.get('intro') === '1' || searchParams.has('forceIntro');
+  if (force) return false;
+
+  // Intro loader should ONLY appear on the landing page ('/')
+  if (window.location.pathname !== '/') return true;
+
+  const hasSeen =
+    sessionStorage.getItem('inkit_intro_seen') === '1' ||
+    localStorage.getItem('inkit_intro_seen') === '1' ||
+    sessionStorage.getItem('inkit_intro_v5_seen') === '1' ||
+    sessionStorage.getItem('inkit_hero_intro_seen') === '1';
+
   return (
+    hasSeen ||
     searchParams.get('intro') === '0' ||
     (window as unknown as { __SCREENSHOT?: string }).__SCREENSHOT === '1' ||
     searchParams.get('screenshot') === '1' ||
@@ -80,82 +93,9 @@ export function IntroController({ onIntroComplete }: { onIntroComplete?: () => v
   const [isExiting, setIsExiting] = useState(false);
   const [exitRadius, setExitRadius] = useState(150);
 
-  // Route transition state (for unified page-to-page navigation)
-  const [routeStage, setRouteStage] = useState<'idle' | 'covering' | 'covered' | 'revealing'>('idle');
-
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // 1. Listen for route transition events
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    let routeAnimId: number;
-
-    const handleRouteStart = () => {
-      setRouteStage('covering');
-      setIsExiting(false);
-      setExitRadius(150);
-      setMarkOffset({ x: 0, scale: 1.0 });
-      setWordmarkWipe('0%');
-      setTaglineOpacity(1);
-      setPulseScale(1.0);
-      setRidgeStops(FINGERPRINT_RIDGES.map(() => ({ s1: '100%', s2: '100%' })));
-      setPercent(0);
-
-      const startTime = performance.now();
-      const duration = 320; // 320ms rapid numeric counter to peak coverage
-
-      const step = (now: number) => {
-        const p = Math.min(1.0, (now - startTime) / duration);
-        const eased = easeInOutCubic(p);
-        setPercent(Math.floor(eased * 100));
-
-        if (p < 1.0) {
-          routeAnimId = requestAnimationFrame(step);
-        } else {
-          setPercent(100);
-          setRouteStage('covered');
-          window.dispatchEvent(new CustomEvent('inkit-route-coverage-peak'));
-        }
-      };
-      routeAnimId = requestAnimationFrame(step);
-    };
-
-    const handleRouteReveal = () => {
-      setRouteStage('revealing');
-      setIsExiting(true);
-
-      const startTime = performance.now();
-      const duration = 320; // 320ms iris reveal
-
-      const step = (now: number) => {
-        const p = Math.min(1.0, (now - startTime) / duration);
-        const eased = easeInOutCubic(p);
-        setExitRadius(150 * (1 - eased));
-
-        if (p < 1.0) {
-          routeAnimId = requestAnimationFrame(step);
-        } else {
-          setExitRadius(0);
-          setRouteStage('idle');
-          setIsExiting(false);
-          window.dispatchEvent(new CustomEvent('inkit-route-transition-settled'));
-        }
-      };
-      routeAnimId = requestAnimationFrame(step);
-    };
-
-    window.addEventListener('inkit-route-transition-start', handleRouteStart);
-    window.addEventListener('inkit-route-transition-reveal', handleRouteReveal);
-
-    return () => {
-      cancelAnimationFrame(routeAnimId);
-      window.removeEventListener('inkit-route-transition-start', handleRouteStart);
-      window.removeEventListener('inkit-route-transition-reveal', handleRouteReveal);
-    };
-  }, []);
-
-  // 2. Initial site load sequence (minimum 2.5s contract)
+  // Initial site load sequence (minimum 2.5s contract)
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
@@ -229,6 +169,10 @@ export function IntroController({ onIntroComplete }: { onIntroComplete?: () => v
             try {
               (window as unknown as { __inkit_intro_done?: boolean }).__inkit_intro_done = true;
               (window as unknown as { __inkit_spa_active?: boolean }).__inkit_spa_active = true;
+              sessionStorage.setItem('inkit_intro_seen', '1');
+              localStorage.setItem('inkit_intro_seen', '1');
+              sessionStorage.setItem('inkit_intro_v5_seen', '1');
+              sessionStorage.setItem('inkit_hero_intro_seen', '1');
               document.documentElement.classList.add('ink-intro-bypassed');
               window.dispatchEvent(new CustomEvent('inkit-intro-done'));
               scrollDirector.unfreeze();
@@ -413,6 +357,8 @@ export function IntroController({ onIntroComplete }: { onIntroComplete?: () => v
           try {
             (window as unknown as { __inkit_intro_done?: boolean }).__inkit_intro_done = true;
             (window as unknown as { __inkit_spa_active?: boolean }).__inkit_spa_active = true;
+            sessionStorage.setItem('inkit_intro_seen', '1');
+            localStorage.setItem('inkit_intro_seen', '1');
             sessionStorage.setItem('inkit_intro_v5_seen', '1');
             sessionStorage.setItem('inkit_hero_intro_seen', '1');
             document.documentElement.classList.add('ink-intro-bypassed');
@@ -453,8 +399,8 @@ export function IntroController({ onIntroComplete }: { onIntroComplete?: () => v
     };
   }, [isDone, onIntroComplete]);
 
-  // If neither initial intro nor route transition is active, do not render anything
-  if (isDone && routeStage === 'idle') return null;
+  // If initial intro is done, do not render anything
+  if (isDone) return null;
 
   return (
     <div

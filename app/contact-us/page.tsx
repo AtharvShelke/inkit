@@ -21,39 +21,39 @@ export default function ContactPage() {
       <AtmosphericBackground variant="subtle" />
 
       {/* Main Expansive Container */}
-      <div className="relative z-10 w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 pt-28 sm:pt-32 pb-24 space-y-14 sm:space-y-16">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 space-y-10 sm:space-y-12">
         
         {/* 1. HERO HEADER */}
-        <div className="text-center max-w-4xl mx-auto space-y-4 relative z-10">
+        <div className="text-center max-w-3xl mx-auto space-y-3 relative z-10">
           <div>
             <Eyebrow variant="dark" icon={<Mail className="w-3.5 h-3.5 text-[#22A9A2]" />}>
               Global advisory &amp; regional headquarters
             </Eyebrow>
           </div>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.08]">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
             Connect with Our Enterprise Desk
           </h1>
-          <p className="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed font-normal max-w-3xl mx-auto">
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal max-w-2xl mx-auto">
             Whether scoping an SAP S/4HANA Clean Core migration, evaluating ChatINK on SAP Store, or planning an AI automation roadmap, our Managing Enterprise Architects are ready to assist.
           </p>
         </div>
 
         {/* 2. DIRECT CONTACT CHANNELS & FORM — 12-Column Responsive Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start relative z-10">
           
           {/* Left Contact Information */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="p-6 sm:p-7 rounded-2xl bg-white/[0.02] border border-white/10 space-y-5">
+          <div className="lg:col-span-5 space-y-4">
+            <div className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 space-y-4">
               <div>
                 <span className="text-xs uppercase tracking-wider text-[#54F0E4] font-semibold block mb-1">
                   Global Headquarters
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
                   Melbourne, Australia
                 </h2>
               </div>
 
-              <div className="space-y-3 text-xs sm:text-sm text-slate-300">
+              <div className="space-y-2.5 text-xs sm:text-sm text-slate-300">
                 <div className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-[#22A9A2] shrink-0 mt-0.5" />
                   <span>Suite 119, 370 St Kilda Road, Melbourne, VIC – 3004, Australia</span>
@@ -74,28 +74,28 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/[0.08] space-y-2.5">
+              <div className="pt-3.5 border-t border-white/[0.08] space-y-2">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 block">
                   Regional Hub Contacts
                 </span>
-                <div className="space-y-2 text-xs text-slate-300">
-                  <div className="flex justify-between items-center py-1.5 border-b border-white/[0.06]">
+                <div className="space-y-1.5 text-xs text-slate-300">
+                  <div className="flex justify-between items-center py-1 border-b border-white/[0.06]">
                     <span>Adelaide, Australia</span>
                     <span className="font-mono text-slate-400" data-numeric="true">+61 423 29 7917</span>
                   </div>
-                  <div className="flex justify-between items-center py-1.5 border-b border-white/[0.06]">
+                  <div className="flex justify-between items-center py-1 border-b border-white/[0.06]">
                     <span>USA (North America)</span>
                     <span className="font-mono text-slate-400" data-numeric="true">+1 (317) 570-5841</span>
                   </div>
-                  <div className="flex justify-between items-center py-1.5 border-b border-white/[0.06]">
+                  <div className="flex justify-between items-center py-1 border-b border-white/[0.06]">
                     <span>Dubai, UAE</span>
                     <span className="font-mono text-slate-400" data-numeric="true">+971 50 705 2350</span>
                   </div>
-                  <div className="flex justify-between items-center py-1.5 border-b border-white/[0.06]">
+                  <div className="flex justify-between items-center py-1 border-b border-white/[0.06]">
                     <span>Riyadh, KSA</span>
                     <span className="font-mono text-slate-400" data-numeric="true">+966 55 056 7481</span>
                   </div>
-                  <div className="flex justify-between items-center py-1.5">
+                  <div className="flex justify-between items-center py-1">
                     <span>Jaipur, India</span>
                     <span className="font-mono text-slate-400" data-numeric="true">+91 141 272 2288</span>
                   </div>
@@ -103,7 +103,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
+            <div className="p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/10 space-y-1.5">
               <div className="flex items-center gap-2 text-[#54F0E4] font-semibold text-xs">
                 <ShieldCheck className="w-4 h-4 text-[#22A9A2]" />
                 <span>Enterprise SLA Commitment</span>

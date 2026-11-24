@@ -10,18 +10,18 @@ export function GlobalOfficesMap() {
   const [selectedOffice, setSelectedOffice] = useState<OfficeLocation>(globalOffices[0]);
 
   return (
-    <div className="relative border-t border-white/10 pt-12 sm:pt-16 space-y-8">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/[0.08]">
+    <div className="relative border-t border-white/10 pt-8 sm:pt-10 space-y-5">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-white/[0.08]">
         <div>
           <div className="mb-2">
             <Eyebrow variant="dark" icon={<Globe2 className="w-3.5 h-3.5 text-[#22A9A2]" />}>
               Company locations
             </Eyebrow>
           </div>
-          <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white text-balance">
+          <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight text-white text-balance">
             Melbourne Headquarters &amp; Global Delivery Hubs
           </h3>
-          <p className="text-sm text-slate-300 mt-1.5 max-w-[62ch]">
+          <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-[62ch]">
             INK IT Solutions lists its headquarters at Suite 119, 370 St Kilda Road, Melbourne, Victoria. Delivery teams operate across Australia, India, the Middle East, the United States, Malaysia, and Singapore.
           </p>
         </div>
@@ -40,7 +40,7 @@ export function GlobalOfficesMap() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
         {/* Office Selection List */}
         <div className="lg:col-span-5 space-y-1.5 max-h-[440px] overflow-y-auto pr-2">
           {globalOffices.map((office) => {
@@ -49,15 +49,15 @@ export function GlobalOfficesMap() {
               <button
                 key={office.id}
                 onClick={() => setSelectedOffice(office)}
-                className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-start justify-between group cursor-pointer ${
+                className={`w-full text-left p-3 rounded-xl border transition-all flex items-start justify-between group cursor-pointer ${
                   isSelected
                     ? 'bg-white/[0.06] border-[#22A9A2] text-white shadow-xs'
                     : 'bg-white/[0.02] border-white/5 hover:border-white/15 hover:bg-white/[0.04]'
                 }`}
               >
                 <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className={`text-sm font-semibold ${isSelected ? 'text-[#54F0E4]' : 'text-white'}`}>
+                  <div className="flex items-center gap-2 mb-0.5">
+                    <span className={`text-xs sm:text-sm font-semibold ${isSelected ? 'text-[#54F0E4]' : 'text-white'}`}>
                       {office.name}
                     </span>
                   </div>
@@ -65,7 +65,7 @@ export function GlobalOfficesMap() {
                     {office.city}, {office.country}
                   </span>
                 </div>
-                <span className={`text-[11px] font-sans font-medium px-2 py-0.5 rounded tracking-normal shrink-0 ${
+                <span className={`text-xs font-sans font-medium px-2 py-0.5 rounded tracking-normal shrink-0 ${
                   (office.type || office.category) === 'headquarters'
                     ? 'bg-[#22A9A2]/20 text-[#54F0E4] font-semibold border border-[#22A9A2]/40'
                     : 'bg-white/[0.04] text-slate-400 border border-white/5'
@@ -78,14 +78,14 @@ export function GlobalOfficesMap() {
         </div>
 
         {/* Selected Hub Detail Card */}
-        <div className="lg:col-span-7 p-6 sm:p-7 rounded-2xl bg-white/[0.02] border border-white/10 space-y-5 flex flex-col justify-between">
-          <div className="space-y-4">
+        <div className="lg:col-span-7 p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 space-y-4 flex flex-col justify-between">
+          <div className="space-y-3.5">
             <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
               <div>
                 <span className="text-xs font-semibold text-[#54F0E4] block mb-0.5">
                   {selectedOffice.typeLabel || selectedOffice.categoryLabel}
                 </span>
-                <h4 className="text-xl font-bold text-white tracking-tight">
+                <h4 className="text-base sm:text-lg font-bold text-white tracking-tight">
                   {selectedOffice.name}
                 </h4>
               </div>

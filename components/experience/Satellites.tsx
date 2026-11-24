@@ -473,7 +473,6 @@ export function Satellites() {
               geometry={sphereGeometry}
               material={satelliteMaterials[idx]}
               renderOrder={10}
-              castShadow
               onPointerOver={(e) => {
                 e.stopPropagation();
                 setHoveredIdx(idx);

@@ -38,6 +38,10 @@ export function Cursor() {
   useEffect(() => {
     if (!enabled) return;
 
+    if (typeof document !== 'undefined') {
+      document.body.classList.add('landing-cursor-active');
+    }
+
     // Handle magnetic CTA pull (§E5)
     const handleMouseMoveMagnetic = (e: MouseEvent) => {
       const target = (e.target as HTMLElement)?.closest('.magnetic-cta') as HTMLElement | null;
@@ -116,6 +120,9 @@ export function Cursor() {
     });
 
     return () => {
+      if (typeof document !== 'undefined') {
+        document.body.classList.remove('landing-cursor-active');
+      }
       window.removeEventListener('mousemove', handleMouseMoveMagnetic);
       window.removeEventListener('mouseover', handleMouseOver);
       window.removeEventListener('mouseout', handleMouseOut);

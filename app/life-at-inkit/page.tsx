@@ -113,64 +113,64 @@ export default function LifeAtInkitPage() {
     <div className="relative min-h-screen bg-[#050B17] text-[#F4F7FA] overflow-x-hidden">
       <AtmosphericBackground variant="subtle" />
 
-      <div className="relative z-10 w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 pt-28 sm:pt-32 pb-24 space-y-12 sm:space-y-16">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 space-y-10 sm:space-y-12">
         
         {/* Header */}
-        <div className="text-center max-w-4xl mx-auto space-y-4 relative z-10">
+        <div className="text-center max-w-3xl mx-auto space-y-3 relative z-10">
           <div>
             <Eyebrow variant="dark" icon={<Users className="w-3.5 h-3.5 text-[#22A9A2]" />}>
               People, Culture &amp; Shared Victories
             </Eyebrow>
           </div>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.08]">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
             Life at INK IT Solutions
           </h1>
-          <p className="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed font-normal max-w-3xl mx-auto">
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal max-w-2xl mx-auto">
             From seamless customer go-lives to annual company celebrations and continuous technical mastery, discover what powers our global community of enterprise architects.
           </p>
         </div>
 
         {/* Culture Pillars Banner */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
-          <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-[#22A9A2]/15 border border-[#22A9A2]/30 flex items-center justify-center text-[#54F0E4]">
-              <Sparkles className="w-5 h-5" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 relative z-10">
+          <div className="p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/10 space-y-2">
+            <div className="w-8 h-8 rounded-lg bg-[#22A9A2]/15 border border-[#22A9A2]/30 flex items-center justify-center text-[#54F0E4]">
+              <Sparkles className="w-4 h-4" />
             </div>
-            <h3 className="text-base sm:text-lg font-bold text-white">Innovation with Discipline</h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+            <h3 className="text-sm sm:text-base font-bold text-white">Innovation with Discipline</h3>
+            <p className="text-xs text-slate-300 leading-relaxed font-normal">
               We empower our consultants to push architectural boundaries while maintaining strict Clean Core standards and engineering rigor.
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-[#22A9A2]/15 border border-[#22A9A2]/30 flex items-center justify-center text-[#54F0E4]">
-              <Globe className="w-5 h-5" />
+          <div className="p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/10 space-y-2">
+            <div className="w-8 h-8 rounded-lg bg-[#22A9A2]/15 border border-[#22A9A2]/30 flex items-center justify-center text-[#54F0E4]">
+              <Globe className="w-4 h-4" />
             </div>
-            <h3 className="text-base sm:text-lg font-bold text-white">Global Collaboration</h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+            <h3 className="text-sm sm:text-base font-bold text-white">Global Collaboration</h3>
+            <p className="text-xs text-slate-300 leading-relaxed font-normal">
               Seamless synergy between on-site client teams across Melbourne, Sydney, and Adelaide, and our world-class Global Capability Centers in APAC.
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-[#22A9A2]/15 border border-[#22A9A2]/30 flex items-center justify-center text-[#54F0E4]">
-              <Heart className="w-5 h-5" />
+          <div className="p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/10 space-y-2">
+            <div className="w-8 h-8 rounded-lg bg-[#22A9A2]/15 border border-[#22A9A2]/30 flex items-center justify-center text-[#54F0E4]">
+              <Heart className="w-4 h-4" />
             </div>
-            <h3 className="text-base sm:text-lg font-bold text-white">Authentic Recognition</h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+            <h3 className="text-sm sm:text-base font-bold text-white">Authentic Recognition</h3>
+            <p className="text-xs text-slate-300 leading-relaxed font-normal">
               Every major enterprise milestone and individual technical achievement is honored and recognized openly across our entire international organization.
             </p>
           </div>
         </div>
 
         {/* Filter Bar */}
-        <div className="relative z-10 flex items-center justify-between gap-3 p-3 sm:p-4 rounded-xl bg-white/[0.02] border border-white/10 backdrop-blur-md overflow-x-auto scrollbar-none">
+        <div className="relative z-10 flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/10 backdrop-blur-md overflow-x-auto scrollbar-none">
           <div className="flex items-center gap-1.5">
             {eventTypes.map((type) => (
               <button
                 key={type}
                 onClick={() => setSelectedType(type)}
-                className={`px-3.5 py-2 rounded-lg text-xs font-medium tracking-normal transition-all whitespace-nowrap cursor-pointer shrink-0 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium tracking-normal transition-all whitespace-nowrap cursor-pointer shrink-0 ${
                   selectedType === type
                     ? 'bg-[#22A9A2] text-[#050B17] font-semibold shadow-[0_0_15px_rgba(34,169,162,0.35)]'
                     : 'text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/5'
@@ -188,19 +188,19 @@ export default function LifeAtInkitPage() {
 
         {/* Events Grid */}
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="h-96 rounded-2xl bg-white/[0.03] animate-pulse border border-white/5" />
+              <div key={i} className="h-80 rounded-xl bg-white/[0.03] animate-pulse border border-white/5" />
             ))}
           </div>
         ) : filteredEvents.length === 0 ? (
-          <div className="text-center py-20 p-8 rounded-2xl bg-white/[0.02] border border-white/10">
+          <div className="text-center py-20 p-8 rounded-xl bg-white/[0.02] border border-white/10">
             <Users className="w-12 h-12 text-slate-500 mx-auto mb-3" />
             <h3 className="text-lg font-bold text-white">No events found</h3>
             <p className="text-xs text-slate-400 mt-1">Please select another event category.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 relative z-10">
             {filteredEvents.map((ev) => {
               const displayImg = ev.thumbnailImage || ev.mainImage || (ev.galleryImages.length > 0 ? ev.galleryImages[0] : null);
               const allImages = [
@@ -213,7 +213,7 @@ export default function LifeAtInkitPage() {
               return (
                 <article
                   key={ev.id}
-                  className="rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/40 transition-all flex flex-col justify-between overflow-hidden group shadow-lg"
+                  className="rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/40 transition-all flex flex-col justify-between overflow-hidden group shadow-lg"
                 >
                   <div>
                     {displayImg ? (
@@ -226,26 +226,26 @@ export default function LifeAtInkitPage() {
                           alt={ev.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
-                        <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#050B17]/85 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-[#54F0E4] uppercase">
+                        <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#050B17]/85 backdrop-blur-md border border-white/15 text-xs font-semibold text-[#54F0E4] uppercase">
                           {ev.eventType || 'Milestone'}
                         </div>
 
                         {uniqueImages.length > 1 && (
-                          <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-[#050B17]/85 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white flex items-center gap-1.5">
+                          <div className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#050B17]/85 backdrop-blur-md border border-white/15 text-xs font-semibold text-white flex items-center gap-1.5">
                             <Images className="w-3.5 h-3.5 text-[#22A9A2]" />
                             <span>{uniqueImages.length} Photos</span>
                           </div>
                         )}
                       </div>
                     ) : (
-                      <div className="p-6 border-b border-white/10 bg-white/[0.01]">
-                        <span className="text-[11px] font-semibold text-[#54F0E4] uppercase px-2.5 py-0.5 rounded-full bg-[#22A9A2]/15 border border-[#22A9A2]/30">
+                      <div className="p-4 border-b border-white/10 bg-white/[0.01]">
+                        <span className="text-xs font-semibold text-[#54F0E4] uppercase px-2.5 py-0.5 rounded-full bg-[#22A9A2]/15 border border-[#22A9A2]/30">
                           {ev.eventType || 'Company Milestone'}
                         </span>
                       </div>
                     )}
 
-                    <div className="p-5 sm:p-6 space-y-3">
+                    <div className="p-4 sm:p-5 space-y-2.5">
                       <div className="flex items-center gap-3 text-xs text-slate-400 font-sans">
                         {ev.eventDateTime && (
                           <span className="flex items-center gap-1.5">
@@ -265,7 +265,7 @@ export default function LifeAtInkitPage() {
                         )}
                       </div>
 
-                      <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-[#54F0E4] transition-colors leading-snug">
+                      <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-[#54F0E4] transition-colors leading-snug">
                         {ev.title}
                       </h3>
 
@@ -278,7 +278,7 @@ export default function LifeAtInkitPage() {
                       {ev.tags && (
                         <div className="pt-2 flex flex-wrap gap-1.5">
                           {ev.tags.split(',').map((t, idx) => (
-                            <span key={idx} className="text-[11px] text-slate-400 font-mono px-2 py-0.5 rounded bg-white/[0.04]">
+                            <span key={idx} className="text-xs text-slate-400 font-mono px-2 py-0.5 rounded bg-white/[0.04]">
                               #{t.trim()}
                             </span>
                           ))}
@@ -288,7 +288,7 @@ export default function LifeAtInkitPage() {
                   </div>
 
                   {uniqueImages.length > 0 && (
-                    <div className="p-5 sm:p-6 pt-0 border-t border-white/[0.06] mt-3">
+                    <div className="p-4 sm:p-5 pt-0 border-t border-white/[0.06] mt-3">
                       <button
                         onClick={() => openPhotos(ev.title, uniqueImages)}
                         className="text-xs font-semibold text-[#22A9A2] group-hover:text-[#54F0E4] inline-flex items-center gap-1.5 transition-colors cursor-pointer"

@@ -18,14 +18,14 @@ export function MilestoneTimeline() {
   });
 
   return (
-    <div className="space-y-10">
-      <div className="text-center max-w-xl mx-auto space-y-2">
+    <div className="space-y-6 sm:space-y-8">
+      <div className="text-center max-w-xl mx-auto space-y-1.5">
         <div className="flex justify-center">
           <Eyebrow variant="dark" icon={<Clock className="w-3.5 h-3.5 text-[#22A9A2]" />}>
             Company history
           </Eyebrow>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#F4F7FA] tracking-tight">
+        <h2 className="text-lg sm:text-xl font-bold text-[#F4F7FA] tracking-tight">
           Company milestones
         </h2>
         <p className="text-xs text-slate-400">
@@ -79,13 +79,13 @@ export function MilestoneTimeline() {
                 </div>
 
                 {/* Milestone Detail Card */}
-                <div className={`p-4 sm:p-5 rounded-xl border transition-all ${
+                <div className={`p-3.5 sm:p-4 rounded-xl border transition-all ${
                   isCurrent 
                     ? 'bg-white/[0.04] border-[#22A9A2]/60 ring-1 ring-[#22A9A2]/30' 
                     : 'bg-white/[0.015] border-white/10 hover:border-white/20 hover:bg-white/[0.03]'
                 }`}>
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#22A9A2]/15 text-[#54F0E4] border border-[#22A9A2]/30">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#22A9A2]/15 text-[#54F0E4] border border-[#22A9A2]/30">
                       {m.tag}
                     </span>
                     <span className="md:hidden text-xs font-bold text-slate-400">

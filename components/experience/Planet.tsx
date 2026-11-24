@@ -125,6 +125,7 @@ function createFingerprintCoreGeometry(): THREE.BufferGeometry | null {
     const colors = new Float32Array(vertexCount * 3);
     const computedZ = new Float32Array(vertexCount);
     const computedNormDist = new Float32Array(vertexCount);
+    const crestFactors = new Float32Array(vertexCount);
 
     for (let i = 0; i < vertexCount; i++) {
       const x = pos.getX(i);
@@ -176,6 +177,7 @@ function createFingerprintCoreGeometry(): THREE.BufferGeometry | null {
     for (let i = 0; i < vertexCount; i++) {
       const tZ = (computedZ[i] - minZ) / rangeZ;
       const tCombined = tZ * 0.65 + computedNormDist[i] * 0.35;
+      crestFactors[i] = tCombined;
 
       const c = new THREE.Color();
       if (tCombined < 0.25) {
@@ -191,6 +193,7 @@ function createFingerprintCoreGeometry(): THREE.BufferGeometry | null {
     }
 
     geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    geom.setAttribute('aCrestFactor', new THREE.BufferAttribute(crestFactors, 1));
     geom.setAttribute('aRidgeIndex', new THREE.Float32BufferAttribute(new Float32Array(vertexCount).fill(idx), 1));
     geom.computeVertexNormals();
     finalGeoms.push(geom);
@@ -286,22 +289,23 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
   // 2. Volumetric Sculpted Fingerprint Core Geometry (Centered at 0, 0, 0)
   const ridgeGeometry = useMemo(() => createFingerprintCoreGeometry(), []);
 
-  // 3. Ridge Material with GPU Core Pulse Wave (Physical ceramic-glass with authentic vertexColors)
+  // 3. Ridge Material with GPU Surface Self-Illumination (Physical ceramic-glass with authentic vertexColors)
   const ridgeMaterial = useMemo(() => {
     const mat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#38E5D5'),
+      color: new THREE.Color('#22A9A2'),
       vertexColors: true,
-      roughness: 0.24,
-      metalness: 0.04,
-      clearcoat: 0.45,
-      clearcoatRoughness: 0.12,
-      sheen: 0.85,
-      sheenColor: new THREE.Color('#54F0E4'),
-      specularIntensity: 0.90,
-      specularColor: new THREE.Color('#54F0E4'),
+      roughness: 0.28,
+      metalness: 0.0,
+      clearcoat: 0.0,
+      clearcoatRoughness: 0.0,
+      sheen: 0.90,
+      sheenColor: new THREE.Color('#7EFFF3'),
+      sheenRoughness: 0.20,
+      specularIntensity: 0.85,
+      specularColor: new THREE.Color('#A2FFF7'),
       emissive: new THREE.Color('#22A9A2'),
-      emissiveIntensity: 1.15,
-      side: THREE.FrontSide,
+      emissiveIntensity: 2.2,
+      side: THREE.DoubleSide,
       transparent: false,
       depthWrite: true,
     });
@@ -310,20 +314,26 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
       shader.uniforms.uTime = uniformsRef.current.uTime;
       shader.uniforms.uPulseAmp = uniformsRef.current.uPulseAmp;
 
-      // Add varying for world position
+      // Add varying for local geometry position, crest factor & ridge index
       shader.vertexShader = shader.vertexShader.replace(
         '#include <common>',
         /* glsl */ `
         #include <common>
-        varying vec3 vCustomWorldPosition;
+        attribute float aCrestFactor;
+        attribute float aRidgeIndex;
+        varying vec3 vLocalPosition;
+        varying float vCrestFactor;
+        varying float vRidgeIndex;
         `
       );
 
       shader.vertexShader = shader.vertexShader.replace(
-        '#include <worldpos_vertex>',
+        '#include <begin_vertex>',
         /* glsl */ `
-        #include <worldpos_vertex>
-        vCustomWorldPosition = (modelMatrix * vec4(transformed, 1.0)).xyz;
+        #include <begin_vertex>
+        vLocalPosition = position.xyz;
+        vCrestFactor = aCrestFactor;
+        vRidgeIndex = aRidgeIndex;
         `
       );
 
@@ -333,11 +343,13 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
         #include <common>
         uniform float uTime;
         uniform float uPulseAmp;
-        varying vec3 vCustomWorldPosition;
+        varying vec3 vLocalPosition;
+        varying float vCrestFactor;
+        varying float vRidgeIndex;
         `
       );
 
-      // In emissive fragment chunk: enhance authentic self-illumination with biometric wave and rim glow
+      // In emissive fragment chunk: enhance authentic self-illumination with geometry-attached wave, glass shimmer and rim glow
       shader.fragmentShader = shader.fragmentShader.replace(
         '#include <emissivemap_fragment>',
         /* glsl */ `
@@ -349,22 +361,70 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
           vec3 baseVertexColor = vec3(0.133, 0.663, 0.635);
         #endif
 
-        // Dynamic biometric wave pulse traveling across fingerprint ridges
-        float wavePhase = vCustomWorldPosition.x * 2.8 + vCustomWorldPosition.y * 3.4 - uTime * 2.2;
-        float wavePeak = pow(sin(wavePhase) * 0.5 + 0.5, 3.2);
+        // --- 1. GEOMETRY-ATTACHED LOCAL COORDINATE DYNAMICS ---
+        // Coordinates are strictly in local mesh space, perfectly attached to geometry during rotation & drag
+        float localRadius = length(vLocalPosition.xy);
+        float localAngle = atan(vLocalPosition.y, vLocalPosition.x);
 
-        // Volumetric crest luminance & subtle rim accentuation
-        float NdotV = clamp(dot(normal, normalize(-vViewPosition)), 0.0, 1.0);
-        float rimFactor = pow(1.0 - NdotV, 2.4) * 0.35;
-        vec3 rimGlow = vec3(0.329, 0.941, 0.894) * rimFactor;
+        // --- 2. ORGANIC BIOMETRIC PULSE & BREATHING CYCLE ---
+        // Primary deep breathing (~3.6s cycle) + subtle secondary harmonic
+        float breathPrimary = sin(uTime * 1.74) * 0.5 + 0.5;
+        float breathHarmonic = sin(uTime * 3.48 + 0.6) * 0.25;
+        float breathingPulse = clamp(breathPrimary + breathHarmonic, 0.0, 1.0);
 
-        // Additive biometric wave preserving deep groove shadow contrast
-        totalEmissiveRadiance += baseVertexColor * (0.15 + wavePeak * uPulseAmp * 0.40) + rimGlow;
+        // Curvilinear energy ripple traveling outward along the fingerprint loops
+        float spiralPhase = localRadius * 7.2 - uTime * 2.2 + sin(localAngle * 2.0) * 0.75;
+        float energyWave = pow(sin(spiralPhase) * 0.5 + 0.5, 2.6);
+
+        // Subtle per-ridge phase variation
+        float ridgeStagger = sin(vRidgeIndex * 0.42 + uTime * 1.6) * 0.5 + 0.5;
+
+        // Combined organic pulse modulated by scroll/interaction pulse amplitude
+        float combinedPulse = mix(breathingPulse, energyWave, 0.40) * 0.65 + ridgeStagger * 0.15;
+        float surfacePulse = 0.70 + combinedPulse * (0.50 * uPulseAmp);
+
+        // --- 3. SUBTLE CRYSTALLINE / GLASS LIGHT VARIATION ---
+        // Subtle optical shimmer across physical facets in local space
+        float shimmerA = sin(vLocalPosition.x * 14.0 + vLocalPosition.y * 12.0 + vLocalPosition.z * 16.0 + uTime * 0.9);
+        float shimmerB = cos(vLocalPosition.y * 18.0 - vLocalPosition.x * 10.0 - uTime * 0.7);
+        float glassShimmer = (shimmerA * 0.5 + shimmerB * 0.5) * 0.12 + 0.94; // Subtle 0.82 - 1.06 micro-variation
+
+        // --- 4. PRESERVE DEEP EMERALD GROOVES & BOOST CREST LUMINANCE ---
+        // Combine aCrestFactor with native vertexColor green channel for 100% resilient GPU interpolation
+        float effectiveCrest = clamp(max(vCrestFactor, (baseVertexColor.g - 0.32) / 0.65), 0.0, 1.0);
+
+        // Deep groove threshold: bottoms remain rich emerald for sculptural 3D depth, never unlit black
+        float grooveShadow = smoothstep(0.05, 0.45, effectiveCrest);
+        // Crest highlight threshold: ridge tops emit vibrant electric cyan/mint energy
+        float crestPeak = smoothstep(0.35, 0.88, effectiveCrest);
+
+        vec3 deepEmeraldTone = vec3(0.04, 0.45, 0.40); // Rich luminous emerald groove floor (#0A7366)
+        vec3 radiantMint = vec3(0.62, 1.0, 0.96);       // #9EFFF5 energized mint highlights
+
+        // Layered emissive surface illumination with guaranteed baseline so the core never blacks out
+        vec3 ridgeEmissive = mix(
+          deepEmeraldTone,
+          mix(baseVertexColor * 1.35, radiantMint, crestPeak * 0.75),
+          grooveShadow * 0.82 + 0.18
+        );
+
+        // Apply organic breathing pulse, local wave & glass shimmer directly to the surface
+        ridgeEmissive *= (surfacePulse * glassShimmer);
+
+        // --- 5. CONTROLLED GEOMETRIC RIM HIGHLIGHTS ---
+        // Grazing Fresnel rim highlight strictly pinned to ridge silhouettes (zero spill into background)
+        // Uses abs(dot) to support DoubleSide geometry when yawed
+        float NdotV = abs(dot(normal, normalize(-vViewPosition)));
+        float rimFactor = pow(1.0 - clamp(NdotV, 0.0, 1.0), 2.2);
+        vec3 controlledRimGlow = radiantMint * (rimFactor * (0.60 + 0.40 * effectiveCrest) * surfacePulse);
+
+        // --- 6. ADDITIVE SELF-EMISSIVE CORE RADIANCE ---
+        totalEmissiveRadiance = ridgeEmissive * 1.85 + controlledRimGlow;
         `
       );
     };
 
-    mat.customProgramCacheKey = () => 'inkit-fingerprint-core-v5';
+    mat.customProgramCacheKey = () => 'inkit-fingerprint-core-v7';
     return mat;
   }, []);
 
@@ -378,15 +438,15 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
 
     const handleIgnite = () => {
       if (ridgeMaterial instanceof THREE.MeshPhysicalMaterial) {
-        ridgeMaterial.emissiveIntensity = 2.4;
-        uniformsRef.current.uPulseAmp.value = 2.0;
+        ridgeMaterial.emissiveIntensity = 3.2;
+        uniformsRef.current.uPulseAmp.value = 2.4;
 
         const startTime = performance.now();
         const duration = 600;
         const decay = () => {
           const now = performance.now();
           const p = Math.min(1.0, (now - startTime) / duration);
-          ridgeMaterial.emissiveIntensity = 2.4 - p * (2.4 - 1.4);
+          ridgeMaterial.emissiveIntensity = 3.2 - p * (3.2 - 1.85);
           if (p < 1.0) {
             requestAnimationFrame(decay);
           }
@@ -445,13 +505,13 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
       // Click with no drag -> radial ridge ripple wave
       if (!drag.hasMoved) {
         if (ridgeMaterial instanceof THREE.MeshPhysicalMaterial) {
-          ridgeMaterial.emissiveIntensity = 2.4;
-          uniformsRef.current.uPulseAmp.value = 2.2;
+          ridgeMaterial.emissiveIntensity = 3.0;
+          uniformsRef.current.uPulseAmp.value = 2.4;
           const startTime = performance.now();
           const decay = () => {
             const now = performance.now();
             const p = Math.min(1.0, (now - startTime) / 800);
-            ridgeMaterial.emissiveIntensity = 2.4 - p * (2.4 - 1.4);
+            ridgeMaterial.emissiveIntensity = 3.0 - p * (3.0 - 1.85);
             if (p < 1.0) {
               requestAnimationFrame(decay);
             }
@@ -536,17 +596,21 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
 
   // Frame update
   useFrame((state, delta) => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const elapsed = state.clock.getElapsedTime();
-    uniformsRef.current.uTime.value = elapsed;
+    uniformsRef.current.uTime.value = prefersReducedMotion ? elapsed * 0.2 : elapsed;
 
     const { currentScroll } = scrollDirector.state;
 
     // Pulse amplitude modulation based on active chapter
-    let pulseAmp = 0.6;
+    let pulseAmp = 0.8;
     if (currentScroll >= 0.14 && currentScroll < 0.28) {
-      pulseAmp = 1.0;
+      pulseAmp = 1.2;
     } else if (currentScroll >= 0.88) {
-      pulseAmp = 1.6;
+      pulseAmp = 1.8;
     }
     uniformsRef.current.uPulseAmp.value = pulseAmp;
 
@@ -588,11 +652,11 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
       innerGroupRef.current.rotation.x = drag.dragPitch;
     }
 
-    // Hover +30% emissive boost (sustaining vibrant glowing logo radiance)
+    // Hover +35% emissive boost (sustaining vibrant glowing logo radiance)
     const activeRidgeMat = ridgeMeshRef.current?.material;
     if (activeRidgeMat instanceof THREE.MeshPhysicalMaterial) {
-      const baseEmissive = 1.4;
-      const targetEmissive = drag.isHovered ? baseEmissive * 1.30 : baseEmissive;
+      const baseEmissive = 2.2;
+      const targetEmissive = drag.isHovered ? baseEmissive * 1.35 : baseEmissive;
       const emissiveDamp = 1 - Math.exp(-10 * clampedDelta);
       activeRidgeMat.emissiveIntensity = THREE.MathUtils.lerp(
         activeRidgeMat.emissiveIntensity,
@@ -677,10 +741,13 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
   return (
     <group ref={pivotRef} position={[0, 0, 0]}>
       <group ref={innerGroupRef}>
-        {/* Dedicated Local Planet Core Key & Fill Lights */}
-        <pointLight color="#7EFFF3" intensity={16.0} distance={8} decay={1.3} position={[0, 0, 2.8]} />
-        <directionalLight color="#A2FFF7" intensity={2.8} position={[-1.5, 2.5, 3.5]} />
-        <directionalLight color="#42D9CC" intensity={1.8} position={[2.5, -1.0, 1.5]} />
+        {/* Dedicated Local Planet Core 360° Omnidirectional Key, Rim & Fill Lights */}
+        <ambientLight color="#38E5D5" intensity={0.65} />
+        <pointLight color="#7EFFF3" intensity={14.0} distance={8} decay={1.2} position={[0, 0, 3.0]} />
+        <pointLight color="#54F0E4" intensity={8.0} distance={8} decay={1.2} position={[0, 0, -3.0]} />
+        <directionalLight color="#A2FFF7" intensity={2.2} position={[-2.5, 2.0, 3.0]} />
+        <directionalLight color="#42D9CC" intensity={2.2} position={[2.5, 1.5, 2.0]} />
+        <directionalLight color="#22A9A2" intensity={1.5} position={[0, -2.5, 1.5]} />
 
         {/* Planet Body (Fully Transparent Hit & Drag Shell) */}
         <mesh

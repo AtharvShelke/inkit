@@ -11,8 +11,6 @@ import {
   Zap,
   TrendingUp,
   Users2,
-  ShieldCheck,
-  Award,
   Copy,
   Phone,
   MapPin,
@@ -20,6 +18,9 @@ import {
   Play,
   Pause,
   ExternalLink,
+  ShieldCheck,
+  Award,
+  Globe2,
 } from 'lucide-react';
 
 function LinkedinIcon({ className }: { className?: string }) {
@@ -1215,10 +1216,6 @@ export function Slides() {
         >
           <div
             className="w-full lg:w-[48%] xl:w-[46%] space-y-4 sm:space-y-5 p-4 sm:p-6 rounded-2xl pointer-events-auto"
-            style={{
-              background:
-                'radial-gradient(ellipse at center, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0.38) 55%, transparent 78%)',
-            }}
           >
             {/* Eyebrow Pill (§B3) */}
             <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0]">
@@ -1254,40 +1251,57 @@ export function Slides() {
               </Link>
             </div>
 
-            {/* Trust Indicators Row with Hover Lift Links (§E) */}
-            <div className="chapter-item-row pt-3 border-t border-white/10 flex flex-wrap items-center gap-4 text-xs text-slate-400">
-              <a
-                href="https://partnerfinder.sap.com/profile/0001722919"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="OPEN"
-                className="flex items-center gap-1.5 text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200"
-              >
-                <Award className="w-3.5 h-3.5 text-[#FFB547]" />
-                <span className="font-medium">SAP Gold Partner</span>
-              </a>
-              <span className="text-white/20">·</span>
-              <a
-                href="https://www.sustainablecertification.com.au/index.php/iso-27001-information-security-management/"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="OPEN"
-                className="flex items-center gap-1.5 text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200"
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-[#22A9A2]" />
-                <span className="font-medium">ISO 27001 Certified</span>
-              </a>
-              <span className="text-white/20">·</span>
-              <a
-                href="https://inkitsolutions.com.au/services/peoplesoft"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="OPEN"
-                className="flex items-center gap-1.5 text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
-                <span className="font-medium">Oracle Partner CoE</span>
-              </a>
+            {/* Accreditations & Partnerships Strip (Full-Color Badges on Frosted Chips) */}
+            <div className="chapter-item-row pt-2.5 sm:pt-3 border-t border-white/10 space-y-2">
+              <div className="flex items-center justify-between text-[11px] font-sans">
+                <span className="font-semibold text-[#65DCD0] uppercase tracking-wider">
+                  Partners &amp; Accreditations
+                </span>
+                <span className="text-slate-400 font-light hidden sm:inline text-[11px]">
+                  {VENDOR_STATUS_NOTE.text}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {ACCREDITATIONS.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.destinationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="OPEN"
+                    title={`${item.title} — ${item.factLine}`}
+                    className="p-2 sm:p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#22A9A2]/40 backdrop-blur-md flex flex-col justify-between group transition-all duration-200 hover:-translate-y-0.5"
+                  >
+                    <div className="h-8 sm:h-9 w-full flex items-center justify-center bg-white/95 rounded-lg px-2 py-1 mb-1.5 shadow-sm group-hover:bg-white transition-colors">
+                      <Image
+                        src={item.badgeSrc}
+                        alt={item.badgeAlt}
+                        width={item.badgeWidth}
+                        height={item.badgeHeight}
+                        className="max-h-5 sm:max-h-6 w-auto object-contain"
+                      />
+                    </div>
+                    <div>
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-[11px] font-bold text-white group-hover:text-[#65DCD0] transition-colors truncate">
+                          {item.title}
+                        </span>
+                        <ExternalLink className="w-2.5 h-2.5 text-slate-400 group-hover:text-[#65DCD0] shrink-0 transition-colors" />
+                      </div>
+                      <div className="text-[10px] text-slate-300 font-light truncate mt-0.5">
+                        {item.factLine}
+                      </div>
+                    </div>
+                  </a>
+                ))}
+              </div>
+
+              {/* Sourced status note for mobile */}
+              <div className="flex sm:hidden items-center gap-1.5 text-[10px] text-slate-400">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shrink-0" />
+                <span className="truncate">{VENDOR_STATUS_NOTE.text}</span>
+              </div>
             </div>
 
             {/* Scroll Cue (Inter, not mono) */}
@@ -1335,10 +1349,6 @@ export function Slides() {
         >
           <div
             className="w-full lg:w-[46%] xl:w-[44%] space-y-3.5 p-4 sm:p-6 rounded-2xl"
-            style={{
-              background:
-                'radial-gradient(ellipse at center, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0.38) 55%, transparent 78%)',
-            }}
           >
             <div className="flex flex-wrap items-center gap-2">
               <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0]">
@@ -1435,60 +1445,6 @@ export function Slides() {
               </div>
             </div>
 
-            {/* Accreditations & Partnerships Strip (Full-Color Badges on Frosted Chips) */}
-            <div className="pt-2 border-t border-white/10 space-y-2">
-              <div className="flex items-center justify-between text-[11px] font-sans">
-                <span className="font-semibold text-[#65DCD0] uppercase tracking-wider">
-                  Partners &amp; Accreditations
-                </span>
-                <span className="text-slate-400 font-light hidden sm:inline text-[11px]">
-                  {VENDOR_STATUS_NOTE.text}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {ACCREDITATIONS.map((item) => (
-                  <a
-                    key={item.id}
-                    href={item.destinationUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor="OPEN"
-                    title={`${item.title} — ${item.factLine}`}
-                    className="p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 backdrop-blur-md flex flex-col justify-between group transition-all duration-200 hover:-translate-y-0.5"
-                  >
-                    <div className="h-7 w-full flex items-center justify-start bg-white/95 rounded px-2 py-0.5 mb-1.5 shadow-sm">
-                      <Image
-                        src={item.badgeSrc}
-                        alt={item.badgeAlt}
-                        width={item.badgeWidth}
-                        height={item.badgeHeight}
-                        className="max-h-5 w-auto object-contain"
-                      />
-                    </div>
-                    <div>
-                      <div className="text-[11px] font-bold text-white group-hover:text-[#65DCD0] transition-colors truncate">
-                        {item.title}
-                      </div>
-                      <div className="text-[10px] text-slate-300 font-light truncate">
-                        {item.factLine}
-                      </div>
-                    </div>
-                    <div className="mt-1 flex items-center justify-end text-[10px] text-[#21C9BE] group-hover:text-[#65DCD0] font-medium">
-                      <span>View</span>
-                      <ExternalLink className="w-2.5 h-2.5 ml-0.5" />
-                    </div>
-                  </a>
-                ))}
-              </div>
-
-              {/* Sourced status note for mobile */}
-              <div className="flex sm:hidden items-center gap-1.5 text-[10px] text-slate-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shrink-0" />
-                <span className="truncate">{VENDOR_STATUS_NOTE.text}</span>
-              </div>
-            </div>
-
             <div className="chapter-actions pt-1 flex items-center justify-between">
               <Link
                 href="/our-story"
@@ -1539,10 +1495,6 @@ export function Slides() {
         >
           <div
             className="w-full lg:w-[50%] xl:w-[48%] space-y-3 sm:space-y-4 p-4 sm:p-5 rounded-2xl"
-            style={{
-              background:
-                'radial-gradient(ellipse at center, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0.38) 55%, transparent 78%)',
-            }}
             onTouchStart={(e) => {
               touchStartXRef.current = e.touches[0].clientX;
             }}
@@ -1818,10 +1770,6 @@ export function Slides() {
         >
           <div
             className="w-full lg:w-[46%] xl:w-[44%] space-y-4 p-4 sm:p-6 rounded-2xl"
-            style={{
-              background:
-                'radial-gradient(ellipse at center, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0.38) 55%, transparent 78%)',
-            }}
           >
             <div className="space-y-1">
               <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0]">
@@ -1959,20 +1907,55 @@ export function Slides() {
           }}
         >
           <div
-            className="max-w-xl space-y-1 p-4 rounded-xl"
-            style={{
-              background:
-                'radial-gradient(ellipse at left, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0.38) 55%, transparent 78%)',
-            }}
+            className="max-w-2xl space-y-2.5 p-3 sm:p-4 rounded-xl"
           >
+            {/* Verified Accreditation Badges */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0]">
+                <Award className="w-3 h-3 text-[#65DCD0]" />
+                SAP Gold Partner &amp; Award Winner
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">
+                <ShieldCheck className="w-3 h-3 text-emerald-400" />
+                ISO 27001 Certified ISMS
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-blue-500/10 border border-blue-500/20 text-sky-300">
+                SAP PCoE &amp; Direct Vendor Status
+              </span>
+            </div>
+
             <SplitTitle text="Why Choose Us?" size="display-l" />
-            <p className="slide-desc chapter-lead">
-              Experience unparalleled quality and commitment
+            <p className="slide-desc chapter-lead text-xs sm:text-sm text-slate-300 font-normal">
+              Experience unparalleled quality and commitment across mission-critical enterprise transformations.
             </p>
+
+            {/* Verified Live Enterprise Scale Counters */}
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-1 text-left">
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-base sm:text-lg font-bold text-white font-mono">300+</span>
+                <span className="text-[11px] text-slate-400 uppercase tracking-wider">Consultants</span>
+              </div>
+              <div className="w-px h-3.5 bg-white/20 hidden sm:block" />
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-base sm:text-lg font-bold text-[#65DCD0] font-mono">50+</span>
+                <span className="text-[11px] text-slate-400 uppercase tracking-wider">Clients</span>
+              </div>
+              <div className="w-px h-3.5 bg-white/20 hidden sm:block" />
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-base sm:text-lg font-bold text-[#38BDF8] font-mono">30+</span>
+                <span className="text-[11px] text-slate-400 uppercase tracking-wider">Packaged Solutions</span>
+              </div>
+              <div className="w-px h-3.5 bg-white/20 hidden sm:block" />
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-base sm:text-lg font-bold text-[#FFB547] font-mono">2</span>
+                <span className="text-[11px] text-slate-400 uppercase tracking-wider">Global Delivery Centres</span>
+              </div>
+            </div>
           </div>
 
-          {/* 4 Value Props Flat with Vertical Hairlines & Mapped Satellite Pulse */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-white/10 divide-y sm:divide-y-0 sm:divide-x divide-white/10 py-4">
+          {/* 4 Architectural Value Pillar Cards with Mapped Satellite Highlights */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 py-2">
+            {/* 0: Around the Clock Support */}
             <div
               tabIndex={0}
               onMouseEnter={() => {
@@ -1999,20 +1982,44 @@ export function Slides() {
                   window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
                 }
               }}
-              className="chapter-item-row py-3 px-4 flex items-center gap-3 group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-colors"
+              className="chapter-item-row p-4 sm:p-5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 rounded-xl bg-slate-900/40 backdrop-blur-[2px] border border-white/10 hover:border-teal-500/30 hover:bg-slate-900/60"
               style={{ '--item-delay': '0.04s' } as React.CSSProperties}
             >
-              <div className="w-10 h-10 rounded-xl bg-teal-500/10 text-[#65DCD0] flex items-center justify-center border border-teal-500/20 shrink-0 group-hover:scale-110 group-hover:border-[#22A9A2] transition-all duration-300">
-                <Clock className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-xl bg-teal-500/10 text-[#65DCD0] flex items-center justify-center border border-teal-500/20 shrink-0 group-hover:scale-110 group-hover:border-[#22A9A2] transition-all duration-300 shadow-sm shadow-teal-500/10">
+                    <Clock className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+                  </div>
+                  <span className="text-[10px] font-mono tracking-wider uppercase text-teal-300/90 bg-teal-500/10 px-2 py-0.5 rounded border border-teal-500/20">
+                    24/7/365 Ops
+                  </span>
+                </div>
+                <div>
+                  <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#65DCD0] transition-colors">
+                    Around the Clock Support
+                  </h4>
+                  <p className="text-[11px] font-mono text-teal-400/80 uppercase tracking-wider mt-0.5">
+                    Continuous Operations
+                  </p>
+                </div>
+                <p className="text-xs text-slate-300/90 leading-relaxed font-light">
+                  Continuous technical and functional operational support to safeguard critical enterprise processes.
+                </p>
               </div>
-              <div>
-                <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#65DCD0] transition-colors">
-                  Around the Clock Support
-                </h4>
-                <p className="text-xs text-slate-400 font-light mt-0.5">Continuous operations</p>
+
+              <div className="pt-3 mt-3 border-t border-white/5 space-y-1.5 text-[11px] text-slate-400">
+                <div className="flex items-start gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-[#22A9A2] shrink-0 mt-0.5" />
+                  <span>2 GDCs (India &amp; Malaysia) + AU onshore</span>
+                </div>
+                <div className="flex items-start gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-[#22A9A2] shrink-0 mt-0.5" />
+                  <span>Follow-the-sun L1–L3 SLA-backed coverage</span>
+                </div>
               </div>
             </div>
 
+            {/* 1: Swift Implementation */}
             <div
               tabIndex={0}
               onMouseEnter={() => {
@@ -2039,20 +2046,44 @@ export function Slides() {
                   window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
                 }
               }}
-              className="chapter-item-row py-3 px-4 flex items-center gap-3 group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-colors"
+              className="chapter-item-row p-4 sm:p-5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 rounded-xl bg-slate-900/40 backdrop-blur-[2px] border border-white/10 hover:border-blue-500/30 hover:bg-slate-900/60"
               style={{ '--item-delay': '0.08s' } as React.CSSProperties}
             >
-              <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-[#38BDF8] flex items-center justify-center border border-blue-500/20 shrink-0 group-hover:scale-110 group-hover:border-[#38BDF8] transition-all duration-300">
-                <Zap className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-[#38BDF8] flex items-center justify-center border border-blue-500/20 shrink-0 group-hover:scale-110 group-hover:border-[#38BDF8] transition-all duration-300 shadow-sm shadow-blue-500/10">
+                    <Zap className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+                  </div>
+                  <span className="text-[10px] font-mono tracking-wider uppercase text-sky-300/90 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/20">
+                    30+ Accelerators
+                  </span>
+                </div>
+                <div>
+                  <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#38BDF8] transition-colors">
+                    Swift Implementation
+                  </h4>
+                  <p className="text-[11px] font-mono text-sky-400/80 uppercase tracking-wider mt-0.5">
+                    Agile Accelerators
+                  </p>
+                </div>
+                <p className="text-xs text-slate-300/90 leading-relaxed font-light">
+                  Agile implementation methodologies and pre-configured accelerators to ensure rapid time-to-value.
+                </p>
               </div>
-              <div>
-                <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#38BDF8] transition-colors">
-                  Swift Implementation
-                </h4>
-                <p className="text-xs text-slate-400 font-light mt-0.5">Agile accelerators</p>
+
+              <div className="pt-3 mt-3 border-t border-white/5 space-y-1.5 text-[11px] text-slate-400">
+                <div className="flex items-start gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-[#38BDF8] shrink-0 mt-0.5" />
+                  <span>HR Imprint &amp; Peoplesoft Test Framework</span>
+                </div>
+                <div className="flex items-start gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-[#38BDF8] shrink-0 mt-0.5" />
+                  <span>Fast-track pathways for S/4HANA &amp; BTP</span>
+                </div>
               </div>
             </div>
 
+            {/* 2: ROI Driven Strategy */}
             <div
               tabIndex={0}
               onMouseEnter={() => {
@@ -2079,20 +2110,44 @@ export function Slides() {
                   window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
                 }
               }}
-              className="chapter-item-row py-3 px-4 flex items-center gap-3 group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-colors"
+              className="chapter-item-row p-4 sm:p-5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 rounded-xl bg-slate-900/40 backdrop-blur-[2px] border border-white/10 hover:border-amber-500/30 hover:bg-slate-900/60"
               style={{ '--item-delay': '0.12s' } as React.CSSProperties}
             >
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-[#FFB547] flex items-center justify-center border border-amber-500/20 shrink-0 group-hover:scale-110 group-hover:border-[#FFB547] transition-all duration-300">
-                <TrendingUp className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-[#FFB547] flex items-center justify-center border border-amber-500/20 shrink-0 group-hover:scale-110 group-hover:border-[#FFB547] transition-all duration-300 shadow-sm shadow-amber-500/10">
+                    <TrendingUp className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+                  </div>
+                  <span className="text-[10px] font-mono tracking-wider uppercase text-amber-300/90 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                    Clean Core &amp; ALM
+                  </span>
+                </div>
+                <div>
+                  <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#FFB547] transition-colors">
+                    ROI Driven Strategy
+                  </h4>
+                  <p className="text-[11px] font-mono text-amber-400/80 uppercase tracking-wider mt-0.5">
+                    TCO Reduction
+                  </p>
+                </div>
+                <p className="text-xs text-slate-300/90 leading-relaxed font-light">
+                  Measurable business outcomes focused on total cost of ownership reduction and operational efficiency.
+                </p>
               </div>
-              <div>
-                <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#FFB547] transition-colors">
-                  ROI Driven Strategy
-                </h4>
-                <p className="text-xs text-slate-400 font-light mt-0.5">TCO reduction</p>
+
+              <div className="pt-3 mt-3 border-t border-white/5 space-y-1.5 text-[11px] text-slate-400">
+                <div className="flex items-start gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-[#FFB547] shrink-0 mt-0.5" />
+                  <span>Demonstrated TCO reduction across 50+ clients</span>
+                </div>
+                <div className="flex items-start gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-[#FFB547] shrink-0 mt-0.5" />
+                  <span>Clean Core architecture for agility</span>
+                </div>
               </div>
             </div>
 
+            {/* 3: Customer Driven Focus */}
             <div
               tabIndex={0}
               onMouseEnter={() => {
@@ -2119,19 +2174,59 @@ export function Slides() {
                   window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
                 }
               }}
-              className="chapter-item-row py-3 px-4 flex items-center gap-3 group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-colors"
+              className="chapter-item-row p-4 sm:p-5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 rounded-xl bg-slate-900/40 backdrop-blur-[2px] border border-white/10 hover:border-violet-500/30 hover:bg-slate-900/60"
               style={{ '--item-delay': '0.16s' } as React.CSSProperties}
             >
-              <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-[#9B6BFF] flex items-center justify-center border border-violet-500/20 shrink-0 group-hover:scale-110 group-hover:border-[#9B6BFF] transition-all duration-300">
-                <Users2 className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-[#9B6BFF] flex items-center justify-center border border-violet-500/20 shrink-0 group-hover:scale-110 group-hover:border-[#9B6BFF] transition-all duration-300 shadow-sm shadow-violet-500/10">
+                    <Users2 className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+                  </div>
+                  <span className="text-[10px] font-mono tracking-wider uppercase text-purple-300/90 bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20">
+                    Award Winner
+                  </span>
+                </div>
+                <div>
+                  <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#9B6BFF] transition-colors">
+                    Customer Driven Focus
+                  </h4>
+                  <p className="text-[11px] font-mono text-purple-400/80 uppercase tracking-wider mt-0.5">
+                    Embedded Culture
+                  </p>
+                </div>
+                <p className="text-xs text-slate-300/90 leading-relaxed font-light">
+                  Dedicated collaborative consulting culture embedding our experts directly into client transformation teams.
+                </p>
               </div>
-              <div>
-                <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#9B6BFF] transition-colors">
-                  Customer Driven Focus
-                </h4>
-                <p className="text-xs text-slate-400 font-light mt-0.5">Embedded culture</p>
+
+              <div className="pt-3 mt-3 border-t border-white/5 space-y-1.5 text-[11px] text-slate-400">
+                <div className="flex items-start gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-[#9B6BFF] shrink-0 mt-0.5" />
+                  <span>Winner: SAP ANZ Partner Maturity Award 2025</span>
+                </div>
+                <div className="flex items-start gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-[#9B6BFF] shrink-0 mt-0.5" />
+                  <span>SAP Direct Vendor &amp; PCoE Certified Partner</span>
+                </div>
               </div>
             </div>
+          </div>
+
+          {/* Bottom Footprint & Trust Strip */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-slate-400">
+            <div className="flex items-center gap-2">
+              <Globe2 className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
+              <span className="text-[11px] sm:text-xs">
+                <strong className="text-slate-200 font-medium">Global Delivery Footprint:</strong> Melbourne (HQ), Sydney, Brisbane, Canberra, Adelaide, Perth · India &amp; Malaysia GDCs · Singapore &amp; UAE
+              </span>
+            </div>
+            <Link
+              href="/about-us"
+              className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs text-[#65DCD0] hover:text-white transition-colors ml-auto sm:ml-0"
+            >
+              <span>Explore our story</span>
+              <ArrowRight className="w-3 h-3" />
+            </Link>
           </div>
         </div>
       </section>
@@ -2227,10 +2322,6 @@ export function Slides() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 max-w-full">
             <div
               className="max-w-xl space-y-1 p-3 sm:p-4 rounded-xl"
-              style={{
-                background:
-                  'radial-gradient(ellipse at left, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0.38) 55%, transparent 78%)',
-              }}
             >
               <SplitTitle text="Our clients" size="display-l" />
               <p className="slide-desc chapter-lead">
@@ -2326,10 +2417,6 @@ export function Slides() {
         >
           <div
             className="w-full lg:w-[48%] xl:w-[46%] space-y-4 sm:space-y-4 p-4 sm:p-6 rounded-2xl text-left"
-            style={{
-              background:
-                'radial-gradient(ellipse at center, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0.38) 55%, transparent 78%)',
-            }}
           >
             <div className="space-y-1">
               <div className="chapter-eyebrow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0]">

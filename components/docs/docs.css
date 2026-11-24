@@ -1,0 +1,105 @@
+/* INKIT Documentation Portal Theme & System Architecture */
+
+.ink-docs-light {
+  --docs-bg: #FFFFFF;
+  --docs-bg-secondary: #F5F5F7;
+  --docs-bg-tertiary: #EBEBED;
+  --docs-surface: #FFFFFF;
+  --docs-surface-hover: #F0F0F3;
+  --docs-surface-active: #E8E8EC;
+  --docs-border: #E5E5EA;
+  --docs-border-subtle: #F0F0F2;
+  --docs-border-strong: #D1D1D6;
+  --docs-text: #1D1D1F;
+  --docs-text-secondary: #515154;
+  --docs-text-tertiary: #86868B;
+  --docs-accent: #00827A;
+  --docs-accent-hover: #006D67;
+  --docs-accent-subtle: rgba(0, 130, 122, 0.08);
+  --docs-accent-border: rgba(0, 130, 122, 0.22);
+  --docs-code-bg: #1B1E2B;
+  --docs-code-text: #E2E8F0;
+  --docs-sidebar-bg: #FBFBFD;
+  --docs-header-bg: rgba(255, 255, 255, 0.88);
+  --docs-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02);
+  --docs-card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.03);
+  --docs-callout-note-bg: #F0F7FF;
+  --docs-callout-note-border: #0071E3;
+  --docs-callout-note-text: #004085;
+  --docs-callout-tip-bg: #F0FDF4;
+  --docs-callout-tip-border: #16A34A;
+  --docs-callout-tip-text: #166534;
+  --docs-callout-warn-bg: #FFFBEB;
+  --docs-callout-warn-border: #F59E0B;
+  --docs-callout-warn-text: #92400E;
+  --docs-callout-danger-bg: #FEF2F2;
+  --docs-callout-danger-border: #EF4444;
+  --docs-callout-danger-text: #991B1B;
+  color-scheme: light;
+}
+
+.ink-docs-dark {
+  --docs-bg: #090C12;
+  --docs-bg-secondary: #10141D;
+  --docs-bg-tertiary: #161C28;
+  --docs-surface: #121722;
+  --docs-surface-hover: #1A2130;
+  --docs-surface-active: #20293B;
+  --docs-border: #232B3E;
+  --docs-border-subtle: #192030;
+  --docs-border-strong: #333F58;
+  --docs-text: #F5F7FA;
+  --docs-text-secondary: #A0AEC0;
+  --docs-text-tertiary: #718096;
+  --docs-accent: #22A9A2;
+  --docs-accent-hover: #2CD6CC;
+  --docs-accent-subtle: rgba(34, 169, 162, 0.12);
+  --docs-accent-border: rgba(34, 169, 162, 0.30);
+  --docs-code-bg: #06080D;
+  --docs-code-text: #E2E8F0;
+  --docs-sidebar-bg: #0C0F17;
+  --docs-header-bg: rgba(9, 12, 18, 0.88);
+  --docs-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.2);
+  --docs-card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(34, 169, 162, 0.1);
+  --docs-callout-note-bg: rgba(0, 113, 227, 0.12);
+  --docs-callout-note-border: #38BDF8;
+  --docs-callout-note-text: #BAE6FD;
+  --docs-callout-tip-bg: rgba(22, 163, 74, 0.12);
+  --docs-callout-tip-border: #4ADE80;
+  --docs-callout-tip-text: #BBF7D0;
+  --docs-callout-warn-bg: rgba(245, 158, 11, 0.12);
+  --docs-callout-warn-border: #FBBF24;
+  --docs-callout-warn-text: #FDE68A;
+  --docs-callout-danger-bg: rgba(239, 68, 68, 0.12);
+  --docs-callout-danger-border: #F87171;
+  --docs-callout-danger-text: #FECACA;
+  color-scheme: dark;
+}
+
+/* Base Documentation Container Isolation */
+.ink-docs-container {
+  background-color: var(--docs-bg);
+  color: var(--docs-text);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Custom Scrollbars for Docs Sidebar and TOC */
+.ink-docs-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.ink-docs-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ink-docs-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--docs-border);
+  border-radius: 9999px;
+}
+
+.ink-docs-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--docs-text-tertiary);
+}

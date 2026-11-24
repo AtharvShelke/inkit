@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { ImageUploader, MultiImageUploader } from '@/components/admin/ImageUploader';
 import {
   Image as ImageIcon,
   Plus,
@@ -12,7 +13,6 @@ import {
   Layers,
   AlertTriangle,
   X,
-  CheckCircle2,
 } from 'lucide-react';
 
 interface GalleryItem {
@@ -40,6 +40,7 @@ export default function AdminGalleryPage() {
   const [eventName, setEventName] = useState('');
   const [category, setCategory] = useState('Celebrations & Culture');
   const [thumbnailImage, setThumbnailImage] = useState('');
+  const [galleryImages, setGalleryImages] = useState<string[]>([]);
   const [galleryImagesText, setGalleryImagesText] = useState('');
   const [caption, setCaption] = useState('');
   const [enable, setEnable] = useState(true);
@@ -67,6 +68,7 @@ export default function AdminGalleryPage() {
     setEventName('');
     setCategory('Celebrations & Culture');
     setThumbnailImage('');
+    setGalleryImages([]);
     setGalleryImagesText('');
     setCaption('');
     setEnable(true);
@@ -78,7 +80,9 @@ export default function AdminGalleryPage() {
     setEventName(item.eventName);
     setCategory(item.category || 'Celebrations & Culture');
     setThumbnailImage(item.thumbnailImage || '');
-    setGalleryImagesText(Array.isArray(item.galleryImages) ? item.galleryImages.join('\n') : '');
+    const imgs = Array.isArray(item.galleryImages) ? item.galleryImages : [];
+    setGalleryImages(imgs);
+    setGalleryImagesText(imgs.join('\n'));
     setCaption(item.caption || '');
     setEnable(item.enable);
     setIsModalOpen(true);
@@ -88,16 +92,18 @@ export default function AdminGalleryPage() {
     e.preventDefault();
     setSaving(true);
 
-    const galleryImages = galleryImagesText
+    const textImages = galleryImagesText
       .split('\n')
       .map((line) => line.trim())
       .filter(Boolean);
 
+    const mergedImages = Array.from(new Set([...galleryImages, ...textImages]));
+
     const payload = {
       eventName,
       category,
-      thumbnailImage: thumbnailImage || galleryImages[0] || '',
-      galleryImages,
+      thumbnailImage: thumbnailImage || mergedImages[0] || '',
+      galleryImages: mergedImages,
       caption,
       enable,
     };
@@ -144,145 +150,167 @@ export default function AdminGalleryPage() {
   );
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+    <div className="space-y-4">
+      {/* Stripe-style Compact Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Photo Gallery Collections</h1>
-          <p className="text-sm text-slate-500 mt-0.5">
-            Manage company albums, milestone celebrations, employee gatherings, and visual archives
+          <h1 className="text-lg font-semibold tracking-tight text-slate-900">
+            Photo Gallery Collections
+          </h1>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Manage company albums, milestone celebrations, employee gatherings, and visual archives.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Link
             href="/gallery"
             target="_blank"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors shadow-xs"
+            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md text-xs font-medium text-slate-700 bg-white border border-slate-200/80 hover:bg-slate-50 transition-colors shadow-2xs"
           >
             <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-            View Public Gallery
+            <span>Public Gallery</span>
           </Link>
           <button
             onClick={openCreateModal}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-[#22A9A2] hover:bg-[#1b8c86] transition-colors shadow-xs"
+            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md text-xs font-medium text-white bg-[#22A9A2] hover:bg-[#1b8c86] transition-colors shadow-2xs"
           >
-            <Plus className="w-4 h-4" />
-            New Album
+            <Plus className="w-3.5 h-3.5" />
+            <span>New Album</span>
           </button>
         </div>
       </div>
 
-      {/* Search Bar */}
-      <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs flex items-center justify-between">
-        <div className="relative w-full sm:w-80">
+      {/* Filter and Search Bar */}
+      <div className="bg-white p-2.5 rounded-lg border border-slate-200/80 shadow-2xs flex items-center justify-between gap-3">
+        <div className="relative w-full sm:w-72">
           <input
             type="text"
-            placeholder="Search albums..."
+            placeholder="Search albums by name or category…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] bg-white text-slate-900 placeholder:text-slate-400"
+            className="w-full pl-8 pr-2.5 py-1 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] bg-slate-50/50 focus:bg-white text-slate-900 placeholder:text-slate-400 transition-colors"
           />
-          <Search className="w-4 h-4 text-slate-400 absolute left-2.5 top-2" />
+          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2 pointer-events-none" />
         </div>
-        <span className="text-xs text-slate-500 font-medium">
-          Total Albums: <strong className="text-slate-800">{items.length}</strong>
+        <span className="text-xs text-slate-500 font-mono">
+          Total: <strong className="text-slate-800 font-mono">{items.length}</strong>
         </span>
       </div>
 
-      {/* Grid of Albums */}
-      {loading ? (
-        <div className="p-12 text-center text-xs text-slate-500 bg-white rounded-xl border border-slate-200">
-          <div className="w-6 h-6 border-2 border-[#22A9A2] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-          Loading gallery records...
-        </div>
-      ) : filteredItems.length === 0 ? (
-        <div className="p-12 text-center text-xs text-slate-400 bg-white rounded-xl border border-slate-200">
-          No albums found matching query.
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredItems.map((item) => (
-            <div
-              key={item.id}
-              className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs hover:border-slate-300 transition-all flex flex-col"
-            >
-              <div className="h-44 bg-slate-100 relative group overflow-hidden">
-                {item.thumbnailImage ? (
-                  <img
-                    src={item.thumbnailImage}
-                    alt={item.eventName}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-slate-300">
-                    <ImageIcon className="w-8 h-8" />
-                  </div>
-                )}
-                <div className="absolute top-2.5 right-2.5 bg-black/60 backdrop-blur-xs text-white text-[11px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <Layers className="w-3 h-3" />
-                  <span>{item.galleryImages?.length || 1} Photos</span>
-                </div>
-              </div>
-
-              <div className="p-4 flex-1 flex flex-col justify-between">
-                <div>
-                  <span className="inline-block text-[10px] font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded mb-1.5">
-                    {item.category || 'Celebrations'}
-                  </span>
-                  <h3 className="font-bold text-slate-900 text-sm line-clamp-1">{item.eventName}</h3>
-                  {item.caption && (
-                    <p className="text-xs text-slate-500 line-clamp-2 mt-1">{item.caption}</p>
-                  )}
-                </div>
-
-                <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-100">
-                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
-                    item.enable ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'
-                  }`}>
-                    {item.enable ? 'Visible' : 'Hidden'}
-                  </span>
-                  <div className="flex items-center gap-1">
-                    <button
-                      onClick={() => openEditModal(item)}
-                      className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded"
-                      title="Edit Album"
-                    >
-                      <Edit2 className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      onClick={() => setDeleteId(item.id)}
-                      className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded"
-                      title="Delete Album"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
+      {/* Stripe-style High-Density Data Table */}
+      <div className="bg-white rounded-lg border border-slate-200/80 shadow-2xs overflow-hidden">
+        {loading ? (
+          <div className="p-12 text-center text-xs text-slate-500">
+            <div className="w-6 h-6 border-2 border-[#22A9A2] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+            Loading gallery records…
+          </div>
+        ) : filteredItems.length === 0 ? (
+          <div className="p-12 text-center text-xs text-slate-400">
+            No albums found matching query.
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-50/70 border-b border-slate-200/80 text-slate-500 font-semibold uppercase tracking-wider text-xs">
+                <tr>
+                  <th className="py-2 px-3.5">Album</th>
+                  <th className="py-2 px-3.5">Category</th>
+                  <th className="py-2 px-3.5">Photos Count</th>
+                  <th className="py-2 px-3.5">Visibility</th>
+                  <th className="py-2 px-3.5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                {filteredItems.map((item) => (
+                  <tr key={item.id} className="hover:bg-slate-50/60 transition-colors">
+                    <td className="py-2.5 px-3.5 min-w-[260px]">
+                      <div className="flex items-center gap-2.5">
+                        {item.thumbnailImage ? (
+                          <img
+                            src={item.thumbnailImage}
+                            alt=""
+                            className="w-9 h-9 rounded object-cover border border-slate-100 shrink-0"
+                          />
+                        ) : (
+                          <div className="w-9 h-9 rounded bg-slate-100 text-slate-400 flex items-center justify-center shrink-0">
+                            <ImageIcon className="w-4 h-4" />
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <p className="font-medium text-slate-900 line-clamp-1">{item.eventName}</p>
+                          {item.caption && (
+                            <p className="text-slate-400 truncate max-w-sm">{item.caption}</p>
+                          )}
+                        </div>
+                      </div>
+                    </td>
+                    <td className="py-2.5 px-3.5 whitespace-nowrap">
+                      <span className="inline-block px-1.5 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200/60">
+                        {item.category || 'Celebrations'}
+                      </span>
+                    </td>
+                    <td className="py-2.5 px-3.5 whitespace-nowrap font-mono text-slate-600">
+                      <span className="inline-flex items-center gap-1">
+                        <Layers className="w-3 h-3 text-slate-400" />
+                        {item.galleryImages?.length || 1} photos
+                      </span>
+                    </td>
+                    <td className="py-2.5 px-3.5 whitespace-nowrap">
+                      <span
+                        className={`inline-flex items-center px-1.5 py-0.5 rounded text-xs font-mono font-medium border ${
+                          item.enable
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200/60'
+                            : 'bg-slate-100 text-slate-600 border-slate-200'
+                        }`}
+                      >
+                        {item.enable ? 'Visible' : 'Hidden'}
+                      </span>
+                    </td>
+                    <td className="py-2.5 px-3.5 whitespace-nowrap text-right">
+                      <div className="flex items-center justify-end gap-1">
+                        <button
+                          onClick={() => openEditModal(item)}
+                          className="p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded transition-colors"
+                          title="Edit Album"
+                        >
+                          <Edit2 className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          onClick={() => setDeleteId(item.id)}
+                          className="p-1 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
+                          title="Delete Album"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
 
       {/* Create / Edit Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl border border-slate-200 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="font-bold text-slate-900 text-sm">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-2xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-lg max-w-lg w-full p-4 shadow-xl border border-slate-200/80 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
+              <h3 className="font-semibold text-slate-900 text-xs">
                 {selectedItem ? 'Edit Album' : 'Create New Gallery Album'}
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
                 className="text-slate-400 hover:text-slate-600"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="space-y-4 mt-4">
+            <form onSubmit={handleSave} className="space-y-3 mt-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1">
                   Album / Event Name <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -290,56 +318,47 @@ export default function AdminGalleryPage() {
                   required
                   value={eventName}
                   onChange={(e) => setEventName(e.target.value)}
-                  placeholder="e.g. Annual Strategy Summit 2026"
-                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 bg-white"
+                  placeholder="e.g. Annual Strategy Summit"
+                  className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 bg-white"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Category</label>
                 <input
                   type="text"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   placeholder="Celebrations & Culture, Team Highlights, Innovation"
-                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 bg-white"
+                  className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 bg-white"
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Thumbnail Image Path
-                </label>
-                <input
-                  type="text"
-                  value={thumbnailImage}
-                  onChange={(e) => setThumbnailImage(e.target.value)}
-                  placeholder="/media/gallery/example.webp"
-                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 font-mono bg-white"
-                />
-              </div>
+              <ImageUploader
+                label="Album Cover / Thumbnail"
+                value={thumbnailImage}
+                onChange={setThumbnailImage}
+                folder="gallery"
+                placeholder="/media/gallery/example.webp"
+                helperText="Primary cover image for the album card"
+              />
+
+              <MultiImageUploader
+                label="Album Photos"
+                values={galleryImages}
+                onChange={setGalleryImages}
+                folder="gallery"
+                helperText="Upload event photos or drag multiple files into the album"
+              />
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Gallery Photo URLs (One URL per line)
-                </label>
-                <textarea
-                  rows={5}
-                  value={galleryImagesText}
-                  onChange={(e) => setGalleryImagesText(e.target.value)}
-                  placeholder="/media/gallery/photo-1.webp&#10;/media/gallery/photo-2.webp"
-                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 font-mono bg-white"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Caption / Summary</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Caption / Summary</label>
                 <textarea
                   rows={2}
                   value={caption}
                   onChange={(e) => setCaption(e.target.value)}
-                  placeholder="Brief description of the event or gathering..."
-                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22A9A2] text-slate-900 bg-white"
+                  placeholder="Brief description of the event or gathering…"
+                  className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 bg-white"
                 />
               </div>
 
@@ -356,20 +375,20 @@ export default function AdminGalleryPage() {
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-2 pt-2.5 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                  className="px-2.5 py-1 rounded-md border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-1.5 rounded-lg bg-[#22A9A2] hover:bg-[#1b8c86] text-xs font-semibold text-white shadow-xs disabled:opacity-50"
+                  className="px-3 py-1 rounded-md bg-[#22A9A2] hover:bg-[#1b8c86] text-xs font-medium text-white shadow-2xs disabled:opacity-50"
                 >
-                  {saving ? 'Saving...' : 'Save Album'}
+                  {saving ? 'Saving…' : 'Save Album'}
                 </button>
               </div>
             </form>
@@ -379,32 +398,32 @@ export default function AdminGalleryPage() {
 
       {/* Delete Modal */}
       {deleteId && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-sm w-full p-5 shadow-xl border border-slate-200 space-y-4">
-            <div className="flex items-center gap-3 text-red-600">
-              <div className="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center">
-                <AlertTriangle className="w-5 h-5 text-red-600" />
+        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-2xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-lg max-w-sm w-full p-4 shadow-xl border border-slate-200/80 space-y-3">
+            <div className="flex items-center gap-2.5 text-red-600">
+              <div className="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-4 h-4 text-red-600" />
               </div>
               <div>
-                <h3 className="font-bold text-slate-900 text-sm">Delete Album?</h3>
+                <h3 className="font-semibold text-slate-900 text-xs">Delete Album?</h3>
                 <p className="text-xs text-slate-500">This action cannot be undone.</p>
               </div>
             </div>
             <p className="text-xs text-slate-600">
               Are you sure you want to delete this gallery album from the website?
             </p>
-            <div className="flex items-center justify-end gap-2 pt-2">
+            <div className="flex items-center justify-end gap-2 pt-1">
               <button
                 type="button"
                 onClick={() => setDeleteId(null)}
-                className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                className="px-2.5 py-1 rounded-md border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleDelete}
-                className="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-xs font-semibold text-white shadow-xs"
+                className="px-2.5 py-1 rounded-md bg-red-600 hover:bg-red-700 text-xs font-medium text-white shadow-2xs"
               >
                 Confirm Delete
               </button>

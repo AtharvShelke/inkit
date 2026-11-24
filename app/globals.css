@@ -742,18 +742,38 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
   height: 0;
 }
 
-/* Hide native cursor on pointer-fine devices when custom cursor is active per §2 */
+/* Hide native cursor on pointer-fine devices ONLY on landing page when its custom cursor is active */
 @media (pointer: fine) {
-  body:not(.reduced-motion),
-  body:not(.reduced-motion) *:not(input):not(textarea):not(select):not([contenteditable="true"]) {
+  body.landing-cursor-active:not(.reduced-motion),
+  body.landing-cursor-active:not(.reduced-motion) *:not(input):not(textarea):not(select):not([contenteditable="true"]) {
     cursor: none !important;
   }
-  body:not(.reduced-motion) input,
-  body:not(.reduced-motion) textarea,
-  body:not(.reduced-motion) select,
-  body:not(.reduced-motion) [contenteditable="true"] {
+  body.landing-cursor-active:not(.reduced-motion) input,
+  body.landing-cursor-active:not(.reduced-motion) textarea,
+  body.landing-cursor-active:not(.reduced-motion) select,
+  body.landing-cursor-active:not(.reduced-motion) [contenteditable="true"] {
     cursor: text !important;
   }
+}
+
+/* Ensure native cursor is fully available and functional on all other pages */
+body:not(.landing-cursor-active),
+body:not(.landing-cursor-active) * {
+  cursor: auto;
+}
+body:not(.landing-cursor-active) a,
+body:not(.landing-cursor-active) button,
+body:not(.landing-cursor-active) [role="button"],
+body:not(.landing-cursor-active) input[type="submit"],
+body:not(.landing-cursor-active) input[type="button"],
+body:not(.landing-cursor-active) select,
+body:not(.landing-cursor-active) .cursor-pointer {
+  cursor: pointer !important;
+}
+body:not(.landing-cursor-active) input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),
+body:not(.landing-cursor-active) textarea,
+body:not(.landing-cursor-active) [contenteditable="true"] {
+  cursor: text !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
