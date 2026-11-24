@@ -147,7 +147,13 @@ export default function RootLayout({
               <ScrollProgress />
               <CommandPalette />
               <Header />
-              <main id="main-content" role="main" tabIndex={-1} className="flex-1 w-full relative focus:outline-none">
+              <main
+                id="main-content"
+                role="main"
+                tabIndex={-1}
+                suppressHydrationWarning
+                className="flex-1 w-full relative focus:outline-none"
+              >
                 <PageTransition>{children}</PageTransition>
               </main>
               <Footer />

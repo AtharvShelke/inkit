@@ -251,6 +251,10 @@ export function IntroController({ onIntroComplete }: { onIntroComplete?: () => v
         clearTimeout(failsafeTimer);
         cancelAnimationFrame(animId);
         setChromeReady();
+        if (mainEl) {
+          mainEl.removeAttribute('inert');
+          mainEl.removeAttribute('aria-hidden');
+        }
       };
     }
 
@@ -442,6 +446,10 @@ export function IntroController({ onIntroComplete }: { onIntroComplete?: () => v
       cancelAnimationFrame(animId);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       setChromeReady();
+      if (mainEl) {
+        mainEl.removeAttribute('inert');
+        mainEl.removeAttribute('aria-hidden');
+      }
     };
   }, [isDone, onIntroComplete]);
 
