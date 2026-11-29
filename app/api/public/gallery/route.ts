@@ -1,14 +1,17 @@
-import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
+import { NextRequest, NextResponse } from 'next/server';
+import { getGalleryItems, getLifeAtInkitEvents } from '@/lib/content';
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
-    const items = await prisma.galleryItem.findMany({
-      where: { enable: true },
-      orderBy: { displayOrder: 'asc' },
-    });
+    const mode = req.nextUrl.searchParams.get('mode');
+    if (mode === 'unified') {
+      const [photos, albums] = await Promise.all([getGalleryItems(), getLifeAtInkitEvents()]);
+      return NextResponse.json({ photos, albums });
+    }
+
+    const items = await getGalleryItems();
     return NextResponse.json(items);
-  } catch (err: any) {
+  } catch (err) {
     console.error('Failed to fetch gallery items:', err);
     return NextResponse.json({ error: 'Failed to fetch gallery items' }, { status: 500 });
   }

@@ -198,8 +198,6 @@ h2,
 }
 
 .slide-title {
-  transform: translateY(var(--parallax-y, 0px));
-  will-change: transform;
   user-select: none;
 }
 
@@ -782,6 +780,28 @@ body:not(.landing-cursor-active) [contenteditable="true"] {
   }
 }
 
+/* Subtle cosmic drift for distant nebula & stardust */
+@keyframes cosmicDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-1.2%, 0.8%, 0) scale(1.03);
+  }
+}
+
+@keyframes stardustDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-0.8%, -0.6%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 /* ============================================================
    PHASE B: TYPOGRAPHY & KINETIC TYPE SYSTEM (§B1 - §B4)
    ============================================================ */
@@ -798,15 +818,7 @@ body:not(.landing-cursor-active) [contenteditable="true"] {
 .word {
   display: inline-block;
   white-space: nowrap;
-  will-change: transform, opacity, filter;
-}
-
-.char {
-  display: inline-block;
   will-change: transform, opacity;
-  transform: translateY(calc(0px - var(--lift, 0px)));
-  color: color-mix(in srgb, #65DCD0 calc(var(--lift-tint, 0) * 100%), #F4F7FA);
-  transition: transform 0.12s ease-out, color 0.12s ease-out;
 }
 
 /* B3: Lead and Body scale tokens */
@@ -856,20 +868,14 @@ body:not(.landing-cursor-active) [contenteditable="true"] {
 
 [data-state="idle"] .word {
   opacity: 0;
-  transform: translateY(105%);
-  filter: blur(10px);
-}
-
-[data-state="idle"] .char {
-  opacity: 0;
-  transform: translateY(0.12em);
+  transform: translateY(14px);
 }
 
 [data-state="idle"] .slide-desc,
 [data-state="idle"] .chapter-lead,
 [data-state="idle"] .chapter-body {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(16px);
 }
 
 [data-state="idle"] .chapter-item-row,
@@ -877,67 +883,67 @@ body:not(.landing-cursor-active) [contenteditable="true"] {
 [data-state="idle"] .stat-tile,
 [data-state="idle"] .product-card-link {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(12px);
 }
 
 [data-state="idle"] .chapter-actions,
 [data-state="idle"] .chapter-bottom-cue {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(10px);
 }
 
-/* ENTERING: Word masks up from 105% + blur(10px) + opacity 0 -> rest (0.9s cubic-bezier(0.16,1,0.3,1)) */
+/* ENTERING: Restrained Apple-like mask-up reveal (cubic-bezier(0.16, 1, 0.3, 1)) */
 [data-state="entering"] {
   opacity: 1;
   pointer-events: auto;
 }
 
-[data-state="entering"] .word {
+[data-state="entering"] .word,
+[data-state="active"] .word {
   opacity: 1;
   transform: translateY(0);
-  filter: blur(0);
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-              filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--word-delay, 0s);
-}
-
-[data-state="entering"] .char {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(var(--word-delay, 0s) + var(--char-delay, 0s));
 }
 
 [data-state="entering"] .slide-desc,
 [data-state="entering"] .chapter-lead,
-[data-state="entering"] .chapter-body {
+[data-state="entering"] .chapter-body,
+[data-state="active"] .slide-desc,
+[data-state="active"] .chapter-lead,
+[data-state="active"] .chapter-body {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: 0.25s;
+  transition: opacity 0.58s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.58s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 0.16s;
 }
 
 [data-state="entering"] .chapter-item-row,
 [data-state="entering"] .service-row,
 [data-state="entering"] .stat-tile,
-[data-state="entering"] .product-card-link {
+[data-state="entering"] .product-card-link,
+[data-state="active"] .chapter-item-row,
+[data-state="active"] .service-row,
+[data-state="active"] .stat-tile,
+[data-state="active"] .product-card-link {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(0.35s + var(--item-delay, 0s));
+  transition: opacity 0.54s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.54s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(0.24s + var(--item-delay, 0s));
 }
 
 [data-state="entering"] .chapter-actions,
-[data-state="entering"] .chapter-bottom-cue {
+[data-state="entering"] .chapter-bottom-cue,
+[data-state="active"] .chapter-actions,
+[data-state="active"] .chapter-bottom-cue {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: 0.5s;
+  transition: opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 0.34s;
 }
 
 /* ACTIVE: Full rest state, guaranteed filter: none */
@@ -946,31 +952,7 @@ body:not(.landing-cursor-active) [contenteditable="true"] {
   pointer-events: auto;
 }
 
-[data-state="active"] .word {
-  opacity: 1;
-  transform: translateY(0);
-  filter: none !important;
-}
-
-[data-state="active"] .char {
-  opacity: 1;
-  filter: none !important;
-}
-
-[data-state="active"] .slide-desc,
-[data-state="active"] .chapter-lead,
-[data-state="active"] .chapter-body,
-[data-state="active"] .chapter-item-row,
-[data-state="active"] .service-row,
-[data-state="active"] .stat-tile,
-[data-state="active"] .product-card-link,
-[data-state="active"] .chapter-actions,
-[data-state="active"] .chapter-bottom-cue {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* EXITING: 0.35s words rise -16px, fade, blur 4px */
+/* EXITING: 0.28s words rise -10px and fade cleanly */
 [data-state="exiting"] {
   opacity: 1;
   pointer-events: none;
@@ -978,17 +960,10 @@ body:not(.landing-cursor-active) [contenteditable="true"] {
 
 [data-state="exiting"] .word {
   opacity: 0;
-  transform: translateY(-16px);
-  filter: blur(4px);
-  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              filter 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(-10px);
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--exit-delay, 0s);
-}
-
-[data-state="exiting"] .char {
-  opacity: 0;
-  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-state="exiting"] .slide-desc,

@@ -11,12 +11,12 @@ import { getInterpolatedStage } from './stage';
 // Rescaled orbit radii (§C4) so outermost orbit stays strictly inside 0.46*W of root centre
 export const RESCALED_ORBIT_RADII = [1.40, 1.55, 1.70, 1.82];
 
-// Satellite orbital parameters (distinct speeds, directions, base angles & slow idle drift)
+// Satellite orbital parameters (distinct speeds, directions, base angles & lively idle drift)
 export const SATELLITE_ORBIT_CONFIGS = [
-  { baseAngle: 0.35, speed: 3.8, dir: 1, idleDrift: 0.14 },    // 0: Customer Experience
-  { baseAngle: 2.10, speed: 3.2, dir: -1, idleDrift: -0.11 },  // 1: Core ERP & Platform
-  { baseAngle: 3.85, speed: 4.5, dir: 1, idleDrift: 0.16 },    // 2: People & Workforce
-  { baseAngle: 5.30, speed: 3.6, dir: -1, idleDrift: -0.12 },  // 3: Data, AI & Supply Chain
+  { baseAngle: 0.35, speed: 3.8, dir: 1, idleDrift: 0.22 },    // 0: Customer Experience
+  { baseAngle: 2.10, speed: 3.2, dir: -1, idleDrift: -0.18 },  // 1: Core ERP & Platform
+  { baseAngle: 3.85, speed: 4.5, dir: 1, idleDrift: 0.25 },    // 2: People & Workforce
+  { baseAngle: 5.30, speed: 3.6, dir: -1, idleDrift: -0.19 },  // 3: Data, AI & Supply Chain
 ];
 
 // Store current world positions of satellites for camera focus and QA bridge
@@ -146,8 +146,8 @@ export function Satellites() {
 
   const isDebugFront = typeof window !== 'undefined' && window.location.search.includes('debug=planetfront');
 
-  // C5: Ribbon width 0.008 world units (was 0.038)
-  const ribbonWidth = 0.008;
+  // C5: Crisp orbital ribbon width
+  const ribbonWidth = 0.013;
 
   // Ring geometries
   const ringGeometries = useMemo(() => {
@@ -211,8 +211,8 @@ export function Satellites() {
             float inTextZone = step(uTextZone.x, screenUV.x) * step(screenUV.x, uTextZone.y);
             float textZoneFade = mix(1.0, 0.12, inTextZone);
 
-            float alpha = uOpacity * nearFade * textZoneFade * (1.0 + pulse * 1.5);
-            vec3 finalColor = uColor + vec3(pulse * 0.4);
+            float alpha = uOpacity * nearFade * textZoneFade * (1.0 + pulse * 2.2);
+            vec3 finalColor = uColor + vec3(pulse * 0.65);
 
             gl_FragColor = vec4(finalColor, alpha);
           }
@@ -238,7 +238,7 @@ export function Satellites() {
       return new THREE.MeshPhysicalMaterial({
         color: new THREE.Color(fam.color),
         emissive: new THREE.Color(fam.color),
-        emissiveIntensity: 0.8,
+        emissiveIntensity: 1.15,
         metalness: 0.6,
         roughness: 0.25,
         clearcoat: 1.0,
@@ -253,18 +253,18 @@ export function Satellites() {
     });
   }, [glyphTextures]);
 
-  // C4: Apparent size 2.2-3.2% of viewport height
-  const sphereGeometry = useMemo(() => new THREE.SphereGeometry(0.065, 32, 32), []);
+  // C4: Prominent orbiting satellite spheres & soft radial halos
+  const sphereGeometry = useMemo(() => new THREE.SphereGeometry(0.082, 32, 32), []);
 
-  // Halo geometry (<= 2x radius -> radius 0.12)
-  const haloGeometry = useMemo(() => new THREE.PlaneGeometry(0.24, 0.24), []);
+  // Halo geometry
+  const haloGeometry = useMemo(() => new THREE.PlaneGeometry(0.34, 0.34), []);
   const haloMaterial = useMemo(() => {
     return new THREE.MeshBasicMaterial({
       map: haloTexture,
       transparent: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
-      opacity: 0.35,
+      opacity: 0.52,
     });
   }, [haloTexture]);
 
@@ -388,6 +388,8 @@ export function Satellites() {
       const posZ = planeZ * Math.cos(incRad);
 
       mesh.position.set(posX, posY, posZ);
+      mesh.rotation.y += clampedDelta * (0.85 * orbCfg.dir);
+      mesh.rotation.x = Math.sin(elapsed * 0.65 + idx * 1.4) * 0.25;
       mesh.getWorldPosition(satelliteWorldPositions[idx]);
 
       // C4: Camera plane guard (never closer than 0.8*D to camera plane -> z_world <= 1.4)
@@ -418,22 +420,22 @@ export function Satellites() {
 
       // Emissive & satellite opacity (§C4 & §C5: fade to <= 15% in text zone)
       const targetOpacity = inTextZone ? 0.15 : 1.0;
-      const targetEmissive = inTextZone ? 0.12 : (isFocused ? 1.6 : isHovered ? 1.3 : 0.8);
+      const targetEmissive = inTextZone ? 0.15 : (isFocused ? 1.9 : isHovered ? 1.6 : 1.15);
 
       mat.opacity = THREE.MathUtils.lerp(mat.opacity, targetOpacity, 0.1);
       mat.emissiveIntensity = THREE.MathUtils.lerp(mat.emissiveIntensity, targetEmissive, 0.1);
 
       if (haloMesh) {
-        const targetHaloOpacity = inTextZone ? 0.0 : (isFocused ? 0.6 : isHovered ? 0.55 : 0.3);
+        const targetHaloOpacity = inTextZone ? 0.0 : (isFocused ? 0.85 : isHovered ? 0.75 : 0.52);
         haloMaterial.opacity = THREE.MathUtils.lerp(haloMaterial.opacity, targetHaloOpacity, 0.1);
       }
 
-      // Ring opacity: 100% when focused, 90% when hovered, 25% when other is focused, else 35%
-      let targetRingOpacity = 0.35;
+      // Ring opacity: 100% when focused, 90% when hovered, 35% when other is focused, else 55%
+      let targetRingOpacity = 0.55;
       if (isHovered) {
-        targetRingOpacity = 0.90;
+        targetRingOpacity = 0.92;
       } else if (focusedBeat !== -1) {
-        targetRingOpacity = isFocused ? 1.0 : 0.25;
+        targetRingOpacity = isFocused ? 1.0 : 0.35;
       }
       ringMat.uniforms.uOpacity.value = THREE.MathUtils.lerp(ringMat.uniforms.uOpacity.value, targetRingOpacity, 0.1);
     });

@@ -4,10 +4,9 @@ import React, { useMemo, useRef, useEffect } from 'react';
 import * as THREE from 'three';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 import * as BufferGeometryUtils from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { FINGERPRINT_RIDGES } from '@/components/brand/FingerprintMark';
 import { scrollDirector } from './ScrollDirector';
-import { getInterpolatedStage } from './stage';
 
 // Helper to compute distance from 2D point to line segment for curvilinear crowning
 function distToSegment(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
@@ -50,13 +49,13 @@ function createFingerprintCoreGeometry(): THREE.BufferGeometry | null {
 
     if (shapes.length > 0) {
       const geom = new THREE.ExtrudeGeometry(shapes, {
-        depth: 0.36,
+        depth: 0.42,
         bevelEnabled: true,
-        bevelSegments: 3,
+        bevelSegments: 6,
         steps: 1,
-        bevelSize: 0.12,
-        bevelThickness: 0.14,
-        curveSegments: 24,
+        bevelSize: 0.14,
+        bevelThickness: 0.18,
+        curveSegments: 36,
       });
 
       const mergedGeom = BufferGeometryUtils.mergeVertices(geom, 1e-4);
@@ -150,9 +149,9 @@ function createFingerprintCoreGeometry(): THREE.BufferGeometry | null {
             if (minDist < 0.008) break;
           }
         }
-        normDist = Math.min(1.0, minDist / 0.045);
-        const arch = Math.sin(normDist * Math.PI * 0.5);
-        crownElevation = arch * 0.36 * heightMultiplier;
+        normDist = Math.min(1.0, minDist / 0.048);
+        const arch = Math.pow(Math.sin(normDist * Math.PI * 0.5), 0.85);
+        crownElevation = arch * 0.40 * heightMultiplier;
       }
 
       // Micro-nuance
@@ -167,25 +166,25 @@ function createFingerprintCoreGeometry(): THREE.BufferGeometry | null {
       if (finalZ > maxZ) maxZ = finalZ;
     }
 
-    // Pass 2: interpolate vertex color from rich emerald groove -> signature brand teal -> luminous cyan -> radiant energized mint
+    // Pass 2: interpolate vertex color from deep obsidian-emerald groove -> brushed teal -> signature brand teal -> crisp mint-silver crest
     const rangeZ = Math.max(0.1, maxZ - minZ);
-    const darkGroove = new THREE.Color('#0A6A62'); // Deep saturated emerald-teal
-    const midEmerald = new THREE.Color('#22A9A2'); // Signature brand teal
-    const brightMint = new THREE.Color('#42D9CC'); // Radiant cyan-teal
-    const crestGlow  = new THREE.Color('#A2FFF7'); // Luminous energized mint glow (vibrant, not washed out grey)
+    const darkGroove = new THREE.Color('#042422'); // Deep obsidian-emerald for sculpted crevice contrast
+    const midEmerald = new THREE.Color('#0F6E68'); // Rich brushed teal body
+    const brightMint = new THREE.Color('#22A9A2'); // Signature brand teal
+    const crestGlow  = new THREE.Color('#84FFF3'); // Crisp luminous mint-silver crest
 
     for (let i = 0; i < vertexCount; i++) {
       const tZ = (computedZ[i] - minZ) / rangeZ;
-      const tCombined = tZ * 0.65 + computedNormDist[i] * 0.35;
+      const tCombined = tZ * 0.62 + computedNormDist[i] * 0.38;
       crestFactors[i] = tCombined;
 
       const c = new THREE.Color();
-      if (tCombined < 0.25) {
-        c.copy(darkGroove).lerp(midEmerald, tCombined / 0.25);
-      } else if (tCombined < 0.75) {
-        c.copy(midEmerald).lerp(brightMint, (tCombined - 0.25) / 0.50);
+      if (tCombined < 0.30) {
+        c.copy(darkGroove).lerp(midEmerald, tCombined / 0.30);
+      } else if (tCombined < 0.72) {
+        c.copy(midEmerald).lerp(brightMint, (tCombined - 0.30) / 0.42);
       } else {
-        c.copy(brightMint).lerp(crestGlow, (tCombined - 0.75) / 0.25);
+        c.copy(brightMint).lerp(crestGlow, (tCombined - 0.72) / 0.28);
       }
       colors[i * 3] = c.r;
       colors[i * 3 + 1] = c.g;
@@ -221,16 +220,91 @@ function createFingerprintCoreGeometry(): THREE.BufferGeometry | null {
 const _tmpWorldPos = new THREE.Vector3();
 const _tmpEdgePos = new THREE.Vector3();
 
+// Procedural studio softbox environment map for crisp metallic & clearcoat reflections
+function createStudioEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture | null {
+  if (typeof window === 'undefined') return null;
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  pmrem.compileEquirectangularShader();
+
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color('#020608');
+
+  const panelGeom = new THREE.PlaneGeometry(1, 1);
+  const panels: {
+    color: string;
+    intensity: number;
+    pos: [number, number, number];
+    scale: [number, number, number];
+  }[] = [
+    // Primary overhead-left studio softbox for crisp specular catchlights
+    { color: '#ffffff', intensity: 6.5, pos: [-4.5, 5.5, 4.0], scale: [6.0, 2.2, 1] },
+    // Secondary high-right rim strip
+    { color: '#a8fff6', intensity: 4.5, pos: [5.5, 2.5, -3.5], scale: [2.0, 7.0, 1] },
+    // Deep teal side bounce
+    { color: '#22a9a2', intensity: 2.8, pos: [-6.0, -1.5, -2.5], scale: [3.5, 6.0, 1] },
+    // Subtle warm-ivory lower kicker for tonal separation
+    { color: '#ffe6c7', intensity: 1.4, pos: [3.0, -5.5, 3.5], scale: [5.0, 1.8, 1] },
+    // Overhead zenith strip
+    { color: '#e6fffc', intensity: 3.5, pos: [0, 7.0, 0], scale: [8.0, 2.5, 1] },
+  ];
+
+  const createdMaterials: THREE.MeshBasicMaterial[] = [];
+  panels.forEach((p) => {
+    const c = new THREE.Color(p.color).multiplyScalar(p.intensity);
+    const mat = new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide });
+    createdMaterials.push(mat);
+    const mesh = new THREE.Mesh(panelGeom, mat);
+    mesh.position.set(...p.pos);
+    mesh.scale.set(...p.scale);
+    mesh.lookAt(0, 0, 0);
+    envScene.add(mesh);
+  });
+
+  const renderTarget = pmrem.fromScene(envScene, 0.035);
+  panelGeom.dispose();
+  createdMaterials.forEach((m) => m.dispose());
+  pmrem.dispose();
+
+  return renderTarget.texture;
+}
+
+// Procedural soft radial aura texture for the planet's subtle atmospheric glow
+function createPlanetGlowTexture(): THREE.CanvasTexture | null {
+  if (typeof document === 'undefined') return null;
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  const grad = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grad.addColorStop(0.0, 'rgba(126, 255, 243, 0.34)');
+  grad.addColorStop(0.35, 'rgba(34, 169, 162, 0.16)');
+  grad.addColorStop(0.7, 'rgba(15, 110, 104, 0.045)');
+  grad.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 128, 128);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 export interface PlanetProps {
   yaw?: number;
   pitch?: number;
 }
 
 export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
+  const { gl } = useThree();
   const pivotRef = useRef<THREE.Group>(null);
   const innerGroupRef = useRef<THREE.Group>(null);
   const sphereMeshRef = useRef<THREE.Mesh>(null);
   const ridgeMeshRef = useRef<THREE.Mesh>(null);
+  const glowSpriteRef = useRef<THREE.Sprite>(null);
+  const easedScrollRef = useRef(0);
   const uniformsRef = useRef<{
     uTime: { value: number };
     uPulseAmp: { value: number };
@@ -289,22 +363,42 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
   // 2. Volumetric Sculpted Fingerprint Core Geometry (Centered at 0, 0, 0)
   const ridgeGeometry = useMemo(() => createFingerprintCoreGeometry(), []);
 
-  // 3. Ridge Material with GPU Surface Self-Illumination (Physical ceramic-glass with authentic vertexColors)
+  // 2b. Procedural Studio Environment Map for crisp metallic & clearcoat reflections
+  const studioEnvMap = useMemo(() => createStudioEnvMap(gl), [gl]);
+
+  // 2c. Soft atmospheric radial glow sprite behind the sculpted core
+  const glowTexture = useMemo(() => createPlanetGlowTexture(), []);
+  const glowMaterial = useMemo(() => {
+    return new THREE.SpriteMaterial({
+      map: glowTexture,
+      color: new THREE.Color('#54F0E4'),
+      transparent: true,
+      opacity: 0.55,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: true,
+    });
+  }, [glowTexture]);
+
+  // 3. Ridge Material: Precision-machined anodized titanium + optical clearcoat + subtle biometric crest glow
   const ridgeMaterial = useMemo(() => {
     const mat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#22A9A2'),
+      color: new THREE.Color('#1FA8A0'),
       vertexColors: true,
-      roughness: 0.28,
-      metalness: 0.0,
-      clearcoat: 0.0,
-      clearcoatRoughness: 0.0,
-      sheen: 0.90,
-      sheenColor: new THREE.Color('#7EFFF3'),
-      sheenRoughness: 0.20,
-      specularIntensity: 0.85,
-      specularColor: new THREE.Color('#A2FFF7'),
+      metalness: 0.82,
+      roughness: 0.18,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.06,
+      iridescence: 0.42,
+      iridescenceIOR: 1.45,
+      iridescenceThicknessRange: [180, 420],
+      sheen: 0.0,
+      specularIntensity: 1.0,
+      specularColor: new THREE.Color('#D8FFF9'),
+      envMap: studioEnvMap,
+      envMapIntensity: 2.1,
       emissive: new THREE.Color('#22A9A2'),
-      emissiveIntensity: 2.2,
+      emissiveIntensity: 0.78,
       side: THREE.DoubleSide,
       transparent: false,
       depthWrite: true,
@@ -349,7 +443,20 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
         `
       );
 
-      // In emissive fragment chunk: enhance authentic self-illumination with geometry-attached wave, glass shimmer and rim glow
+      // Subtle concentric micro-machined grain in roughness so metallic reflections feel tactile, not CG-flat
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <roughnessmap_fragment>',
+        /* glsl */ `
+        #include <roughnessmap_fragment>
+        float radialCoord = length(vLocalPosition.xy);
+        float microGrain = sin(radialCoord * 140.0 + vLocalPosition.z * 80.0) * 0.032
+                         + sin((vLocalPosition.x - vLocalPosition.y) * 95.0) * 0.018;
+        float crestPolish = smoothstep(0.45, 0.92, vCrestFactor) * 0.05;
+        roughnessFactor = clamp(roughnessFactor + microGrain - crestPolish, 0.07, 0.36);
+        `
+      );
+
+      // In emissive fragment chunk: keep grooves dark & sculptural; localize subtle biometric glow to crests & Fresnel rim
       shader.fragmentShader = shader.fragmentShader.replace(
         '#include <emissivemap_fragment>',
         /* glsl */ `
@@ -362,71 +469,55 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
         #endif
 
         // --- 1. GEOMETRY-ATTACHED LOCAL COORDINATE DYNAMICS ---
-        // Coordinates are strictly in local mesh space, perfectly attached to geometry during rotation & drag
         float localRadius = length(vLocalPosition.xy);
         float localAngle = atan(vLocalPosition.y, vLocalPosition.x);
 
         // --- 2. ORGANIC BIOMETRIC PULSE & BREATHING CYCLE ---
-        // Primary deep breathing (~3.6s cycle) + subtle secondary harmonic
         float breathPrimary = sin(uTime * 1.74) * 0.5 + 0.5;
         float breathHarmonic = sin(uTime * 3.48 + 0.6) * 0.25;
         float breathingPulse = clamp(breathPrimary + breathHarmonic, 0.0, 1.0);
 
         // Curvilinear energy ripple traveling outward along the fingerprint loops
         float spiralPhase = localRadius * 7.2 - uTime * 2.2 + sin(localAngle * 2.0) * 0.75;
-        float energyWave = pow(sin(spiralPhase) * 0.5 + 0.5, 2.6);
+        float energyWave = pow(sin(spiralPhase) * 0.5 + 0.5, 3.0);
 
         // Subtle per-ridge phase variation
         float ridgeStagger = sin(vRidgeIndex * 0.42 + uTime * 1.6) * 0.5 + 0.5;
 
-        // Combined organic pulse modulated by scroll/interaction pulse amplitude
-        float combinedPulse = mix(breathingPulse, energyWave, 0.40) * 0.65 + ridgeStagger * 0.15;
-        float surfacePulse = 0.70 + combinedPulse * (0.50 * uPulseAmp);
+        float combinedPulse = mix(breathingPulse, energyWave, 0.45) * 0.70 + ridgeStagger * 0.15;
+        float surfacePulse = 0.55 + combinedPulse * (0.55 * uPulseAmp);
 
-        // --- 3. SUBTLE CRYSTALLINE / GLASS LIGHT VARIATION ---
-        // Subtle optical shimmer across physical facets in local space
-        float shimmerA = sin(vLocalPosition.x * 14.0 + vLocalPosition.y * 12.0 + vLocalPosition.z * 16.0 + uTime * 0.9);
-        float shimmerB = cos(vLocalPosition.y * 18.0 - vLocalPosition.x * 10.0 - uTime * 0.7);
-        float glassShimmer = (shimmerA * 0.5 + shimmerB * 0.5) * 0.12 + 0.94; // Subtle 0.82 - 1.06 micro-variation
-
-        // --- 4. PRESERVE DEEP EMERALD GROOVES & BOOST CREST LUMINANCE ---
-        // Combine aCrestFactor with native vertexColor green channel for 100% resilient GPU interpolation
+        // --- 3. PRESERVE DEEP SCULPTED GROOVES & LOCALIZED CREST LUMINESCENCE ---
         float effectiveCrest = clamp(max(vCrestFactor, (baseVertexColor.g - 0.32) / 0.65), 0.0, 1.0);
 
-        // Deep groove threshold: bottoms remain rich emerald for sculptural 3D depth, never unlit black
-        float grooveShadow = smoothstep(0.05, 0.45, effectiveCrest);
-        // Crest highlight threshold: ridge tops emit vibrant electric cyan/mint energy
-        float crestPeak = smoothstep(0.35, 0.88, effectiveCrest);
+        // Crevices stay near-zero emissive so PBR shadows & metallic reflections define the 3D relief
+        float crestMask = smoothstep(0.42, 0.90, effectiveCrest);
+        vec3 deepEmeraldFloor = vec3(0.015, 0.11, 0.10);
+        vec3 radiantMint = vec3(0.54, 1.0, 0.95);
 
-        vec3 deepEmeraldTone = vec3(0.04, 0.45, 0.40); // Rich luminous emerald groove floor (#0A7366)
-        vec3 radiantMint = vec3(0.62, 1.0, 0.96);       // #9EFFF5 energized mint highlights
-
-        // Layered emissive surface illumination with guaranteed baseline so the core never blacks out
         vec3 ridgeEmissive = mix(
-          deepEmeraldTone,
-          mix(baseVertexColor * 1.35, radiantMint, crestPeak * 0.75),
-          grooveShadow * 0.82 + 0.18
+          deepEmeraldFloor,
+          mix(baseVertexColor * 1.05, radiantMint, crestMask * 0.70),
+          crestMask
         );
 
-        // Apply organic breathing pulse, local wave & glass shimmer directly to the surface
-        ridgeEmissive *= (surfacePulse * glassShimmer);
+        ridgeEmissive *= surfacePulse;
 
-        // --- 5. CONTROLLED GEOMETRIC RIM HIGHLIGHTS ---
-        // Grazing Fresnel rim highlight strictly pinned to ridge silhouettes (zero spill into background)
-        // Uses abs(dot) to support DoubleSide geometry when yawed
+        // --- 4. CRISP FRESNEL EDGE CATCHLIGHT ---
         float NdotV = abs(dot(normal, normalize(-vViewPosition)));
-        float rimFactor = pow(1.0 - clamp(NdotV, 0.0, 1.0), 2.2);
-        vec3 controlledRimGlow = radiantMint * (rimFactor * (0.60 + 0.40 * effectiveCrest) * surfacePulse);
+        float rimFactor = pow(1.0 - clamp(NdotV, 0.0, 1.0), 2.8);
+        vec3 controlledRimGlow = radiantMint * (rimFactor * (0.40 + 0.60 * effectiveCrest) * surfacePulse * 0.92);
 
-        // --- 6. ADDITIVE SELF-EMISSIVE CORE RADIANCE ---
-        totalEmissiveRadiance = ridgeEmissive * 1.85 + controlledRimGlow;
+        // --- 5. REFINED INTERNAL RADIANCE (NEVER WASHES OUT PBR SHADING) ---
+        float emissiveScale = max(0.35, length(emissive) * 1.45);
+        totalEmissiveRadiance = ridgeEmissive * emissiveScale + controlledRimGlow;
         `
       );
     };
 
-    mat.customProgramCacheKey = () => 'inkit-fingerprint-core-v7';
+    mat.customProgramCacheKey = () => 'inkit-fingerprint-core-v8';
     return mat;
-  }, []);
+  }, [studioEnvMap]);
 
   // Signal planet readiness, handle intro ignition & global drag release
   useEffect(() => {
@@ -438,7 +529,7 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
 
     const handleIgnite = () => {
       if (ridgeMaterial instanceof THREE.MeshPhysicalMaterial) {
-        ridgeMaterial.emissiveIntensity = 3.2;
+        ridgeMaterial.emissiveIntensity = 1.85;
         uniformsRef.current.uPulseAmp.value = 2.4;
 
         const startTime = performance.now();
@@ -446,7 +537,7 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
         const decay = () => {
           const now = performance.now();
           const p = Math.min(1.0, (now - startTime) / duration);
-          ridgeMaterial.emissiveIntensity = 3.2 - p * (3.2 - 1.85);
+          ridgeMaterial.emissiveIntensity = 1.85 - p * (1.85 - 0.78);
           if (p < 1.0) {
             requestAnimationFrame(decay);
           }
@@ -487,8 +578,8 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
 
       drag.velYaw = dx * 0.005;
       drag.velPitch = dy * 0.005;
-      drag.dragYaw += drag.velYaw;
-      drag.dragPitch = Math.max(-0.6, Math.min(0.6, drag.dragPitch + drag.velPitch));
+      drag.dragYaw = Math.max(-0.5, Math.min(0.5, drag.dragYaw + drag.velYaw));
+      drag.dragPitch = Math.max(-0.5, Math.min(0.5, drag.dragPitch + drag.velPitch));
 
       drag.lastX = e.clientX;
       drag.lastY = e.clientY;
@@ -505,13 +596,13 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
       // Click with no drag -> radial ridge ripple wave
       if (!drag.hasMoved) {
         if (ridgeMaterial instanceof THREE.MeshPhysicalMaterial) {
-          ridgeMaterial.emissiveIntensity = 3.0;
+          ridgeMaterial.emissiveIntensity = 1.75;
           uniformsRef.current.uPulseAmp.value = 2.4;
           const startTime = performance.now();
           const decay = () => {
             const now = performance.now();
             const p = Math.min(1.0, (now - startTime) / 800);
-            ridgeMaterial.emissiveIntensity = 3.0 - p * (3.0 - 1.85);
+            ridgeMaterial.emissiveIntensity = 1.75 - p * (1.75 - 0.78);
             if (p < 1.0) {
               requestAnimationFrame(decay);
             }
@@ -554,8 +645,8 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
       }
       drag.velYaw = dx * 0.005;
       drag.velPitch = dy * 0.005;
-      drag.dragYaw += drag.velYaw;
-      drag.dragPitch = Math.max(-0.6, Math.min(0.6, drag.dragPitch + drag.velPitch));
+      drag.dragYaw = Math.max(-0.5, Math.min(0.5, drag.dragYaw + drag.velYaw));
+      drag.dragPitch = Math.max(-0.5, Math.min(0.5, drag.dragPitch + drag.velPitch));
       drag.lastX = touch.clientX;
       drag.lastY = touch.clientY;
       drag.idleTimer = 0;
@@ -591,8 +682,11 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
       sphereGeometry.dispose();
       ridgeGeometry?.dispose();
       ridgeMaterial.dispose();
+      studioEnvMap?.dispose();
+      glowMaterial.dispose();
+      glowTexture?.dispose();
     };
-  }, [sphereMaterial, sphereGeometry, ridgeGeometry, ridgeMaterial]);
+  }, [sphereMaterial, sphereGeometry, ridgeGeometry, ridgeMaterial, studioEnvMap, glowMaterial, glowTexture]);
 
   // Frame update
   useFrame((state, delta) => {
@@ -621,8 +715,8 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
     if (!drag.isDragging) {
       drag.velYaw *= 0.92;
       drag.velPitch *= 0.92;
-      drag.dragYaw += drag.velYaw;
-      drag.dragPitch += drag.velPitch;
+      drag.dragYaw = Math.max(-0.5, Math.min(0.5, drag.dragYaw + drag.velYaw));
+      drag.dragPitch = Math.max(-0.5, Math.min(0.5, drag.dragPitch + drag.velPitch));
 
       // Spring back to chapter preset 1.2s after release
       const timeSinceRelease = performance.now() - drag.lastReleaseTime;
@@ -635,12 +729,28 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
       }
     }
 
-    const { mouseY, footerProgress } = scrollDirector.state;
-    const isMobile = window.innerWidth < 768;
-    const stage = getInterpolatedStage(currentScroll, isMobile, footerProgress);
-    const drift = Math.sin(elapsed * 0.1) * 0.05;
-    const targetYaw = (stage.yawDeg * Math.PI) / 180 + drift + yaw;
-    const targetPitch = (stage.pitchDeg * Math.PI) / 180 + (mouseY || 0) * 0.15 + pitch;
+    const { mouseX, mouseY, footerProgress } = scrollDirector.state;
+
+    // Sync eased scroll with Satellites.tsx (damp = 6.0) for unified, continuous circular tilt
+    easedScrollRef.current = THREE.MathUtils.damp(easedScrollRef.current, currentScroll, 6.0, clampedDelta);
+    const easedScroll = easedScrollRef.current;
+
+    // Continuous circular precession synced to scroll (2 smooth revolutions, zero ping-pong reversals)
+    const scrollAngle = easedScroll * Math.PI * 4;
+    const rampIn = THREE.MathUtils.smoothstep(easedScroll, 0.0, 0.06);
+    const rampOut = 1.0 - THREE.MathUtils.smoothstep(easedScroll, 0.90, 1.0);
+    const footerFade = 1.0 - THREE.MathUtils.smoothstep(footerProgress, 0.0, 0.5);
+    const tiltEnvelope = rampIn * rampOut * footerFade;
+
+    const scrollYaw = Math.sin(scrollAngle) * 0.32 * tiltEnvelope;
+    const scrollPitch = -Math.cos(scrollAngle) * 0.17 * tiltEnvelope;
+
+    // Subtle continuous circular idle motion so the sculpted core never feels static
+    const idleYaw = Math.sin(elapsed * 0.45) * 0.045;
+    const idlePitch = Math.cos(elapsed * 0.45) * 0.025;
+
+    const targetYaw = scrollYaw + idleYaw + (mouseX || 0) * 0.08 + yaw;
+    const targetPitch = scrollPitch + idlePitch + (mouseY || 0) * 0.12 + pitch;
 
     if (pivotRef.current) {
       pivotRef.current.rotation.y = targetYaw;
@@ -652,17 +762,31 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
       innerGroupRef.current.rotation.x = drag.dragPitch;
     }
 
-    // Hover +35% emissive boost (sustaining vibrant glowing logo radiance)
+    // Hover +48% emissive boost (subtle luminous response on metallic crests)
     const activeRidgeMat = ridgeMeshRef.current?.material;
     if (activeRidgeMat instanceof THREE.MeshPhysicalMaterial) {
-      const baseEmissive = 2.2;
-      const targetEmissive = drag.isHovered ? baseEmissive * 1.35 : baseEmissive;
+      const baseEmissive = 0.78;
+      const targetEmissive = drag.isHovered ? baseEmissive * 1.48 : baseEmissive;
       const emissiveDamp = 1 - Math.exp(-10 * clampedDelta);
       activeRidgeMat.emissiveIntensity = THREE.MathUtils.lerp(
         activeRidgeMat.emissiveIntensity,
         targetEmissive,
         emissiveDamp
       );
+    }
+
+    // Subtle breathing atmospheric glow halo behind the planet core
+    if (glowSpriteRef.current) {
+      const breath = Math.sin(uniformsRef.current.uTime.value * 1.74) * 0.5 + 0.5;
+      const targetOpacity = (drag.isHovered ? 0.68 : 0.48) + breath * 0.14;
+      const spriteMat = glowSpriteRef.current.material;
+      spriteMat.opacity = THREE.MathUtils.lerp(
+        spriteMat.opacity,
+        targetOpacity,
+        1 - Math.exp(-8 * clampedDelta)
+      );
+      const s = 3.15 + breath * 0.18;
+      glowSpriteRef.current.scale.set(s, s, 1);
     }
 
     // Idle attract on Ch1 after 8s idle
@@ -741,13 +865,19 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
   return (
     <group ref={pivotRef} position={[0, 0, 0]}>
       <group ref={innerGroupRef}>
-        {/* Dedicated Local Planet Core 360° Omnidirectional Key, Rim & Fill Lights */}
-        <ambientLight color="#38E5D5" intensity={0.65} />
-        <pointLight color="#7EFFF3" intensity={14.0} distance={8} decay={1.2} position={[0, 0, 3.0]} />
-        <pointLight color="#54F0E4" intensity={8.0} distance={8} decay={1.2} position={[0, 0, -3.0]} />
-        <directionalLight color="#A2FFF7" intensity={2.2} position={[-2.5, 2.0, 3.0]} />
-        <directionalLight color="#42D9CC" intensity={2.2} position={[2.5, 1.5, 2.0]} />
-        <directionalLight color="#22A9A2" intensity={1.5} position={[0, -2.5, 1.5]} />
+        {/* Sculptural 3-point key, rim & subtle fill lighting to carve metallic relief and crevice shadows */}
+        <directionalLight color="#F0FFFD" intensity={3.2} position={[-3.0, 3.5, 4.0]} />
+        <directionalLight color="#42D9CC" intensity={2.8} position={[3.5, -1.5, -3.5]} />
+        <pointLight color="#7EFFF3" intensity={2.5} distance={8} decay={1.5} position={[0.5, 0.5, 3.2]} />
+
+        {/* Soft atmospheric radial glow behind the sculpted core */}
+        <sprite
+          ref={glowSpriteRef}
+          material={glowMaterial}
+          position={[0, 0, -0.25]}
+          scale={[3.2, 3.2, 1]}
+          renderOrder={50}
+        />
 
         {/* Planet Body (Fully Transparent Hit & Drag Shell) */}
         <mesh

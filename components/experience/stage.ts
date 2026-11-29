@@ -50,7 +50,7 @@ export const STAGE_CONFIGS: StageConfig[] = [
     cx: 0.74,
     cy: 0.52,
     diam: 0.56,
-    yawDeg: -28,
+    yawDeg: 0,
     pitchDeg: 0,
     textZone: [0.06, 0.46],
     sceneDim: 1.0,
@@ -62,7 +62,7 @@ export const STAGE_CONFIGS: StageConfig[] = [
     cx: 0.22,
     cy: 0.52,
     diam: 0.48,
-    yawDeg: 40,
+    yawDeg: 0,
     pitchDeg: 0,
     textZone: [0.50, 0.95],
     sceneDim: 1.0,
@@ -75,7 +75,7 @@ export const STAGE_CONFIGS: StageConfig[] = [
     cx: 0.76,
     cy: 0.58,
     diam: 0.52,
-    yawDeg: -40,
+    yawDeg: 0,
     pitchDeg: 0,
     textZone: [0.06, 0.48],
     sceneDim: 1.0,
@@ -87,7 +87,7 @@ export const STAGE_CONFIGS: StageConfig[] = [
     cx: 0.80,
     cy: 0.30,
     diam: 0.34,
-    yawDeg: -10,
+    yawDeg: 0,
     pitchDeg: 0,
     textZone: [0.06, 0.50],
     sceneDim: 0.7,
@@ -158,8 +158,8 @@ export const MOBILE_STAGE_CONFIG: StageConfig = {
   sceneDim: 1.0,
 };
 
-// Chapter 3 sub-beat yaw rotation presets
-export const CH3_SUB_BEAT_YAWS = [40, 90, 140, 190];
+// Chapter 3 sub-beat yaw presets (neutralized; continuous circular tilt is driven by scroll in Planet.tsx)
+export const CH3_SUB_BEAT_YAWS = [0, 0, 0, 0];
 
 /**
  * C2-continuous smootherstep polynomial: 6t^5 - 15t^4 + 10t^3

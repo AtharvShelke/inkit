@@ -1,18 +1,18 @@
-import type { Metadata } from 'next';
-import { ExperienceRoot } from '@/components/experience';
+import { Suspense } from 'react';
+import { connection } from 'next/server';
+import { ExperienceRoot } from '@/components/experience/ExperienceRoot';
+import { getHomepageData } from '@/lib/content';
 
-export const metadata: Metadata = {
-  title: 'Home - INKIT SOLUTIONS',
-  description:
-    'Global IT consultants, INK IT, enhance client performance through innovation, collaboration, and customer-centric solutions.',
-  openGraph: {
-    title: 'Home - INKIT SOLUTIONS',
-    description:
-      'Global IT consultants, INK IT, enhance client performance through innovation, collaboration, and customer-centric solutions.',
-    siteName: 'INKIT SOLUTIONS - Imprint your future',
-  },
-};
+async function HomepageWithLiveData() {
+  await connection();
+  const initialData = await getHomepageData();
+  return <ExperienceRoot initialData={initialData} />;
+}
 
 export default function HomePage() {
-  return <ExperienceRoot />;
+  return (
+    <Suspense fallback={<ExperienceRoot />}>
+      <HomepageWithLiveData />
+    </Suspense>
+  );
 }

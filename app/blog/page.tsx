@@ -1,189 +1,291 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { 
-  ArrowRight, 
-  Clock, 
-  Calendar, 
-  Search, 
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  ArrowRight,
+  Award,
   BookOpen,
+  Calendar,
+  Clock,
+  RefreshCw,
+  Search,
   X,
-  Tag
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
-import { AtmosphericBackground } from '@/components/brand';
+import { AtmosphericBackground, Eyebrow, SpatialDivider } from '@/components/brand';
+import { MaskLines } from '@/components/motion';
+import { ConsultationSection } from '@/components/ConsultationSection';
 import { MOTION } from '@/lib/motion';
-import { Eyebrow } from '@/components/brand/Eyebrow';
 
-interface BlogPostRecord {
+interface BlogRecord {
   id: string;
-  slug: string;
   title: string;
-  author: string | null;
+  slug: string;
   excerpt: string | null;
-  readingTime: string | null;
   categoryName: string | null;
   tags: string[];
+  publishDate: string | null;
+  readingTime: string | null;
+  readTime?: string | null;
+  author: string | null;
   thumbnailImage: string | null;
   mainImage: string | null;
-  publishDate: string;
   isFeatured: boolean;
 }
 
-export default function BlogPage() {
-  const [posts, setPosts] = useState<BlogPostRecord[]>([]);
-  const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+interface CategoryRecord {
+  id: string;
+  name: string;
+  slug: string;
+}
 
-  useEffect(() => {
-    async function loadBlogs() {
-      try {
-        const res = await fetch('/api/public/blogs');
-        if (res.ok) {
-          const data = await res.json();
-          setPosts(data.posts || []);
-          setCategories(data.categories || []);
-        }
-      } catch (err) {
-        console.error('Failed to load blogs:', err);
-      } finally {
-        setLoading(false);
-      }
+function isPressOrAward(post: BlogRecord): boolean {
+  const hay = `${post.categoryName || ''} ${(post.tags || []).join(' ')} ${post.title}`.toLowerCase();
+  return (
+    hay.includes('press') ||
+    hay.includes('award') ||
+    hay.includes('recognition') ||
+    hay.includes('news') ||
+    hay.includes('announcement')
+  );
+}
+
+export default function BlogIndexPage() {
+  const [posts, setPosts] = useState<BlogRecord[]>([]);
+  const [categories, setCategories] = useState<CategoryRecord[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [contentKind, setContentKind] = useState<'all' | 'articles' | 'press'>('all');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [search, setSearch] = useState('');
+
+  const loadBlogs = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch('/api/public/blogs');
+      if (!res.ok) throw new Error('Unable to load articles right now.');
+      const data = await res.json();
+      setPosts(Array.isArray(data.posts) ? data.posts : []);
+      setCategories(Array.isArray(data.categories) ? data.categories : []);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to load blog posts.');
+    } finally {
+      setLoading(false);
     }
-    loadBlogs();
   }, []);
 
-  const categoryNames = useMemo(() => {
-    return ['All', ...categories.map((c) => c.name)];
-  }, [categories]);
+  useEffect(() => {
+    let active = true;
+    fetch('/api/public/blogs')
+      .then(async (res) => {
+        if (!res.ok) throw new Error('Unable to load articles right now.');
+        return res.json();
+      })
+      .then((data) => {
+        if (!active) return;
+        setPosts(Array.isArray(data.posts) ? data.posts : []);
+        setCategories(Array.isArray(data.categories) ? data.categories : []);
+      })
+      .catch((err: unknown) => {
+        if (active) setError(err instanceof Error ? err.message : 'Failed to load blog posts.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  const filteredPosts = useMemo(() => {
-    return posts.filter((post) => {
-      const matchesCategory =
-        selectedCategory === 'All' || post.categoryName === selectedCategory;
-      const matchesSearch =
-        searchQuery === '' ||
-        post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (post.excerpt && post.excerpt.toLowerCase().includes(searchQuery.toLowerCase())) ||
-        post.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
-      return matchesCategory && matchesSearch;
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return posts.filter((p) => {
+      const pressFlag = isPressOrAward(p);
+      if (contentKind === 'press' && !pressFlag) return false;
+      if (contentKind === 'articles' && pressFlag) return false;
+      if (selectedCategory !== 'All' && p.categoryName !== selectedCategory) return false;
+      if (q) {
+        const hay = `${p.title} ${p.excerpt || ''} ${p.categoryName || ''} ${(p.tags || []).join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
     });
-  }, [posts, selectedCategory, searchQuery]);
+  }, [posts, contentKind, selectedCategory, search]);
 
-  const featuredPost = useMemo(() => {
-    return posts.find((p) => p.isFeatured) || posts[0];
-  }, [posts]);
+  const featuredSpotlight = useMemo(
+    () => posts.find((p) => p.isFeatured) || posts[0] || null,
+    [posts]
+  );
 
   return (
     <div className="relative min-h-screen bg-[#050B17] text-[#F4F7FA] overflow-x-hidden">
-      <AtmosphericBackground variant="subtle" />
+      <AtmosphericBackground variant="subtle" intensity="medium" />
 
-      {/* Main Expansive Container */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 space-y-10 sm:space-y-12">
-        
+      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-14 space-y-10">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 relative z-10">
-          <div>
-            <Eyebrow variant="dark" icon={<BookOpen className="w-3.5 h-3.5 text-[#22A9A2]" />}>
-              Editorial Perspectives &amp; Market Insights
-            </Eyebrow>
-          </div>
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
+        <section className="text-center max-w-3xl mx-auto space-y-3">
+          <Eyebrow
+            className="justify-center"
+            variant="dark"
+            icon={<BookOpen className="w-3.5 h-3.5 text-[#22A9A2]" />}
+          >
+            Editorial Perspectives &amp; Market Insights
+          </Eyebrow>
+          <MaskLines
+            as="h1"
+            className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-[1.15]"
+          >
             Enterprise Perspectives &amp; Awards
-          </h1>
+          </MaskLines>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal max-w-2xl mx-auto">
-            Deep dives on SAP Clean Core migrations, embedded generative AI, Single Touch Payroll Phase 2 compliance, and award recognitions from our global team.
+            Deep dives on SAP Clean Core migrations, embedded generative AI, Single Touch Payroll Phase 2 compliance, and official press releases &amp; awards from our global team.
           </p>
-        </div>
+        </section>
 
-        {/* Featured Lead Post */}
-        {featuredPost && (
-          <div className="relative z-10 p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/40 transition-all group overflow-hidden">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
-              <div className="lg:col-span-7 space-y-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#54F0E4] px-2.5 py-0.5 rounded-full bg-[#22A9A2]/15 border border-[#22A9A2]/30">
-                    Featured · {featuredPost.categoryName || 'Insight'}
-                  </span>
-                  <span className="text-xs text-slate-300 flex items-center gap-1.5 font-medium">
-                    <Calendar className="w-3.5 h-3.5 text-[#22A9A2]" />
-                    {new Date(featuredPost.publishDate).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })}
-                  </span>
-                  <span className="text-xs text-slate-300 flex items-center gap-1.5 font-medium">
-                    <Clock className="w-3.5 h-3.5 text-[#22A9A2]" />
-                    {featuredPost.readingTime || '5 min read'}
-                  </span>
+        {/* Featured Spotlight */}
+        {!loading &&
+          !error &&
+          featuredSpotlight &&
+          contentKind === 'all' &&
+          selectedCategory === 'All' &&
+          !search && (
+            <section className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/40 transition-all group overflow-hidden">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
+                <div className="lg:col-span-7 space-y-3">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="inline-flex items-center gap-1 font-semibold uppercase tracking-wider text-[#54F0E4] px-2.5 py-0.5 rounded-full bg-[#22A9A2]/15 border border-[#22A9A2]/30">
+                      {isPressOrAward(featuredSpotlight) ? (
+                        <>
+                          <Award className="w-3.5 h-3.5" /> Press &amp; Recognition
+                        </>
+                      ) : (
+                        `Featured · ${featuredSpotlight.categoryName || 'Insight'}`
+                      )}
+                    </span>
+                    {featuredSpotlight.publishDate && (
+                      <span className="text-slate-300 flex items-center gap-1.5 font-medium">
+                        <Calendar className="w-3.5 h-3.5 text-[#22A9A2]" />
+                        {new Date(featuredSpotlight.publishDate).toLocaleDateString('en-US', {
+                          month: 'short',
+                          day: 'numeric',
+                          year: 'numeric',
+                        })}
+                      </span>
+                    )}
+                    <span className="text-slate-300 flex items-center gap-1.5 font-medium">
+                      <Clock className="w-3.5 h-3.5 text-[#22A9A2]" />
+                      {featuredSpotlight.readingTime || featuredSpotlight.readTime || '5 min read'}
+                    </span>
+                  </div>
+
+                  <h2 className="text-xl sm:text-3xl font-bold text-white group-hover:text-[#54F0E4] transition-colors leading-snug">
+                    <Link href={`/blog/${featuredSpotlight.slug}`}>{featuredSpotlight.title}</Link>
+                  </h2>
+
+                  {featuredSpotlight.excerpt && (
+                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3">
+                      {featuredSpotlight.excerpt}
+                    </p>
+                  )}
+
+                  <div className="pt-1">
+                    <Link
+                      href={`/blog/${featuredSpotlight.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#22A9A2] group-hover:text-[#54F0E4] transition-colors"
+                    >
+                      <span>Read Featured Brief</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    </Link>
+                  </div>
                 </div>
 
-                <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#54F0E4] transition-colors leading-tight">
-                  {featuredPost.title}
-                </h2>
-
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal line-clamp-3">
-                  {featuredPost.excerpt}
-                </p>
-
-                <div className="pt-1">
-                  <Link
-                    href={`/blog/${featuredPost.slug}`}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-semibold text-xs transition-all shadow-[0_0_15px_rgba(34,169,162,0.3)] cursor-pointer"
-                  >
-                    <span>Read Full Article</span>
-                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                  </Link>
-                </div>
+                {(featuredSpotlight.mainImage || featuredSpotlight.thumbnailImage) && (
+                  <div className="lg:col-span-5 relative aspect-[16/9] rounded-xl overflow-hidden bg-slate-900/60 border border-white/10">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={(featuredSpotlight.mainImage || featuredSpotlight.thumbnailImage)!}
+                      alt={featuredSpotlight.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#050B17]/60 via-transparent to-transparent" />
+                  </div>
+                )}
               </div>
+            </section>
+          )}
 
-              {featuredPost.mainImage && (
-                <div className="lg:col-span-5 relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900/60 border border-white/10">
-                  <img
-                    src={featuredPost.mainImage}
-                    alt={featuredPost.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-              )}
+        {/* Filter Bar */}
+        <section className="p-3 sm:p-4 rounded-xl bg-white/[0.02] border border-white/10 backdrop-blur-md flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex p-0.5 rounded-lg bg-white/[0.03] border border-white/10">
+              {(
+                [
+                  { id: 'all', label: 'All Insights' },
+                  { id: 'articles', label: 'Technical Articles' },
+                  { id: 'press', label: 'Press & Awards' },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setContentKind(tab.id)}
+                  className={`px-3 py-1.5 rounded text-xs font-medium cursor-pointer transition-all ${
+                    contentKind === tab.id
+                      ? 'bg-[#22A9A2] text-[#050B17] font-semibold'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
-          </div>
-        )}
 
-        {/* Full-Width Filter and Search Bar */}
-        <div className="relative z-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/10 backdrop-blur-md">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
-            {categoryNames.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium tracking-normal transition-all whitespace-nowrap cursor-pointer shrink-0 ${
-                  selectedCategory === cat
-                    ? 'bg-[#22A9A2] text-[#050B17] font-semibold shadow-[0_0_15px_rgba(34,169,162,0.35)]'
-                    : 'text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/5'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+            {categories.length > 0 && (
+              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory('All')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${
+                    selectedCategory === 'All'
+                      ? 'bg-[#22A9A2]/20 text-[#54F0E4] border border-[#22A9A2]'
+                      : 'bg-white/[0.03] text-slate-300 border border-white/5 hover:text-white'
+                  }`}
+                >
+                  All Topics
+                </button>
+                {categories.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat.name)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer ${
+                      selectedCategory === cat.name
+                        ? 'bg-[#22A9A2]/20 text-[#54F0E4] border border-[#22A9A2]'
+                        : 'bg-white/[0.03] text-slate-300 border border-white/5 hover:text-white'
+                    }`}
+                  >
+                    {cat.name}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div className="relative w-full md:w-80 shrink-0">
+          <div className="relative w-full lg:w-72 shrink-0">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
               placeholder="Search perspectives, tags..."
-              className="w-full pl-9 pr-8 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white text-xs placeholder-slate-400 focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
+              className="w-full pl-9 pr-8 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white text-xs placeholder-slate-400 focus:outline-none focus:border-[#22A9A2]"
             />
-            {searchQuery && (
+            {search && (
               <button
-                onClick={() => setSearchQuery('')}
+                type="button"
+                onClick={() => setSearch('')}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
                 aria-label="Clear search"
               >
@@ -191,90 +293,128 @@ export default function BlogPage() {
               </button>
             )}
           </div>
-        </div>
+        </section>
 
-        {/* Editorial Posts Grid */}
+        {/* Animated Posts Grid */}
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {[...Array(8)].map((_, i) => (
-              <div key={i} className="h-80 rounded-2xl bg-white/[0.03] animate-pulse border border-white/5" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            {[1, 2, 3, 4].map((n) => (
+              <div
+                key={n}
+                className="h-80 rounded-xl bg-white/[0.03] animate-pulse border border-white/5"
+              />
             ))}
           </div>
-        ) : filteredPosts.length === 0 ? (
-          <div className="text-center py-20 p-8 rounded-2xl bg-white/[0.02] border border-white/10">
-            <BookOpen className="w-12 h-12 text-slate-500 mx-auto mb-3" />
-            <h3 className="text-lg font-bold text-white">No articles found</h3>
+        ) : error ? (
+          <div className="p-10 rounded-2xl bg-white/[0.02] border border-red-500/30 text-center space-y-3">
+            <p className="text-sm text-red-200">{error}</p>
+            <button
+              type="button"
+              onClick={loadBlogs}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#22A9A2] text-[#050B17] text-xs font-semibold cursor-pointer"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>Retry</span>
+            </button>
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="text-center py-16 p-8 rounded-2xl bg-white/[0.02] border border-white/10">
+            <BookOpen className="w-10 h-10 text-slate-500 mx-auto mb-3" />
+            <h2 className="text-lg font-bold text-white">No articles found</h2>
             <p className="text-xs text-slate-400 mt-1">Try another category or search keyword.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 relative z-10">
-            {filteredPosts.map((post) => (
-              <article
-                key={post.id}
-                className="p-4 rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/50 hover:bg-white/[0.04] transition-all duration-300 flex flex-col justify-between group overflow-hidden"
-              >
-                <div className="space-y-3 relative z-10">
-                  {post.thumbnailImage && (
-                    <div className="relative aspect-[16/9] w-full rounded-lg overflow-hidden bg-slate-900/60 mb-1.5">
-                      <img
-                        src={post.thumbnailImage}
-                        alt={post.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
-                  )}
-
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#22A9A2]/15 text-[#54F0E4] border border-[#22A9A2]/30">
-                      {post.categoryName || 'Insight'}
-                    </span>
-                    <span className="text-xs text-slate-400 font-sans">
-                      {post.readingTime || '5 min read'}
-                    </span>
-                  </div>
-
-                  <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-[#54F0E4] transition-colors leading-snug line-clamp-2">
-                    {post.title}
-                  </h3>
-
-                  <p className="text-xs text-slate-300 leading-relaxed font-normal line-clamp-3">
-                    {post.excerpt}
-                  </p>
-
-                  {post.tags && post.tags.length > 0 && (
-                    <div className="pt-2 flex flex-wrap gap-1.5 border-t border-white/[0.08]">
-                      {post.tags.slice(0, 3).map((tag, i) => (
-                        <span key={i} className="text-xs text-slate-400 font-sans px-2 py-0.5 rounded bg-white/[0.04]">
-                          #{tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                <div className="pt-3 mt-3 border-t border-white/[0.08] flex items-center justify-between relative z-10">
-                  <span className="text-xs text-slate-400 font-sans">
-                    {new Date(post.publishDate).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })}
-                  </span>
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="text-xs font-semibold text-[#22A9A2] group-hover:text-[#54F0E4] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          <motion.div
+            layout
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"
+          >
+            <AnimatePresence mode="popLayout">
+              {filtered.map((post) => {
+                const img = post.thumbnailImage || post.mainImage;
+                return (
+                  <motion.article
+                    layout
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: MOTION.durations.base, ease: MOTION.easings.smooth }}
+                    key={post.id}
+                    className="p-4 rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/50 hover:bg-white/[0.04] hover:shadow-[0_0_25px_rgba(34,169,162,0.12)] transition-all duration-300 flex flex-col justify-between group overflow-hidden"
                   >
-                    <span>Read Article</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform shrink-0" />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
+                    <div className="space-y-3">
+                      {img && (
+                        <div className="relative aspect-[16/9] w-full rounded-lg overflow-hidden bg-slate-900/60">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={img}
+                            alt={post.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </div>
+                      )}
+
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="font-semibold px-2 py-0.5 rounded-full bg-[#22A9A2]/15 text-[#54F0E4] border border-[#22A9A2]/30">
+                          {post.categoryName || 'Insight'}
+                        </span>
+                        <span className="text-slate-400">
+                          {post.readingTime || post.readTime || '5 min read'}
+                        </span>
+                      </div>
+
+                      <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-[#54F0E4] transition-colors leading-snug line-clamp-2">
+                        <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                      </h3>
+
+                      {post.excerpt && (
+                        <p className="text-xs text-slate-300 leading-relaxed line-clamp-3">
+                          {post.excerpt}
+                        </p>
+                      )}
+
+                      {post.tags && post.tags.length > 0 && (
+                        <div className="pt-2 flex flex-wrap gap-1.5 border-t border-white/[0.08]">
+                          {post.tags.slice(0, 3).map((tag, i) => (
+                            <span
+                              key={i}
+                              className="text-xs text-slate-400 px-2 py-0.5 rounded bg-white/[0.04]"
+                            >
+                              #{tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="pt-3 mt-3 border-t border-white/[0.08] flex items-center justify-between text-xs">
+                      <span className="text-slate-400">
+                        {post.publishDate
+                          ? new Date(post.publishDate).toLocaleDateString('en-US', {
+                              month: 'short',
+                              day: 'numeric',
+                              year: 'numeric',
+                            })
+                          : 'INK IT Insights'}
+                      </span>
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="font-semibold text-[#22A9A2] group-hover:text-[#54F0E4] inline-flex items-center gap-1 transition-colors"
+                      >
+                        <span>Read Article</span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                      </Link>
+                    </div>
+                  </motion.article>
+                );
+              })}
+            </AnimatePresence>
+          </motion.div>
         )}
 
-      </div>
+        <SpatialDivider />
+        <ConsultationSection />
+      </main>
     </div>
   );
 }

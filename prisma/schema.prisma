@@ -144,6 +144,8 @@ model CaseStudy {
   slug            String        @unique
   client          String?
   industry        String?
+  region          String?
+  publishedDate   DateTime?
   category        String?       // "peoplesoft", "sap-fsm", "successfactors", "ink-it-products", "s4hana"
   clientOverview  String?
   challenges      String?       // Rich HTML
@@ -214,25 +216,38 @@ model LifeAtInkit {
 }
 
 model ServiceItem {
-  id               String        @id @default(cuid())
-  title            String
-  slug             String        @unique
-  familyId         String?       // e.g. "customer-experience", "core-erp", "people-workforce", "data-ai"
-  shortDescription String
-  fullDescription  String?
-  featuredImage    String?
-  icon             String?
-  category         String?
-  technologies     String[]      @default([])
-  benefits         String[]      @default([])
-  features         String[]      @default([])
-  status           ContentStatus @default(PUBLISHED)
-  displayOrder     Int           @default(0)
-  seoTitle         String?
-  seoDescription   String?
-  ogImage          String?
-  createdAt        DateTime      @default(now())
-  updatedAt        DateTime      @updatedAt
+  id                    String        @id @default(cuid())
+  title                 String
+  slug                  String        @unique
+  familyId              String?       // e.g. "customer-experience", "core-erp", "people-workforce", "data-ai"
+  tagline               String?
+  vendor                String?       @default("SAP")
+  shortDescription      String
+  fullDescription       String?
+  featuredImage         String?
+  icon                  String?
+  category              String?
+  isFeatured            Boolean       @default(false)
+  technologies          String[]      @default([])
+  benefits              String[]      @default([])
+  features              String[]      @default([])
+  businessProblems      String[]      @default([])
+  targetIndustries      String[]      @default([])
+  integrationPillars    String[]      @default([])
+  capabilities          Json?
+  businessImpact        Json?
+  sections              Json?
+  architectureModules   Json?         // Array of { title, description, highlights?: string[] }
+  faqs                  Json?         // Array of { question, answer }
+  relatedCaseStudySlugs String[]      @default([])
+  relatedPackageSlugs   String[]      @default([])
+  status                ContentStatus @default(PUBLISHED)
+  displayOrder          Int           @default(0)
+  seoTitle              String?
+  seoDescription        String?
+  ogImage               String?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
 
   @@index([slug])
   @@index([familyId])

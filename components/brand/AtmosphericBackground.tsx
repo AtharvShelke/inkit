@@ -57,6 +57,42 @@ export function AtmosphericBackground({
         style={{ background: glowStyles }}
       />
 
+      {/* Distant, low-opacity nebula formations (peripheral, never obscuring text or logo) */}
+      <div
+        className="absolute inset-0 opacity-[0.16] motion-safe:animate-[cosmicDrift_48s_ease-in-out_infinite_alternate]"
+        style={{
+          backgroundImage: [
+            'radial-gradient(48% 36% at 86% 24%, rgba(34, 169, 162, 0.22) 0%, rgba(10, 42, 34, 0.08) 48%, transparent 78%)',
+            'radial-gradient(52% 40% at 14% 78%, rgba(28, 90, 73, 0.18) 0%, rgba(5, 11, 23, 0.06) 52%, transparent 80%)',
+            'radial-gradient(38% 30% at 64% 68%, rgba(56, 189, 248, 0.10) 0%, transparent 72%)',
+          ].join(', '),
+        }}
+      />
+
+      {/* Fine distant stardust particles (2 depth planes, ultra-subtle parallax drift) */}
+      <svg className="absolute inset-0 w-full h-full opacity-55 motion-safe:animate-[stardustDrift_60s_linear_infinite]" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="distant-stardust-far" width="240" height="240" patternUnits="userSpaceOnUse">
+            <circle cx="24" cy="42" r="0.6" fill="rgba(220, 232, 240, 0.28)" />
+            <circle cx="96" cy="18" r="0.5" fill="rgba(220, 232, 240, 0.20)" />
+            <circle cx="174" cy="68" r="0.7" fill="rgba(101, 220, 208, 0.24)" />
+            <circle cx="218" cy="132" r="0.5" fill="rgba(220, 232, 240, 0.22)" />
+            <circle cx="62" cy="148" r="0.65" fill="rgba(220, 232, 240, 0.25)" />
+            <circle cx="142" cy="196" r="0.55" fill="rgba(220, 232, 240, 0.18)" />
+            <circle cx="204" cy="214" r="0.7" fill="rgba(101, 220, 208, 0.22)" />
+          </pattern>
+          <pattern id="distant-stardust-mid" width="380" height="380" patternUnits="userSpaceOnUse">
+            <circle cx="48" cy="92" r="0.95" fill="rgba(220, 232, 240, 0.34)" />
+            <circle cx="188" cy="44" r="0.85" fill="rgba(101, 220, 208, 0.28)" />
+            <circle cx="312" cy="128" r="1.0" fill="rgba(220, 232, 240, 0.30)" />
+            <circle cx="116" cy="256" r="0.9" fill="rgba(220, 232, 240, 0.26)" />
+            <circle cx="274" cy="318" r="0.95" fill="rgba(101, 220, 208, 0.24)" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#distant-stardust-far)" />
+        <rect width="100%" height="100%" fill="url(#distant-stardust-mid)" />
+      </svg>
+
       {/* Precision Datum Grid & 5 Hairlines matching Landing Page GridOverlay */}
       {grid && (
         <>

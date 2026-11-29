@@ -23,6 +23,8 @@ export default function CaseStudyEditorPage() {
   const [slug, setSlug] = useState('');
   const [client, setClient] = useState('');
   const [industry, setIndustry] = useState('');
+  const [region, setRegion] = useState('');
+  const [publishedDate, setPublishedDate] = useState('');
   const [category, setCategory] = useState('s4hana');
   const [clientOverview, setClientOverview] = useState('');
   const [challenges, setChallenges] = useState('');
@@ -33,6 +35,8 @@ export default function CaseStudyEditorPage() {
   const [thumbnailImage, setThumbnailImage] = useState('');
   const [mainImage, setMainImage] = useState('');
   const [technologies, setTechnologies] = useState('');
+  const [resultsText, setResultsText] = useState('');
+  const [isFeatured, setIsFeatured] = useState(false);
   const [status, setStatus] = useState<'PUBLISHED' | 'DRAFT' | 'ARCHIVED'>('PUBLISHED');
 
   const [loading, setLoading] = useState(!isNew);
@@ -51,6 +55,8 @@ export default function CaseStudyEditorPage() {
           setSlug(data.slug || '');
           setClient(data.client || '');
           setIndustry(data.industry || '');
+          setRegion(data.region || '');
+          setPublishedDate(data.publishedDate ? String(data.publishedDate).slice(0, 10) : '');
           setCategory(data.category || 's4hana');
           setClientOverview(data.clientOverview || '');
           setChallenges(data.challenges || '');
@@ -61,12 +67,23 @@ export default function CaseStudyEditorPage() {
           setThumbnailImage(data.thumbnailImage || '');
           setMainImage(data.mainImage || '');
           setTechnologies(Array.isArray(data.technologies) ? data.technologies.join(', ') : '');
+          setResultsText(
+            Array.isArray(data.results)
+              ? data.results
+                  .map((r: { metric?: string; label?: string }) =>
+                    r.metric && r.label ? `${r.metric} | ${r.label}` : ''
+                  )
+                  .filter(Boolean)
+                  .join('\n')
+              : ''
+          );
+          setIsFeatured(Boolean(data.isFeatured));
           setStatus(data.status || 'PUBLISHED');
         } else {
           setMessage({ type: 'error', text: 'Failed to load case study' });
         }
-      } catch (err: any) {
-        setMessage({ type: 'error', text: err.message });
+      } catch (err: unknown) {
+        setMessage({ type: 'error', text: err instanceof Error ? err.message : 'Error loading case study.' });
       } finally {
         setLoading(false);
       }
@@ -88,11 +105,23 @@ export default function CaseStudyEditorPage() {
     setSaving(true);
     setMessage(null);
 
+    const parsedResults = resultsText
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const [metric, label] = line.split('|').map((s) => s.trim());
+        return metric && label ? { metric, label } : null;
+      })
+      .filter(Boolean);
+
     const payload = {
       title,
       slug,
       client,
       industry,
+      region: region || undefined,
+      publishedDate: publishedDate || undefined,
       category,
       clientOverview,
       challenges,
@@ -103,6 +132,8 @@ export default function CaseStudyEditorPage() {
       thumbnailImage: thumbnailImage || undefined,
       mainImage: mainImage || thumbnailImage || undefined,
       technologies: technologies.split(',').map((t) => t.trim()).filter(Boolean),
+      results: parsedResults,
+      isFeatured,
       status,
     };
 
@@ -125,8 +156,8 @@ export default function CaseStudyEditorPage() {
       setTimeout(() => {
         router.push('/admin/case-studies');
       }, 800);
-    } catch (err: any) {
-      setMessage({ type: 'error', text: err.message || 'Error saving case study.' });
+    } catch (err: unknown) {
+      setMessage({ type: 'error', text: err instanceof Error ? err.message : 'Error saving case study.' });
     } finally {
       setSaving(false);
     }
@@ -358,6 +389,51 @@ export default function CaseStudyEditorPage() {
                 className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 bg-white"
               />
             </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
+            <div>
+              <label className="block text-xs font-medium text-slate-700 mb-1">Region</label>
+              <input
+                type="text"
+                value={region}
+                onChange={(e) => setRegion(e.target.value)}
+                placeholder="ANZ, Global, APAC"
+                className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 bg-white"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-700 mb-1">Published Date</label>
+              <input
+                type="date"
+                value={publishedDate}
+                onChange={(e) => setPublishedDate(e.target.value)}
+                className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 bg-white"
+              />
+            </div>
+            <div className="flex items-end pb-1.5">
+              <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={isFeatured}
+                  onChange={(e) => setIsFeatured(e.target.checked)}
+                />
+                Feature on Homepage
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-slate-700 mb-1">
+              Verified Result KPIs (one per line: Metric | Label)
+            </label>
+            <textarea
+              rows={3}
+              value={resultsText}
+              onChange={(e) => setResultsText(e.target.value)}
+              placeholder={"40% | Faster Month-End Close\n99.98% | Production SLA Availability"}
+              className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#22A9A2] text-slate-900 font-mono bg-white"
+            />
           </div>
         </div>
 

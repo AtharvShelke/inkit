@@ -47,14 +47,7 @@ function getClientIntroSnapshot(): boolean {
   // Intro loader should ONLY appear on the landing page ('/')
   if (window.location.pathname !== '/') return true;
 
-  const hasSeen =
-    sessionStorage.getItem('inkit_intro_seen') === '1' ||
-    localStorage.getItem('inkit_intro_seen') === '1' ||
-    sessionStorage.getItem('inkit_intro_v5_seen') === '1' ||
-    sessionStorage.getItem('inkit_hero_intro_seen') === '1';
-
   return (
-    hasSeen ||
     searchParams.get('intro') === '0' ||
     (window as unknown as { __SCREENSHOT?: string }).__SCREENSHOT === '1' ||
     searchParams.get('screenshot') === '1' ||
@@ -169,10 +162,6 @@ export function IntroController({ onIntroComplete }: { onIntroComplete?: () => v
             try {
               (window as unknown as { __inkit_intro_done?: boolean }).__inkit_intro_done = true;
               (window as unknown as { __inkit_spa_active?: boolean }).__inkit_spa_active = true;
-              sessionStorage.setItem('inkit_intro_seen', '1');
-              localStorage.setItem('inkit_intro_seen', '1');
-              sessionStorage.setItem('inkit_intro_v5_seen', '1');
-              sessionStorage.setItem('inkit_hero_intro_seen', '1');
               document.documentElement.classList.add('ink-intro-bypassed');
               window.dispatchEvent(new CustomEvent('inkit-intro-done'));
               scrollDirector.unfreeze();
@@ -202,11 +191,16 @@ export function IntroController({ onIntroComplete }: { onIntroComplete?: () => v
       };
     }
 
-    // Standard Intro Sequence (>= 2500ms contract)
+    // Standard Intro Sequence (>= 2600ms contract, synchronized with real loading progress)
     let elapsed = 0;
+    let smoothProgress = 0;
+    let holdElapsed = 0;
+    let exitElapsed = 0;
     let lastTime = performance.now();
     let isPaused = document.visibilityState === 'hidden';
     let exitTriggered = false;
+    let enterCh1Dispatched = false;
+    let exitCompleted = false;
     let animId: number;
     let qaFrozenTime: number | null = null;
 
@@ -226,6 +220,14 @@ export function IntroController({ onIntroComplete }: { onIntroComplete?: () => v
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
+    let docLoaded = document.readyState === 'complete';
+    const handleWindowLoad = () => {
+      docLoaded = true;
+    };
+    if (!docLoaded) {
+      window.addEventListener('load', handleWindowLoad, { once: true });
+    }
+
     let fontsReady = false;
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
@@ -233,6 +235,17 @@ export function IntroController({ onIntroComplete }: { onIntroComplete?: () => v
       });
     } else {
       fontsReady = true;
+    }
+
+    let webglSupported = false;
+    try {
+      const testCanvas = document.createElement('canvas');
+      webglSupported = !!(
+        window.WebGLRenderingContext &&
+        (testCanvas.getContext('webgl') || testCanvas.getContext('experimental-webgl'))
+      );
+    } catch {
+      webglSupported = false;
     }
 
     const applyFrame = (ms: number) => {
@@ -250,7 +263,7 @@ export function IntroController({ onIntroComplete }: { onIntroComplete?: () => v
       });
       setRidgeStops(nextStops);
 
-      // 2. Pulse when all ridges complete (scale 1 -> 1.02 -> 1, 600ms, glow behind at 18% opacity)
+      // 2. Pulse when all ridges complete (scale 1 -> 1.02 -> 1, glow behind at 18% opacity)
       if (sec >= 1.75 && sec < 1.95) {
         const pulseP = (sec - 1.75) / 0.2;
         const s = 1.0 + Math.sin(pulseP * Math.PI) * 0.02;
@@ -281,15 +294,6 @@ export function IntroController({ onIntroComplete }: { onIntroComplete?: () => v
         const tagP = Math.min(1.0, (sec - 2.05) / 0.4);
         setTaglineOpacity(Math.max(0, Math.min(1.0, tagP)));
       }
-
-      // 4. Exit circle collapse at t >= 2.5s
-      if (sec >= 2.5) {
-        const exitP = Math.min(1.0, (sec - 2.5) / 0.9);
-        const exitEase = easeInOutCubic(exitP);
-        setExitRadius(150 * (1 - exitEase));
-      } else {
-        setExitRadius(150);
-      }
     };
 
     (window as unknown as { __introSetTime?: (ms: number) => void }).__introSetTime = (ms: number) => {
@@ -297,6 +301,38 @@ export function IntroController({ onIntroComplete }: { onIntroComplete?: () => v
       applyFrame(ms);
       const timeFrac = Math.min(1.0, ms / 2500);
       setPercent(Math.min(100, Math.floor(easeInOutCubic(timeFrac) * 100)));
+      if (ms >= 2500) {
+        const exitP = Math.min(1.0, (ms - 2500) / 900);
+        setIsExiting(true);
+        setExitRadius(150 * (1 - easeInOutCubic(exitP)));
+      } else {
+        setIsExiting(false);
+        setExitRadius(150);
+      }
+    };
+
+    const finishIntro = () => {
+      if (exitCompleted) return;
+      exitCompleted = true;
+      try {
+        (window as unknown as { __inkit_intro_done?: boolean }).__inkit_intro_done = true;
+        (window as unknown as { __inkit_spa_active?: boolean }).__inkit_spa_active = true;
+        document.documentElement.classList.add('ink-intro-bypassed');
+        window.dispatchEvent(new CustomEvent('inkit-intro-done'));
+        window.dispatchEvent(new CustomEvent('inkit-intro-complete'));
+
+        scrollDirector.unfreeze();
+        document.documentElement.style.overflow = '';
+
+        if (mainEl) {
+          mainEl.removeAttribute('inert');
+          mainEl.removeAttribute('aria-hidden');
+          mainEl.focus({ preventScroll: true });
+        }
+        onIntroComplete?.();
+      } finally {
+        setChromeReady();
+      }
     };
 
     const tick = (now: number) => {
@@ -308,81 +344,91 @@ export function IntroController({ onIntroComplete }: { onIntroComplete?: () => v
         return;
       }
 
-      const dt = now - lastTime;
+      const dt = Math.min(100, Math.max(0, now - lastTime));
       lastTime = now;
 
       if (!isPaused) {
-        elapsed += Math.min(100, dt);
+        elapsed += dt;
       }
 
+      // Compute real loading readiness (0.0 -> 1.0)
       let realProgress = 0;
+      if (docLoaded || document.readyState === 'complete') {
+        realProgress += 0.15;
+      }
       if (fontsReady || (document.fonts && document.fonts.check('800 64px "Plus Jakarta Sans"'))) {
-        realProgress += 0.2;
+        realProgress += 0.15;
       }
-      if (document.getElementById('webgl') || document.getElementById('webgl-container') || document.querySelector('canvas')) {
-        realProgress += 0.2;
-      }
-      if ((window as unknown as { __planetReady?: boolean }).__planetReady) {
-        realProgress += 0.3;
-      }
-      if ((window as unknown as { __firstFrameRendered?: boolean }).__firstFrameRendered) {
-        realProgress += 0.3;
+      if (!webglSupported) {
+        if (docLoaded || elapsed >= 400) {
+          realProgress += 0.7;
+        }
+      } else {
+        if (document.getElementById('webgl') || document.getElementById('webgl-container') || document.querySelector('canvas')) {
+          realProgress += 0.2;
+        }
+        if ((window as unknown as { __planetReady?: boolean }).__planetReady) {
+          realProgress += 0.25;
+        }
+        if ((window as unknown as { __firstFrameRendered?: boolean }).__firstFrameRendered) {
+          realProgress += 0.25;
+        }
       }
 
-      if (elapsed >= 3600) {
+      // Failsafe: after 4.5s, allow completion so user is never stuck
+      if (elapsed >= 4500) {
         realProgress = 1.0;
       }
+      realProgress = Math.min(1.0, realProgress);
 
-      const timeFrac = Math.min(1.0, elapsed / 2500);
-      const timeProgress = easeInOutCubic(timeFrac);
-      const displayed = Math.min(realProgress, timeProgress);
+      if (!exitTriggered && !isPaused) {
+        // Target progress stays slightly below 1.0 until all real assets are ready,
+        // and advances smoothly so the full logo uncover + 0-100% count-up is always visible.
+        const targetProgress = realProgress >= 0.999 ? 1.0 : Math.min(realProgress, 0.94);
+        const maxStep = dt / 2600; // Minimum ~2.6s for full 0 -> 100% animation
+        if (smoothProgress < targetProgress) {
+          const catchupStep = Math.min(dt / 900, (targetProgress - smoothProgress) * 0.12 + maxStep);
+          smoothProgress = Math.min(targetProgress, smoothProgress + Math.max(maxStep * 0.85, Math.min(maxStep * 1.6, catchupStep)));
+        }
 
-      setPercent(Math.min(100, Math.floor(displayed * 100)));
+        const displayPercent = Math.min(100, Math.round(smoothProgress * 100));
+        setPercent(displayPercent);
 
-      applyFrame(elapsed);
+        // Drive logo uncover animation directly from smoothProgress (0..1 -> 0..2500ms)
+        applyFrame(smoothProgress * 2500);
 
-      if (elapsed >= 2500 && displayed >= 0.999 && !exitTriggered) {
-        exitTriggered = true;
-        setIsExiting(true);
-        setChromeReady();
-
-        window.dispatchEvent(new CustomEvent('inkit-planet-ignite'));
-        window.dispatchEvent(new CustomEvent('inkit-intro-exit-start'));
-
-        setTimeout(() => {
-          window.dispatchEvent(new CustomEvent('inkit-intro-enter-ch1'));
-        }, 350);
-
-        setTimeout(() => {
-          try {
-            (window as unknown as { __inkit_intro_done?: boolean }).__inkit_intro_done = true;
-            (window as unknown as { __inkit_spa_active?: boolean }).__inkit_spa_active = true;
-            sessionStorage.setItem('inkit_intro_seen', '1');
-            localStorage.setItem('inkit_intro_seen', '1');
-            sessionStorage.setItem('inkit_intro_v5_seen', '1');
-            sessionStorage.setItem('inkit_hero_intro_seen', '1');
-            document.documentElement.classList.add('ink-intro-bypassed');
-            window.dispatchEvent(new CustomEvent('inkit-intro-done'));
-            window.dispatchEvent(new CustomEvent('inkit-intro-complete'));
-
-            scrollDirector.unfreeze();
-            document.documentElement.style.overflow = '';
-
-            if (mainEl) {
-              mainEl.removeAttribute('inert');
-              mainEl.removeAttribute('aria-hidden');
-              mainEl.focus({ preventScroll: true });
-            }
-            onIntroComplete?.();
-          } finally {
+        // Once 100% and full logo uncover are reached, hold briefly (~280ms) before iris exit
+        if (smoothProgress >= 0.999) {
+          smoothProgress = 1.0;
+          setPercent(100);
+          applyFrame(2500);
+          holdElapsed += dt;
+          if (holdElapsed >= 280) {
+            exitTriggered = true;
+            setIsExiting(true);
             setChromeReady();
+            window.dispatchEvent(new CustomEvent('inkit-planet-ignite'));
+            window.dispatchEvent(new CustomEvent('inkit-intro-exit-start'));
           }
-        }, 900);
+        }
+      } else if (exitTriggered && !isPaused) {
+        exitElapsed += dt;
+        const exitP = Math.min(1.0, exitElapsed / 900);
+        setExitRadius(150 * (1 - easeInOutCubic(exitP)));
+
+        if (exitElapsed >= 350 && !enterCh1Dispatched) {
+          enterCh1Dispatched = true;
+          window.dispatchEvent(new CustomEvent('inkit-intro-enter-ch1'));
+        }
+
+        if (exitElapsed >= 900) {
+          setExitRadius(0);
+          finishIntro();
+          return;
+        }
       }
 
-      if (!exitTriggered || elapsed < 3400) {
-        animId = requestAnimationFrame(tick);
-      }
+      animId = requestAnimationFrame(tick);
     };
 
     animId = requestAnimationFrame(tick);
@@ -390,6 +436,7 @@ export function IntroController({ onIntroComplete }: { onIntroComplete?: () => v
     return () => {
       clearTimeout(failsafeTimer);
       cancelAnimationFrame(animId);
+      window.removeEventListener('load', handleWindowLoad);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       setChromeReady();
       if (mainEl) {

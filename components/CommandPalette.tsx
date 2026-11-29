@@ -18,7 +18,7 @@ import { scrollDirector } from './experience/ScrollDirector';
 interface SearchResult {
   id: string;
   title: string;
-  category: 'Chapter' | 'Service' | 'Product' | 'Case Study' | 'Global Office' | 'Action' | 'External';
+  category: 'Chapter' | 'Service' | 'Product' | 'Case Study' | 'Article' | 'Global Office' | 'Action' | 'External';
   url: string;
   snippet: string;
 }
@@ -33,6 +33,25 @@ export function CommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [liveData, setLiveData] = useState<{
+    services?: Array<{ title: string; slug: string; category: string; tagline?: string }>;
+    caseStudies?: Array<{ title: string; slug: string; client?: string | null; industry?: string | null }>;
+    blogPosts?: Array<{ title: string; slug: string; categoryName?: string | null }>;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!isOpen || liveData) return;
+    let active = true;
+    fetch('/api/public/homepage')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data) setLiveData(data);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isOpen, liveData]);
   const { navigate } = usePageTransition();
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -170,22 +189,48 @@ export function CommandPalette() {
       url: `/products/${p.id}`,
       snippet: p.summary,
     })),
-    // 25 Services from data/services.ts
-    ...servicesData.map((s) => ({
-      id: `serv-${s.slug}`,
-      title: s.title,
-      category: 'Service' as const,
-      url: `/services/${s.slug}`,
-      snippet: s.description,
-    })),
-    // Case Studies
-    ...caseStudiesData.map((c) => ({
-      id: `case-${c.slug}`,
-      title: `${c.client} — ${c.title}`,
-      category: 'Case Study' as const,
-      url: `/case-study/${c.slug}`,
-      snippet: c.summary,
-    })),
+    // Services (DB-live with static fallback)
+    ...(liveData?.services?.length
+      ? liveData.services.map((s) => ({
+          id: `serv-${s.slug}`,
+          title: s.title,
+          category: 'Service' as const,
+          url: `/services/${s.slug}`,
+          snippet: s.tagline || s.category,
+        }))
+      : servicesData.map((s) => ({
+          id: `serv-${s.slug}`,
+          title: s.title,
+          category: 'Service' as const,
+          url: `/services/${s.slug}`,
+          snippet: s.description,
+        }))),
+    // Case Studies (DB-live with static fallback)
+    ...(liveData?.caseStudies?.length
+      ? liveData.caseStudies.map((c) => ({
+          id: `case-${c.slug}`,
+          title: `${c.client ? `${c.client} — ` : ''}${c.title}`,
+          category: 'Case Study' as const,
+          url: `/case-study/${c.slug}`,
+          snippet: c.industry || 'Enterprise transformation case study',
+        }))
+      : caseStudiesData.map((c) => ({
+          id: `case-${c.slug}`,
+          title: `${c.client} — ${c.title}`,
+          category: 'Case Study' as const,
+          url: `/case-study/${c.slug}`,
+          snippet: c.summary,
+        }))),
+    // Blog & Insights (DB-live)
+    ...(liveData?.blogPosts?.length
+      ? liveData.blogPosts.map((b) => ({
+          id: `blog-${b.slug}`,
+          title: b.title,
+          category: 'Article' as const,
+          url: `/blog/${b.slug}`,
+          snippet: b.categoryName || 'Enterprise insight & release note',
+        }))
+      : []),
     // Offices
     ...globalOffices.map((o) => ({
       id: `off-${o.id}`,

@@ -26,6 +26,7 @@ export function MaskLines({
   once = true,
 }: MaskLinesProps) {
   const containerRef = useRef<HTMLElement>(null);
+  const hasAnimatedRef = useRef(false);
   const [lines, setLines] = useState<string[][] | null>(null);
 
   // Extract raw text for screen readers (accessible heading)
@@ -114,7 +115,7 @@ export function MaskLines({
     };
   }, [children]);
 
-  // Entrance mask reveal animation (T4)
+  // Entrance mask reveal animation (restrained upward reveal, never restarts unexpectedly)
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -122,6 +123,12 @@ export function MaskLines({
     const ctx = gsap.context(() => {
       const innerLines = el.querySelectorAll('.mask-line-inner');
       if (innerLines.length === 0) return;
+
+      // If already animated once and lines re-wrapped (e.g. font load/resize), stay settled
+      if (once && hasAnimatedRef.current) {
+        gsap.set(innerLines, { y: 0, opacity: 1 });
+        return;
+      }
 
       const isReduced = getReducedMotion();
 
@@ -134,32 +141,40 @@ export function MaskLines({
             opacity: 1,
             duration: 0.15,
             ease: 'none',
+            onComplete: () => {
+              hasAnimatedRef.current = true;
+            },
             scrollTrigger: {
               trigger: el,
               start: 'top 90%',
               once,
+              toggleActions: once ? 'play none none none' : 'play reverse play reverse',
             },
           }
         );
       } else {
-        // T4: yPercent: 110 -> 0, stagger: 0.08, ease: smooth
+        // Restrained Apple-like upward reveal: y: 16 -> 0, opacity: 0 -> 1
         gsap.fromTo(
           innerLines,
           {
-            yPercent: 110,
+            y: 16,
             opacity: 0,
           },
           {
-            yPercent: 0,
+            y: 0,
             opacity: 1,
             duration: MOTION.durations.deliberate,
             delay,
             ease: GSAP_EASE.smooth,
             stagger,
+            onComplete: () => {
+              hasAnimatedRef.current = true;
+            },
             scrollTrigger: {
               trigger: el,
               start: 'top 88%',
               once,
+              toggleActions: once ? 'play none none none' : 'play reverse play reverse',
             },
           }
         );

@@ -116,7 +116,6 @@ const SIZE_STYLES: Record<SplitTitleSize, React.CSSProperties> = {
 
 interface WordItem {
   word: string;
-  chars: string[];
   colorClass?: string;
 }
 
@@ -153,7 +152,6 @@ export function SplitTitle({
     pWords.forEach((w) => {
       wordItems.push({
         word: w,
-        chars: Array.from(w),
         colorClass: 'text-[#21C9BE]',
       });
     });
@@ -161,7 +159,6 @@ export function SplitTitle({
     sWords.forEach((w) => {
       wordItems.push({
         word: w,
-        chars: Array.from(w),
         colorClass: 'text-[#F4F7FA]',
       });
     });
@@ -169,7 +166,6 @@ export function SplitTitle({
     const rawWords = chosenText.split(/\s+/).filter(Boolean);
     wordItems = rawWords.map((w) => ({
       word: w,
-      chars: Array.from(w),
     }));
   }
 
@@ -181,8 +177,8 @@ export function SplitTitle({
     >
       <span className="line block">
         {wordItems.map((item, wIdx) => {
-          const wordDelay = Math.min(0.7, wIdx * 0.07).toFixed(3);
-          const exitDelay = Math.min(0.15, wIdx * 0.03).toFixed(3);
+          const wordDelay = Math.min(0.20, wIdx * 0.032).toFixed(3);
+          const exitDelay = Math.min(0.08, wIdx * 0.012).toFixed(3);
 
           return (
             <React.Fragment key={`w-${wIdx}`}>
@@ -196,24 +192,7 @@ export function SplitTitle({
                     } as React.CSSProperties
                   }
                 >
-                  {item.chars.map((ch, cIdx) => {
-                    const charDelay = Math.min(0.25, cIdx * 0.012).toFixed(3);
-
-                    return (
-                      <span
-                        key={`c-${wIdx}-${cIdx}`}
-                        className="char"
-                        aria-hidden="true"
-                        style={
-                          {
-                            '--char-delay': `${charDelay}s`,
-                          } as React.CSSProperties
-                        }
-                      >
-                        {ch}
-                      </span>
-                    );
-                  })}
+                  {item.word}
                 </span>
               </span>
               {wIdx < wordItems.length - 1 && ' '}

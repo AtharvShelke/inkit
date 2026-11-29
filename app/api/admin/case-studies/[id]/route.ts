@@ -30,11 +30,16 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
         client: body.client,
         category: body.category,
         industry: body.industry,
+        region: body.region ?? undefined,
+        publishedDate: body.publishedDate ? new Date(body.publishedDate) : null,
         clientOverview: body.clientOverview,
         challenges: body.challenges,
         solution: body.solution,
         outcome: body.outcome,
         modulesDeployed: body.modulesDeployed,
+        results: Array.isArray(body.results) ? body.results : undefined,
+        technologies: Array.isArray(body.technologies) ? body.technologies : [],
+        isFeatured: typeof body.isFeatured === 'boolean' ? body.isFeatured : undefined,
         pdfUrl: body.pdfUrl,
         mainImage: body.mainImage,
         thumbnailImage: body.thumbnailImage,
@@ -53,8 +58,9 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
     }).catch(() => {});
 
     return NextResponse.json(updated);
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Failed to update case study';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 
@@ -68,8 +74,9 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
   try {
     await prisma.caseStudy.delete({ where: { id } });
     return NextResponse.json({ success: true });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Failed to delete case study';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 

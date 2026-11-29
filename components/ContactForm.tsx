@@ -1,198 +1,623 @@
 'use client';
 
-import { useState } from 'react';
-import { CheckCircle2, AlertCircle, Sparkles, ArrowRight } from 'lucide-react';
+import React, { Suspense, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Eyebrow } from '@/components/brand/Eyebrow';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  Loader2,
+  Mail,
+  MessageSquare,
+  Send,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
 
-interface ContactFormProps {
+export interface ContactFormProps {
   defaultService?: string;
+  defaultMode?: 'enquiry' | 'consultation';
 }
 
-export function ContactForm({ defaultService }: ContactFormProps) {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    company: '',
-    serviceOfInterest: defaultService || 'SAP S/4HANA Cloud (Clean Core)',
-    message: ''
-  });
+const SOLUTION_OPTIONS = [
+  'SAP S/4HANA Transformation',
+  'SAP BTP & Clean-Core Extensions',
+  'SAP SuccessFactors & HR IMPRINT',
+  'SAP Field Service Management (FSM)',
+  'SAP Cloud ALM & DevSecOps',
+  'Oracle PeopleSoft & PTF Automation',
+  'ChatInk AI / SAPBlox',
+  'Global Capability Center (GCC / CoE)',
+  'Managed AMS & 24x7 Support',
+];
 
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [feedback, setFeedback] = useState('');
+const TIMEZONE_OPTIONS = [
+  'AEST (Melbourne / Sydney)',
+  'IST (Bengaluru / India)',
+  'SGT (Singapore)',
+  'GST (Dubai / UAE)',
+  'CST / EST (North America)',
+  'GMT / CET (Europe)',
+];
 
-  const handleSubmit = async (e: React.FormEvent) => {
+function formatSlugLabel(slug: string): string {
+  return slug
+    .split('-')
+    .map((part) => (part ? part[0].toUpperCase() + part.slice(1) : ''))
+    .join(' ');
+}
+
+function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
+  const searchParams = useSearchParams();
+
+  const paramMode = searchParams.get('mode');
+  const paramService = searchParams.get('service') || searchParams.get('solution') || '';
+  const paramCaseStudy = searchParams.get('caseStudy') || '';
+
+  const [mode, setMode] = useState<'enquiry' | 'consultation'>(
+    paramMode === 'consultation' || defaultMode === 'consultation'
+      ? 'consultation'
+      : 'enquiry'
+  );
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+
+  // Shared & Enquiry fields -> POST /api/contact
+  const [serviceOfInterest, setServiceOfInterest] = useState(
+    defaultService || (paramService ? formatSlugLabel(paramService) : '')
+  );
+  const [message, setMessage] = useState(
+    paramCaseStudy ? `Interested in discussing scope related to case study: ${formatSlugLabel(paramCaseStudy)}.` : ''
+  );
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [company, setCompany] = useState('');
+
+  // Consultation-specific fields -> POST /api/consultation
+  const [jobTitle, setJobTitle] = useState('');
+  const [preferredDate, setPreferredDate] = useState('');
+  const [timezone, setTimezone] = useState(TIMEZONE_OPTIONS[0]);
+  const [notes, setNotes] = useState('');
+
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
+
+  const handleEnquirySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-
-    setStatus('loading');
-    setFeedback('');
+    setSubmitting(true);
+    setErrorMsg(null);
+    setSuccessMsg(null);
 
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({
+          name,
+          email,
+          phone: phone || undefined,
+          company: company || undefined,
+          serviceOfInterest: serviceOfInterest || 'General Enterprise Advisory',
+          message,
+        }),
       });
-
-      const data = await res.json();
-      if (res.ok) {
-        setStatus('success');
-        setFeedback(data.message || 'Inquiry successfully submitted!');
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          company: '',
-          serviceOfInterest: defaultService || 'SAP S/4HANA Cloud (Clean Core)',
-          message: ''
-        });
-      } else {
-        setStatus('error');
-        setFeedback(data.error || 'Failed to submit inquiry.');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || 'Unable to submit enquiry. Please check required fields.');
       }
-    } catch {
-      setStatus('error');
-      setFeedback('Network error. Please try again or email info@inkitsolutions.com.au directly.');
+      setSuccessMsg(
+        data.message ||
+          'Thank you. Your enquiry has been logged and assigned to an enterprise advisory lead.'
+      );
+      setStep(1);
+      setMessage('');
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : 'Submission failed.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleConsultationSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setErrorMsg(null);
+    setSuccessMsg(null);
+
+    try {
+      const res = await fetch('/api/consultation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          company,
+          jobTitle: jobTitle || undefined,
+          solutionArea: serviceOfInterest || SOLUTION_OPTIONS[0],
+          preferredDate: preferredDate || undefined,
+          timezone,
+          notes: notes || message || undefined,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(
+          data.error || 'Please fill in your name, corporate email, company, and solution area.'
+        );
+      }
+      setSuccessMsg(
+        data.message ||
+          'Consultation request confirmed. Our Managing Enterprise Architect team will follow up with calendar slots.'
+      );
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : 'Consultation request failed.');
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
-    <div className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-xl">
-      <div className="mb-2">
-        <Eyebrow variant="dark" icon={<Sparkles className="w-3.5 h-3.5 text-[#22A9A2]" />}>
-          Executive advisory
-        </Eyebrow>
-      </div>
-      <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight mb-4">
-        Initiate a Confidential Project Consultation
-      </h3>
-
-      {status === 'success' ? (
-        <div className="p-5 rounded-xl bg-[#0D2429] border border-[#22A9A2]/40 text-slate-200 space-y-2.5 animate-in fade-in">
-          <div className="flex items-center gap-2 font-bold text-white text-sm">
-            <CheckCircle2 className="w-4 h-4 text-[#22A9A2]" />
-            <span>Consultation Request Confirmed</span>
-          </div>
-          <p className="text-xs sm:text-sm leading-relaxed text-slate-300">
-            {feedback} A Managing Enterprise Architect from our Melbourne headquarters or nearest regional hub will reach out within 24 business hours.
+    <div className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-xl space-y-6">
+      {/* Mode Switcher */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+        <div className="space-y-1.5">
+          <Eyebrow variant="dark" icon={<Sparkles className="w-3.5 h-3.5 text-[#22A9A2]" />}>
+            Executive advisory
+          </Eyebrow>
+          <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+            {mode === 'enquiry' ? 'Initiate a Project Enquiry' : 'Schedule an Architecture Consultation'}
+          </h2>
+          <p className="text-xs text-slate-300">
+            {mode === 'enquiry'
+              ? 'Structured scope capture routed directly to our global SAP & Cloud practice leads.'
+              : 'Request a 1:1 technical briefing with an INK IT principal architect.'}
           </p>
+        </div>
+
+        <div
+          className="inline-flex p-1 rounded-xl bg-white/[0.04] border border-white/10 self-start"
+          role="tablist"
+          aria-label="Contact mode"
+        >
           <button
-            onClick={() => setStatus('idle')}
-            className="text-xs font-semibold text-[#22A9A2] hover:text-[#65DCD0] hover:underline pt-1 inline-block cursor-pointer"
+            type="button"
+            role="tab"
+            aria-selected={mode === 'enquiry'}
+            onClick={() => {
+              setMode('enquiry');
+              setErrorMsg(null);
+              setSuccessMsg(null);
+            }}
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+              mode === 'enquiry'
+                ? 'bg-[#22A9A2] text-[#050B17]'
+                : 'text-slate-300 hover:text-white'
+            }`}
           >
-            Submit Another Request →
+            <MessageSquare className="w-3.5 h-3.5" />
+            <span>Project Enquiry</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'consultation'}
+            onClick={() => {
+              setMode('consultation');
+              setErrorMsg(null);
+              setSuccessMsg(null);
+            }}
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+              mode === 'consultation'
+                ? 'bg-[#22A9A2] text-[#050B17]'
+                : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <Calendar className="w-3.5 h-3.5" />
+            <span>Book Consultation</span>
           </button>
         </div>
-      ) : (
-        <form onSubmit={handleSubmit} className="space-y-3.5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div className="space-y-1">
-              <label htmlFor="contact-name" className="text-xs font-medium text-slate-300">
-                Full Name <span className="text-[#22A9A2]">*</span>
-              </label>
-              <input
-                id="contact-name"
-                type="text"
-                required
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="e.g. David Harrison"
-                className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
-              />
-            </div>
+      </div>
 
-            <div className="space-y-1">
-              <label htmlFor="contact-email" className="text-xs font-medium text-slate-300">
-                Work Email <span className="text-[#22A9A2]">*</span>
-              </label>
-              <input
-                id="contact-email"
-                type="email"
-                required
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                placeholder="david.harrison@enterprise.com"
-                className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
-              />
-            </div>
+      {/* Feedback Banner */}
+      {successMsg && (
+        <div
+          role="status"
+          className="p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-xs sm:text-sm flex items-start gap-3"
+        >
+          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+          <div>{successMsg}</div>
+        </div>
+      )}
+
+      {errorMsg && (
+        <div
+          role="alert"
+          className="p-4 rounded-xl bg-red-500/15 border border-red-400/35 text-red-200 text-xs sm:text-sm"
+        >
+          {errorMsg}
+        </div>
+      )}
+
+      {/* Mode 1: Progressive 3-Step Project Enquiry -> /api/contact */}
+      {mode === 'enquiry' ? (
+        <form onSubmit={handleEnquirySubmit} className="space-y-6">
+          {/* Stepper Header */}
+          <div className="grid grid-cols-3 gap-2 text-xs">
+            {[
+              { id: 1, label: '1. Solution Focus' },
+              { id: 2, label: '2. Project Context' },
+              { id: 3, label: '3. Contact Info' },
+            ].map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setStep(s.id as 1 | 2 | 3)}
+                className={`py-2 px-3 rounded-lg border text-left font-semibold cursor-pointer transition-colors ${
+                  step === s.id
+                    ? 'bg-[#22A9A2]/20 border-[#22A9A2] text-[#54F0E4]'
+                    : step > s.id
+                      ? 'bg-white/[0.06] border-white/15 text-white'
+                      : 'bg-white/[0.02] border-white/10 text-slate-400'
+                }`}
+              >
+                {s.label}
+              </button>
+            ))}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div className="space-y-1">
-              <label htmlFor="contact-company" className="text-xs font-medium text-slate-300">Company / Enterprise</label>
-              <input
-                id="contact-company"
-                type="text"
-                value={formData.company}
-                onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                placeholder="e.g. Global Logistics Ltd"
-                className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
-              />
-            </div>
+          {step === 1 && (
+            <div className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-200 mb-2">
+                  Primary Practice or Solution Area
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  {SOLUTION_OPTIONS.map((opt) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() => setServiceOfInterest(opt)}
+                      className={`px-3 py-1.5 rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                        serviceOfInterest === opt
+                          ? 'bg-[#22A9A2] text-[#050B17] border-[#22A9A2] font-semibold'
+                          : 'bg-white/[0.04] text-slate-300 border-white/10 hover:text-white'
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-            <div className="space-y-1">
-              <label htmlFor="contact-phone" className="text-xs font-medium text-slate-300">Direct Phone Number</label>
-              <input
-                id="contact-phone"
-                type="tel"
-                value={formData.phone}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                placeholder="+61 400 000 000"
-                className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all"
-              />
-            </div>
-          </div>
+              <div>
+                <label htmlFor="enquiry-custom-focus" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  Or Specify Custom Service / Topic
+                </label>
+                <input
+                  id="enquiry-custom-focus"
+                  type="text"
+                  value={serviceOfInterest}
+                  onChange={(e) => setServiceOfInterest(e.target.value)}
+                  placeholder="e.g., SAP S/4HANA Brownfield Migration"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
+                />
+              </div>
 
-          <div className="space-y-1">
-            <label htmlFor="contact-service" className="text-xs font-medium text-slate-300">Capability of Interest</label>
-            <select
-              id="contact-service"
-              value={formData.serviceOfInterest}
-              onChange={(e) => setFormData({ ...formData, serviceOfInterest: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white text-xs sm:text-sm focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all cursor-pointer"
-            >
-              <option value="SAP S/4HANA Cloud (Clean Core)">SAP S/4HANA Cloud (Clean Core Migration)</option>
-              <option value="SAP Joule & Enterprise AI">SAP Joule &amp; Enterprise AI Copilot</option>
-              <option value="SAP Sales & Service Cloud (CX)">SAP Sales &amp; Service Cloud (CX Suite)</option>
-              <option value="Oracle PeopleSoft HCM & STP2">Oracle PeopleSoft HCM &amp; Single Touch Payroll Phase 2</option>
-              <option value="ChatInk (conversational AI for SuccessFactors)">ChatInk (SAP SuccessFactors conversational AI)</option>
-              <option value="Global Competency Centre (GCC)">Global Competency Centre (GCC) Talent Solutions</option>
-            </select>
-          </div>
-
-          <div className="space-y-1">
-            <label htmlFor="contact-message" className="text-xs font-medium text-slate-300">
-              Project Context / Transformation Scope <span className="text-[#22A9A2]">*</span>
-            </label>
-            <textarea
-              id="contact-message"
-              required
-              rows={3}
-              value={formData.message}
-              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              placeholder="Outline your existing landscape, upgrade deadlines, or specific consulting objectives..."
-              className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-all resize-none"
-            />
-          </div>
-
-          {status === 'error' && (
-            <div className="flex items-center gap-2 p-3 rounded-lg bg-rose-950/40 border border-rose-800/50 text-rose-300 text-xs">
-              <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{feedback}</span>
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setStep(2)}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] text-xs sm:text-sm font-semibold cursor-pointer"
+                >
+                  <span>Next: Project Scope</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={status === 'loading'}
-            className="group w-full flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-semibold text-xs sm:text-sm tracking-normal transition-all shadow-[0_0_20px_rgba(34,169,162,0.3)] hover:shadow-[0_0_28px_rgba(34,169,162,0.45)] cursor-pointer disabled:opacity-50"
-          >
-            <span>{status === 'loading' ? 'Transmitting Details...' : 'Send Confidential Advisory Request'}</span>
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </button>
+          {step === 2 && (
+            <div className="space-y-4">
+              <div>
+                <label htmlFor="enquiry-message" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  Tell us about your objectives, timeline, and current landscape *
+                </label>
+                <textarea
+                  id="enquiry-message"
+                  required
+                  rows={5}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Share your current ERP/HR/CX landscape, key bottlenecks, and desired timeline..."
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
+                />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => setStep(1)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-semibold text-slate-200 cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Back</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!message.trim()) {
+                      setErrorMsg('Please briefly describe your project scope before continuing.');
+                      return;
+                    }
+                    setErrorMsg(null);
+                    setStep(3);
+                  }}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] text-xs sm:text-sm font-semibold cursor-pointer"
+                >
+                  <span>Next: Your Details</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {step === 3 && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="enquiry-name" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                    Full Name *
+                  </label>
+                  <input
+                    id="enquiry-name"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Alex Morgan"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="enquiry-email" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                    Corporate Email *
+                  </label>
+                  <input
+                    id="enquiry-email"
+                    required
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="alex.morgan@company.com"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="enquiry-company" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                    Organization / Company
+                  </label>
+                  <input
+                    id="enquiry-company"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    placeholder="Enterprise Pty Ltd"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="enquiry-phone" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                    Phone Number
+                  </label>
+                  <input
+                    id="enquiry-phone"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+61 4XX XXX XXX"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
+                  />
+                </div>
+              </div>
+
+              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-slate-300 flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#22A9A2] shrink-0" />
+                <span>
+                  Focus: <strong className="text-white">{serviceOfInterest || 'General Advisory'}</strong>
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between pt-2">
+                <button
+                  type="button"
+                  onClick={() => setStep(2)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-semibold text-slate-200 cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Back</span>
+                </button>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] text-xs sm:text-sm font-semibold disabled:opacity-60 cursor-pointer"
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Submitting...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      <span>Submit Enquiry</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          )}
+        </form>
+      ) : (
+        /* Mode 2: Direct Consultation Booking -> /api/consultation */
+        <form onSubmit={handleConsultationSubmit} className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="consult-name" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                Full Name *
+              </label>
+              <input
+                id="consult-name"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Alex Morgan"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white"
+              />
+            </div>
+            <div>
+              <label htmlFor="consult-email" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                Corporate Email *
+              </label>
+              <input
+                id="consult-email"
+                required
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="alex.morgan@company.com"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white"
+              />
+            </div>
+            <div>
+              <label htmlFor="consult-company" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                Company / Organization *
+              </label>
+              <input
+                id="consult-company"
+                required
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                placeholder="Enterprise Pty Ltd"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white"
+              />
+            </div>
+            <div>
+              <label htmlFor="consult-role" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                Job Title / Role
+              </label>
+              <input
+                id="consult-role"
+                value={jobTitle}
+                onChange={(e) => setJobTitle(e.target.value)}
+                placeholder="CIO / Enterprise Architect"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label htmlFor="consult-solution" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                Solution Area *
+              </label>
+              <select
+                id="consult-solution"
+                required
+                value={serviceOfInterest || SOLUTION_OPTIONS[0]}
+                onChange={(e) => setServiceOfInterest(e.target.value)}
+                className="w-full px-3 py-2.5 rounded-xl bg-[#0B1928] border border-white/15 text-xs sm:text-sm text-white"
+              >
+                {SOLUTION_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="consult-date" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                Preferred Date
+              </label>
+              <input
+                id="consult-date"
+                type="date"
+                value={preferredDate}
+                onChange={(e) => setPreferredDate(e.target.value)}
+                className="w-full px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-xs sm:text-sm text-white"
+              />
+            </div>
+            <div>
+              <label htmlFor="consult-tz" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                Preferred Timezone
+              </label>
+              <select
+                id="consult-tz"
+                value={timezone}
+                onChange={(e) => setTimezone(e.target.value)}
+                className="w-full px-3 py-2.5 rounded-xl bg-[#0B1928] border border-white/15 text-xs sm:text-sm text-white"
+              >
+                {TIMEZONE_OPTIONS.map((tz) => (
+                  <option key={tz} value={tz}>
+                    {tz}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="consult-notes" className="block text-xs font-semibold text-slate-200 mb-1.5">
+              Briefing Agenda / Questions
+            </label>
+            <textarea
+              id="consult-notes"
+              rows={3}
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              placeholder="Outline key architecture questions, migration targets, or stakeholders joining the session..."
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white"
+            />
+          </div>
+
+          <div className="flex items-center justify-between pt-2">
+            <span className="text-xs text-slate-400 inline-flex items-center gap-1.5">
+              <Mail className="w-3.5 h-3.5 text-[#22A9A2]" />
+              Calendar invitation sent by our advisory team
+            </span>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] text-xs sm:text-sm font-semibold disabled:opacity-60 cursor-pointer"
+            >
+              {submitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Requesting...</span>
+                </>
+              ) : (
+                <>
+                  <Calendar className="w-4 h-4" />
+                  <span>Request Consultation</span>
+                </>
+              )}
+            </button>
+          </div>
         </form>
       )}
     </div>
+  );
+}
+
+export function ContactForm(props: ContactFormProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className="p-8 rounded-2xl bg-[#081426]/80 border border-white/10 text-sm text-slate-300">
+          Loading enquiry workspace...
+        </div>
+      }
+    >
+      <ContactFormInner {...props} />
+    </Suspense>
   );
 }

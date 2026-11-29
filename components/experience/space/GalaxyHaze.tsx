@@ -51,6 +51,30 @@ const GALAXY_FRAGMENT_SHADER = /* glsl */ `
     return fract(p.x * p.y);
   }
 
+  // Smooth value noise for distant volumetric nebula wisps
+  float valueNoise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + vec2(1.0, 0.0));
+    float c = hash21(i + vec2(0.0, 1.0));
+    float d = hash21(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+  }
+
+  float fbmNebula(vec2 p) {
+    float v = 0.0;
+    float amp = 0.5;
+    mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+    for (int i = 0; i < 3; i++) {
+      v += amp * valueNoise(p);
+      p = rot * p * 2.05 + vec2(17.1, 31.7);
+      amp *= 0.5;
+    }
+    return v;
+  }
+
   void main() {
     // 1. Foundation: spherical cosmic void gradient
     // Deep starry oceanic navy in core, luminous interstellar depth at periphery
@@ -58,6 +82,18 @@ const GALAXY_FRAGMENT_SHADER = /* glsl */ `
     vec3 cosmicVoid = mix(uSpaceVoid, vec3(0.012, 0.028, 0.048), 0.75); // Rich deep oceanic navy
     vec3 oceanicHorizon = mix(uDustDark, vec3(0.018, 0.052, 0.068), 0.75); // Subtle atmospheric depth
     vec3 color = mix(cosmicVoid, oceanicHorizon, smoothstep(0.18, 0.95, vignette) * 0.65);
+
+    // 1.5. Distant, low-opacity volumetric nebula veil (subtle deep-space layering)
+    vec2 nebUv = (vUv - 0.5) * vec2(uAspect, 1.0) * 2.4;
+    float nebDrift = uTime * 0.008;
+    float n1 = fbmNebula(nebUv + vec2(nebDrift, -nebDrift * 0.6));
+    float n2 = fbmNebula(nebUv * 1.65 + vec2(-nebDrift * 0.7, nebDrift * 0.4) + 5.2);
+    float nebMask = smoothstep(0.42, 0.86, n1 * 0.65 + n2 * 0.35);
+    // Keep upper-left logo/header zone calm and unobscured
+    float logoClear = smoothstep(0.05, 0.36, length(vUv - vec2(0.12, 0.90)));
+    float nebStrength = nebMask * logoClear * (0.35 + 0.65 * smoothstep(0.15, 0.85, vignette));
+    vec3 nebColor = mix(vec3(0.010, 0.032, 0.042), vec3(0.018, 0.058, 0.056), n2);
+    color += nebColor * nebStrength * 0.42 * uStarsWeight;
 
     // 2. Diagonal Dust-Lane Band with diffuse galactic haze and micro-stars (L0)
     // Tilted diagonal coordinate (approx 35 degrees)
@@ -77,6 +113,12 @@ const GALAXY_FRAGMENT_SHADER = /* glsl */ `
     float starRand = hash21(gridId);
     float microTwinkle = 0.88 + 0.12 * sin(uTime * 1.8 + starRand * 45.0);
     float microStar = step(0.980, starRand) * pow(fract(starRand * 97.0), 3.0) * bandEnvelope * microTwinkle;
+
+    // Ultra-distant background stardust across the full celestial sphere
+    vec2 deepDustId = floor(vUv * 1180.0);
+    float deepDustRand = hash21(deepDustId + 13.7);
+    float deepDust = step(0.991, deepDustRand) * pow(fract(deepDustRand * 53.0), 3.2) * (0.85 + 0.15 * sin(uTime * 0.9 + deepDustRand * 30.0));
+    color += mix(uStarNeutral, uStarGreen, step(0.88, deepDustRand)) * (deepDust * 0.045 * uStarsWeight);
 
     // Dark central absorbing lane cutting through the micro-stars
     float darkLane = 1.0 - 0.75 * exp(-bandDist * bandDist * 120.0);

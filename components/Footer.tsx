@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -22,13 +22,32 @@ import { scrollDirector } from '@/components/experience/ScrollDirector';
 
 export function Footer() {
   const pathname = usePathname();
-  if (pathname?.startsWith('/admin') || pathname?.startsWith('/docs')) return null;
+  const hideFooter = Boolean(pathname?.startsWith('/admin') || pathname?.startsWith('/docs'));
 
   const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [siteEmail, setSiteEmail] = useState('info@inkitsolutions.com.au');
+
+  useEffect(() => {
+    if (hideFooter) return;
+    let active = true;
+    fetch('/api/public/site-config')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((cfg) => {
+        if (active && cfg?.contactEmail) {
+          setSiteEmail(cfg.contactEmail);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [hideFooter]);
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
   const [servicesOpenMobile, setServicesOpenMobile] = useState(false);
+
+  if (hideFooter) return null;
 
   const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -460,15 +479,15 @@ export function Footer() {
               <div className="flex items-center gap-2 text-slate-300 text-xs">
                 <Mail className="w-4 h-4 text-[#22A9A2] shrink-0" />
                 <a
-                  href="mailto:info@inkitsolutions.com.au"
+                  href={`mailto:${siteEmail}`}
                   className="hover:text-white transition-colors"
                   aria-label="Email INK IT Solutions"
                 >
-                  info@inkitsolutions.com.au
+                  {siteEmail}
                 </a>
                 <button
                   type="button"
-                  onClick={() => copyToClipboard('info@inkitsolutions.com.au', 'Email address')}
+                  onClick={() => copyToClipboard(siteEmail, 'Email address')}
                   className="p-1 rounded text-slate-400 hover:text-white hover:bg-white/10 transition-colors ml-1"
                   aria-label="Copy email address"
                 >

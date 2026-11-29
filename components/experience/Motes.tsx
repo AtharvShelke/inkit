@@ -108,10 +108,10 @@ export function Motes() {
   // C5: PointsMaterial with text-zone fade to <= 30% alpha
   const material = useMemo(() => {
     const mat = new THREE.PointsMaterial({
-      size: 0.035,
+      size: 0.048,
       vertexColors: true,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.95,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       map: texture,

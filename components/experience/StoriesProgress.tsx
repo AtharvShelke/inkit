@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import { ChevronUp, ChevronDown } from 'lucide-react';
 import {
   scrollDirector,
   CHAPTER_STARTS,
@@ -48,9 +49,19 @@ export function StoriesProgress() {
 
   return (
     <nav
-      className="chapter-rail stories-progress pointer-events-auto flex flex-col items-center gap-3 fixed top-1/2 -translate-y-1/2 right-[calc(var(--safe-x,24px)/2)] z-30"
+      className="chapter-rail stories-progress pointer-events-auto flex flex-col items-center gap-2.5 fixed top-1/2 -translate-y-1/2 right-[calc(var(--safe-x,24px)/2)] z-30"
       aria-label="Story chapter navigation rail"
     >
+      <button
+        type="button"
+        onClick={() => handleDashClick(Math.max(0, activeChapter - 1))}
+        disabled={activeChapter === 0}
+        aria-label="Previous chapter"
+        className="w-6 h-6 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer"
+      >
+        <ChevronUp className="w-3.5 h-3.5" />
+      </button>
+
       {Array.from({ length: CHAPTER_COUNT }).map((_, idx) => {
         const isActive = activeChapter === idx;
         const isHoveredOrFocused = tooltipIdx === idx;
@@ -96,6 +107,19 @@ export function StoriesProgress() {
           </div>
         );
       })}
+
+      <button
+        type="button"
+        onClick={() => handleDashClick(activeChapter < CHAPTER_COUNT - 1 ? activeChapter + 1 : 0)}
+        aria-label={
+          activeChapter < CHAPTER_COUNT - 1
+            ? `Next chapter: ${CHAPTER_RAIL_NAMES[activeChapter + 1]}`
+            : 'Back to first chapter'
+        }
+        className="w-6 h-6 rounded-full flex items-center justify-center text-slate-400 hover:text-[#54F0E4] hover:bg-white/10 transition-colors cursor-pointer"
+      >
+        <ChevronDown className={`w-3.5 h-3.5 ${activeChapter === CHAPTER_COUNT - 1 ? 'rotate-180' : ''}`} />
+      </button>
     </nav>
   );
 }

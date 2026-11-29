@@ -1,25 +1,116 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowRight, Search, ChevronRight } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { Menu, X, ArrowRight, ArrowUpRight, ChevronDown, Search, ChevronRight } from 'lucide-react';
 import { scrollDirector } from './ScrollDirector';
 import { openCommandPalette } from '../CommandPalette';
+import { MOTION, getReducedMotion } from '@/lib/motion';
+
+interface NavSubItem {
+  label: string;
+  href: string;
+}
+
+interface NavItem {
+  label: string;
+  href?: string;
+  items?: NavSubItem[];
+}
+
+const NAV_ITEMS: NavItem[] = [
+  {
+    label: 'Our offerings',
+    items: [
+      { label: 'ERP and Finance', href: '/services/sap-s-4-hana' },
+      { label: 'People and HR', href: '/services/successfactors' },
+      { label: 'Customer Experience', href: '/services/sap-sales-service-cloud' },
+      { label: 'Data and Analytics', href: '/services/sap-bdc' },
+      { label: 'Technology Platform', href: '/services/sap-btp-service' },
+      { label: 'Process & Transformation', href: '/services/sap-signavio' },
+      { label: 'Supply Chain Management', href: '/services/sap-ibp' },
+      { label: 'Spend Management', href: '/services/sap-ariba-service' },
+      { label: 'Artificial Intelligence', href: '/services/sap-joule-service' },
+      { label: 'INK IT Accelerators', href: '/services/premium-packaged-solutions' },
+    ],
+  },
+  {
+    label: 'Media',
+    items: [
+      { label: 'Life at INK IT', href: '/life-at-inkit' },
+      { label: 'Gallery', href: '/gallery' },
+      { label: 'Blogs & Insights', href: '/blog' },
+      { label: 'Case Studies', href: '/case-study' },
+    ],
+  },
+  {
+    label: 'Our story',
+    items: [
+      { label: 'About us', href: '/about-us' },
+      { label: 'Our story', href: '/our-story' },
+    ],
+  },
+  {
+    label: 'CoE',
+    items: [
+      { label: 'GCC', href: '/gcc' },
+      { label: 'Products & IP', href: '/products' },
+      { label: 'Documentation', href: '/docs' },
+    ],
+  },
+  {
+    label: 'Careers',
+    href: '/careers',
+  },
+  {
+    label: 'Contact',
+    href: '/contact-us',
+  },
+];
 
 export function Header() {
   const pathname = usePathname() || '/';
-  if (pathname.startsWith('/admin') || pathname.startsWith('/docs')) return null;
+  const hideChrome = pathname.startsWith('/admin') || pathname.startsWith('/docs');
 
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+  const reducedMotion = mounted ? getReducedMotion() : false;
   const [isCondensed, setIsCondensed] = useState(false);
+  const [announcement, setAnnouncement] = useState<{
+    id: string;
+    title: string;
+    content: string;
+    link?: string | null;
+    linkText?: string | null;
+  } | null>(null);
+  const [announcementDismissed, setAnnouncementDismissed] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
+    if (hideChrome) return;
+    let active = true;
+    fetch('/api/public/site-config')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((cfg) => {
+        if (active && cfg?.announcements?.length > 0) {
+          setAnnouncement(cfg.announcements[0]);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [hideChrome]);
 
   const contactBtnRef = useRef<HTMLAnchorElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -107,29 +198,26 @@ export function Header() {
     };
   }, [mobileOpen]);
 
-  // Active status determinations
-  const isServicesActive = pathname.startsWith('/services');
-  const isProductsActive = pathname.startsWith('/products');
-  const isDocsActive = pathname.startsWith('/docs');
-  const isCaseStudiesActive = pathname.startsWith('/case-study');
-  const isGalleryActive = pathname.startsWith('/gallery');
-  const isLifeActive = pathname.startsWith('/life-at-inkit');
-  const isStoryActive =
-    pathname.startsWith('/our-story') || pathname.startsWith('/about-us');
-  const isMediaActive = pathname.startsWith('/blog');
-  const isCoEActive = pathname.startsWith('/gcc');
+  // Close desktop dropdown on Escape or outside click
+  useEffect(() => {
+    if (!activeDropdown) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveDropdown(null);
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setActiveDropdown(null);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('mousedown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('mousedown', onPointerDown);
+    };
+  }, [activeDropdown]);
 
-  const navItems = [
-    { href: '/services', label: 'Services', active: isServicesActive },
-    { href: '/products', label: 'Products', active: isProductsActive },
-    { href: '/docs', label: 'Docs', active: isDocsActive },
-    { href: '/case-study', label: 'Case Studies', active: isCaseStudiesActive },
-    { href: '/gallery', label: 'Gallery', active: isGalleryActive },
-    { href: '/blog', label: 'Insights', active: isMediaActive },
-    { href: '/life-at-inkit', label: 'Life', active: isLifeActive },
-    { href: '/our-story', label: 'Our Story', active: isStoryActive },
-    { href: '/gcc', label: 'CoE', active: isCoEActive },
-  ];
+  if (hideChrome) return null;
 
   return (
     <>
@@ -169,30 +257,165 @@ export function Header() {
           />
         </Link>
 
-        {/* Centre Nav (Desktop >=1024px: Sleek Floating Glass Capsule Dock) */}
+        {/* Centre Nav (Desktop >=1024px: Sleek Floating Glass Capsule Dock with Dropdowns matching V2 IA) */}
         <nav
+          ref={navRef}
           aria-label="Main Navigation"
+          onMouseLeave={() => setHoveredNav(null)}
           className="hidden lg:flex items-center gap-0.5 xl:gap-1 p-1 rounded-full bg-white/[0.035] hover:bg-white/[0.05] backdrop-blur-xl border border-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_2px_10px_rgba(0,0,0,0.25)] transition-all duration-300"
         >
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`relative px-3.5 py-1.5 rounded-full text-[13px] font-medium tracking-tight transition-all duration-200 flex items-center ${
-                item.active
-                  ? 'text-white bg-white/[0.12] border border-white/[0.12] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.15),0_1px_3px_rgba(0,0,0,0.2)] font-semibold'
-                  : 'text-white/70 hover:text-white hover:bg-white/[0.07] border border-transparent'
-              }`}
-            >
-              {item.active && (
-                <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] mr-1.5 flex-shrink-0" aria-hidden="true" />
-              )}
-              <span>{item.label}</span>
-            </Link>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isHighlighted =
+              hoveredNav === item.label || activeDropdown === item.label;
+
+            if (item.href) {
+              const active =
+                pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onMouseEnter={() => setHoveredNav(item.label)}
+                  className={`relative px-3.5 py-1.5 rounded-full text-[13px] font-medium tracking-tight transition-colors duration-200 flex items-center ${
+                    active || isHighlighted
+                      ? 'text-white'
+                      : 'text-white/75 hover:text-white'
+                  }`}
+                >
+                  {(isHighlighted || (active && !hoveredNav && !activeDropdown)) && (
+                    <motion.span
+                      layoutId="inkit-nav-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="pointer-events-none absolute inset-0 -z-10 rounded-full border border-white/[0.12] bg-white/[0.10] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                    />
+                  )}
+                  <span>{item.label}</span>
+                </Link>
+              );
+            }
+
+            const isOpen = activeDropdown === item.label;
+            const isOfferings = item.label === 'Our offerings';
+            const hasActiveSub = item.items?.some(
+              (sub) => pathname === sub.href || pathname.startsWith(`${sub.href}/`)
+            );
+
+            return (
+              <div
+                key={item.label}
+                className="relative"
+                onMouseEnter={() => {
+                  setHoveredNav(item.label);
+                  setActiveDropdown(item.label);
+                }}
+                onMouseLeave={() => setActiveDropdown(null)}
+              >
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() =>
+                    setActiveDropdown((prev) =>
+                      prev === item.label ? null : item.label
+                    )
+                  }
+                  className={`relative inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[13px] font-medium tracking-tight transition-colors duration-200 cursor-pointer ${
+                    isOpen || isHighlighted || hasActiveSub
+                      ? 'text-white'
+                      : 'text-white/75 hover:text-white'
+                  }`}
+                >
+                  {(isHighlighted || (hasActiveSub && !hoveredNav && !activeDropdown)) && (
+                    <motion.span
+                      layoutId="inkit-nav-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="pointer-events-none absolute inset-0 -z-10 rounded-full border border-white/[0.12] bg-white/[0.10] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                    />
+                  )}
+                  <span>{item.label}</span>
+                  <ChevronDown
+                    className={`h-3 w-3 text-slate-400 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-[#54F0E4]' : ''
+                    }`}
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {isOpen && item.items && (
+                    <motion.div
+                      initial={
+                        reducedMotion
+                          ? false
+                          : { opacity: 0, y: 6, scale: 0.98 }
+                      }
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={
+                        reducedMotion
+                          ? undefined
+                          : { opacity: 0, y: 4, scale: 0.98 }
+                      }
+                      transition={{ duration: 0.18, ease: MOTION.easings.smooth }}
+                      className={`absolute left-0 top-full pt-2.5 z-50 ${
+                        isOfferings ? 'w-[440px]' : 'w-56'
+                      }`}
+                    >
+                      <div className="relative overflow-hidden rounded-2xl border border-white/[0.12] bg-[#07101E]/95 p-2 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl">
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-5 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#54F0E4]/40 to-transparent"
+                        />
+                        <div
+                          className={
+                            isOfferings
+                              ? 'grid grid-cols-2 gap-1'
+                              : 'flex flex-col gap-0.5'
+                          }
+                        >
+                          {item.items.map((sub) => {
+                            const subActive = pathname === sub.href;
+                            return (
+                              <Link
+                                key={sub.label}
+                                href={sub.href}
+                                onClick={() => setActiveDropdown(null)}
+                                className={`group flex items-center justify-between rounded-xl px-3 py-2 text-[12.5px] tracking-tight transition-all duration-150 ${
+                                  subActive
+                                    ? 'bg-white/[0.1] font-medium text-white'
+                                    : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
+                                }`}
+                              >
+                                <span className="truncate">{sub.label}</span>
+                                <ArrowUpRight className="h-3 w-3 shrink-0 text-[#54F0E4] opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-90" />
+                              </Link>
+                            );
+                          })}
+                        </div>
+
+                        {isOfferings && (
+                          <div className="mt-2 border-t border-white/[0.08] pt-1.5 flex items-center justify-between gap-2">
+                            <Link
+                              href="/services"
+                              onClick={() => setActiveDropdown(null)}
+                              className={`group flex-1 flex items-center justify-between rounded-xl px-3 py-2 text-[12px] font-medium tracking-tight transition-all duration-150 ${
+                                pathname === '/services'
+                                  ? 'bg-[#22A9A2]/20 text-white'
+                                  : 'text-[#65DCD0] hover:bg-[#22A9A2]/10 hover:text-white'
+                              }`}
+                            >
+                              <span>Explore more services</span>
+                              <ArrowUpRight className="h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            </Link>
+                          </div>
+                        )}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </nav>
 
-        {/* Right Side: SAP Gold Badge + Careers + Spotlight Search (⌘K) + Apple-grade Contact CTA */}
+        {/* Right Side: SAP Gold Badge + Spotlight Search (⌘K) + Apple-grade Contact CTA */}
         <div className="flex items-center gap-2 sm:gap-3">
           {/* SAP Gold Partner badge */}
           <a
@@ -224,25 +447,16 @@ export function Header() {
             <kbd className="hidden sm:inline-flex items-center text-[10px] px-1.5 py-0.5 rounded bg-white/[0.07] text-white/50 font-mono border border-white/[0.08] group-hover:text-white/75">⌘K</kbd>
           </button>
 
-          {/* Careers link */}
-          <Link
-            href="/careers"
-            aria-label="Careers at INK IT Solutions"
-            className="group hidden sm:inline-flex items-center px-3 py-1.5 rounded-full text-[12px] font-medium text-white/70 hover:text-white hover:bg-white/[0.06] transition-colors"
-          >
-            <span>Careers</span>
-          </Link>
-
           {/* Apple-grade Precision Contact CTA */}
           <Link
             ref={contactBtnRef}
-            href="/contact-us"
+            href="/contact-us?mode=consultation"
             data-cursor="EXPLORE"
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             className="magnetic-cta hidden sm:inline-flex items-center gap-1.5 h-8 px-4 sm:px-4.5 rounded-full bg-gradient-to-b from-[#22A9A2] to-[#1C8D87] hover:from-[#27BCB4] hover:to-[#209B95] text-white text-[12px] font-medium tracking-normal border border-[#42D9CC]/35 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28),0_1px_3px_rgba(0,0,0,0.3)] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.38),0_2px_8px_rgba(0,0,0,0.4)] active:scale-[0.97] transition-all duration-150 cursor-pointer group"
           >
-            <span>Contact</span>
+            <span>Start a Conversation</span>
             <ArrowRight className="w-3.5 h-3.5 text-white/80 group-hover:text-white group-hover:translate-x-0.5 transition-all duration-150" />
           </Link>
 
@@ -297,35 +511,60 @@ export function Header() {
                 </button>
               </div>
 
-              {/* Drawer Links (Apple iOS Section Layout) */}
-              <nav className="flex flex-col py-3 overflow-y-auto divide-y divide-white/[0.06]">
-                {[
-                  { href: '/services', label: 'Services', active: isServicesActive },
-                  { href: '/products', label: 'Products', active: isProductsActive },
-                  { href: '/docs', label: 'Docs', active: isDocsActive },
-                  { href: '/case-study', label: 'Case Studies', active: isCaseStudiesActive },
-                  { href: '/gallery', label: 'Gallery', active: isGalleryActive },
-                  { href: '/blog', label: 'Insights & Blog', active: isMediaActive },
-                  { href: '/life-at-inkit', label: 'Life at INKIT', active: isLifeActive },
-                  { href: '/our-story', label: 'Our Story', active: isStoryActive },
-                  { href: '/gcc', label: 'Centre of Excellence (CoE)', active: isCoEActive },
-                  { href: '/careers', label: 'Careers', active: pathname.startsWith('/careers') },
-                ].map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`py-3.5 flex items-center justify-between group transition-colors ${
-                      item.active
-                        ? 'text-[#22A9A2] font-semibold'
-                        : 'text-white/80 hover:text-white font-medium'
-                    }`}
-                  >
-                    <span className="text-base tracking-tight">{item.label}</span>
-                    <ChevronRight className={`w-4 h-4 transition-transform duration-150 ${
-                      item.active ? 'text-[#22A9A2]' : 'text-white/30 group-hover:text-white/70 group-hover:translate-x-0.5'
-                    }`} />
-                  </Link>
+              {/* Drawer Links (Grouped matching V2 Site Index) */}
+              <nav className="flex-1 py-4 overflow-y-auto grid gap-6 sm:grid-cols-2">
+                {NAV_ITEMS.map((item) => (
+                  <div key={item.label} className="space-y-2">
+                    {item.href ? (
+                      <Link
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className={`inline-flex items-center gap-2 text-base font-medium transition-colors ${
+                          pathname === item.href
+                            ? 'text-[#54F0E4]'
+                            : 'text-white hover:text-[#65DCD0]'
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        <ChevronRight className="w-4 h-4 text-[#54F0E4]" />
+                      </Link>
+                    ) : (
+                      <>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#65DCD0]">
+                          {item.label}
+                        </p>
+                        <ul className="space-y-1.5">
+                          {item.items?.map((sub) => (
+                            <li key={sub.label}>
+                              <Link
+                                href={sub.href}
+                                onClick={() => setMobileOpen(false)}
+                                className={`block text-sm transition-colors ${
+                                  pathname === sub.href
+                                    ? 'text-[#54F0E4] font-medium'
+                                    : 'text-slate-300 hover:text-white'
+                                }`}
+                              >
+                                {sub.label}
+                              </Link>
+                            </li>
+                          ))}
+                          {item.label === 'Our offerings' && (
+                            <li className="pt-1">
+                              <Link
+                                href="/services"
+                                onClick={() => setMobileOpen(false)}
+                                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#54F0E4] hover:text-white transition-colors"
+                              >
+                                <span>Explore more services</span>
+                                <ArrowUpRight className="w-3.5 h-3.5" />
+                              </Link>
+                            </li>
+                          )}
+                        </ul>
+                      </>
+                    )}
+                  </div>
                 ))}
               </nav>
 
@@ -386,7 +625,40 @@ export function Header() {
             </div>,
             document.body
           )}
+        {/* Right Controls */}
       </header>
+
+      {mounted && announcement && !announcementDismissed && (
+        <div
+          role="region"
+          aria-label="Site announcement"
+          className="fixed top-[68px] left-1/2 -translate-x-1/2 z-30 max-w-2xl w-[calc(100%-2rem)] px-3.5 py-2 rounded-full bg-[#081426]/92 border border-[#22A9A2]/35 backdrop-blur-xl shadow-lg flex items-center justify-between gap-3 text-xs text-slate-200 pointer-events-auto"
+        >
+          <div className="flex items-center gap-2 min-w-0 truncate">
+            <span className="inline-block w-2 h-2 rounded-full bg-[#54F0E4] shrink-0" />
+            <span className="font-semibold text-white shrink-0">{announcement.title}</span>
+            <span className="text-slate-300 truncate">{announcement.content}</span>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            {announcement.link && (
+              <Link
+                href={announcement.link}
+                className="text-[#54F0E4] hover:text-white font-semibold underline-offset-2 hover:underline"
+              >
+                {announcement.linkText || 'View'}
+              </Link>
+            )}
+            <button
+              type="button"
+              onClick={() => setAnnouncementDismissed(true)}
+              className="text-slate-400 hover:text-white p-0.5 cursor-pointer"
+              aria-label="Dismiss announcement"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
     </>
   );
 }

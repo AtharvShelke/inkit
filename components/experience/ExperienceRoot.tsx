@@ -9,6 +9,7 @@ import { Cursor } from './Cursor';
 import { ExperienceFallback } from './ExperienceFallback';
 import { Noise3DDebug } from './space/Noise3DDebug';
 import { ConstellationsDebugOverlay } from './space/Constellations';
+import type { HomepagePayload } from '@/lib/cms-types';
 
 // Lazy-load the WebGL canvas after LCP with ssr: false
 const ExperienceCanvas = dynamic(
@@ -38,7 +39,7 @@ function checkWebGLSupport(): boolean {
   }
 }
 
-export function ExperienceRoot() {
+export function ExperienceRoot({ initialData }: { initialData?: HomepagePayload }) {
   const mounted = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -67,7 +68,7 @@ export function ExperienceRoot() {
   }, [reducedMotion, webglSupported]);
 
   if (mounted && (reducedMotion || !webglSupported)) {
-    return <ExperienceFallback />;
+    return <ExperienceFallback initialData={initialData} />;
   }
 
   return (
@@ -100,8 +101,8 @@ export function ExperienceRoot() {
         {/* z: 5 Grid Overlay (Hairlines, Drifting Dots, Stories Progress) */}
         <GridOverlay />
 
-        {/* z: 10 Cinematic Overlay (Header + 9 Chapter Slides) */}
-        <CinematicContainer />
+        {/* z: 10 Cinematic Overlay (Header + Chapter Slides) */}
+        <CinematicContainer initialData={initialData} />
       </div>
     </div>
   );

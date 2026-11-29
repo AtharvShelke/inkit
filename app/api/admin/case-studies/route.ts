@@ -9,13 +9,14 @@ export async function GET(req: Request) {
 
   const { searchParams } = new URL(req.url);
   const search = searchParams.get('search');
-  const where: any = {};
-  if (search) {
-    where.OR = [
-      { title: { contains: search, mode: 'insensitive' } },
-      { client: { contains: search, mode: 'insensitive' } },
-    ];
-  }
+  const where = search
+    ? {
+        OR: [
+          { title: { contains: search, mode: 'insensitive' as const } },
+          { client: { contains: search, mode: 'insensitive' as const } },
+        ],
+      }
+    : {};
 
   const studies = await prisma.caseStudy.findMany({
     where,
@@ -32,7 +33,27 @@ export async function POST(req: Request) {
 
   try {
     const body = await req.json();
-    const { title, slug, client, category, industry, clientOverview, challenges, solution, outcome, modulesDeployed, pdfUrl, mainImage, thumbnailImage, status } = body;
+    const {
+      title,
+      slug,
+      client,
+      category,
+      industry,
+      region,
+      publishedDate,
+      clientOverview,
+      challenges,
+      solution,
+      outcome,
+      modulesDeployed,
+      results,
+      technologies,
+      isFeatured,
+      pdfUrl,
+      mainImage,
+      thumbnailImage,
+      status,
+    } = body;
 
     const study = await prisma.caseStudy.create({
       data: {
@@ -41,11 +62,16 @@ export async function POST(req: Request) {
         client,
         category,
         industry,
+        region: region || null,
+        publishedDate: publishedDate ? new Date(publishedDate) : null,
         clientOverview,
         challenges,
         solution,
         outcome,
         modulesDeployed,
+        results: Array.isArray(results) ? results : undefined,
+        technologies: Array.isArray(technologies) ? technologies : [],
+        isFeatured: Boolean(isFeatured),
         pdfUrl,
         mainImage,
         thumbnailImage,
@@ -64,8 +90,9 @@ export async function POST(req: Request) {
     }).catch(() => {});
 
     return NextResponse.json(study);
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Failed to create case study';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 

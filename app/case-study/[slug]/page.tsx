@@ -1,269 +1,362 @@
-import React from 'react';
-import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import type { Metadata } from 'next';
-import { 
-  Building2, 
-  Download, 
-  ArrowLeft, 
-  ArrowRight, 
-  ShieldCheck, 
-  CheckCircle2, 
-  AlertCircle, 
-  Lightbulb, 
-  Trophy, 
+import { notFound } from 'next/navigation';
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  Building2,
+  Calendar,
   ChevronRight,
-  Cpu
+  Cpu,
+  Download,
+  Globe2,
+  Layers,
+  Lightbulb,
+  TrendingUp,
+  Trophy,
 } from 'lucide-react';
-import { prisma } from '@/lib/prisma';
-import { AtmosphericBackground } from '@/components/brand';
+import {
+  AtmosphericBackground,
+  Eyebrow,
+  FingerprintRidgeArt,
+  SpatialDivider,
+} from '@/components/brand';
+import { MaskLines } from '@/components/motion';
 import { ConsultationSection } from '@/components/ConsultationSection';
+import {
+  getAllServicesEnriched,
+  getCaseStudyBySlug,
+  getPublishedCaseStudies,
+} from '@/lib/content';
 
-interface Props {
+export const instant = false;
+
+export async function generateMetadata({
+  params,
+}: {
   params: Promise<{ slug: string }>;
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+}) {
   const { slug } = await params;
-  const study = await prisma.caseStudy.findUnique({
-    where: { slug },
-  });
-
+  const study = await getCaseStudyBySlug(slug);
   if (!study) {
-    return { title: 'Case Study Not Found - INKIT SOLUTIONS' };
+    return { title: 'Case Study Not Found | INK IT Solutions' };
   }
-
   return {
-    title: `${study.metaTitle || study.title} | INKIT SOLUTIONS`,
-    description: study.metaDescription || study.clientOverview || undefined,
-    openGraph: {
-      title: study.title,
-      description: study.metaDescription || study.clientOverview || undefined,
-      images: study.mainImage ? [{ url: study.mainImage }] : undefined,
-    },
+    title: study.metaTitle || `${study.title} | INK IT Case Study`,
+    description:
+      study.metaDescription ||
+      study.clientOverview ||
+      'Enterprise SAP & Cloud transformation case study by INK IT Solutions.',
   };
 }
 
-export default async function CaseStudyDetailPage({ params }: Props) {
+function RichContentBlock({ content }: { content: string | null | undefined }) {
+  if (!content) return null;
+  if (/<[a-z][\s\S]*>/i.test(content)) {
+    return (
+      <div
+        className="prose prose-invert prose-slate max-w-none text-slate-300 text-xs sm:text-sm leading-relaxed prose-p:mb-2 prose-li:my-0.5 prose-headings:text-white"
+        dangerouslySetInnerHTML={{ __html: content }}
+      />
+    );
+  }
+  return (
+    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line">
+      {content}
+    </p>
+  );
+}
+
+export default async function CaseStudyDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
-  const study = await prisma.caseStudy.findUnique({
-    where: { slug },
-  });
+  const [study, allStudies, allServices] = await Promise.all([
+    getCaseStudyBySlug(slug),
+    getPublishedCaseStudies({ limit: 8 }),
+    getAllServicesEnriched(),
+  ]);
 
   if (!study) {
     notFound();
   }
 
-  const relatedStudies = await prisma.caseStudy.findMany({
-    where: {
-      status: 'PUBLISHED',
-      slug: { not: study.slug },
-    },
-    take: 3,
-    orderBy: { createdAt: 'desc' },
-  });
+  const parsedResults = Array.isArray(study.results)
+    ? (study.results as Array<{ metric?: string; label?: string }>).filter(
+        (r) => r && r.metric && r.label
+      )
+    : [];
+
+  const modulesList = (study.modulesDeployed || '')
+    .split(',')
+    .map((m) => m.trim())
+    .filter(Boolean);
+
+  const searchTerms = `${study.category || ''} ${study.modulesDeployed || ''} ${(study.technologies || []).join(' ')}`.toLowerCase();
+  const relatedServices = allServices
+    .filter(
+      (svc) =>
+        searchTerms.includes(svc.slug.split('-')[0]) ||
+        svc.technologies.some((t) => searchTerms.includes(t.toLowerCase()))
+    )
+    .slice(0, 4);
+
+  const nextStudies = allStudies.filter((s) => s.slug !== study.slug).slice(0, 2);
 
   return (
     <div className="relative min-h-screen bg-[#050B17] text-[#F4F7FA] overflow-x-hidden">
-      <AtmosphericBackground variant="subtle" />
+      <AtmosphericBackground variant="glow-right" intensity="medium" />
 
-      <main className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 space-y-8 sm:space-y-10">
-        
+      <main className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 space-y-10">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-400">
-          <Link href="/" className="hover:text-white transition-colors">Home</Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <Link href="/case-study" className="hover:text-white transition-colors">Case Studies</Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-[#54F0E4] truncate max-w-xs sm:max-w-md">{study.title}</span>
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 text-xs text-slate-400"
+        >
+          <Link href="/" className="hover:text-white transition-colors">
+            Home
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
+          <Link href="/case-study" className="hover:text-white transition-colors">
+            Case Studies
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
+          <span className="text-[#54F0E4] font-medium truncate max-w-xs">{study.title}</span>
         </nav>
 
-        {/* Hero Header */}
-        <header className="space-y-4 max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#54F0E4] px-2.5 py-0.5 rounded-full bg-[#22A9A2]/15 border border-[#22A9A2]/30">
-              {study.category?.toUpperCase() || 'ENTERPRISE CASE STUDY'}
-            </span>
-            {study.client && (
-              <span className="text-xs text-slate-300 flex items-center gap-1.5 font-medium">
+        {/* Header */}
+        <header className="space-y-4 border-b border-white/10 pb-8">
+          <Eyebrow variant="dark" icon={<Building2 className="w-3.5 h-3.5 text-[#22A9A2]" />}>
+            {study.client || study.category || 'Enterprise Case Study'}
+          </Eyebrow>
+
+          <MaskLines
+            as="h1"
+            className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15]"
+          >
+            {study.title}
+          </MaskLines>
+
+          <div className="flex flex-wrap items-center gap-2.5 text-xs">
+            {study.industry && (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-slate-200">
                 <Building2 className="w-3.5 h-3.5 text-[#22A9A2]" />
-                {study.client}
+                {study.industry}
               </span>
             )}
-            {study.industry && (
-              <span className="text-xs text-slate-400 font-sans">
-                · {study.industry}
+            {study.region && (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-slate-200">
+                <Globe2 className="w-3.5 h-3.5 text-[#22A9A2]" />
+                {study.region}
+              </span>
+            )}
+            {study.publishedDate && (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-slate-300">
+                <Calendar className="w-3.5 h-3.5 text-[#22A9A2]" />
+                {new Date(study.publishedDate).toLocaleDateString('en-AU', {
+                  year: 'numeric',
+                  month: 'short',
+                })}
               </span>
             )}
           </div>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
-            {study.title}
-          </h1>
-
-          {study.clientOverview && (
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-              {study.clientOverview}
-            </p>
-          )}
-
-          {study.pdfUrl && (
-            <div className="pt-1">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Link
+              href={`/contact-us?caseStudy=${encodeURIComponent(study.slug)}`}
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] text-xs font-semibold shadow-[0_0_20px_rgba(34,169,162,0.3)] transition-all"
+            >
+              <span>Discuss Similar Scope</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            {study.pdfUrl && (
               <a
                 href={study.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-semibold text-xs transition-all shadow-[0_0_15px_rgba(34,169,162,0.3)] cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-xs font-semibold text-white"
               >
-                <Download className="w-4 h-4" />
-                <span>Download Executive PDF Case Study</span>
+                <Download className="w-3.5 h-3.5 text-[#54F0E4]" />
+                <span>Download Executive PDF</span>
               </a>
-            </div>
-          )}
+            )}
+            <Link
+              href="/case-study"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs text-slate-300 hover:text-white"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>All Case Studies</span>
+            </Link>
+          </div>
         </header>
 
-        {/* Banner Image */}
-        {study.mainImage && (
+        {/* Verified KPI Strip */}
+        {parsedResults.length > 0 && (
+          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {parsedResults.map((res, idx) => (
+              <div
+                key={idx}
+                className="p-5 rounded-2xl bg-white/[0.03] border border-[#22A9A2]/30 shadow-[0_0_20px_rgba(34,169,162,0.08)] space-y-1.5"
+              >
+                <div className="flex items-center gap-2 text-xs font-mono text-[#54F0E4]">
+                  <TrendingUp className="w-3.5 h-3.5" />
+                  <span>OUTCOME</span>
+                </div>
+                <div
+                  className="text-2xl sm:text-3xl font-extrabold font-mono text-white"
+                  data-numeric="true"
+                >
+                  {res.metric}
+                </div>
+                <div className="text-xs text-slate-300">{res.label}</div>
+              </div>
+            ))}
+          </section>
+        )}
+
+        {/* Layered Banner Image */}
+        {(study.mainImage || study.thumbnailImage) && (
           <div className="relative aspect-[21/9] w-full rounded-2xl overflow-hidden bg-slate-900/60 border border-white/10 shadow-2xl">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={study.mainImage}
+              src={study.mainImage || study.thumbnailImage!}
               alt={study.title}
               className="w-full h-full object-cover"
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#050B17]/75 via-transparent to-transparent pointer-events-none" />
           </div>
         )}
 
-        {/* Structured Sections */}
+        {/* Structured Story & Sidebar */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          
           <div className="lg:col-span-8 space-y-6">
-            
-            {/* 1. Business Challenges */}
+            {study.clientOverview && (
+              <section className="p-5 rounded-xl bg-white/[0.02] border border-white/10 space-y-2.5">
+                <h2 className="text-sm sm:text-base font-bold text-white">
+                  Client &amp; Business Overview
+                </h2>
+                <RichContentBlock content={study.clientOverview} />
+              </section>
+            )}
+
             {study.challenges && (
-              <section className="space-y-3 p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/10">
+              <section className="p-5 rounded-xl bg-white/[0.02] border border-white/10 space-y-2.5">
                 <div className="flex items-center gap-2 text-sm sm:text-base font-bold text-white">
                   <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
                   <h2>The Business Challenges</h2>
                 </div>
-                <div
-                  className="prose prose-invert prose-slate max-w-none text-slate-300 text-xs sm:text-sm leading-relaxed
-                    prose-p:mb-2 prose-li:my-0.5"
-                  dangerouslySetInnerHTML={{ __html: study.challenges }}
-                />
+                <RichContentBlock content={study.challenges} />
               </section>
             )}
 
-            {/* 2. Proposed & Delivered Solution */}
             {study.solution && (
-              <section className="space-y-3 p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/10">
-                <div className="flex items-center gap-2 text-sm sm:text-base font-bold text-white">
+              <section className="relative overflow-hidden p-5 rounded-xl bg-white/[0.02] border border-white/10 space-y-2.5">
+                <FingerprintRidgeArt />
+                <div className="relative z-10 flex items-center gap-2 text-sm sm:text-base font-bold text-white">
                   <Lightbulb className="w-4 h-4 text-[#22A9A2] shrink-0" />
                   <h2>Architectural Solution</h2>
                 </div>
-                <div
-                  className="prose prose-invert prose-slate max-w-none text-slate-300 text-xs sm:text-sm leading-relaxed
-                    prose-p:mb-2 prose-li:my-0.5 prose-headings:text-white"
-                  dangerouslySetInnerHTML={{ __html: study.solution }}
-                />
+                <div className="relative z-10">
+                  <RichContentBlock content={study.solution} />
+                </div>
               </section>
             )}
 
-            {/* 3. Business Outcomes & Measurable Results */}
             {study.outcome && (
-              <section className="space-y-3 p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-[#22A9A2]/30 shadow-[0_0_20px_rgba(34,169,162,0.08)]">
+              <section className="p-5 rounded-xl bg-white/[0.02] border border-[#22A9A2]/35 shadow-[0_0_24px_rgba(34,169,162,0.1)] space-y-2.5">
                 <div className="flex items-center gap-2 text-sm sm:text-base font-bold text-white">
                   <Trophy className="w-4 h-4 text-[#54F0E4] shrink-0" />
                   <h2>Measurable Outcomes &amp; Value Realized</h2>
                 </div>
-                <div
-                  className="prose prose-invert prose-slate max-w-none text-slate-300 text-xs sm:text-sm leading-relaxed
-                    prose-p:mb-2 prose-li:my-0.5"
-                  dangerouslySetInnerHTML={{ __html: study.outcome }}
-                />
+                <RichContentBlock content={study.outcome} />
               </section>
             )}
-
-            {/* Modules Deployed Strip */}
-            {study.modulesDeployed && (
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10 space-y-1.5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wider font-mono">
-                  <Cpu className="w-3.5 h-3.5 text-[#22A9A2]" />
-                  <span>Modules &amp; Platforms Integrated</span>
-                </div>
-                <p className="text-xs sm:text-sm font-semibold text-white">
-                  {study.modulesDeployed}
-                </p>
-              </div>
-            )}
-
           </div>
 
-          {/* Sidebar */}
-          <aside className="lg:col-span-4 space-y-4 lg:sticky lg:top-28">
-            
-            {/* Confidential Review Briefing CTA */}
-            <div className="p-4 sm:p-5 rounded-xl bg-white/[0.03] border border-white/10 space-y-3">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#54F0E4] uppercase tracking-wider">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#22A9A2]" />
-                <span>Confidential Briefing</span>
-              </div>
-              <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
-                Planning a similar migration in your organization?
-              </h3>
-              <p className="text-xs text-slate-300 leading-relaxed font-normal">
-                Speak directly with the Managing Architects who designed and executed this project. We share reference blueprints, timeline estimators, and cost models under NDA.
-              </p>
-              <a
-                href="#consultation"
-                className="inline-flex items-center justify-center w-full py-2 rounded-lg bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-semibold text-xs transition-all shadow-[0_0_15px_rgba(34,169,162,0.3)] cursor-pointer"
-              >
-                <span>Request Briefing</span>
-                <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-              </a>
-            </div>
-
-            {/* Related Case Studies */}
-            {relatedStudies.length > 0 && (
-              <div className="p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/10 space-y-3">
-                <h4 className="text-xs font-semibold text-white uppercase tracking-wider">
-                  More Case Studies
-                </h4>
-                <div className="divide-y divide-white/[0.06] space-y-2">
-                  {relatedStudies.map((rel) => (
-                    <Link
-                      key={rel.id}
-                      href={`/case-study/${rel.slug}`}
-                      className="block pt-2 group"
+          <aside className="lg:col-span-4 space-y-5">
+            {modulesList.length > 0 && (
+              <div className="p-5 rounded-xl bg-white/[0.02] border border-white/10 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#54F0E4]">
+                  <Layers className="w-3.5 h-3.5" />
+                  <span>Modules Deployed</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {modulesList.map((mod) => (
+                    <span
+                      key={mod}
+                      className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-xs text-white"
                     >
-                      <h5 className="text-xs font-semibold text-white group-hover:text-[#54F0E4] transition-colors line-clamp-2 leading-snug">
-                        {rel.title}
-                      </h5>
-                      <span className="text-xs text-[#22A9A2] mt-0.5 block uppercase font-mono">
-                        {rel.client || rel.category}
-                      </span>
-                    </Link>
+                      {mod}
+                    </span>
                   ))}
                 </div>
               </div>
             )}
 
-            <Link
-              href="/case-study"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-white transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#22A9A2]" />
-              <span>Back to all case studies</span>
-            </Link>
+            {study.technologies && study.technologies.length > 0 && (
+              <div className="p-5 rounded-xl bg-white/[0.02] border border-white/10 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#54F0E4]">
+                  <Cpu className="w-3.5 h-3.5" />
+                  <span>Technologies Integrated</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {study.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 rounded-md bg-[#22A9A2]/15 border border-[#22A9A2]/30 text-xs text-[#65DCD0]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
 
+            {relatedServices.length > 0 && (
+              <div className="p-5 rounded-xl bg-white/[0.02] border border-white/10 space-y-3">
+                <div className="text-xs font-mono uppercase tracking-wider text-[#54F0E4]">
+                  Related INK IT Capabilities
+                </div>
+                <div className="divide-y divide-white/10">
+                  {relatedServices.map((svc) => (
+                    <Link
+                      key={svc.slug}
+                      href={`/services/${svc.slug}`}
+                      className="block py-2.5 first:pt-1 last:pb-1 text-xs sm:text-sm font-semibold text-white hover:text-[#54F0E4] transition-colors"
+                    >
+                      {svc.title} →
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </aside>
-
         </div>
 
-        {/* Consultation Section */}
-        <section id="consultation" className="relative z-10 pt-8 border-t border-white/10">
-          <ConsultationSection />
-        </section>
+        {nextStudies.length > 0 && (
+          <section className="border-t border-white/10 pt-8 space-y-4">
+            <h2 className="text-xl font-bold text-white">More Customer Stories</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {nextStudies.map((ns) => (
+                <Link
+                  key={ns.id}
+                  href={`/case-study/${ns.slug}`}
+                  className="p-5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-[#22A9A2]/40 transition-all space-y-1.5 block"
+                >
+                  <div className="text-xs font-semibold text-[#54F0E4]">
+                    {ns.client || ns.category}
+                  </div>
+                  <div className="text-base font-bold text-white">{ns.title}</div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
+        <SpatialDivider />
+        <ConsultationSection />
       </main>
     </div>
   );

@@ -12,6 +12,7 @@ import {
   Image as ImageIcon,
   HeartHandshake,
   Layers,
+  Quote,
   FolderOpen,
   Inbox,
   Settings,
@@ -49,6 +50,8 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Photo Gallery', href: '/admin/gallery', icon: ImageIcon },
   { label: 'Life at INKIT', href: '/admin/life-at-inkit', icon: HeartHandshake },
   { label: 'Services', href: '/admin/services', icon: Layers },
+  { label: 'Testimonials', href: '/admin/testimonials', icon: Quote },
+  { label: 'Testimonials', href: '/admin/testimonials', icon: Quote },
   { section: 'Operations & Media' },
   { label: 'Recruitment & Careers', href: '/admin/careers', icon: UserCheck },
   { label: 'Media Library', href: '/admin/media', icon: FolderOpen },
@@ -68,7 +71,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   useEffect(() => {
     if (isLoginPage) {
-      setLoading(false);
       return;
     }
 
