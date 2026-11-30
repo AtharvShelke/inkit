@@ -1,0 +1,165 @@
+{
+  "brandName": "INK IT Solutions",
+  "shortName": "INK IT",
+  "foundedYear": 2014,
+  "sapPartnerProfileUrl": "https://partnerfinder.sap.com/profile/0001722919",
+  "linkedinUrl": "https://www.linkedin.com/company/ink-it-solutions/",
+  "careersPortalUrl": "https://careers.inkitsolutions.com.au/",
+  "email": "info@inkitsolutions.com.au",
+  "phone": "+61 423 29 7917",
+  "certifications": [
+    "SAP Gold Partner",
+    "SAP PCOE Partner",
+    "SAP Partner-Led Territories Qualified",
+    "Oracle Partner",
+    "ISO/IEC 27001:2022 Certified (LIC.2025-13155)"
+  ],
+  "verifiedStats": [
+    {
+      "value": 300,
+      "suffix": "",
+      "label": "Consultants",
+      "detail": "Global SAP & Oracle specialists across ANZ, APAC, MEA & US",
+      "progress": 92
+    },
+    {
+      "value": 30,
+      "suffix": "+",
+      "label": "Packaged Solutions",
+      "detail": "SAP-qualified & pre-built industry accelerators",
+      "progress": 84
+    },
+    {
+      "value": 45,
+      "suffix": "",
+      "label": "POCs",
+      "detail": "Proof-of-value AI, Blockchain & BTP prototypes delivered",
+      "progress": 76
+    },
+    {
+      "value": 50,
+      "suffix": "+",
+      "label": "Clients",
+      "detail": "Enterprise transformations sustained globally since 2014",
+      "progress": 88
+    }
+  ],
+  "whyChooseUs": [
+    {
+      "title": "Around the Clock Support",
+      "detail": "24/7 onshore, nearshore & offshore delivery centres across Australia, Malaysia, India, UAE, KSA & USA."
+    },
+    {
+      "title": "Swift Implementation",
+      "detail": "SAP-qualified packaged accelerators like HR Imprint (14 weeks) and Standard FSM (6 weeks)."
+    },
+    {
+      "title": "ROI Driven Strategy",
+      "detail": "Proof-of-value architecture grounded in clean core, process intelligence, and measurable outcomes."
+    },
+    {
+      "title": "Customer Driven Focus",
+      "detail": "Embedded continuous-innovation teams operating as one with client stakeholders."
+    }
+  ],
+  "navigation": {
+    "primaryLinks": [
+      {
+        "label": "Solutions",
+        "href": "/services"
+      },
+      {
+        "label": "About",
+        "href": "/about-us"
+      },
+      {
+        "label": "Process",
+        "href": "/#methodology"
+      }
+    ],
+    "cta": {
+      "label": "Start a Conversation",
+      "href": "/enquiry"
+    },
+    "secondaryLinks": [
+      {
+        "label": "Ecosystem",
+        "href": "/#ecosystem"
+      },
+      {
+        "label": "Packaged Solutions",
+        "href": "/solutions"
+      },
+      {
+        "label": "Case Studies",
+        "href": "/case-study"
+      },
+      {
+        "label": "Centre of Excellence",
+        "href": "/gcc"
+      },
+      {
+        "label": "Insights & Media",
+        "href": "/insights"
+      },
+      {
+        "label": "Careers",
+        "href": "/careers"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact-us"
+      }
+    ]
+  },
+  "storyTimeline": [
+    {
+      "year": "2014",
+      "text": "Founded in Australia with a shared vision to build a human-first, high-performance technology consultancy."
+    },
+    {
+      "year": "2015–2016",
+      "text": "Opened first Global Delivery Centre in India (2015) and expanded operations to the UAE (2016), forging long-term enterprise partnerships."
+    },
+    {
+      "year": "2017",
+      "text": "Deepened Human Experience Management (HXM) practice onshore and offshore across global geographies."
+    },
+    {
+      "year": "2018",
+      "text": "Expanded Customer Experience (CX) practice in Australia backed by a second Global Delivery Centre in India."
+    },
+    {
+      "year": "2019",
+      "text": "Formalised SAP partnership and resell status, combining CX & HXM with RPA and early AI capabilities."
+    },
+    {
+      "year": "2020",
+      "text": "Became an Oracle Partner with deep PeopleSoft HCM expertise, unveiled SAP pre-packaged CX solutions, and launched S/4HANA capabilities."
+    },
+    {
+      "year": "2021",
+      "text": "Achieved SAP Gold Partner recognition, expanded into Singapore and South Africa, and delivered Australian Payroll solutions for a leading university."
+    },
+    {
+      "year": "2022",
+      "text": "Launched Nearshore Global Delivery Centre (CX) in Kuala Lumpur, Malaysia, winning major SAP CX support contracts across ANZ and initiating US projects."
+    },
+    {
+      "year": "2023",
+      "text": "Appointed Pranay Mishra as CSO & Head of Customer Success, grew global workforce past 250 employees, and became an SAP PCOE Partner and Direct Vendor."
+    },
+    {
+      "year": "2024",
+      "text": "Prioritised S/4HANA Public Cloud and SAP BTP practice expansion alongside AI and Blockchain POCs (ChatINK & SAPBlox)."
+    },
+    {
+      "year": "2025",
+      "text": "Won SAP ANZ Partner Maturity Index Award (PKOM 2025), achieved ISO/IEC 27001:2022 certification, listed ChatINK on SAP Store, and qualified for Partner-Led Territories."
+    },
+    {
+      "year": "2026",
+      "text": "Won SAP Corporate Deal of the Year (TTI RISE with SAP) & Pipeline Award at SAP GTMKOM Singapore, celebrated Wilson & Bradley SAP Commerce Cloud go-live, and appointed Pranay Mishra as Global CEO & Board Director."
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "slug": "hr-imprint",
+    "name": "HR Imprint",
+    "badge": "SAP Qualified Partner-Packaged Solution",
+    "timeline": "14 Weeks to Go-Live",
+    "tagline": "Rapid Deployment Solution for SAP SuccessFactors with SAP Joule embedded.",
+    "problem": "Most HR transformations take 12–18 months, run over budget, and struggle with adoption.",
+    "solution": "Pre-configured Hire-to-Retire best practices, ready-to-use test scripts, localisation frameworks, and embedded SAP Joule AI to take organisations live in 14 weeks.",
+    "workflowStages": [
+      "Discovery & Fit-to-Standard",
+      "Pre-Configured SuccessFactors Core",
+      "Localised Payroll & Rules",
+      "Test Scripts & Video Training",
+      "14-Week Go-Live + Joule AI"
+    ],
+    "metrics": [
+      {
+        "value": "14 Wks",
+        "label": "Accelerated go-live"
+      },
+      {
+        "value": "H2R",
+        "label": "Automated Hire-to-Retire"
+      },
+      {
+        "value": "Joule",
+        "label": "SAP AI embedded"
+      }
+    ],
+    "sourceUrl": "https://www.inkitsolutions.com.au/services/premium-packaged-solutions/hr-imprint",
+    "relatedServiceSlug": "sap-hr-imprint"
+  },
+  {
+    "slug": "e3-cx-cloud",
+    "name": "E3 CX Cloud",
+    "badge": "Unified Sales & Service CRM Package",
+    "timeline": "Fixed-Scope Rapid Rollout",
+    "tagline": "Connect Sales & Service Cloud into one single source of truth for customer data.",
+    "problem": "Disconnected sales and service spreadsheets and multiple legacy tools obscure customer history and slow quote-to-resolution cycles.",
+    "solution": "Pre-packaged SAP Sales & Service Cloud deployment uniting lead management, quoting, and multi-channel customer support in one workspace.",
+    "workflowStages": [
+      "Lead Capture & Scoring",
+      "Guided Sales Quoting",
+      "S/4HANA Order Sync",
+      "Omnichannel Service Tickets",
+      "First-Call Resolution"
+    ],
+    "metrics": [
+      {
+        "value": "300%",
+        "label": "Increase in conversion rate"
+      },
+      {
+        "value": "65%",
+        "label": "Improvement in sales quotes"
+      },
+      {
+        "value": "5x",
+        "label": "Faster resolution rate"
+      },
+      {
+        "value": "65%",
+        "label": "Problems solved on first call"
+      }
+    ],
+    "sourceUrl": "https://www.inkitsolutions.com.au/services/premium-packaged-solutions/e3",
+    "relatedServiceSlug": "sap-sales-service-cloud"
+  },
+  {
+    "slug": "peoplesoft-pre-built-tools",
+    "name": "PeopleSoft Pre-Built Tools",
+    "badge": "Oracle Partner CoE Accelerator",
+    "timeline": "Continuous PUM Ready",
+    "tagline": "Pre-built testing, Single Touch Payroll (STP Phase 2), and compliance accelerators for PeopleSoft HCM.",
+    "problem": "Manual SIT/UAT regression testing during PUM updates and complex Australian payroll compliance (STP Phase 2, UniSuper SAFF) consume critical IT hours.",
+    "solution": "Automated PeopleSoft Test Framework (PTF) scripts plus production-proven Australian compliance accelerators deployed across higher education and enterprise clients.",
+    "workflowStages": [
+      "PUM Image Impact Analysis",
+      "Automated PTF Regression",
+      "STP Phase 2 / SAFF Validation",
+      "SIT & UAT Sign-off",
+      "Zero-Disruption Release"
+    ],
+    "metrics": [
+      {
+        "value": "PTF",
+        "label": "Automated SIT/UAT regression"
+      },
+      {
+        "value": "STP 2",
+        "label": "ATO payroll compliance"
+      },
+      {
+        "value": "7+ Yrs",
+        "label": "Proven university AMS"
+      }
+    ],
+    "sourceUrl": "https://www.inkitsolutions.com.au/services/premium-packaged-solutions/peoplesoft-test-framework",
+    "relatedServiceSlug": "peoplesoft"
+  },
+  {
+    "slug": "sap-fsm-package",
+    "name": "INK IT Field Service Management Package",
+    "badge": "SAP FSM Rapid Deployment",
+    "timeline": "6 Weeks Standard FSM",
+    "tagline": "Turn field service from a cost centre into a real-time connected profit centre.",
+    "problem": "Manual technician scheduling, low first-time fix rates, and disconnected inventory slow field operations and inflate service costs.",
+    "solution": "6-week Standard FSM package covering solution scoping, best-practice mapping, smart scheduling & dispatching, mobile field app, and customer self-service.",
+    "workflowStages": [
+      "Service Request Capture",
+      "AI Skill-Based Dispatch",
+      "Offline Mobile Execution",
+      "Parts & Contract Sync",
+      "360° Customer Sign-Off"
+    ],
+    "metrics": [
+      {
+        "value": "360°",
+        "label": "Customer, product & tech view"
+      },
+      {
+        "value": "-8%",
+        "label": "Service costs reduction"
+      },
+      {
+        "value": "25%",
+        "label": "Reduced recovery costs"
+      },
+      {
+        "value": "6 Wks",
+        "label": "Standard deployment"
+      }
+    ],
+    "sourceUrl": "https://www.inkitsolutions.com.au/services/premium-packaged-solutions/sap-fsm",
+    "relatedServiceSlug": "sap-fsm"
+  },
+  {
+    "slug": "chatink",
+    "name": "ChatINK",
+    "badge": "Listed on SAP Store · Built on SAP BTP",
+    "timeline": "Plug & Play BTP Integration",
+    "tagline": "Double the dialogue, double the talent with bi-directional SMS inside SAP SuccessFactors.",
+    "problem": "Recruiters lose top candidates to slow email threads, fragmented phone outreach, and avoidable interview no-shows.",
+    "solution": "SAP Store-listed BTP application powered by SAP Integration Suite and Sinch for real-time 2-way recruiter-candidate messaging, automated reminders, and engagement analytics.",
+    "workflowStages": [
+      "SuccessFactors Requisition",
+      "BTP Bi-Directional API",
+      "2-Way SMS via Sinch",
+      "Automated Interview Reminders",
+      "Engagement Analytics"
+    ],
+    "metrics": [
+      {
+        "value": "1 in 3",
+        "label": "Check texts within 1 minute"
+      },
+      {
+        "value": "2-Way",
+        "label": "SuccessFactors RCM sync"
+      },
+      {
+        "value": "SAP Store",
+        "label": "Verified partner product"
+      }
+    ],
+    "sourceUrl": "https://www.inkitsolutions.com.au/products/chatink",
+    "relatedServiceSlug": "successfactors"
+  },
+  {
+    "slug": "sapblox",
+    "name": "SAPBlox",
+    "badge": "Blockchain-Powered SAP BTP Solution",
+    "timeline": "Plug & Play ERP Connector",
+    "tagline": "One verified version of the truth across decentralised enterprise systems.",
+    "problem": "Multi-party manufacturing, vendor onboarding, and cross-ERP records suffer from data discrepancies and manual audit verification.",
+    "solution": "Integrates SAP BTP with multiple blockchain platforms via smart contracts and custom validation rules to deliver verified master record and process transparency.",
+    "workflowStages": [
+      "Disparate ERP / Vendor Data",
+      "Custom Validation Rules",
+      "SAP BTP Smart Contracts",
+      "Immutable Ledger Verification",
+      "Single-Truth Dashboard"
+    ],
+    "metrics": [
+      {
+        "value": "BTP",
+        "label": "Plug & play SAP integration"
+      },
+      {
+        "value": "100%",
+        "label": "Master record transparency"
+      },
+      {
+        "value": "Smart",
+        "label": "Automated contract rules"
+      }
+    ],
+    "sourceUrl": "https://www.inkitsolutions.com.au/products/sapblox",
+    "relatedServiceSlug": "sap-btp-service"
+  }
+]

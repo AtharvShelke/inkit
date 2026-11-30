@@ -16,6 +16,7 @@ import { VERIFIED_CREDENTIALS } from '@/data/partners';
 import { COMPANY_FACTS, trustSignals } from '@/data/company';
 import { VERIFIED_CLIENTS } from '@/data/clients';
 import { productsData } from '@/data/products';
+import { caseStudiesData } from '@/data/case-studies';
 
 export interface ArchitectureModule {
   title: string;
@@ -824,20 +825,71 @@ export async function getPublishedCaseStudies(options?: {
       ],
       take: options?.limit,
     });
-    return studies;
+    if (studies && studies.length > 0) {
+      return studies;
+    }
   } catch {
-    return [];
+    // Fallback to static verified case studies
   }
+
+  let fallback = caseStudiesData.map((cs, idx) => ({
+    id: `static-cs-${idx}`,
+    legacyId: null,
+    title: cs.title,
+    slug: cs.slug,
+    client: cs.client,
+    industry: cs.industry,
+    region: cs.region || 'Australia',
+    category: cs.categoryLabel || cs.category,
+    clientOverview: cs.summary,
+    challenges: cs.challenge,
+    solution: cs.solution,
+    modulesDeployed: Array.isArray(cs.modulesDeployed) ? cs.modulesDeployed.join(', ') : '',
+    outcome: Array.isArray(cs.outcomes) ? cs.outcomes.join(', ') : '',
+    results: JSON.stringify(cs.results || []),
+    technologies: cs.technologies || [],
+    thumbnailImage: cs.thumbnailImage || null,
+    mainImage: cs.mainImage || null,
+    pdfUrl: cs.remotePdfUrl || null,
+    isFeatured: Boolean(cs.featured),
+    status: ContentStatus.PUBLISHED,
+    displayOrder: idx,
+    likes: 0,
+    metaTitle: cs.title,
+    metaDescription: cs.summary,
+    publishedDate: new Date('2025-06-01'),
+    createdAt: new Date('2025-06-01'),
+    updatedAt: new Date('2025-06-01'),
+  }));
+
+  if (options?.category && options.category !== 'All') {
+    fallback = fallback.filter((c) => c.category === options.category);
+  }
+  if (options?.industry && options.industry !== 'All') {
+    fallback = fallback.filter((c) => c.industry === options.industry);
+  }
+  if (options?.featuredOnly) {
+    fallback = fallback.filter((c) => c.isFeatured);
+  }
+  if (options?.limit) {
+    fallback = fallback.slice(0, options.limit);
+  }
+
+  return fallback;
 }
 
 export async function getCaseStudyBySlug(slug: string) {
   try {
-    return await prisma.caseStudy.findUnique({
+    const study = await prisma.caseStudy.findUnique({
       where: { slug },
     });
+    if (study) return study;
   } catch {
-    return null;
+    // Graceful fallback
   }
+
+  const all = await getPublishedCaseStudies();
+  return all.find((cs) => cs.slug === slug) ?? null;
 }
 
 export async function getGalleryItems() {

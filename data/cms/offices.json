@@ -1,0 +1,70 @@
+[
+  {
+    "region": "Headquarters",
+    "country": "Australia",
+    "city": "Melbourne",
+    "address": "Suite 119, 370 St Kilda Road, Melbourne, VIC – 3004",
+    "phone": "+61 423 29 7917",
+    "email": "info@inkitsolutions.com.au",
+    "isHQ": true
+  },
+  {
+    "region": "Regional Office",
+    "country": "Australia",
+    "city": "Adelaide",
+    "address": "18B Level One 22 Greenhill Road, Wayville SA 5034",
+    "phone": "+61 423 29 7917"
+  },
+  {
+    "region": "Global Office",
+    "country": "USA",
+    "city": "Cumming, GA",
+    "address": "4340 Holton Avenue, Cumming, GA – 30041",
+    "phone": "+(317) 5705841"
+  },
+  {
+    "region": "Global & Nearshore Delivery Center",
+    "country": "Malaysia",
+    "city": "Kuala Lumpur",
+    "address": "D-L2-02, Plaza Bukit Jalil, Block D-1-02&03, No. 1, Persiaran Jalil 1, 57100, Petaling, W.P. Kuala Lumpur, Malaysia"
+  },
+  {
+    "region": "Global Office",
+    "country": "UAE",
+    "city": "Dubai",
+    "address": "502, Bank Street Building, Bank Street Khaleed Bin Waleed Street, Bur Dubai, UAE",
+    "phone": "+(971) 50 705 2350"
+  },
+  {
+    "region": "Global Office",
+    "country": "KSA",
+    "city": "Riyadh",
+    "address": "Riyadh, Al Malqa D, Anas Bin Malik, 13521",
+    "phone": "+966 55 056 7481"
+  },
+  {
+    "region": "Global Office",
+    "country": "India",
+    "city": "Jaipur",
+    "address": "E-39, Siddharth Nagar, Sector 14 Malviya Nagar, Jaipur – 302017, Rajasthan",
+    "phone": "+(91) 1412722288"
+  },
+  {
+    "region": "Offshore Delivery Center",
+    "country": "India",
+    "city": "Bengaluru",
+    "address": "#644, 4th Block, 1 stage, HBR Layout, Hennur Gardens, Next to VBR PU College, Bengaluru, Karnataka – 560043"
+  },
+  {
+    "region": "Offshore Delivery Center",
+    "country": "India",
+    "city": "Hyderabad",
+    "address": "Premises No.: Fortune 9, 6-3-191/C/1, Tower II, 2nd floor, Raj Bhavan Rd, Somajiguda, Hyderabad, Telangana – 500082"
+  },
+  {
+    "region": "Offshore Delivery Center",
+    "country": "India",
+    "city": "Noida",
+    "address": "120-21, 11th Floor, KLJ, Block-C, Noida One, Rasoolpur Nawada, Industrial Area, Sector 62, Noida, Uttar Pradesh – 201309"
+  }
+]

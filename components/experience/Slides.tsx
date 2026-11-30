@@ -22,6 +22,17 @@ import {
   ExternalLink,
   ShieldCheck,
   Award,
+  Sparkles,
+  Workflow,
+  FileText,
+  Newspaper,
+  Cpu,
+  Layers,
+  Terminal,
+  ArrowUpRight,
+  Globe2,
+  CheckCircle2,
+  Bookmark,
 } from 'lucide-react';
 
 function LinkedinIcon({ className }: { className?: string }) {
@@ -35,6 +46,9 @@ import { scrollDirector, CHAPTER_TITLES, CHAPTER_STARTS, CHAPTER_RAIL_NAMES, SCR
 import { SplitTitle } from './SplitTitle';
 import { CAPABILITY_FAMILIES } from '@/data/capabilityFamilies';
 import { TESTIMONIALS } from '@/data/testimonials';
+import { PACKAGED_SOLUTIONS, PackagedSolution } from '@/data/packagedSolutions';
+import { caseStudiesData, CaseStudyItem as LocalCaseStudyItem } from '@/data/case-studies';
+import { getInsights, getTestimonials } from '@/lib/cms';
 import { AnimatedCounter } from '@/components/system/AnimatedCounter';
 import type {
   HomepagePayload,
@@ -43,11 +57,20 @@ import type {
   TestimonialDTO,
 } from '@/lib/cms-types';
 
-const FALLBACK_ACTIVATE_STAGES: SapActivateStage[] = [
+export interface EnrichedSapActivateStage extends SapActivateStage {
+  focus?: string;
+  tooling?: string;
+  outcome?: string;
+}
+
+const ENRICHED_ACTIVATE_STAGES: EnrichedSapActivateStage[] = [
   {
     step: 1,
     phase: 'Discover',
     headline: 'Value Discovery & Cloud Readiness',
+    focus: 'Operational baseline, process mining, and stakeholder alignment across business units.',
+    tooling: 'SAP Signavio Process Insights · Stakeholder Workshops',
+    outcome: 'Quantified friction map & transformation scope',
     description: 'Assess ERP landscape complexity, custom code footprint, and business value drivers.',
     deliverables: ['Landscape Assessment', 'Clean-Core Baseline', 'Architecture Blueprint'],
   },
@@ -55,6 +78,9 @@ const FALLBACK_ACTIVATE_STAGES: SapActivateStage[] = [
     step: 2,
     phase: 'Prepare',
     headline: 'Governance & BTP Provisioning',
+    focus: 'Architecture blueprint, clean-core roadmap, and business-case ROI sequencing.',
+    tooling: 'SAP Activate Roadmap · BTP Clean Core Principles',
+    outcome: 'Phased delivery plan with measurable KPIs',
     description: 'Establish program charter, SAP Cloud ALM, and align measurable transformation KPIs.',
     deliverables: ['Program Charter', 'BTP Environment', 'Migration Strategy'],
   },
@@ -62,6 +88,9 @@ const FALLBACK_ACTIVATE_STAGES: SapActivateStage[] = [
     step: 3,
     phase: 'Explore',
     headline: 'Fit-to-Standard Workshops',
+    focus: 'Fit-to-standard configuration, side-by-side BTP extensions, and data/integration mapping.',
+    tooling: 'SAP Integration Suite · Datasphere · Fiori UX',
+    outcome: 'Approved functional & technical architecture',
     description: 'Validate SAP Best Practices and scope upgrade-safe side-by-side BTP extensions.',
     deliverables: ['Fit-to-Standard Backlog', 'Integration Spec', 'Security Matrix'],
   },
@@ -69,6 +98,9 @@ const FALLBACK_ACTIVATE_STAGES: SapActivateStage[] = [
     step: 4,
     phase: 'Realize',
     headline: 'Agile Sprints & Side-by-Side Build',
+    focus: 'Iterative sprints combining onshore architects with global delivery centres.',
+    tooling: 'SAP Cloud ALM · Packaged Accelerators (HR Imprint / E3 CX)',
+    outcome: 'Configured enterprise landscape & clean extensions',
     description: 'Configure core modules, build CAP/RAP extensions, and automate regression testing.',
     deliverables: ['Sprint Releases', 'CPI / Event Mesh Flows', 'UAT Verification'],
   },
@@ -76,6 +108,9 @@ const FALLBACK_ACTIVATE_STAGES: SapActivateStage[] = [
     step: 5,
     phase: 'Deploy',
     headline: 'Mock Cutovers & Controlled Go-Live',
+    focus: 'Automated regression testing, security governance (ISO 27001), and UAT sign-off.',
+    tooling: 'PeopleSoft Test Framework · Cloud ALM Test Management',
+    outcome: 'Production-verified compliance & zero-defect cutover readiness',
     description: 'Execute dress-rehearsal data loads, cutover verification, and hypercare command.',
     deliverables: ['Mock Cutover Sign-Off', 'Role Enablement', 'Production Cutover'],
   },
@@ -83,6 +118,9 @@ const FALLBACK_ACTIVATE_STAGES: SapActivateStage[] = [
     step: 6,
     phase: 'Run',
     headline: '24x7 Managed AMS Operations',
+    focus: 'Controlled cutover, bilingual/role-based enablement, and hypercare support.',
+    tooling: 'Video-Assisted Enablement · SAP Litmos · Hypercare Desk',
+    outcome: 'Smooth global go-live & high user adoption',
     description: 'Operate global workloads under ISO/IEC 27001 controls across APAC, India, US, and EMEA.',
     deliverables: ['L1-L3 SLA Support', 'Release Regression', 'Compliance Audits'],
   },
@@ -90,10 +128,240 @@ const FALLBACK_ACTIVATE_STAGES: SapActivateStage[] = [
     step: 7,
     phase: 'Innovate',
     headline: 'Continuous AI & Process Automation',
+    focus: '24/7 Application Managed Services (AMS), AI/Joule rollouts, and PUM/release optimisation.',
+    tooling: 'SAP PCOE Support · Cloud ALM Operations · Embedded AI',
+    outcome: 'Compounding operational resilience & value',
     description: 'Adopt quarterly SAP BTP, Signavio, Datasphere, and Joule AI innovations continuously.',
     deliverables: ['Process Mining', 'Joule AI Skills', 'Composable Roadmap'],
   },
 ];
+
+interface DemoRecipe {
+  id: string;
+  title: string;
+  tag: string;
+  accent: string;
+  command: string;
+  steps: [string, string, string];
+  resultLog: string;
+  metric: string;
+}
+
+const DEMO_RECIPES: DemoRecipe[] = [
+  {
+    id: 'SF-H2R',
+    title: 'Slow 12–18 Mo HR Rollouts',
+    tag: 'HR Imprint',
+    accent: '#38BDF8',
+    command: 'apply --fix hr-imprint · 14-Wk Go-Live',
+    steps: [
+      'Fit-to-standard H2R mapping',
+      'Pre-configured SF Core & Payroll',
+      'Embed SAP Joule AI & go live',
+    ],
+    resultLog: 'Advantage: Live in 14 wks · Faster adoption',
+    metric: '14 Wks',
+  },
+  {
+    id: 'CX-3X',
+    title: 'Siloed Sales & Slow Quotes',
+    tag: 'E3 CX',
+    accent: '#22D3EE',
+    command: 'apply --fix e3-cx-cloud · Unified CRM',
+    steps: [
+      'Unify lead capture & guided quoting',
+      'Sync orders with SAP S/4HANA',
+      'Enable omnichannel service desk',
+    ],
+    resultLog: 'Advantage: +300% conversion · 5x resolution',
+    metric: '5x',
+  },
+  {
+    id: 'FSM-AI',
+    title: 'Manual Field Dispatch & Cost',
+    tag: 'SAP FSM',
+    accent: '#5EEAD4',
+    command: 'apply --fix standard-fsm · AI Dispatch',
+    steps: [
+      'AI skill-based technician dispatch',
+      'Offline mobile field execution',
+      'Sync parts, contracts & 360° sign-off',
+    ],
+    resultLog: 'Advantage: -40% dispatch overhead',
+    metric: '-40%',
+  },
+  {
+    id: 'BTP-CORE',
+    title: 'Tightly-Coupled ERP Code',
+    tag: 'Clean Core',
+    accent: '#34D399',
+    command: 'apply --fix clean-core · BTP Side-by-Side',
+    steps: [
+      'Audit custom ABAP via Signavio',
+      'Extract business logic to SAP BTP (CAP/RAP)',
+      'Zero-modification upgrade standard',
+    ],
+    resultLog: 'Advantage: Upgrades in days, not months',
+    metric: 'Clean Core',
+  },
+];
+
+interface CapabilityPillarMeta {
+  headline: string;
+  description: string;
+  benefits: string[];
+  caseStudy?: { title: string; slug: string; client: string; metric?: string };
+}
+
+const CAPABILITY_PILLAR_META: Record<string, CapabilityPillarMeta> = {
+  'customer-experience': {
+    headline: 'Unified B2B & B2C commerce, quoting, service, and field execution.',
+    description:
+      'We help enterprises connect every customer touchpoint — from guided commerce and CPQ quoting to AI-powered service resolution and field technician dispatch — backed by S/4HANA integration.',
+    benefits: [
+      'Unified Sales, Service, and Commerce data layer',
+      'Real-time scheduling and mobile field service execution',
+      'Embedded SAP Business AI and Joule copilots for CX',
+    ],
+    caseStudy: {
+      client: 'Freighter Group Australia',
+      title: 'SAP Sales Cloud V2 Deployment',
+      slug: 'charting-success-together',
+      metric: '+300% Quote Conversion',
+    },
+  },
+  'core-erp': {
+    headline: 'Clean-core ERP modernisation across SAP S/4HANA, ECC, and Oracle EBS.',
+    description:
+      'From greenfield S/4HANA Cloud implementations and RISE with SAP transformations to SAP Signavio process mining and Cloud ALM lifecycle governance, we keep your core agile and upgrade-ready.',
+    benefits: [
+      'Data-driven process discovery before system migration',
+      'Clean core extensions decoupled via SAP BTP',
+      '24/7 global Application Managed Services (AMS)',
+    ],
+    caseStudy: {
+      client: 'MaxiTRANS',
+      title: 'SAP S/4HANA & Mobile Service Cloud',
+      slug: 'maxitrans-case-study',
+      metric: '100% Paperless Field Ops',
+    },
+  },
+  'people-workforce': {
+    headline: 'Global Hire-to-Retire across SAP SuccessFactors & Oracle PeopleSoft.',
+    description:
+      'Proven across 8,500–16,000+ employee enterprises and Australian universities, we combine SAP SuccessFactors, our 14-week HR Imprint package, and our dedicated PeopleSoft Centre of Excellence.',
+    benefits: [
+      'Multi-country localisation, Arabic RTL & Australian STP Phase 2',
+      'Automated Employee Central to Payroll replication',
+      '7+ year university AMS retention and PTF regression suites',
+    ],
+    caseStudy: {
+      client: 'Alfanar',
+      title: 'SuccessFactors Across 26 Legal Entities',
+      slug: 'alfanar-case-study',
+      metric: '8,500+ Employees Live',
+    },
+  },
+  'procurement-supply-chain': {
+    headline: 'Resilient planning, supplier networks, and connected order orchestration.',
+    description:
+      'Connect demand sensing, supply planning, strategic sourcing, and omnichannel order fulfilment across SAP Ariba, SAP Integrated Business Planning (IBP), and Order Management Services.',
+    benefits: [
+      'Real-time spend visibility and supplier compliance on SAP Business Network',
+      'AI-driven demand sensing and integrated S&OP planning',
+      'End-to-end order promising and automated contract execution',
+    ],
+    caseStudy: {
+      client: 'UniSC',
+      title: 'UniSuper SAFF File Solution & PeopleSoft AMS',
+      slug: 'sunshine-coast-university-case-study',
+      metric: 'Zero-Error Compliance',
+    },
+  },
+};
+const CLIENT_SPOTLIGHTS = [
+  {
+    name: 'Freighter Group',
+    region: 'Australia',
+    scope: 'SAP Sales Cloud V2 Implementation',
+    metric: 'Real-Time Pipeline',
+    category: 'SAP CX',
+    caseSlug: 'charting-success-together',
+  },
+  {
+    name: 'UniSC',
+    region: 'Queensland',
+    scope: 'PeopleSoft SAFF Automation & AMS',
+    metric: 'Zero-Error STP',
+    category: 'PeopleSoft',
+    caseSlug: 'sunshine-coast-university-case-study',
+  },
+  {
+    name: 'Alfanar',
+    region: 'Middle East',
+    scope: 'SuccessFactors Across 26 Global Entities',
+    metric: '8,500+ Users',
+    category: 'SuccessFactors',
+    caseSlug: 'alfanar-case-study',
+  },
+  {
+    name: 'MaxiTRANS',
+    region: 'Australia',
+    scope: 'SAP FSM Custom Add-On & Field Mobility',
+    metric: 'Instant Dispatch',
+    category: 'SAP FSM',
+    caseSlug: 'maxitrans-case-study',
+  },
+  {
+    name: 'Deakin University',
+    region: 'Victoria',
+    scope: 'HCM Payroll Support & PTF Automation',
+    metric: '7+ Yrs Retained',
+    category: 'Higher Ed',
+    caseSlug: 'deakin-university-case-study',
+  },
+  {
+    name: 'Titan ICT',
+    region: 'Australia',
+    scope: 'E3 CX Cloud Customer Modernization',
+    metric: 'Unified CX',
+    category: 'CX Cloud',
+    testimonialId: 'titan-ict',
+  },
+];
+
+const DELIVERY_PILLARS = [
+  {
+    icon: ShieldCheck,
+    label: 'Certified Governance',
+    value: 'SAP Gold & PCOE · ISO/IEC 27001:2022',
+    accent: 'text-[#65DCD0]',
+    borderHover: 'hover:border-[#22A9A2]/40',
+  },
+  {
+    icon: Sparkles,
+    label: 'Architecture-First',
+    value: 'SAP, SuccessFactors, CX, PeopleSoft & BTP',
+    accent: 'text-[#38BDF8]',
+    borderHover: 'hover:border-[#38BDF8]/40',
+  },
+  {
+    icon: Globe2,
+    label: 'Global Delivery Hubs',
+    value: 'APAC · Middle East · India · North America',
+    accent: 'text-[#9B6BFF]',
+    borderHover: 'hover:border-[#9B6BFF]/40',
+  },
+];
+
+const TRANSFORMATION_TOPICS = [
+  'S/4HANA Clean-Core',
+  'HR Imprint (14-Wk)',
+  'E3 CX Cloud',
+  'PeopleSoft Upgrade & PTF',
+  'SAP BTP & Joule AI',
+];
+
 import { MILESTONES } from '@/data/milestones';
 import { CLIENTS_ROW_1, CLIENTS_ROW_2, EnterpriseClient } from '@/data/clients';
 import { ACCREDITATIONS, VENDOR_STATUS_NOTE } from '@/data/accreditations';
@@ -150,43 +418,47 @@ const StatTiles = React.memo(function StatTiles({ active }: { active: boolean })
   return (
     <div className="grid grid-cols-2 gap-3 pt-2">
       <div
-        className="chapter-item-row stat-tile p-3.5 rounded-xl linear-surface"
+        className="chapter-item-row stat-tile p-3.5 rounded-xl linear-surface hover:border-[#54F0E4]/40 transition-all"
         style={{ '--item-delay': '0.04s' } as React.CSSProperties}
       >
         <div data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)]">
-          {counts.consultants}
+          {counts.consultants}+
         </div>
-        <div className="text-[11px] font-sans uppercase tracking-wider text-slate-300 font-medium mt-1">Consultants</div>
+        <div className="text-[11px] font-sans uppercase tracking-wider text-white font-medium mt-1">Consultants</div>
+        <div className="text-[10px] text-slate-400 font-light mt-0.5 line-clamp-1">Certified SAP &amp; Cloud Engineers</div>
       </div>
 
       <div
-        className="chapter-item-row stat-tile p-3.5 rounded-xl linear-surface"
+        className="chapter-item-row stat-tile p-3.5 rounded-xl linear-surface hover:border-[#54F0E4]/40 transition-all"
         style={{ '--item-delay': '0.08s' } as React.CSSProperties}
       >
         <div data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)]">
           {counts.packaged}+
         </div>
-        <div className="text-[11px] font-sans uppercase tracking-wider text-slate-300 font-medium mt-1">Packaged Solutions</div>
+        <div className="text-[11px] font-sans uppercase tracking-wider text-white font-medium mt-1">Packaged Solutions</div>
+        <div className="text-[10px] text-slate-400 font-light mt-0.5 line-clamp-1">SAP Qualified Partner Packages &amp; PTF</div>
       </div>
 
       <div
-        className="chapter-item-row stat-tile p-3.5 rounded-xl linear-surface"
+        className="chapter-item-row stat-tile p-3.5 rounded-xl linear-surface hover:border-[#54F0E4]/40 transition-all"
         style={{ '--item-delay': '0.12s' } as React.CSSProperties}
       >
         <div data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)]">
-          {counts.pocs}
+          {counts.pocs}+
         </div>
-        <div className="text-[11px] font-sans uppercase tracking-wider text-slate-300 font-medium mt-1">Delivered POCs</div>
+        <div className="text-[11px] font-sans uppercase tracking-wider text-white font-medium mt-1">Delivered POCs</div>
+        <div className="text-[10px] text-slate-400 font-light mt-0.5 line-clamp-1">Proven Clean-Core ROI Pre-Build</div>
       </div>
 
       <div
-        className="chapter-item-row stat-tile p-3.5 rounded-xl linear-surface"
+        className="chapter-item-row stat-tile p-3.5 rounded-xl linear-surface hover:border-[#54F0E4]/40 transition-all"
         style={{ '--item-delay': '0.16s' } as React.CSSProperties}
       >
         <div data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)]">
           {counts.clients}+
         </div>
-        <div className="text-[11px] font-sans uppercase tracking-wider text-slate-300 font-medium mt-1">Enterprise Clients</div>
+        <div className="text-[11px] font-sans uppercase tracking-wider text-white font-medium mt-1">Enterprise Clients</div>
+        <div className="text-[10px] text-slate-400 font-light mt-0.5 line-clamp-1">ANZ, APAC &amp; Global Transformations</div>
       </div>
     </div>
   );
@@ -736,8 +1008,19 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
 
   const activateStages = initialData?.sapActivateStages?.length
     ? initialData.sapActivateStages
-    : FALLBACK_ACTIVATE_STAGES;
+    : ENRICHED_ACTIVATE_STAGES;
   const activeStage = activateStages[activeActivateStep] || activateStages[0];
+  const [activeHeroRecipe, setActiveHeroRecipe] = useState<number>(0);
+  const [activeCaseCategory, setActiveCaseCategory] = useState<string>('All');
+  const [activeInsightType, setActiveInsightType] = useState<'press' | 'blogs'>('press');
+  const [activeClientSpotlight, setActiveClientSpotlight] = useState<string | null>(null);
+  const [consultationDomain, setConsultationDomain] = useState<string>('S/4HANA Clean-Core');
+
+  const cmsInsights = useMemo(() => getInsights(), []);
+  const allCaseStudies = useMemo(
+    () => (initialData?.caseStudies && initialData.caseStudies.length > 0 ? initialData.caseStudies : caseStudiesData),
+    [initialData?.caseStudies]
+  );
   const [chapterStates, setChapterStates] = useState<ChapterState[]>([
     'idle',
     'idle',
@@ -1078,29 +1361,16 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
     };
   }, [activeChapter]);
 
-  // Runtime guard: compute fit = min(1, wrapper.clientHeight / content.scrollHeight)
-  // applies --fit (min 0.72) to font sizes
+  // Ensure slides render at natural 1.0 scale without downscale degradation
   useEffect(() => {
     const handleFit = () => {
       const wrappers = document.querySelectorAll<HTMLElement>('.chapter-safe-wrapper');
       wrappers.forEach((wrapper) => {
-        const content = wrapper.querySelector<HTMLElement>('.chapter-content-box');
-        if (!content) return;
-        const fit = Math.min(1, wrapper.clientHeight / Math.max(1, content.scrollHeight));
-        const clampedFit = Math.max(0.72, fit);
-        wrapper.style.setProperty('--fit', clampedFit.toFixed(3));
+        wrapper.style.setProperty('--fit', '1');
       });
     };
 
-    const id = requestAnimationFrame(handleFit);
-    window.addEventListener('resize', handleFit, { passive: true });
-    if (document.fonts) {
-      document.fonts.ready.then(handleFit);
-    }
-    return () => {
-      cancelAnimationFrame(id);
-      window.removeEventListener('resize', handleFit);
-    };
+    handleFit();
   }, []);
 
   // Handle capability family tab click
@@ -1260,7 +1530,6 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
           bottom: 'var(--safe-bottom)',
           left: 'var(--safe-x)',
           right: 'var(--safe-x)',
-          containerType: 'size',
           display: 'grid',
           alignContent: 'center',
           pointerEvents: 'none',
@@ -1269,17 +1538,14 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
         <div
           className="chapter-content-box w-full flex justify-end pointer-events-none"
           style={{
-            transform:
-              'scale(var(--fit, 1))',
-            transformOrigin: 'right center',
             opacity: 'var(--progress-opacity, 1)',
           }}
         >
           <div
-            className="w-full lg:w-[52%] xl:w-[50%] space-y-3 sm:space-y-3.5 py-2 px-3 sm:py-3 sm:px-5 rounded-2xl pointer-events-auto"
+            className="w-full lg:w-[48%] xl:w-[45%] space-y-4 py-3 px-4 sm:py-5 sm:px-6 rounded-2xl pointer-events-auto text-left"
           >
             {/* Eyebrow Pill: Linear-grade with concentric radar beacon */}
-            <div className="chapter-eyebrow inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full linear-pill border-[#22A9A2]/35 text-[#65DCD0] !text-[12px] sm:!text-[13px] shadow-[0_0_20px_rgba(34,169,162,0.12)]">
+            <div className="chapter-eyebrow inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full linear-pill border-[#22A9A2]/35 text-[#65DCD0] text-xs shadow-[0_0_20px_rgba(34,169,162,0.12)]">
               <span className="relative flex h-2 w-2 items-center justify-center">
                 <span className="radar-ping-ring absolute inline-flex h-full w-full rounded-full bg-[#22A9A2]/60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#22A9A2]" />
@@ -1287,122 +1553,64 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
               <span className="font-medium tracking-tight">SAP Gold Partner · Clean-Core &amp; Enterprise AI</span>
             </div>
 
-            {/* Title: Display XL (§B3) */}
+            {/* Title: Display XL */}
             <SplitTitle
               text="Enterprise SAP & Cloud Transformation"
               as="h1"
               size="display-xl"
-              style={{ fontSize: 'clamp(2.75rem, min(4.8vw, 11.5cqh), 5.75rem)' }}
+              style={{ fontSize: 'clamp(2.4rem, min(4.2vw, 9.5cqh), 5rem)' }}
             />
 
             {/* Lead: Clear Positioning (What, Who, Value) */}
-            <p className="slide-desc chapter-lead leading-relaxed !max-w-[48ch] !text-[16px] sm:!text-[18px] lg:!text-[19px]">
+            <p className="slide-desc chapter-lead leading-relaxed max-w-[48ch] text-slate-300 text-sm sm:text-base lg:text-[17px] font-normal">
               We help global enterprises modernize SAP S/4HANA, SuccessFactors, CX, PeopleSoft, and BTP—faster, upgrade-safe, and backed by ISO/IEC 27001 governance.
             </p>
 
-            {/* CTAs: Staggered entrance (§B4) with High-End Linear × Apple tactile buttons */}
-            <div className="chapter-actions flex flex-wrap items-center gap-3.5 pt-1">
+            {/* Live Telemetry Bar */}
+            <div className="flex flex-wrap items-center gap-2 pt-1 font-mono text-xs">
+              <span className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-[#54F0E4] font-semibold text-[11px]">
+                50+ Global Deployments
+              </span>
+              <span className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-white text-[11px]">
+                300+ Senior Consultants
+              </span>
+              <span className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-sky-300 text-[11px]">
+                14-Wk Rapid Packages
+              </span>
+              <span className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-teal-300 text-[11px]">
+                24/7 Managed AMS
+              </span>
+            </div>
+
+            {/* CTAs: High-End Linear × Apple tactile buttons */}
+            <div className="chapter-actions flex flex-wrap items-center gap-3 pt-2">
               <Link
-                href="/services"
+                href="/contact-us"
                 data-cursor="EXPLORE"
-                className="magnetic-cta group inline-flex items-center gap-2.5 h-[50px] sm:h-[54px] px-7 rounded-full specular-primary-btn text-[#04201E] font-semibold text-[15px] sm:text-base tracking-normal cursor-pointer"
+                className="magnetic-cta group inline-flex items-center gap-2.5 h-[48px] px-6 rounded-full specular-primary-btn text-[#04201E] font-semibold text-sm tracking-normal cursor-pointer"
               >
-                <span>Explore capabilities</span>
-                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-200 group-hover:translate-x-1" />
+                <span>Start Project Enquiry</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
-
-              <Link
-                href="/contact-us?mode=consultation"
-                data-cursor="VIEW"
-                className="magnetic-cta inline-flex items-center gap-2 h-[50px] sm:h-[54px] px-7 rounded-full specular-glass-btn text-[#F4F7FA] font-semibold text-[15px] sm:text-base tracking-normal cursor-pointer"
-              >
-                <span>Book consultation</span>
-              </Link>
-            </div>
-
-            {/* Accreditations & Partnerships Strip (Full-Color Badges on Frosted Chips) */}
-            <div className="chapter-item-row pt-3 border-t border-white/10 space-y-2.5">
-              <div className="flex items-center justify-between text-xs sm:text-[13px] font-sans">
-                <span className="font-semibold text-[#65DCD0] uppercase tracking-wider">
-                  Partners &amp; Accreditations
-                </span>
-                <span className="text-slate-400 font-light hidden sm:inline text-xs">
-                  {VENDOR_STATUS_NOTE.text}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                {ACCREDITATIONS.map((item) => (
-                  <a
-                    key={item.id}
-                    href={item.destinationUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor="OPEN"
-                    title={`${item.title} — ${item.factLine}`}
-                    className="p-2.5 sm:p-3 rounded-xl bg-gradient-to-b from-white/[0.05] to-white/[0.015] hover:from-white/[0.08] hover:to-white/[0.03] border border-white/[0.09] hover:border-[#22A9A2]/40 backdrop-blur-md flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_-6px_rgba(34,169,162,0.22),inset_0_1px_0_rgba(255,255,255,0.12)]"
-                  >
-                    <div className="h-9 sm:h-11 w-full flex items-center justify-center bg-white/[0.97] rounded-lg px-2.5 py-1.5 mb-2 shadow-[inset_0_1px_0_rgba(0,0,0,0.06),0_2px_8px_rgba(0,0,0,0.15)] group-hover:bg-white transition-all duration-300 group-hover:scale-[1.02]">
-                      <Image
-                        src={item.badgeSrc}
-                        alt={item.badgeAlt}
-                        width={item.badgeWidth}
-                        height={item.badgeHeight}
-                        className="max-h-6 sm:max-h-7 w-auto object-contain"
-                      />
-                    </div>
-                    <div>
-                      <div className="flex items-center justify-between gap-1">
-                        <span className="text-xs sm:text-[13px] font-bold text-white group-hover:text-[#65DCD0] transition-colors truncate">
-                          {item.title}
-                        </span>
-                        <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[#65DCD0] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-all duration-200" />
-                      </div>
-                      <div className="text-[11px] sm:text-xs text-slate-300 font-light truncate mt-0.5">
-                        {item.factLine}
-                      </div>
-                    </div>
-                  </a>
-                ))}
-              </div>
-
-              {/* Sourced status note for mobile */}
-              <div className="flex sm:hidden items-center gap-1.5 text-[11px] text-slate-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shrink-0" />
-                <span className="truncate">{VENDOR_STATUS_NOTE.text}</span>
-              </div>
-            </div>
-
-            {/* Interactive Section Wayfinder & Orbit Hint */}
-            <div className="chapter-bottom-cue pt-1.5 space-y-2.5">
-              <div className="flex flex-wrap items-center gap-2 text-xs sm:text-[13px] font-sans">
-                <span className="text-slate-400 mr-1">Jump to:</span>
-                {[
-                  { label: 'Who we are', chapter: 1 },
-                  { label: 'What we do', chapter: 2 },
-                  { label: 'Products', chapter: 3 },
-                  { label: 'Proof & results', chapter: 5 },
-                ].map((jump) => (
-                  <button
-                    key={jump.chapter}
-                    type="button"
-                    onClick={() => scrollDirector.scrollToChapter(jump.chapter)}
-                    className="px-3 py-1.5 rounded-full linear-pill text-slate-200 hover:text-[#65DCD0] transition-all cursor-pointer text-xs"
-                  >
-                    {jump.label}
-                  </button>
-                ))}
-              </div>
 
               <button
                 type="button"
-                onClick={() => scrollDirector.scrollToChapter(1)}
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-sans tracking-wide text-slate-300 hover:text-[#65DCD0] transition-colors cursor-pointer group"
+                onClick={() => scrollDirector.scrollToChapter(2)}
+                data-cursor="VIEW"
+                className="magnetic-cta inline-flex items-center gap-2 h-[48px] px-6 rounded-full specular-glass-btn text-[#F4F7FA] font-semibold text-sm tracking-normal cursor-pointer"
               >
-                <span className="inline-block w-4 h-[1px] bg-[#22A9A2] group-hover:w-6 transition-all" />
-                <span>Next: Who We Are — or drag planet to orbit</span>
-                <ChevronDown className="w-4 h-4 text-[#54F0E4] group-hover:translate-y-0.5 transition-transform" />
+                <span>Explore Capabilities</span>
               </button>
+
+              <a
+                href="https://www.sap.com/australia/partner/partner-finder/ink-it-solutions-pty-ltd.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/[0.09] bg-white/[0.03] text-[10.5px] font-mono uppercase tracking-[0.15em] text-sky-300 hover:border-sky-300/30 hover:bg-sky-400/[0.08] hover:text-sky-200 transition-all"
+              >
+                <span>Verify SAP Profile</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </a>
             </div>
           </div>
         </div>
@@ -1436,14 +1644,11 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
         <div
           className="chapter-content-box w-full flex justify-start"
           style={{
-            transform:
-              'scale(var(--fit, 1))',
-            transformOrigin: 'center center',
             opacity: 'var(--progress-opacity, 1)',
           }}
         >
           <div
-            className="w-full lg:w-[46%] xl:w-[44%] space-y-3.5 p-4 sm:p-6 rounded-2xl"
+            className="w-full lg:w-[48%] xl:w-[45%] space-y-3.5 p-4 sm:p-6 rounded-2xl text-left"
           >
             <div className="flex flex-wrap items-center gap-2">
               <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full linear-pill border-[#22A9A2]/30 text-[#65DCD0]">
@@ -1457,47 +1662,62 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
             {/* Title: Display L (§B3) */}
             <SplitTitle text="INK IT SOLUTIONS" tealPrefix="INK IT" whiteSuffix="SOLUTIONS" size="display-l" />
 
-            <p className="text-xs sm:text-sm font-medium text-[#65DCD0] tracking-tight">
-              We don’t just implement software — we architect clean-core enterprise foundations that scale.
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs sm:text-sm font-medium text-[#65DCD0] tracking-tight">
+                Enterprise scale with human precision.
+              </p>
+              <a
+                href="https://www.sap.com/australia/partner/partner-finder/ink-it-solutions-pty-ltd.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/[0.09] bg-white/[0.03] text-[10px] font-mono uppercase tracking-[0.16em] text-sky-300 hover:border-sky-300/30 hover:bg-sky-400/[0.08] hover:text-sky-200 transition-all"
+              >
+                <span>Verify SAP Partner Profile</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </a>
+            </div>
 
             <p className="slide-desc chapter-lead leading-relaxed line-clamp-3">
-              Founded in Melbourne in 2014, we are an SAP Gold Partner, SAP PCOE Partner, Oracle Partner, and ISO/IEC 27001:2022 certified consultancy delivering SAP, PeopleSoft, and cloud platforms across APAC, MEA, and the US.
+              Founded in Australia in 2014, INK IT Solutions is a global IT consultancy specialising in cloud and enterprise applications with a primary focus on SAP solutions. As an <strong className="text-white font-semibold">SAP Gold Partner</strong>, <strong className="text-white font-semibold">SAP PCOE Partner</strong>, <strong className="text-white font-semibold">Oracle Partner</strong>, and <strong className="text-white font-semibold">ISO/IEC 27001:2022 certified</strong> organisation, we deliver end-to-end Customer and People experiences across Australia, APAC, MEA, and the US.
             </p>
 
             {/* Verified Animated Business Metrics Strip (Linear Telemetry Bar) */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-white/[0.08] border-y border-white/[0.08] bg-gradient-to-r from-white/[0.035] via-white/[0.015] to-white/[0.035] rounded-xl p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] text-left">
-              <div className="pr-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-xl border border-white/[0.08] bg-gradient-to-r from-white/[0.035] via-white/[0.015] to-white/[0.035] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] text-left">
+              <div className="p-2 rounded-lg hover:bg-white/[0.04] transition-colors">
                 <AnimatedCounter
                   value="300+"
                   active={chapterStates[1] !== 'idle'}
                   className="text-lg sm:text-xl font-extrabold font-mono text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)] block"
                 />
-                <span className="text-[11px] font-sans tracking-wider uppercase text-slate-400 block mt-0.5">Consultants</span>
+                <span className="text-[11px] font-sans font-semibold uppercase tracking-wider text-white block mt-0.5">Consultants</span>
+                <span className="text-[10px] text-slate-400 font-light block line-clamp-1 mt-0.5">Certified SAP &amp; Cloud</span>
               </div>
-              <div className="px-3">
+              <div className="p-2 rounded-lg hover:bg-white/[0.04] transition-colors border-l border-white/[0.08]">
                 <AnimatedCounter
                   value="50+"
                   active={chapterStates[1] !== 'idle'}
                   className="text-lg sm:text-xl font-extrabold font-mono text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)] block"
                 />
-                <span className="text-[11px] font-sans tracking-wider uppercase text-slate-400 block mt-0.5">Enterprise Clients</span>
+                <span className="text-[11px] font-sans font-semibold uppercase tracking-wider text-white block mt-0.5">Enterprise Clients</span>
+                <span className="text-[10px] text-slate-400 font-light block line-clamp-1 mt-0.5">Global Enterprises &amp; Unis</span>
               </div>
-              <div className="px-3">
+              <div className="p-2 rounded-lg hover:bg-white/[0.04] transition-colors border-l border-white/[0.08]">
                 <AnimatedCounter
                   value="30+"
                   active={chapterStates[1] !== 'idle'}
                   className="text-lg sm:text-xl font-extrabold font-mono text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)] block"
                 />
-                <span className="text-[11px] font-sans tracking-wider uppercase text-slate-400 block mt-0.5">Packaged Solutions</span>
+                <span className="text-[11px] font-sans font-semibold uppercase tracking-wider text-white block mt-0.5">Packaged Solutions</span>
+                <span className="text-[10px] text-slate-400 font-light block line-clamp-1 mt-0.5">SAP Qualified Packages</span>
               </div>
-              <div className="pl-3">
+              <div className="p-2 rounded-lg hover:bg-white/[0.04] transition-colors border-l border-white/[0.08]">
                 <AnimatedCounter
                   value="45+"
                   active={chapterStates[1] !== 'idle'}
                   className="text-lg sm:text-xl font-extrabold font-mono text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)] block"
                 />
-                <span className="text-[11px] font-sans tracking-wider uppercase text-slate-400 block mt-0.5">Delivered PoCs</span>
+                <span className="text-[11px] font-sans font-semibold uppercase tracking-wider text-white block mt-0.5">Delivered PoCs</span>
+                <span className="text-[10px] text-slate-400 font-light block line-clamp-1 mt-0.5">Proven Clean-Core ROI</span>
               </div>
             </div>
 
@@ -1659,14 +1879,11 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
         <div
           className="chapter-content-box w-full flex justify-end"
           style={{
-            transform:
-              'scale(var(--fit, 1))',
-            transformOrigin: 'center center',
             opacity: 'var(--progress-opacity, 1)',
           }}
         >
           <div
-            className="w-full lg:w-[50%] xl:w-[48%] space-y-3 sm:space-y-4 p-4 sm:p-5 rounded-2xl"
+            className="w-full lg:w-[48%] xl:w-[45%] space-y-3 sm:space-y-4 p-4 sm:p-5 rounded-2xl text-left"
             onTouchStart={(e) => {
               touchStartXRef.current = e.touches[0].clientX;
             }}
@@ -1812,6 +2029,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                     {(() => {
                       const activeSlug = activeSvc.href.replace(/^\/services\//, '').replace(/\/$/, '');
                       const liveSvc = serviceBySlug.get(activeSlug);
+                      const familyMeta = CAPABILITY_PILLAR_META[family.id];
                       return (
                         <>
                           <div className="pt-3 space-y-2">
@@ -1828,6 +2046,46 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-normal line-clamp-2">
                               {liveSvc?.shortDescription || activeSvc.description}
                             </p>
+
+                            {/* 3 Key Enterprise Benefits from inkit_v2 */}
+                            {familyMeta?.benefits && familyMeta.benefits.length > 0 && (
+                              <div className="pt-1.5 space-y-1">
+                                {familyMeta.benefits.map((b) => (
+                                  <div key={b} className="flex items-center gap-2 text-xs text-slate-300">
+                                    <Check className="w-3.5 h-3.5 text-[#54F0E4] shrink-0" />
+                                    <span>{b}</span>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+
+                            {/* Featured Customer Case Study Spotlight from inkit_v2 */}
+                            {familyMeta?.caseStudy && (
+                              <div className="pt-1.5">
+                                <Link
+                                  href={`/case-study/${familyMeta.caseStudy.slug}`}
+                                  className="group flex items-center justify-between gap-2 p-2 rounded-xl bg-white/[0.035] hover:bg-white/[0.07] border border-white/[0.08] hover:border-[#22A9A2]/40 transition-all"
+                                >
+                                  <div className="flex items-center gap-2 truncate">
+                                    <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-[#22A9A2]/15 text-[#65DCD0] font-semibold shrink-0">
+                                      Case Study
+                                    </span>
+                                    <span className="text-xs text-white font-medium truncate">
+                                      {familyMeta.caseStudy.client} — {familyMeta.caseStudy.title}
+                                    </span>
+                                  </div>
+                                  <div className="flex items-center gap-1.5 shrink-0">
+                                    {familyMeta.caseStudy.metric && (
+                                      <span className="text-[11px] font-mono text-[#54F0E4] font-bold">
+                                        {familyMeta.caseStudy.metric}
+                                      </span>
+                                    )}
+                                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#54F0E4] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                                  </div>
+                                </Link>
+                              </div>
+                            )}
+
                             {liveSvc?.integrationPillars && liveSvc.integrationPillars.length > 0 && (
                               <div className="flex flex-wrap items-center gap-1.5 pt-1">
                                 {liveSvc.integrationPillars.slice(0, 3).map((pillar) => (
@@ -1867,63 +2125,6 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                         </>
                       );
                     })()}
-                  </div>
-
-                  {/* Surrounding Services Track (Neighbours dimmed, clickable to spotlight) */}
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-[11px] text-slate-400 px-1">
-                      <span>Other {family.name} Capabilities</span>
-                      <span className="hidden sm:inline">Click any capability to spotlight</span>
-                    </div>
-
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-                      {family.services.map((svc, sIdx) => {
-                        const isSvcActive = safeSvcIdx === sIdx;
-                        return (
-                          <button
-                            key={svc.name}
-                            type="button"
-                            onClick={() => {
-                              setActiveServiceIdx(sIdx);
-                              if (typeof window !== 'undefined') {
-                                window.dispatchEvent(
-                                  new CustomEvent('inkit-satellite-highlight', { detail: { index: idx } })
-                                );
-                                window.dispatchEvent(
-                                  new CustomEvent('inkit-constellation-node', {
-                                    detail: { type: 'families', index: sIdx, familyIndex: idx },
-                                  })
-                                );
-                              }
-                            }}
-                            onMouseEnter={() => {
-                              if (typeof window !== 'undefined') {
-                                window.dispatchEvent(
-                                  new CustomEvent('inkit-satellite-highlight', { detail: { index: idx } })
-                                );
-                                window.dispatchEvent(
-                                  new CustomEvent('inkit-constellation-node', {
-                                    detail: { type: 'families', index: sIdx, familyIndex: idx },
-                                  })
-                                );
-                              }
-                            }}
-                            className={`p-2.5 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
-                              isSvcActive
-                                ? 'bg-white/15 border-[#22A9A2] text-white shadow-[0_0_14px_rgba(34,169,162,0.3),inset_0_1px_0_rgba(255,255,255,0.18)] opacity-100 scale-[1.01]'
-                                : 'bg-white/[0.03] border-white/[0.08] text-slate-300 hover:text-white hover:bg-white/[0.07] opacity-65 hover:opacity-100'
-                            }`}
-                          >
-                            <div className="text-[11px] sm:text-xs font-semibold truncate flex items-center justify-between">
-                              <span className="truncate">{svc.name}</span>
-                              {isSvcActive && (
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shrink-0 ml-1 shadow-[0_0_6px_#22A9A2]" />
-                              )}
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
                   </div>
                 </div>
               );
@@ -1972,206 +2173,123 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
         <div
           className="chapter-content-box w-full flex justify-start"
           style={{
-            transform:
-              'scale(var(--fit, 1))',
-            transformOrigin: 'center center',
             opacity: 'var(--progress-opacity, 1)',
           }}
         >
           <div
-            className="w-full lg:w-[46%] xl:w-[44%] space-y-4 p-4 sm:p-6 rounded-2xl"
+            className="w-full lg:w-[48%] xl:w-[45%] space-y-3.5 p-4 sm:p-6 rounded-2xl text-left"
           >
             <div className="space-y-1">
               <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full linear-pill border-[#22A9A2]/30 text-[#65DCD0]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shadow-[0_0_6px_#22A9A2]" />
-                <span>Products &amp; Packaged Solutions</span>
+                <span>Pre-Built Accelerators</span>
               </div>
-              <SplitTitle text="ACCELERATORS & PROPRIETARY IP" size="display-l" />
+              <SplitTitle text="Packaged Solutions" size="display-l" />
             </div>
 
-            <p className="slide-desc chapter-lead line-clamp-2">
-              SAP-certified partner packages and proprietary enterprise apps engineered to compress go-live timelines and automate manual workflows.
+            <p className="slide-desc chapter-lead text-slate-300 text-xs sm:text-sm font-normal line-clamp-2">
+              SAP-certified partner packages and proprietary enterprise accelerators engineered to compress go-live timelines from months to weeks.
             </p>
 
-            {/* Sequential Step Indicator for Chapter 4 */}
-            <div className="flex items-center justify-between pt-1">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#65DCD0] flex items-center gap-1.5 font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] animate-pulse" />
-                <span>Packaged Solution {activePackagedIdx + 1} of 4</span>
-              </span>
-              <div className="flex items-center gap-1.5">
-                {[0, 1, 2, 3].map((idx) => (
+            {/* Fast Accelerator Selector Tabs (Linear Chips) */}
+            <div className="flex flex-wrap gap-1.5 pb-1">
+              {PACKAGED_SOLUTIONS.map((pkg, idx) => {
+                const isActive = activePackagedIdx === idx;
+                return (
                   <button
-                    key={idx}
+                    key={pkg.slug}
                     type="button"
-                    onClick={() => {
-                      const sIdx = SCROLL_STEPS.findIndex(
-                        (s) => s.chapterIndex === 3 && s.subIndex === idx
-                      );
-                      if (sIdx !== -1) scrollDirector.goToStep(sIdx);
-                    }}
-                    aria-label={`View packaged solution ${idx + 1}`}
-                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      activePackagedIdx === idx
-                        ? 'w-6 bg-[#22A9A2] shadow-[0_0_8px_rgba(34,169,162,0.6)]'
-                        : 'w-2 bg-white/20 hover:bg-white/40'
+                    onClick={() => setActivePackagedIdx(idx)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-[#22A9A2] text-[#050B17] font-bold shadow-[0_0_12px_rgba(34,169,162,0.4)]'
+                        : 'linear-pill text-slate-300 hover:text-white hover:bg-white/[0.08]'
                     }`}
-                  />
-                ))}
-              </div>
+                  >
+                    <span>{pkg.name}</span>
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Four Flagship Packaged Solutions & Proprietary IP (2x2 Editorial Grid: Linear Craft) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <Link
-                href="/services/premium-packaged-solutions/hr-imprint"
-                data-cursor="VIEW"
-                aria-current={activePackagedIdx === 0 ? 'true' : undefined}
-                onMouseEnter={() => setHoveredProduct('hr-imprint')}
-                onMouseLeave={() => setHoveredProduct(null)}
-                className={`chapter-item-row p-4 rounded-xl linear-surface transition-all duration-300 group block ${
-                  activePackagedIdx === 0
-                    ? 'border-[#22A9A2] ring-1 ring-[#22A9A2]/60 -translate-y-1 shadow-[0_16px_36px_-8px_rgba(34,169,162,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] bg-white/[0.08]'
-                    : 'hover:border-[#22A9A2]/60 hover:-translate-y-1 hover:shadow-[0_16px_36px_-8px_rgba(34,169,162,0.25),inset_0_1px_0_rgba(255,255,255,0.15)] opacity-85 hover:opacity-100'
-                }`}
-                style={{ '--item-delay': '0.04s' } as React.CSSProperties}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono tracking-wider px-2 py-0.5 rounded-md bg-[#22A9A2]/15 text-[#65DCD0] border border-[#22A9A2]/25 uppercase font-medium flex items-center gap-1.5">
-                    <span className="w-1 h-1 rounded-full bg-[#22A9A2]" />
-                    <span>14-Week SAP Package</span>
-                  </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#65DCD0] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-all duration-200" />
-                </div>
-                <h4 className="chapter-row-title text-sm sm:text-base font-bold text-white group-hover:text-[#65DCD0] transition-colors mt-2">
-                  HR Imprint
-                </h4>
-                <p className="chapter-row-desc text-xs text-slate-300 leading-relaxed mt-1 font-light line-clamp-2">
-                  SAP-qualified partner-packaged solution for SuccessFactors Employee Central &amp; payroll transformation.
-                </p>
-                {(activePackagedIdx === 0 || hoveredProduct === 'hr-imprint') && (
-                  <div className="mt-2.5 pt-1.5 border-t border-white/10 text-[11px] text-[#65DCD0] font-medium flex items-center gap-1.5 animate-in fade-in duration-150">
-                    <Check className="w-3 h-3 text-[#22A9A2] shrink-0" />
-                    <span>Fixed-scope go-live in 14 weeks with ANZ &amp; global compliance</span>
+            {/* Active Packaged Solution Feature Card (High-End Linear Card) */}
+            {(() => {
+              const activePkg = PACKAGED_SOLUTIONS[activePackagedIdx] || PACKAGED_SOLUTIONS[0];
+              return (
+                <div className="p-4 sm:p-5 rounded-2xl linear-surface-elevated border border-[#22A9A2]/40 shadow-[0_16px_36px_-8px_rgba(34,169,162,0.25),inset_0_1px_0_rgba(255,255,255,0.18)] space-y-3">
+                  <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-mono tracking-wider px-2.5 py-0.5 rounded-full bg-[#22A9A2]/15 text-[#65DCD0] border border-[#22A9A2]/30 uppercase font-semibold">
+                        {activePkg.timeline}
+                      </span>
+                      <span className="text-xs text-slate-300 font-light hidden sm:inline">
+                        {activePkg.badge}
+                      </span>
+                    </div>
+                    <Link
+                      href={activePkg.sourceUrl}
+                      className="group inline-flex items-center gap-1 text-xs font-semibold text-[#54F0E4] hover:text-white transition-colors"
+                    >
+                      <span>Explore</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </Link>
                   </div>
-                )}
-              </Link>
 
-              <Link
-                href="/services/premium-packaged-solutions/peoplesoft-test-framework"
-                data-cursor="VIEW"
-                aria-current={activePackagedIdx === 1 ? 'true' : undefined}
-                onMouseEnter={() => setHoveredProduct('peoplesoft')}
-                onMouseLeave={() => setHoveredProduct(null)}
-                className={`chapter-item-row p-4 rounded-xl linear-surface transition-all duration-300 group block ${
-                  activePackagedIdx === 1
-                    ? 'border-[#38BDF8] ring-1 ring-[#38BDF8]/60 -translate-y-1 shadow-[0_16px_36px_-8px_rgba(56,189,248,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] bg-white/[0.08]'
-                    : 'hover:border-[#38BDF8]/60 hover:-translate-y-1 hover:shadow-[0_16px_36px_-8px_rgba(56,189,248,0.25),inset_0_1px_0_rgba(255,255,255,0.15)] opacity-85 hover:opacity-100'
-                }`}
-                style={{ '--item-delay': '0.08s' } as React.CSSProperties}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono tracking-wider px-2 py-0.5 rounded-md bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/25 uppercase font-medium flex items-center gap-1.5">
-                    <span className="w-1 h-1 rounded-full bg-[#38BDF8]" />
-                    <span>PeopleSoft Accelerator</span>
-                  </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#38BDF8] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-all duration-200" />
-                </div>
-                <h4 className="chapter-row-title text-sm sm:text-base font-bold text-white group-hover:text-[#38BDF8] transition-colors mt-2">
-                  PeopleSoft Test Framework
-                </h4>
-                <p className="chapter-row-desc text-xs text-slate-300 leading-relaxed mt-1 font-light line-clamp-2">
-                  Automated PTF regression suites and pre-configured tools for rapid PUM updates and low TCO.
-                </p>
-                {(activePackagedIdx === 1 || hoveredProduct === 'peoplesoft') && (
-                  <div className="mt-2.5 pt-1.5 border-t border-white/10 text-[11px] text-[#7DD3FC] font-medium flex items-center gap-1.5 animate-in fade-in duration-150">
-                    <Check className="w-3 h-3 text-[#38BDF8] shrink-0" />
-                    <span>Automated regression testing with zero manual error</span>
+                  <div>
+                    <h4 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                      {activePkg.name}
+                    </h4>
+                    <p className="text-xs sm:text-[13px] text-slate-200 mt-1 leading-relaxed">
+                      {activePkg.tagline}
+                    </p>
                   </div>
-                )}
-              </Link>
 
-              <Link
-                href="/products/chatink"
-                data-cursor="VIEW"
-                aria-current={activePackagedIdx === 2 ? 'true' : undefined}
-                onMouseEnter={() => setHoveredProduct('chatink')}
-                onMouseLeave={() => setHoveredProduct(null)}
-                className={`chapter-item-row p-4 rounded-xl linear-surface transition-all duration-300 group block ${
-                  activePackagedIdx === 2
-                    ? 'border-[#22A9A2] ring-1 ring-[#22A9A2]/60 -translate-y-1 shadow-[0_16px_36px_-8px_rgba(34,169,162,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] bg-white/[0.08]'
-                    : 'hover:border-[#22A9A2]/60 hover:-translate-y-1 hover:shadow-[0_16px_36px_-8px_rgba(34,169,162,0.25),inset_0_1px_0_rgba(255,255,255,0.15)] opacity-85 hover:opacity-100'
-                }`}
-                style={{ '--item-delay': '0.12s' } as React.CSSProperties}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono tracking-wider px-2 py-0.5 rounded-md bg-[#22A9A2]/15 text-[#65DCD0] border border-[#22A9A2]/25 uppercase font-medium flex items-center gap-1.5">
-                    <span className="w-1 h-1 rounded-full bg-[#22A9A2]" />
-                    <span>SAP Store Certified</span>
-                  </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#65DCD0] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-all duration-200" />
-                </div>
-                <h4 className="chapter-row-title text-sm sm:text-base font-bold text-white group-hover:text-[#65DCD0] transition-colors mt-2">
-                  ChatINK AI
-                </h4>
-                <p className="chapter-row-desc text-xs text-slate-300 leading-relaxed mt-1 font-light line-clamp-2">
-                  Bi-directional SAP BTP conversational gateway connecting SuccessFactors &amp; ERP to WhatsApp/Teams.
-                </p>
-                {(activePackagedIdx === 2 || hoveredProduct === 'chatink') && (
-                  <div className="mt-2.5 pt-1.5 border-t border-white/10 text-[11px] text-[#65DCD0] font-medium flex items-center gap-1.5 animate-in fade-in duration-150">
-                    <Check className="w-3 h-3 text-[#22A9A2] shrink-0" />
-                    <span>WhatsApp &amp; Teams direct ERP enterprise chat gateway</span>
+                  {/* 3 Quantified Telemetry Metrics */}
+                  <div className="grid grid-cols-3 gap-2 pt-1 border-t border-white/[0.08]">
+                    {activePkg.metrics.map((m) => (
+                      <div
+                        key={m.label}
+                        className="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-center"
+                      >
+                        <span className="text-sm sm:text-base font-bold font-mono text-[#54F0E4] block">
+                          {m.value}
+                        </span>
+                        <span className="text-[10px] text-slate-300 font-sans truncate block mt-0.5">
+                          {m.label}
+                        </span>
+                      </div>
+                    ))}
                   </div>
-                )}
-              </Link>
 
-              <Link
-                href="/products/sapblox"
-                data-cursor="VIEW"
-                aria-current={activePackagedIdx === 3 ? 'true' : undefined}
-                onMouseEnter={() => setHoveredProduct('sapblox')}
-                onMouseLeave={() => setHoveredProduct(null)}
-                className={`chapter-item-row p-4 rounded-xl linear-surface transition-all duration-300 group block ${
-                  activePackagedIdx === 3
-                    ? 'border-[#38BDF8] ring-1 ring-[#38BDF8]/60 -translate-y-1 shadow-[0_16px_36px_-8px_rgba(56,189,248,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] bg-white/[0.08]'
-                    : 'hover:border-[#38BDF8]/60 hover:-translate-y-1 hover:shadow-[0_16px_36px_-8px_rgba(56,189,248,0.25),inset_0_1px_0_rgba(255,255,255,0.15)] opacity-85 hover:opacity-100'
-                }`}
-                style={{ '--item-delay': '0.16s' } as React.CSSProperties}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono tracking-wider px-2 py-0.5 rounded-md bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/25 uppercase font-medium flex items-center gap-1.5">
-                    <span className="w-1 h-1 rounded-full bg-[#38BDF8]" />
-                    <span>Enterprise Ledger IP</span>
-                  </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#38BDF8] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-all duration-200" />
+                  <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/10">
+                    <div className="flex items-center gap-2.5">
+                      <Link
+                        href={activePkg.sourceUrl}
+                        data-cursor="EXPLORE"
+                        className="group inline-flex items-center gap-2 px-4 py-2 rounded-xl specular-primary-btn text-[#050B17] font-semibold text-xs tracking-wide cursor-pointer"
+                      >
+                        <span>View Accelerator</span>
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      </Link>
+                      <Link
+                        href={`/contact-us?package=${encodeURIComponent(activePkg.slug)}`}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl specular-glass-btn text-xs font-semibold text-white cursor-pointer"
+                      >
+                        <span>Enquire</span>
+                      </Link>
+                    </div>
+
+                    <Link
+                      href="/services/premium-packaged-solutions"
+                      className="text-xs font-semibold text-[#21C9BE] hover:text-[#65DCD0] uppercase tracking-wider transition-colors inline-flex items-center gap-1"
+                    >
+                      <span>All Solutions</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </Link>
+                  </div>
                 </div>
-                <h4 className="chapter-row-title text-sm sm:text-base font-bold text-white group-hover:text-[#38BDF8] transition-colors mt-2">
-                  SAPBlox
-                </h4>
-                <p className="chapter-row-desc text-xs text-slate-300 leading-relaxed mt-1 font-light line-clamp-2">
-                  Tamper-proof distributed audit ledger and multi-party workflow verification built on SAP BTP.
-                </p>
-              </Link>
-            </div>
-
-            {/* Primary CTA */}
-            <div className="chapter-actions pt-1 flex flex-wrap items-center gap-3">
-              <Link
-                href="/services/premium-packaged-solutions"
-                data-cursor="VIEW"
-                className="magnetic-cta inline-flex items-center gap-2 h-[46px] px-6 rounded-full specular-glass-btn text-[#F4F7FA] font-semibold text-[14px] tracking-normal cursor-pointer"
-              >
-                <span>Explore all packaged solutions</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/products"
-                className="inline-flex items-center gap-1.5 h-[46px] px-5 rounded-full linear-pill text-xs font-semibold text-[#65DCD0] hover:text-white transition-colors"
-              >
-                <span>Product suite</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
+              );
+            })()}
           </div>
         </div>
       </section>
@@ -2202,16 +2320,13 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
         }}
       >
         <div
-          className="chapter-content-box w-full space-y-6"
+          className="chapter-content-box w-full space-y-4"
           style={{
-            transform:
-              'scale(var(--fit, 1))',
-            transformOrigin: 'center center',
             opacity: 'var(--progress-opacity, 1)',
           }}
         >
           <div
-            className="max-w-2xl space-y-2.5 p-3 sm:p-4 rounded-xl"
+            className="max-w-2xl space-y-2 p-3 sm:p-4 rounded-xl text-left"
           >
             {/* Verified Accreditation Badges */}
             <div className="flex flex-wrap items-center gap-2">
@@ -2232,29 +2347,6 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
             <p className="slide-desc chapter-lead text-xs sm:text-sm text-slate-300 font-normal">
               Experience unparalleled quality and commitment across mission-critical enterprise transformations.
             </p>
-
-            {/* Verified Live Enterprise Scale Counters: Linear Telemetry */}
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-1 text-left">
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-base sm:text-lg font-bold text-white font-mono drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">300+</span>
-                <span className="text-[11px] text-slate-400 uppercase tracking-wider font-sans">Consultants</span>
-              </div>
-              <div className="w-px h-3.5 bg-white/20 hidden sm:block" />
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-base sm:text-lg font-bold text-[#65DCD0] font-mono drop-shadow-[0_0_10px_rgba(101,220,208,0.3)]">50+</span>
-                <span className="text-[11px] text-slate-400 uppercase tracking-wider font-sans">Clients</span>
-              </div>
-              <div className="w-px h-3.5 bg-white/20 hidden sm:block" />
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-base sm:text-lg font-bold text-[#38BDF8] font-mono drop-shadow-[0_0_10px_rgba(56,189,248,0.3)]">30+</span>
-                <span className="text-[11px] text-slate-400 uppercase tracking-wider font-sans">Packaged Solutions</span>
-              </div>
-              <div className="w-px h-3.5 bg-white/20 hidden sm:block" />
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-base sm:text-lg font-bold text-[#FFB547] font-mono drop-shadow-[0_0_10px_rgba(255,181,71,0.3)]">2</span>
-                <span className="text-[11px] text-slate-400 uppercase tracking-wider font-sans">Global Delivery Centres</span>
-              </div>
-            </div>
           </div>
 
           {/* Sequential Step Indicator for Chapter 5 */}
@@ -2564,55 +2656,19 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
             </div>
           </div>
 
-          {/* SAP Activate 7-Stage Delivery Strip + Footprint Link */}
-          <div className="pt-2 space-y-2 border-t border-white/10">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#65DCD0] mr-1">
-                  SAP Activate:
-                </span>
-                {activateStages.map((st, idx) => (
-                  <button
-                    key={st.phase}
-                    type="button"
-                    onClick={() => setActiveActivateStep(idx)}
-                    className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
-                      activeActivateStep === idx
-                        ? 'bg-[#22A9A2] text-[#050B17] border-[#22A9A2] shadow-[0_0_12px_rgba(34,169,162,0.5),inset_0_1px_0_rgba(255,255,255,0.3)]'
-                        : 'linear-pill text-slate-300 hover:text-white'
-                    }`}
-                  >
-                    {st.step}. {st.phase}
-                  </button>
-                ))}
-              </div>
-              <Link
-                href="/about-us"
-                className="group inline-flex items-center gap-1.5 text-xs text-[#65DCD0] hover:text-white transition-colors"
-              >
-                <span>Explore delivery governance</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </Link>
-            </div>
-            {activeStage && (
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-2.5 rounded-xl linear-surface text-xs">
-                <span className="text-slate-200">
-                  <strong className="text-white">{activeStage.headline}:</strong>{' '}
-                  {activeStage.description}
-                </span>
-                <span className="text-xs font-mono text-[#65DCD0] shrink-0">
-                  {activeStage.deliverables.slice(0, 2).join(' • ')}
-                </span>
-              </div>
-            )}
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-              <span>
-                <strong className="text-slate-200">Industries:</strong> Higher Education · Manufacturing · Healthcare · Aviation · Utilities
-              </span>
-              <span className="font-mono text-slate-300">
-                SAP S/4HANA · BTP · SuccessFactors · PeopleSoft
-              </span>
-            </div>
+          {/* Delivery Governance Footer Strip */}
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 text-xs text-slate-400">
+            <span className="inline-flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2]" />
+              <span>SAP Activate Framework · ISO/IEC 27001:2022 ISMS · Clean-Core Architecture</span>
+            </span>
+            <Link
+              href="/about-us"
+              className="group inline-flex items-center gap-1.5 text-xs text-[#65DCD0] hover:text-white transition-colors"
+            >
+              <span>Explore delivery governance</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
           </div>
         </div>
       </section>
@@ -2643,21 +2699,18 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
         }}
       >
         <div
-          className="chapter-content-box w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch"
+          className="chapter-content-box w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch"
           style={{
-            transform:
-              'scale(var(--fit, 1))',
-            transformOrigin: 'center center',
             opacity: 'var(--progress-opacity, 1)',
           }}
         >
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-4 p-5 rounded-2xl border border-white/[0.08]">
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-4 p-5 sm:p-6 rounded-2xl border border-white/10 linear-surface-elevated">
             <div className="space-y-2">
               <p className="chapter-eyebrow text-[#21C9BE]">
                 we deliver proof of value solutions
               </p>
               <SplitTitle text="The Inside Scoop" size="display-l" />
-              <p className="chapter-row-desc italic">
+              <p className="chapter-row-desc text-slate-300 text-xs sm:text-sm">
                 Verified client testimonials, case studies &amp; technical insights
               </p>
 
@@ -2706,15 +2759,15 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
           {activeProofTab === 'cases' && (
             <div
               data-surface="true"
-              className="chapter-item-row lg:col-span-7 linear-surface-elevated p-5 sm:p-6 rounded-2xl border border-white/10 flex flex-col justify-between space-y-4"
+              className="chapter-item-row lg:col-span-7 linear-surface-elevated p-5 sm:p-6 rounded-2xl border border-white/10 flex flex-col justify-between space-y-3.5"
               style={{ '--item-delay': '0.15s' } as React.CSSProperties}
             >
-              <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-2.5">
                 <div>
-                  <span className="text-xs font-mono uppercase tracking-[0.16em] text-[#54F0E4]">
-                    Production Case Studies
+                  <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#54F0E4]">
+                    Production Case Studies · 11 Enterprise Deployments
                   </span>
-                  <h3 className="text-lg font-bold text-white mt-0.5">
+                  <h3 className="text-base sm:text-lg font-bold text-white mt-0.5">
                     Real Enterprise Transformations
                   </h3>
                 </div>
@@ -2727,69 +2780,189 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                 </Link>
               </div>
 
-              {initialData?.caseStudies && initialData.caseStudies.length > 0 ? (
-                <div className="divide-y divide-white/10">
-                  {initialData.caseStudies.slice(0, 3).map((cs) => (
-                    <Link
-                      key={cs.id}
-                      href={`/case-study/${cs.slug}`}
-                      className="group block py-3 first:pt-1 last:pb-1 hover:bg-white/[0.04] px-2.5 -mx-2.5 rounded-xl transition-all duration-200"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
-                        <span className="font-semibold text-[#65DCD0]">
-                          {cs.client || cs.category || 'Enterprise Engagement'}
-                        </span>
-                        <span className="text-slate-400">
-                          {[cs.industry, cs.region].filter(Boolean).join(' • ') || 'SAP Cloud'}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="text-sm font-bold text-white group-hover:text-[#54F0E4] transition-colors line-clamp-1">
-                          {cs.title}
-                        </span>
-                        {cs.results?.[0] ? (
-                          <span className="text-xs font-mono text-[#65DCD0] bg-[#22A9A2]/10 border border-[#22A9A2]/20 px-2 py-0.5 rounded-md shrink-0">
-                            {cs.results[0].metric} {cs.results[0].label}
-                          </span>
-                        ) : (
-                          <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#54F0E4] group-hover:translate-x-0.5 shrink-0 transition-all duration-200" />
-                        )}
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              ) : (
-                <div className="py-4 space-y-3">
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
-                    Browse published SAP S/4HANA, SuccessFactors, PeopleSoft, and Field Service Management case studies across global enterprises and universities.
-                  </p>
-                  <Link
-                    href="/case-study"
-                    className="group inline-flex items-center gap-2 px-4 py-2 rounded-xl specular-primary-btn text-[#050B17] text-xs font-semibold cursor-pointer"
+              {/* Category Filter Pills from inkit_v2 */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+                {['All', 'PeopleSoft', 'SuccessFactors', 'SAP FSM', 'INK IT Products'].map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCaseCategory(cat)}
+                    className={`px-2.5 py-1 rounded-full text-xs font-mono transition-all cursor-pointer whitespace-nowrap ${
+                      activeCaseCategory === cat
+                        ? 'bg-[#22A9A2] text-[#050B17] font-bold shadow-[0_0_8px_rgba(34,169,162,0.4)]'
+                        : 'bg-white/[0.04] text-slate-300 hover:text-white hover:bg-white/[0.08]'
+                    }`}
                   >
-                    <span>Explore Case Studies</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </Link>
-                </div>
-              )}
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              {/* Filtered Case Studies List */}
+              {(() => {
+                const filtered = allCaseStudies.filter((cs) => {
+                  if (activeCaseCategory === 'All') return true;
+                  const c = (cs.category || '').toLowerCase();
+                  const target = activeCaseCategory.toLowerCase();
+                  if (target === 'peoplesoft') return c.includes('peoplesoft');
+                  if (target === 'successfactors') return c.includes('successfactors');
+                  if (target === 'sap fsm') return c.includes('fsm');
+                  if (target === 'ink it products') return c.includes('ink') || c.includes('product');
+                  return true;
+                });
+
+                const displayList = filtered.slice(0, 3);
+
+                return displayList.length > 0 ? (
+                  <div className="divide-y divide-white/[0.08] space-y-1">
+                    {displayList.map((cs) => {
+                      const res = cs.results && cs.results.length > 0 ? cs.results[0] : null;
+                      return (
+                        <Link
+                          key={cs.slug}
+                          href={`/case-study/${cs.slug}`}
+                          className="group block py-2.5 first:pt-0 last:pb-0 hover:bg-white/[0.035] px-2.5 -mx-2.5 rounded-xl transition-all"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
+                            <span className="font-semibold text-[#65DCD0]">
+                              {cs.client || cs.title}
+                            </span>
+                            <span className="text-[11px] text-slate-400 font-mono">
+                              {[cs.industry, cs.region].filter(Boolean).join(' • ') || 'Enterprise Cloud'}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between gap-3">
+                            <div className="space-y-0.5 min-w-0">
+                              <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#54F0E4] transition-colors truncate">
+                                {cs.title}
+                              </h4>
+                              {('clientOverview' in cs && cs.clientOverview) || ('summary' in cs && cs.summary) ? (
+                                <p className="text-[11px] text-slate-300 font-light line-clamp-1">
+                                  {('clientOverview' in cs && cs.clientOverview) || ('summary' in cs && cs.summary)}
+                                </p>
+                              ) : null}
+                            </div>
+                            {res ? (
+                              <span className="text-xs font-mono font-bold text-[#65DCD0] bg-[#22A9A2]/15 border border-[#22A9A2]/25 px-2.5 py-1 rounded-md shrink-0">
+                                {res.metric} {res.label}
+                              </span>
+                            ) : (
+                              <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#54F0E4] group-hover:translate-x-0.5 shrink-0 transition-all duration-200" />
+                            )}
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="py-4 text-center text-xs text-slate-400">
+                    No case studies found in this category.
+                  </div>
+                );
+              })()}
             </div>
           )}
 
           {activeProofTab === 'insights' && (
             <div
               data-surface="true"
-              className="chapter-item-row lg:col-span-7 linear-surface-elevated p-5 sm:p-6 rounded-2xl border border-white/10 flex flex-col justify-between space-y-4"
+              className="chapter-item-row lg:col-span-7 linear-surface-elevated p-5 sm:p-6 rounded-2xl border border-white/10 flex flex-col justify-between space-y-3.5"
               style={{ '--item-delay': '0.15s' } as React.CSSProperties}
             >
-              <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-2.5">
                 <div>
-                  <span className="text-xs font-mono uppercase tracking-[0.16em] text-[#54F0E4]">
-                    Insights &amp; Press Releases
+                  <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#54F0E4]">
+                    Editorial Telemetry · Press &amp; Architecture Briefs
                   </span>
-                  <h3 className="text-lg font-bold text-white mt-0.5">
-                    Architecture Briefs &amp; Awards
+                  <h3 className="text-base sm:text-lg font-bold text-white mt-0.5">
+                    Insights, Awards &amp; Tech Guides
                   </h3>
                 </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setActiveInsightType('press')}
+                    className={`px-2.5 py-1 rounded-full text-xs font-mono transition-all cursor-pointer ${
+                      activeInsightType === 'press'
+                        ? 'bg-[#22A9A2] text-[#050B17] font-bold shadow-[0_0_8px_rgba(34,169,162,0.4)]'
+                        : 'bg-white/[0.04] text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    Press Releases
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveInsightType('blogs')}
+                    className={`px-2.5 py-1 rounded-full text-xs font-mono transition-all cursor-pointer ${
+                      activeInsightType === 'blogs'
+                        ? 'bg-[#22A9A2] text-[#050B17] font-bold shadow-[0_0_8px_rgba(34,169,162,0.4)]'
+                        : 'bg-white/[0.04] text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    Tech Blogs
+                  </button>
+                </div>
+              </div>
+
+              {activeInsightType === 'press' ? (
+                <div className="divide-y divide-white/[0.08] space-y-1">
+                  {cmsInsights.pressReleases.slice(0, 3).map((press) => (
+                    <div
+                      key={press.id}
+                      className="group py-2.5 first:pt-0 last:pb-0 hover:bg-white/[0.035] px-2.5 -mx-2.5 rounded-xl transition-all"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-xs mb-1">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#65DCD0] px-2 py-0.5 rounded bg-[#22A9A2]/10 border border-[#22A9A2]/20 font-semibold">
+                          {press.type || 'Press Release'}
+                        </span>
+                        <span className="text-[11px] text-slate-400 font-mono">
+                          {press.publishedDate}
+                        </span>
+                      </div>
+                      <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#54F0E4] transition-colors line-clamp-1">
+                        {press.title}
+                      </h4>
+                      {press.excerpt && (
+                        <p className="text-[11px] text-slate-300 font-light line-clamp-1 mt-0.5">
+                          {press.excerpt}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="divide-y divide-white/[0.08] space-y-1">
+                  {cmsInsights.blogs.slice(0, 3).map((blog) => (
+                    <Link
+                      key={blog.id}
+                      href={`/blog/${blog.slug}`}
+                      className="group block py-2.5 first:pt-0 last:pb-0 hover:bg-white/[0.035] px-2.5 -mx-2.5 rounded-xl transition-all"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-xs mb-1">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#65DCD0] px-2 py-0.5 rounded bg-[#22A9A2]/10 border border-[#22A9A2]/20 font-semibold">
+                          {blog.category}
+                        </span>
+                        <span className="text-[11px] text-slate-400 font-mono">
+                          {blog.publishedDate}
+                        </span>
+                      </div>
+                      <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#54F0E4] transition-colors line-clamp-1">
+                        {blog.title}
+                      </h4>
+                      {blog.excerpt && (
+                        <p className="text-[11px] text-slate-300 font-light line-clamp-1 mt-0.5">
+                          {blog.excerpt}
+                        </p>
+                      )}
+                    </Link>
+                  ))}
+                </div>
+              )}
+
+              <div className="pt-2 border-t border-white/[0.08] flex items-center justify-between">
+                <span className="text-[11px] text-slate-400">
+                  {cmsInsights.pressReleases.length} Press Releases · {cmsInsights.blogs.length} Architecture Guides
+                </span>
                 <Link
                   href="/blog"
                   className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#54F0E4] hover:text-white transition-colors"
@@ -2798,46 +2971,6 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
               </div>
-
-              {initialData?.blogPosts && initialData.blogPosts.length > 0 ? (
-                <div className="divide-y divide-white/10">
-                  {initialData.blogPosts.slice(0, 3).map((post) => (
-                    <Link
-                      key={post.id}
-                      href={`/blog/${post.slug}`}
-                      className="group block py-3 first:pt-1 last:pb-1 hover:bg-white/[0.04] px-2 -mx-2 rounded-lg transition-colors"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
-                        <span className="font-semibold text-[#65DCD0]">
-                          {post.categoryName || 'Enterprise Insights'}
-                        </span>
-                        <span className="text-slate-400">
-                          {post.readTime || '4 min read'}
-                        </span>
-                      </div>
-                      <h4 className="text-sm font-bold text-white group-hover:text-[#54F0E4] transition-colors line-clamp-1">
-                        {post.title}
-                      </h4>
-                      {post.excerpt && (
-                        <p className="text-xs text-slate-300 line-clamp-1 mt-0.5">{post.excerpt}</p>
-                      )}
-                    </Link>
-                  ))}
-                </div>
-              ) : (
-                <div className="py-4 space-y-3">
-                  <p className="text-xs sm:text-sm text-slate-300">
-                    Discover Clean-Core best practices, SAP Joule AI architecture notes, and INK IT recognition announcements.
-                  </p>
-                  <Link
-                    href="/blog"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#22A9A2] text-[#050B17] text-xs font-semibold"
-                  >
-                    <span>Read All Insights</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              )}
             </div>
           )}
         </div>
@@ -2869,21 +3002,18 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
         }}
       >
         <div
-          className="chapter-content-box w-full space-y-4 sm:space-y-5"
+          className="chapter-content-box w-full max-w-6xl mx-auto space-y-4 sm:space-y-5"
           style={{
-            transform:
-              'scale(var(--fit, 1))',
-            transformOrigin: 'center center',
             opacity: 'var(--progress-opacity, 1)',
           }}
         >
           {/* Header Row: Title & Pause Toggle (No eyebrow, no Ch6 proof line §4.3) */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 max-w-full">
             <div
-              className="max-w-xl space-y-1 p-3 sm:p-4 rounded-xl"
+              className="max-w-xl space-y-1"
             >
               <SplitTitle text="Our clients" size="display-l" />
-              <p className="slide-desc chapter-lead">
+              <p className="slide-desc chapter-lead text-slate-300 text-sm sm:text-base">
                 Trusted by enterprise leaders across Australia, New Zealand, and global markets.
               </p>
             </div>
@@ -2929,6 +3059,69 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
             />
           </div>
 
+          {/* Linear-Grade Client Solution Scope Spotlight Bar */}
+          <div className="pt-1.5 space-y-1.5">
+            <div className="flex items-center justify-between text-xs text-slate-400">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#65DCD0] uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shadow-[0_0_6px_#22A9A2]" />
+                <span>Enterprise Solution Scope Highlights</span>
+              </span>
+              <span className="text-slate-400 text-[11px] hidden sm:inline">Click card to jump to case study or testimonial</span>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+              {CLIENT_SPOTLIGHTS.map((spotlight) => {
+                if (spotlight.caseSlug) {
+                  return (
+                    <Link
+                      key={spotlight.name}
+                      href={`/case-study/${spotlight.caseSlug}`}
+                      data-cursor="CASE"
+                      className="p-2.5 rounded-xl linear-surface hover:border-[#22A9A2]/40 transition-all text-left group flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="text-xs font-semibold text-white group-hover:text-[#65DCD0] transition-colors truncate">
+                            {spotlight.name}
+                          </span>
+                          <ArrowUpRight className="w-3 h-3 text-slate-500 group-hover:text-[#65DCD0] transition-colors shrink-0" />
+                        </div>
+                        <div className="text-[10px] text-slate-400 line-clamp-1 mt-0.5">{spotlight.scope}</div>
+                      </div>
+                      <div className="mt-2 pt-1.5 border-t border-white/5 flex items-center justify-between">
+                        <span className="font-mono text-[9.5px] text-[#38BDF8] font-medium">{spotlight.metric}</span>
+                        <span className="font-mono text-[8.5px] text-slate-500 uppercase">{spotlight.category}</span>
+                      </div>
+                    </Link>
+                  );
+                }
+                return (
+                  <button
+                    key={spotlight.name}
+                    type="button"
+                    onClick={() => spotlight.testimonialId && handleSelectTestimonialClient(spotlight.testimonialId)}
+                    data-cursor="VIEW"
+                    className="p-2.5 rounded-xl linear-surface hover:border-[#22A9A2]/40 transition-all text-left group flex flex-col justify-between cursor-pointer"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-xs font-semibold text-white group-hover:text-[#65DCD0] transition-colors truncate">
+                          {spotlight.name}
+                        </span>
+                        <ArrowRight className="w-3 h-3 text-slate-500 group-hover:text-[#65DCD0] transition-colors shrink-0" />
+                      </div>
+                      <div className="text-[10px] text-slate-400 line-clamp-1 mt-0.5">{spotlight.scope}</div>
+                    </div>
+                    <div className="mt-2 pt-1.5 border-t border-white/5 flex items-center justify-between">
+                      <span className="font-mono text-[9.5px] text-[#38BDF8] font-medium">{spotlight.metric}</span>
+                      <span className="font-mono text-[8.5px] text-slate-500 uppercase">{spotlight.category}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Testimonial Cue hint */}
           <div className="flex items-center justify-between text-xs text-slate-400 pt-1">
             <span className="inline-flex items-center gap-1.5">
@@ -2968,55 +3161,95 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
         <div
           className="chapter-content-box w-full flex justify-end"
           style={{
-            transform:
-              'scale(var(--fit, 1))',
-            transformOrigin: 'center center',
             opacity: 'var(--progress-opacity, 1)',
           }}
         >
           <div
-            className="w-full lg:w-[48%] xl:w-[46%] space-y-4 sm:space-y-4.5 p-5 sm:p-7 rounded-2xl text-left linear-surface-elevated"
+            className="w-full lg:w-[48%] xl:w-[45%] space-y-3.5 sm:space-y-4 p-5 sm:p-6 rounded-2xl text-left linear-surface-elevated border border-white/10"
           >
             <div className="space-y-1">
-              <div className="chapter-eyebrow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full linear-pill border-[#22A9A2]/30 text-[#65DCD0]">
+              <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full linear-pill border-[#22A9A2]/30 text-[#65DCD0]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shadow-[0_0_6px_#22A9A2]" />
-                <span>Next Steps</span>
+                <span>Next Steps · Direct Architect Access</span>
               </div>
               <SplitTitle text="Experience Premium and Personalised Consultations" mobileText="Personalised Consultations" size="display-m" />
             </div>
 
-            <p className="slide-desc chapter-lead leading-relaxed">
-              Benefit from architecture-first advice and tailored consultations backed by SAP Gold &amp; PCOE and ISO/IEC 27001:2022 governance.
+            <p className="slide-desc chapter-lead leading-relaxed text-slate-300 text-xs sm:text-sm">
+              Architecture-first advice and tailored enterprise roadmaps backed by SAP Gold &amp; PCOE and ISO/IEC 27001:2022 governance.
             </p>
 
-            {/* Global Delivery Hubs Strip */}
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-slate-300">
-              <span className="text-[#65DCD0] uppercase tracking-wider mr-1 font-semibold">Delivery Hubs:</span>
-              {['Melbourne', 'Adelaide', 'Kuala Lumpur', 'Dubai', 'Riyadh', 'India', 'United States'].map((hub) => (
-                <span
-                  key={hub}
-                  className="px-2.5 py-0.5 rounded-full linear-pill text-slate-200 text-xs"
-                >
-                  {hub}
-                </span>
-              ))}
+            {/* Linear Enterprise Trust & Delivery Strip */}
+            <div className="grid grid-cols-3 gap-2">
+              {DELIVERY_PILLARS.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div
+                    key={pillar.label}
+                    className={`rounded-xl linear-surface p-2.5 transition-colors border border-white/[0.06] ${pillar.borderHover}`}
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <Icon className={`w-3.5 h-3.5 ${pillar.accent}`} />
+                      <span className="font-mono text-[9px] uppercase tracking-wider text-slate-400 font-semibold truncate">
+                        {pillar.label}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[11px] font-medium text-white truncate">
+                      {pillar.value}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
 
-            {/* Quick Links Row (§E: Email click-to-copy, Phone, LinkedIn - Linear Glass Cards) */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 border-t border-white/10">
+            {/* Interactive Transformation Focus Selector Chips */}
+            <div className="space-y-1.5 pt-0.5">
+              <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <span className="text-[#65DCD0] uppercase tracking-wider">Transformation Focus:</span>
+                <span className="text-slate-500 hidden sm:inline">Tailors consultation agenda</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {TRANSFORMATION_TOPICS.map((topic) => {
+                  const isSelected = consultationDomain === topic;
+                  return (
+                    <button
+                      key={topic}
+                      type="button"
+                      onClick={() => setConsultationDomain(topic)}
+                      className={`px-2.5 py-1 rounded-full text-xs font-mono transition-all cursor-pointer ${
+                        isSelected
+                          ? 'bg-[#22A9A2]/25 text-[#65DCD0] border border-[#22A9A2] shadow-[0_0_10px_rgba(34,169,162,0.3)]'
+                          : 'linear-pill text-slate-300 hover:text-white hover:border-white/20'
+                      }`}
+                    >
+                      {topic}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Global Delivery Hubs & Headquarters */}
+            <div className="flex items-center gap-2 text-xs text-slate-300 pt-1 border-t border-white/10">
+              <MapPin className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
+              <span className="truncate">{initialData?.siteConfig?.address || 'Melbourne (HQ) · Adelaide · Kuala Lumpur · Dubai · Riyadh · India · US'}</span>
+            </div>
+
+            {/* Quick Links Row (Email, Phone, LinkedIn) */}
+            <div className="grid grid-cols-3 gap-2">
               <button
                 type="button"
                 onClick={handleCopyEmail}
                 data-cursor="VIEW"
                 aria-label="Copy email address"
-                className="flex items-center gap-2.5 p-2.5 rounded-xl linear-surface hover:border-[#22A9A2]/40 transition-all text-left cursor-pointer group"
+                className="flex items-center gap-2 p-2 rounded-xl linear-surface hover:border-[#22A9A2]/40 transition-all text-left cursor-pointer group"
               >
-                <div className="w-7 h-7 rounded-lg bg-[#22A9A2]/20 text-[#65DCD0] flex items-center justify-center shrink-0 border border-[#22A9A2]/30 group-hover:scale-105 transition-transform">
-                  {copiedEmail ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                <div className="w-6 h-6 rounded-md bg-[#22A9A2]/20 text-[#65DCD0] flex items-center justify-center shrink-0 border border-[#22A9A2]/30 group-hover:scale-105 transition-transform">
+                  {copiedEmail ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                 </div>
                 <div className="truncate">
-                  <div className="text-[10px] text-slate-400 uppercase font-sans tracking-wider">Email (Copy)</div>
-                  <div className="text-xs text-white font-medium truncate">info@inkitsolutions</div>
+                  <div className="text-[9px] text-slate-400 uppercase font-mono">Email</div>
+                  <div className="text-[11px] text-white font-medium truncate">info@inkitsolutions.com.au</div>
                 </div>
               </button>
 
@@ -3024,14 +3257,14 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                 href="tel:+61423297917"
                 data-cursor="OPEN"
                 aria-label="Call INK IT Solutions"
-                className="flex items-center gap-2.5 p-2.5 rounded-xl linear-surface hover:border-[#38BDF8]/40 transition-all text-left group"
+                className="flex items-center gap-2 p-2 rounded-xl linear-surface hover:border-[#38BDF8]/40 transition-all text-left group"
               >
-                <div className="w-7 h-7 rounded-lg bg-[#38BDF8]/20 text-[#38BDF8] flex items-center justify-center shrink-0 border border-[#38BDF8]/30 group-hover:scale-105 transition-transform">
-                  <Phone className="w-3.5 h-3.5" />
+                <div className="w-6 h-6 rounded-md bg-[#38BDF8]/20 text-[#38BDF8] flex items-center justify-center shrink-0 border border-[#38BDF8]/30 group-hover:scale-105 transition-transform">
+                  <Phone className="w-3 h-3" />
                 </div>
                 <div className="truncate">
-                  <div className="text-[10px] text-slate-400 uppercase font-sans tracking-wider">Phone</div>
-                  <div className="text-xs text-white font-medium truncate">04 23297917</div>
+                  <div className="text-[9px] text-slate-400 uppercase font-mono">Phone</div>
+                  <div className="text-[11px] text-white font-medium truncate">04 23297917</div>
                 </div>
               </a>
 
@@ -3041,28 +3274,22 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                 rel="noopener noreferrer"
                 data-cursor="OPEN"
                 aria-label="Visit LinkedIn profile"
-                className="flex items-center gap-2.5 p-2.5 rounded-xl linear-surface hover:border-[#9B6BFF]/40 transition-all text-left group"
+                className="flex items-center gap-2 p-2 rounded-xl linear-surface hover:border-[#9B6BFF]/40 transition-all text-left group"
               >
-                <div className="w-7 h-7 rounded-lg bg-[#9B6BFF]/20 text-[#9B6BFF] flex items-center justify-center shrink-0 border border-[#9B6BFF]/30 group-hover:scale-105 transition-transform">
-                  <LinkedinIcon className="w-3.5 h-3.5" />
+                <div className="w-6 h-6 rounded-md bg-[#9B6BFF]/20 text-[#9B6BFF] flex items-center justify-center shrink-0 border border-[#9B6BFF]/30 group-hover:scale-105 transition-transform">
+                  <LinkedinIcon className="w-3 h-3" />
                 </div>
                 <div className="truncate">
-                  <div className="text-[10px] text-slate-400 uppercase font-sans tracking-wider">LinkedIn</div>
-                  <div className="text-xs text-white font-medium truncate">Connect</div>
+                  <div className="text-[9px] text-slate-400 uppercase font-mono">LinkedIn</div>
+                  <div className="text-[11px] text-white font-medium truncate">Connect</div>
                 </div>
               </a>
             </div>
 
-            {/* Address */}
-            <div className="flex items-center gap-2 text-xs text-slate-300 pt-1">
-              <MapPin className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
-              <span>{initialData?.siteConfig?.address || 'Suite 119, 370 St Kilda Road, Melbourne, VIC – 3004'}</span>
-            </div>
-
-            {/* Magnetic CTA + Consultation Launcher: Linear × Apple Specular Buttons */}
-            <div className="chapter-actions pt-2 flex flex-wrap items-center gap-3">
+            {/* Specular Action Buttons */}
+            <div className="chapter-actions pt-1 flex flex-wrap items-center gap-3">
               <Link
-                href="/contact-us"
+                href={`/contact-us?topic=${encodeURIComponent(consultationDomain)}`}
                 data-cursor="EXPLORE"
                 onMouseEnter={() => {
                   scrollDirector.setSatellitesNudged(true);
@@ -3070,16 +3297,17 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                 onMouseLeave={() => {
                   scrollDirector.setSatellitesNudged(false);
                 }}
-                className="magnetic-cta group inline-flex items-center gap-2.5 h-[50px] px-7 rounded-full specular-primary-btn text-[#04201E] font-semibold text-[15px] tracking-normal cursor-pointer"
+                className="magnetic-cta group inline-flex items-center gap-2 h-[44px] px-5 rounded-full specular-primary-btn text-[#04201E] font-semibold text-xs sm:text-sm tracking-normal cursor-pointer"
               >
                 <span>Start Project Enquiry</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link
-                href="/contact-us?mode=consultation"
-                className="inline-flex items-center gap-2 h-[50px] px-6 rounded-full specular-glass-btn text-xs sm:text-sm font-semibold text-white cursor-pointer"
+                href={`/contact-us?mode=consultation&topic=${encodeURIComponent(consultationDomain)}`}
+                className="inline-flex items-center gap-1.5 h-[44px] px-4 rounded-full specular-glass-btn text-xs sm:text-sm font-semibold text-white cursor-pointer"
               >
                 <span>Book Consultation</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-slate-300" />
               </Link>
             </div>
           </div>

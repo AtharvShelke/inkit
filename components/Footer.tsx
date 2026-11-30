@@ -114,10 +114,9 @@ export function Footer() {
       data-id="enterprise-footer"
       role="contentinfo"
       aria-label="Site Footer"
-      className="relative z-30 w-full overflow-hidden text-slate-300 text-xs border-t border-white/10"
+      className="relative z-30 w-full overflow-hidden text-slate-300 text-xs border-t border-white/10 bg-[#050B17]"
       style={{
-        background:
-          'linear-gradient(to top, rgba(5, 11, 23, 0.94) 55%, rgba(5, 11, 23, 0.55) 85%, transparent)',
+        backgroundColor: '#050B17',
       }}
     >
       <div className="w-full px-[var(--safe-x,24px)] max-w-[1720px] mx-auto">

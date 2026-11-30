@@ -126,3 +126,27 @@ export function registerGsapPlugins() {
     gsap.registerPlugin(ScrollTrigger);
   }
 }
+
+export const MOTION_TOKENS = {
+  durations: {
+    fast: 0.28,
+    base: 0.55,
+    slow: 0.9,
+    cinematic: 1.25,
+  },
+  ease: {
+    outExpo: [0.16, 1, 0.3, 1] as const,
+    inOutCubic: [0.65, 0, 0.35, 1] as const,
+    smooth: [0.22, 1, 0.36, 1] as const,
+    appleSpring: { type: 'spring' as const, stiffness: 380, damping: 32, mass: 0.85 },
+  },
+  gsapEase: {
+    outExpo: 'power3.out',
+    inOut: 'power2.inOut',
+  },
+};
+
+export function useReducedMotionPref(): boolean {
+  if (typeof window === 'undefined') return false;
+  return getReducedMotion();
+}

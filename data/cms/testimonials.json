@@ -1,0 +1,74 @@
+[
+  {
+    "client": "Bapcor",
+    "logo": "/images/clients/bapcor.svg",
+    "role": "Digital Transformation Head",
+    "headline": "We all work as one",
+    "quote": "We work in close partnership with the experts from SAP-INK partnership, who we’ve embedded into our continuous innovation processes. We see these experts as part of our team for SAP Service Cloud, and we all work as one with business stakeholders, partners, and on projects.",
+    "solutionArea": "SAP Service Cloud"
+  },
+  {
+    "client": "Renaissance Services",
+    "logo": "/images/clients/renaissance.png",
+    "role": "Chief People Officer",
+    "headline": "Excellent",
+    "quote": "Renaissance has completed the HR transformation journey with SAP SuccessFactors implementation and running payroll for 8500++ employees. We are very proud to have gone with INK IT Solutions as our implementation partner for this project, who did an excellent job. Kudos to our cross functional project team from HR, Finance, IT and operations who worked really hard along with the INK IT Team.",
+    "solutionArea": "SAP SuccessFactors"
+  },
+  {
+    "client": "Titan ICT",
+    "logo": "/images/clients/titan-ict.svg",
+    "role": "Sales Head",
+    "headline": "Simple, Collaborative & Cost Effective",
+    "quote": "INK IT’s E3 CX Cloud is a great SAP solution which allows our Sales & Service teams to have a unified customer experience. We selected E3 CX Cloud, as we needed a simple to use, collaborative and cost effective solution to help solve three core problems – Have single source of truth for Customer Data, avoid multiple systems and connect Sales & Service as one.",
+    "solutionArea": "E3 CX Cloud"
+  },
+  {
+    "client": "Deakin University",
+    "logo": "/images/clients/deakin-university.svg",
+    "role": "Lead, HR System",
+    "headline": "Highly skilled, tremendous support",
+    "quote": "INK IT Solutions has helped us in a spectrum of PeopleSoft services such as ad-hoc staffing, application support, enhancements, technical and functional consulting. Their team is highly skilled in HCM Global payroll and their support over the last year has been tremendous. We are glad to have them as our support partners. Their professionalism and pricing models are very competitive and hard to match.",
+    "solutionArea": "Oracle PeopleSoft HCM"
+  },
+  {
+    "client": "Discoverr.AI (BrangChain)",
+    "logo": "/images/clients/brangchain.png",
+    "role": "Chief Executive Officer",
+    "headline": "Helped us from day one",
+    "quote": "INK IT Solutions has helped us from day one as our implementation partner. Our product Brang required integration between the website, our mobile application and our route optimization application. 3 different systems and all needed to talk to each other for a seamless operation. INK IT came on board and created phased implementation approach and guided us through out to complete a successful end-to-end implementation.",
+    "solutionArea": "Integration & Architecture"
+  },
+  {
+    "client": "Essity",
+    "logo": "/images/clients/essity.svg",
+    "role": "CIO",
+    "headline": "Practical excellence",
+    "quote": "The collaboration with the INK CAS Team has also been significant for us, providing valuable practical excellence and expertise for upfront project delivery and platform operation, and Lenovo has also honed a team with vision and digital mindset.",
+    "solutionArea": "SAP CX & Delivery"
+  },
+  {
+    "client": "Electrolux",
+    "logo": "/images/clients/electrolux.svg",
+    "role": "Technology Head",
+    "headline": "Strong commitment",
+    "quote": "It's fantastic to hear about the close partnership between our experts and INK. Embedding INK experts into your continuous innovation processes shows a strong commitment to collaboration and leveraging expertise for the success of SAP CX Stack.",
+    "solutionArea": "SAP CX Stack"
+  },
+  {
+    "client": "Mitre 10",
+    "logo": "/images/clients/mitre10.svg",
+    "role": "Senior Vice President of Development and Innovation",
+    "headline": "Expert guidance",
+    "quote": "SAP technologies, along with expert guidance from INK CAS allowed us to quickly and effectively roll out the app with overall buy-in from everyone involved. We couldn’t ask for a better partner.",
+    "solutionArea": "SAP Technologies"
+  },
+  {
+    "client": "Zespri",
+    "logo": "/images/clients/zespri.svg",
+    "role": "Principal Client Delivery Manager",
+    "headline": "Professional team",
+    "quote": "Thanks to INK IT CAS, we had a professional team to safeguard our transformation and digitalization journey based on SAP CX cloud.",
+    "solutionArea": "SAP CX Cloud"
+  }
+]

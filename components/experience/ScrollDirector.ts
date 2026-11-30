@@ -303,7 +303,7 @@ class ScrollDirectorClass {
       if (this.programmaticAnim) return; // Do not overwrite programmatic trajectory during active animation
       const scrollY = window.scrollY || window.pageYOffset;
       const max = getMaxScroll();
-      this.state.targetScroll = Math.max(0, Math.min(1.15, scrollY / max));
+      this.state.targetScroll = Math.max(0, Math.min(1.0, scrollY / max));
 
       // Compute footer entering view fraction
       const footerEl = document.getElementById('footer') || document.getElementById('enterprise-footer');
@@ -314,7 +314,7 @@ class ScrollDirectorClass {
         this.targetFooterProgress = 0;
       }
 
-      // Synchronize currentStepIndex to the closest step when scrolled externally
+      // Synchronize currentStepIndex to the closest step when scrolled
       let closestIdx = 0;
       let minDiff = Infinity;
       for (let i = 0; i < SCROLL_STEPS.length; i++) {
@@ -328,129 +328,6 @@ class ScrollDirectorClass {
         this.currentStepIndex = closestIdx;
         this.state.activeStep = closestIdx;
         this.state.currentStepData = SCROLL_STEPS[closestIdx];
-      }
-    };
-
-    const handleWheel = (e: WheelEvent) => {
-      if (this.isFrozen) return;
-
-      // Allow natural scroll inside text areas, inputs, modals, or dialogs
-      const target = (e.target instanceof Element ? e.target : null) as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === 'TEXTAREA' ||
-          target.tagName === 'INPUT' ||
-          target.closest?.('[role="dialog"]') ||
-          target.closest?.('.scrollable-internal'))
-      ) {
-        return;
-      }
-
-      // Prevent native free wheel jump on homepage spatial experience
-      e.preventDefault();
-
-      const now = performance.now();
-      const deltaY = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
-
-      // If currently locked in a step transition or cooling down
-      if (this.isInputLocked) {
-        this.lastWheelEventTime = now;
-        if (this.wheelQuietTimer) clearTimeout(this.wheelQuietTimer);
-        this.wheelQuietTimer = setTimeout(() => {
-          this.accumulatedWheelDelta = 0;
-          if (performance.now() - this.lastStepTransitionTime >= 500) {
-            this.isInputLocked = false;
-          }
-        }, 120);
-        return;
-      }
-
-      // Accumulate wheel delta
-      this.accumulatedWheelDelta += deltaY;
-      this.lastWheelEventTime = now;
-
-      // Inactivity timer to clear accumulation if user pauses
-      if (this.wheelQuietTimer) clearTimeout(this.wheelQuietTimer);
-      this.wheelQuietTimer = setTimeout(() => {
-        this.accumulatedWheelDelta = 0;
-      }, 150);
-
-      // Intentional gesture threshold: 24px
-      const THRESHOLD = 24;
-      if (Math.abs(this.accumulatedWheelDelta) >= THRESHOLD) {
-        const isDown = this.accumulatedWheelDelta > 0;
-        this.accumulatedWheelDelta = 0;
-        this.isInputLocked = true;
-        this.lastStepTransitionTime = now;
-
-        if (isDown) {
-          this.stepNext();
-        } else {
-          this.stepPrev();
-        }
-
-        // Lock duration: 520ms cooldown with quiet detection to prevent trackpad inertial fling
-        if (this.wheelLockTimer) clearTimeout(this.wheelLockTimer);
-        this.wheelLockTimer = setTimeout(() => {
-          const quietDuration = performance.now() - this.lastWheelEventTime;
-          if (quietDuration >= 100) {
-            this.isInputLocked = false;
-          } else {
-            const waitRemaining = Math.max(40, 120 - quietDuration);
-            setTimeout(() => {
-              this.isInputLocked = false;
-            }, waitRemaining);
-          }
-        }, 520);
-      }
-    };
-
-    let touchStartY = 0;
-    let touchStartX = 0;
-
-    const handleTouchStart = (e: TouchEvent) => {
-      if (this.isFrozen || e.touches.length !== 1) return;
-      touchStartY = e.touches[0].clientY;
-      touchStartX = e.touches[0].clientX;
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      if (this.isFrozen || e.touches.length !== 1) return;
-      const target = (e.target instanceof Element ? e.target : null) as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === 'TEXTAREA' ||
-          target.tagName === 'INPUT' ||
-          target.closest?.('[role="dialog"]') ||
-          target.closest?.('.scrollable-internal'))
-      ) {
-        return;
-      }
-      const dy = Math.abs(e.touches[0].clientY - touchStartY);
-      const dx = Math.abs(e.touches[0].clientX - touchStartX);
-      if (dy > 8 && dy > dx) {
-        if (e.cancelable) e.preventDefault();
-      }
-    };
-
-    const handleTouchEnd = (e: TouchEvent) => {
-      if (this.isFrozen || this.isInputLocked) return;
-      const endY = e.changedTouches[0].clientY;
-      const endX = e.changedTouches[0].clientX;
-      const dy = endY - touchStartY;
-      const dx = endX - touchStartX;
-
-      if (Math.abs(dy) >= 45 && Math.abs(dy) > Math.abs(dx)) {
-        this.isInputLocked = true;
-        this.lastStepTransitionTime = performance.now();
-        if (dy < 0) {
-          this.stepNext();
-        } else {
-          this.stepPrev();
-        }
-        setTimeout(() => {
-          this.isInputLocked = false;
-        }, 550);
       }
     };
 
@@ -469,18 +346,10 @@ class ScrollDirectorClass {
     };
 
     this.boundScrollHandler = handleScroll;
-    this.boundWheelHandler = handleWheel;
-    this.boundTouchStart = handleTouchStart;
-    this.boundTouchMove = handleTouchMove;
-    this.boundTouchEnd = handleTouchEnd;
     this.boundMouseMove = handleMouseMove;
     this.boundResize = handleResize;
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('wheel', handleWheel, { passive: false });
-    window.addEventListener('touchstart', handleTouchStart, { passive: true });
-    window.addEventListener('touchmove', handleTouchMove, { passive: false });
-    window.addEventListener('touchend', handleTouchEnd, { passive: true });
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
 
