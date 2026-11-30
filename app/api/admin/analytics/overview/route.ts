@@ -3,8 +3,6 @@ import { prisma } from '@/lib/prisma';
 import { getAdminSessionFromCookies } from '@/lib/auth';
 import { safeDecode } from '@/lib/geo';
 
-export const dynamic = 'force-dynamic';
-
 export async function GET(req: Request) {
   const session = await getAdminSessionFromCookies();
   if (!session) {

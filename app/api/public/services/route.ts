@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { unstable_rethrow } from 'next/navigation';
 import { getAllServicesEnriched, getServiceBySlugFromCMS } from '@/lib/content';
 
-export const dynamic = 'force-dynamic';
-
 export async function GET(req: NextRequest) {
+  const sp = req.nextUrl.searchParams;
+  const slug = sp.get('slug');
+
   try {
-    const sp = req.nextUrl.searchParams;
-    const slug = sp.get('slug');
     if (slug) {
       const service = await getServiceBySlugFromCMS(slug);
       if (!service) {
@@ -24,6 +24,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json(services);
   } catch (err) {
+    unstable_rethrow(err);
     console.error('Failed to fetch services:', err);
     return NextResponse.json({ error: 'Failed to fetch services' }, { status: 500 });
   }

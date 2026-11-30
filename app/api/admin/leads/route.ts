@@ -2,8 +2,6 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getAdminSessionFromCookies } from '@/lib/auth';
 
-export const dynamic = 'force-dynamic';
-
 export async function GET(req: Request) {
   const session = await getAdminSessionFromCookies();
   if (!session) {

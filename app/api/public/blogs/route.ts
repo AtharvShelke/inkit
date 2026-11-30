@@ -1,16 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { unstable_rethrow } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import { getPublishedBlogPosts, getBlogCategories } from '@/lib/content';
 
-export const dynamic = 'force-dynamic';
-
 export async function GET(req: NextRequest) {
-  try {
-    const searchParams = req.nextUrl.searchParams;
-    const category = searchParams.get('category') || undefined;
-    const search = searchParams.get('search') || undefined;
-    const tag = searchParams.get('tag') || undefined;
+  const searchParams = req.nextUrl.searchParams;
+  const category = searchParams.get('category') || undefined;
+  const search = searchParams.get('search') || undefined;
+  const tag = searchParams.get('tag') || undefined;
 
+  try {
     const [posts, categories] = await Promise.all([
       getPublishedBlogPosts({ category, search, tag }),
       getBlogCategories(),
@@ -28,6 +27,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({ posts, categories, tags });
   } catch (err) {
+    unstable_rethrow(err);
     console.error('Failed to fetch blogs:', err);
     return NextResponse.json({ error: 'Failed to fetch blogs' }, { status: 500 });
   }

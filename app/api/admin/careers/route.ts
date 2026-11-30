@@ -4,8 +4,6 @@ import { getAdminSessionFromCookies, roleHasPermission } from '@/lib/auth';
 import { AdminRole } from '@prisma/client';
 import { INITIAL_JOB_OPENINGS, JobOpening } from '@/data/careers';
 
-export const dynamic = 'force-dynamic';
-
 export async function GET(req: Request) {
   const session = await getAdminSessionFromCookies();
   if (!session) {

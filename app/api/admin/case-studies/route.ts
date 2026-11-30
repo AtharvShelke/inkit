@@ -3,8 +3,6 @@ import { prisma } from '@/lib/prisma';
 import { getAdminSessionFromCookies, roleHasPermission } from '@/lib/auth';
 import { AdminRole, ContentStatus } from '@prisma/client';
 
-export const dynamic = 'force-dynamic';
-
 export async function GET(req: Request) {
   const session = await getAdminSessionFromCookies();
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
