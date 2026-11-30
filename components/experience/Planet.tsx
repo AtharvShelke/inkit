@@ -6,7 +6,8 @@ import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 import * as BufferGeometryUtils from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { useFrame, useThree } from '@react-three/fiber';
 import { FINGERPRINT_RIDGES } from '@/components/brand/FingerprintMark';
-import { scrollDirector } from './ScrollDirector';
+import { scrollDirector, CHAPTER_STARTS } from './ScrollDirector';
+import { getInterpolatedStage } from './stage';
 
 // Helper to compute distance from 2D point to line segment for curvilinear crowning
 function distToSegment(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
@@ -731,26 +732,42 @@ export function Planet({ yaw = 0, pitch = 0 }: PlanetProps) {
 
     const { mouseX, mouseY, footerProgress } = scrollDirector.state;
 
-    // Sync eased scroll with Satellites.tsx (damp = 6.0) for unified, continuous circular tilt
+    // Sync eased scroll with Satellites.tsx (damp = 6.0) for unified, continuous tilt transitions
     easedScrollRef.current = THREE.MathUtils.damp(easedScrollRef.current, currentScroll, 6.0, clampedDelta);
     const easedScroll = easedScrollRef.current;
 
-    // Continuous circular precession synced to scroll (2 smooth revolutions, zero ping-pong reversals)
-    const scrollAngle = easedScroll * Math.PI * 4;
-    const rampIn = THREE.MathUtils.smoothstep(easedScroll, 0.0, 0.06);
-    const rampOut = 1.0 - THREE.MathUtils.smoothstep(easedScroll, 0.90, 1.0);
+    const isMobile = state.size.width < 768;
+    const stage = getInterpolatedStage(easedScroll, isMobile, footerProgress);
     const footerFade = 1.0 - THREE.MathUtils.smoothstep(footerProgress, 0.0, 0.5);
-    const tiltEnvelope = rampIn * rampOut * footerFade;
 
-    const scrollYaw = Math.sin(scrollAngle) * 0.32 * tiltEnvelope;
-    const scrollPitch = -Math.cos(scrollAngle) * 0.17 * tiltEnvelope;
+    // In Chapter 1 (Hero), include subtle wander in the screen offset
+    const wanderXFrac =
+      stage.activeChapterIndex === 0 && currentScroll < (CHAPTER_STARTS[1] ?? 0.106)
+        ? Math.sin(elapsed * 0.25) * 0.02
+        : 0;
+    const wanderYFrac =
+      stage.activeChapterIndex === 0 && currentScroll < (CHAPTER_STARTS[1] ?? 0.106)
+        ? Math.cos(elapsed * 0.20) * 0.02
+        : 0;
+
+    // Screen offset from center (0.5):
+    // When logo is on the right side of the screen (cx > 0.5), turn a bit left (negative yaw).
+    // When logo is on the left side of the screen (cx < 0.5), turn a bit right (positive yaw).
+    // Like this, the logo is always directed near the center of the screen.
+    const screenOffsetX = (stage.cx - 0.5) + wanderXFrac;
+    const centerDirectedYaw = -screenOffsetX * 1.30 * footerFade;
+
+    // Vertical framing: when logo is in upper half (cy < 0.5), tilt slightly down (+pitch).
+    // When logo is in lower half (cy > 0.5), tilt slightly up (-pitch).
+    const screenOffsetY = (0.5 - stage.cy) + wanderYFrac;
+    const centerDirectedPitch = screenOffsetY * 0.35 * footerFade;
 
     // Subtle continuous circular idle motion so the sculpted core never feels static
     const idleYaw = Math.sin(elapsed * 0.45) * 0.045;
     const idlePitch = Math.cos(elapsed * 0.45) * 0.025;
 
-    const targetYaw = scrollYaw + idleYaw + (mouseX || 0) * 0.08 + yaw;
-    const targetPitch = scrollPitch + idlePitch + (mouseY || 0) * 0.12 + pitch;
+    const targetYaw = centerDirectedYaw + idleYaw + (mouseX || 0) * 0.08 + yaw;
+    const targetPitch = centerDirectedPitch + idlePitch + (mouseY || 0) * 0.12 + pitch;
 
     if (pivotRef.current) {
       pivotRef.current.rotation.y = targetYaw;

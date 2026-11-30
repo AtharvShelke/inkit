@@ -25,7 +25,7 @@ export const SPACE_ZONE_CONFIGS: SpaceZoneConfig[] = [
     stars: 1.0,
     cometsPerMin: 2,
     asteroids: 0.4,
-    galaxy: 0.20, // Celestial galaxy haze framing the upper-right sky behind Orion
+    galaxy: 0.45, // Celestial galaxy haze framing the upper-right sky behind Orion
     constellation: 'orion',
   },
   // Chapter 2: Welcome (About) — Ursa Major (Big Dipper Milestones)

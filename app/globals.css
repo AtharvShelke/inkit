@@ -328,6 +328,93 @@ h2,
   color: #F4F7FA;
 }
 
+/* Linear × Apple × Awwwards Editorial & Surface Craft */
+.linear-surface {
+  background: rgba(7, 16, 30, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.10), 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.linear-surface:hover {
+  border-color: rgba(34, 169, 162, 0.35);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 16px 40px -8px rgba(0, 0, 0, 0.65), 0 0 24px -4px rgba(34, 169, 162, 0.16);
+}
+
+.linear-surface-elevated {
+  background: radial-gradient(ellipse at top left, rgba(34, 169, 162, 0.10) 0%, rgba(7, 16, 30, 0.82) 65%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 20px 48px -12px rgba(0, 0, 0, 0.7), 0 0 32px -8px rgba(34, 169, 162, 0.18);
+}
+
+.linear-pill {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.linear-pill:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(34, 169, 162, 0.40);
+  color: #F4F7FA;
+}
+
+.specular-primary-btn {
+  background: linear-gradient(180deg, #22A9A2 0%, #12B8AD 100%);
+  border: 1px solid rgba(162, 255, 247, 0.35);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.42), 0 0 24px -2px rgba(34, 169, 162, 0.45), 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.specular-primary-btn:hover {
+  background: linear-gradient(180deg, #27BCB4 0%, #17C2B7 100%);
+  border-color: rgba(162, 255, 247, 0.6);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.55), 0 0 36px 0 rgba(34, 169, 162, 0.65), 0 6px 18px rgba(0, 0, 0, 0.5);
+  transform: translateY(-1px) scale(1.01);
+}
+
+.specular-glass-btn {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.specular-glass-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.30);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.22), 0 6px 16px rgba(0, 0, 0, 0.4);
+  transform: translateY(-1px);
+}
+
+.radar-ping-ring {
+  animation: radarPing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes radarPing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
 /* T8: Radial Ink-Fill Keyframes */
 @keyframes inkRipple {
   0% {

@@ -150,8 +150,8 @@ const GALAXY_FRAGMENT_SHADER = /* glsl */ `
       float armIntensity = smoothstep(0.68, 0.12, armDist);
 
       // Radial envelope & core
-      float core = exp(-r * 22.0) * 0.030;
-      float disk = exp(-r * 5.2) * armIntensity * 0.022;
+      float core = exp(-r * 20.0) * 0.055;
+      float disk = exp(-r * 4.6) * armIntensity * 0.040;
 
       // Subtle arm noise clumpiness
       float clumpNoise = hash21(floor(galUv * 80.0));
@@ -162,10 +162,10 @@ const GALAXY_FRAGMENT_SHADER = /* glsl */ `
       // Subtle cool-white core to teal-tinted edge
       vec3 galCol = mix(uStarNeutral, uStarGreen, smoothstep(0.03, 0.22, r)) * galaxyIntensity;
 
-      // Strict relative luminance clamp <= 3% (0.03)
+      // Strict relative luminance clamp <= 5% (0.05)
       float galLum = dot(galCol, vec3(0.2126, 0.7152, 0.0722));
-      if (galLum > 0.03) {
-        galCol *= (0.03 / galLum);
+      if (galLum > 0.05) {
+        galCol *= (0.05 / galLum);
       }
 
       color += galCol;

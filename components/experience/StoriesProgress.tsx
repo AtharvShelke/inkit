@@ -69,13 +69,17 @@ export function StoriesProgress() {
 
         return (
           <div key={idx} className="relative flex items-center justify-end">
-            {/* Tooltip on hover/focus (Inter 12px, §E1) */}
+            {/* Tooltip on hover/focus (Linear precision style) */}
             {isHoveredOrFocused && (
               <div
                 role="tooltip"
-                className="absolute right-5 px-2.5 py-1 rounded-md text-[12px] font-sans font-medium text-white bg-[#050B17]/90 border border-white/15 backdrop-blur-md shadow-xl pointer-events-none whitespace-nowrap animate-in fade-in zoom-in-95 duration-150 z-30"
+                className="absolute right-6 px-3 py-1.5 rounded-lg text-[12px] font-sans font-medium text-white bg-[#050B17]/95 border border-white/15 backdrop-blur-xl shadow-[0_8px_24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.15)] pointer-events-none whitespace-nowrap flex items-center gap-2 animate-in fade-in zoom-in-95 duration-150 z-30"
               >
-                {chapterName}
+                <span className="text-[10px] font-mono text-[#54F0E4] font-semibold tracking-wider">
+                  0{idx + 1}
+                </span>
+                <span className="w-1 h-1 rounded-full bg-white/20" />
+                <span>{chapterName}</span>
               </div>
             )}
 

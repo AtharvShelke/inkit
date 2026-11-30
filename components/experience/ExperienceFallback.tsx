@@ -36,7 +36,8 @@ export function ExperienceFallback({ initialData }: { initialData?: HomepagePayl
           <HeroOrbitFallback />
         </div>
         <div className="lg:col-span-6 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] text-xs font-semibold tracking-wider uppercase">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full linear-pill border-[#22A9A2]/30 text-[#65DCD0] text-xs font-semibold tracking-wider uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2]" />
             <span>SAP Gold Partner · Clean-Core &amp; Enterprise AI</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
@@ -48,14 +49,14 @@ export function ExperienceFallback({ initialData }: { initialData?: HomepagePayl
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#22A9A2] text-[#050B17] font-bold text-sm tracking-wide"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full specular-primary-btn text-[#04201E] font-bold text-sm tracking-wide"
             >
               <span>Explore capabilities</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/contact-us?mode=consultation"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 text-white font-medium text-sm tracking-wide border border-white/15"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full specular-glass-btn text-white font-medium text-sm tracking-wide"
             >
               <span>Book consultation</span>
             </Link>
