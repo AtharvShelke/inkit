@@ -11,11 +11,15 @@ import { Noise3DDebug } from './space/Noise3DDebug';
 import { ConstellationsDebugOverlay } from './space/Constellations';
 import type { HomepagePayload } from '@/lib/cms-types';
 
-// Lazy-load the WebGL canvas after LCP with ssr: false
+// Lazy-load the WebGL canvas with ssr: false, but eagerly preload on client during intro
 const ExperienceCanvas = dynamic(
   () => import('./ExperienceCanvas').then((mod) => mod.ExperienceCanvas),
   { ssr: false }
 );
+
+if (typeof window !== 'undefined') {
+  import('./ExperienceCanvas');
+}
 
 function subscribeReducedMotion(callback: () => void) {
   if (typeof window === 'undefined') return () => {};

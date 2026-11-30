@@ -1,3 +1,5 @@
+import { MILESTONES } from '@/data/milestones';
+
 export interface ScrollStep {
   index: number;
   id: string;
@@ -13,43 +15,48 @@ export const SCROLL_STEPS: ScrollStep[] = [
   // Chapter 0: Hero
   { index: 0, id: 'hero', chapterIndex: 0, targetScroll: 0.000, title: 'Let’s do it Together' },
 
-  // Chapter 1: Welcome & Accreditations (Milestones)
-  { index: 1, id: 'welcome-2014', chapterIndex: 1, targetScroll: 0.130, subType: 'milestone', subIndex: 0, title: 'Welcome · Founding (2014)' },
-  { index: 2, id: 'welcome-2018', chapterIndex: 1, targetScroll: 0.160, subType: 'milestone', subIndex: 3, title: 'Welcome · CX Expansion (2018)' },
-  { index: 3, id: 'welcome-2021', chapterIndex: 1, targetScroll: 0.190, subType: 'milestone', subIndex: 6, title: 'Welcome · SAP Gold Partner (2021)' },
-  { index: 4, id: 'welcome-2026', chapterIndex: 1, targetScroll: 0.220, subType: 'milestone', subIndex: 11, title: 'Welcome · Global Growth (2026)' },
+  // Chapter 1: Welcome & Accreditations (All 12 Milestones)
+  ...MILESTONES.map((m, idx) => ({
+    index: 1 + idx,
+    id: `welcome-${m.year.replace(/\s+/g, '-').toLowerCase()}`,
+    chapterIndex: 1,
+    targetScroll: 0.106 + (idx / MILESTONES.length) * (0.205 - 0.106),
+    subType: 'milestone' as const,
+    subIndex: idx,
+    title: `Welcome · ${m.tag} (${m.year})`,
+  })),
 
   // Chapter 2: What We Do (4 Capability Families)
-  { index: 5, id: 'what-cx', chapterIndex: 2, targetScroll: 0.272, subType: 'family', subIndex: 0, title: 'Customer Experience' },
-  { index: 6, id: 'what-erp', chapterIndex: 2, targetScroll: 0.342, subType: 'family', subIndex: 1, title: 'Core ERP & Cloud' },
-  { index: 7, id: 'what-hxm', chapterIndex: 2, targetScroll: 0.412, subType: 'family', subIndex: 2, title: 'People & Workforce' },
-  { index: 8, id: 'what-procurement', chapterIndex: 2, targetScroll: 0.482, subType: 'family', subIndex: 3, title: 'Procurement & Supply Chain' },
+  { index: 13, id: 'what-cx', chapterIndex: 2, targetScroll: 0.272, subType: 'family', subIndex: 0, title: 'Customer Experience' },
+  { index: 14, id: 'what-erp', chapterIndex: 2, targetScroll: 0.342, subType: 'family', subIndex: 1, title: 'Core ERP & Cloud' },
+  { index: 15, id: 'what-hxm', chapterIndex: 2, targetScroll: 0.412, subType: 'family', subIndex: 2, title: 'People & Workforce' },
+  { index: 16, id: 'what-procurement', chapterIndex: 2, targetScroll: 0.482, subType: 'family', subIndex: 3, title: 'Procurement & Supply Chain' },
 
   // Chapter 3: Premium Packaged Solutions (4 Flagship Cards)
-  { index: 9, id: 'pkg-hr-imprint', chapterIndex: 3, targetScroll: 0.530, subType: 'packaged', subIndex: 0, title: 'HR Imprint' },
-  { index: 10, id: 'pkg-peoplesoft', chapterIndex: 3, targetScroll: 0.554, subType: 'packaged', subIndex: 1, title: 'PeopleSoft Test Framework' },
-  { index: 11, id: 'pkg-chatink', chapterIndex: 3, targetScroll: 0.578, subType: 'packaged', subIndex: 2, title: 'ChatINK AI' },
-  { index: 12, id: 'pkg-sapblox', chapterIndex: 3, targetScroll: 0.602, subType: 'packaged', subIndex: 3, title: 'SAPblox' },
+  { index: 17, id: 'pkg-hr-imprint', chapterIndex: 3, targetScroll: 0.530, subType: 'packaged', subIndex: 0, title: 'HR Imprint' },
+  { index: 18, id: 'pkg-peoplesoft', chapterIndex: 3, targetScroll: 0.554, subType: 'packaged', subIndex: 1, title: 'PeopleSoft Test Framework' },
+  { index: 19, id: 'pkg-chatink', chapterIndex: 3, targetScroll: 0.578, subType: 'packaged', subIndex: 2, title: 'ChatINK AI' },
+  { index: 20, id: 'pkg-sapblox', chapterIndex: 3, targetScroll: 0.602, subType: 'packaged', subIndex: 3, title: 'SAPblox' },
 
   // Chapter 4: Why Choose Us (4 Architectural Value Pillars)
-  { index: 13, id: 'why-ops', chapterIndex: 4, targetScroll: 0.625, subType: 'pillar', subIndex: 0, title: 'Around the Clock Support' },
-  { index: 14, id: 'why-speed', chapterIndex: 4, targetScroll: 0.647, subType: 'pillar', subIndex: 1, title: 'Accelerated Time to Value' },
-  { index: 15, id: 'why-roi', chapterIndex: 4, targetScroll: 0.669, subType: 'pillar', subIndex: 2, title: 'ROI Driven Strategy' },
-  { index: 16, id: 'why-focus', chapterIndex: 4, targetScroll: 0.691, subType: 'pillar', subIndex: 3, title: 'Customer Driven Focus' },
+  { index: 21, id: 'why-ops', chapterIndex: 4, targetScroll: 0.625, subType: 'pillar', subIndex: 0, title: 'Around the Clock Support' },
+  { index: 22, id: 'why-speed', chapterIndex: 4, targetScroll: 0.647, subType: 'pillar', subIndex: 1, title: 'Accelerated Time to Value' },
+  { index: 23, id: 'why-roi', chapterIndex: 4, targetScroll: 0.669, subType: 'pillar', subIndex: 2, title: 'ROI Driven Strategy' },
+  { index: 24, id: 'why-focus', chapterIndex: 4, targetScroll: 0.691, subType: 'pillar', subIndex: 3, title: 'Customer Driven Focus' },
 
   // Chapter 5: Enterprise Proof (3 Proof Showcase Views)
-  { index: 17, id: 'proof-testimonials', chapterIndex: 5, targetScroll: 0.722, subType: 'proofTab', subIndex: 0, subValue: 'testimonials', title: 'Client Testimonials' },
-  { index: 18, id: 'proof-cases', chapterIndex: 5, targetScroll: 0.758, subType: 'proofTab', subIndex: 1, subValue: 'cases', title: 'Case Studies' },
-  { index: 19, id: 'proof-insights', chapterIndex: 5, targetScroll: 0.794, subType: 'proofTab', subIndex: 2, subValue: 'insights', title: 'Insights & Press' },
+  { index: 25, id: 'proof-testimonials', chapterIndex: 5, targetScroll: 0.722, subType: 'proofTab', subIndex: 0, subValue: 'testimonials', title: 'Client Testimonials' },
+  { index: 26, id: 'proof-cases', chapterIndex: 5, targetScroll: 0.758, subType: 'proofTab', subIndex: 1, subValue: 'cases', title: 'Case Studies' },
+  { index: 27, id: 'proof-insights', chapterIndex: 5, targetScroll: 0.794, subType: 'proofTab', subIndex: 2, subValue: 'insights', title: 'Insights & Press' },
 
   // Chapter 6: Clients (Logo Wall)
-  { index: 20, id: 'clients-wall', chapterIndex: 6, targetScroll: 0.864, title: 'Our Clients' },
+  { index: 28, id: 'clients-wall', chapterIndex: 6, targetScroll: 0.864, title: 'Our Clients' },
 
   // Chapter 7: Consultation CTA
-  { index: 21, id: 'consultation-cta', chapterIndex: 7, targetScroll: 0.956, title: 'Personalised Consultations' },
+  { index: 29, id: 'consultation-cta', chapterIndex: 7, targetScroll: 0.956, title: 'Personalised Consultations' },
 
   // Chapter 8: Global Enterprise Footer
-  { index: 22, id: 'enterprise-footer', chapterIndex: 8, targetScroll: 1.080, title: 'Footer & Corporate Directory' },
+  { index: 30, id: 'enterprise-footer', chapterIndex: 8, targetScroll: 1.080, title: 'Footer & Corporate Directory' },
 ];
 
 export interface ScrollState {

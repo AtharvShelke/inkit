@@ -114,11 +114,17 @@ export function Footer() {
       data-id="enterprise-footer"
       role="contentinfo"
       aria-label="Site Footer"
-      className="relative z-30 w-full overflow-hidden text-slate-300 text-xs border-t border-white/10 bg-[#050B17]"
+      className="relative z-30 w-full overflow-hidden text-slate-300 text-xs border-t border-white/10 bg-[#050B17]/85 backdrop-blur-2xl"
       style={{
-        backgroundColor: '#050B17',
+        backgroundColor: 'rgba(5, 11, 23, 0.85)',
       }}
     >
+      {/* Apple-inspired specular top edge highlights */}
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#22A9A2]/60 to-transparent pointer-events-none" aria-hidden="true" />
+      <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" aria-hidden="true" />
+      {/* Ambient radial teal glow horizon */}
+      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-full max-w-4xl h-56 bg-[radial-gradient(ellipse_at_top,_rgba(34,169,162,0.14),_transparent_70%)] pointer-events-none -z-10" aria-hidden="true" />
+
       <div className="w-full px-[var(--safe-x,24px)] max-w-[1720px] mx-auto">
         {/* 1. Closing Statement + Newsletter */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 pt-16 sm:pt-20 pb-12 items-start relative">
@@ -154,103 +160,111 @@ export function Footer() {
               href="/contact-us"
               onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
               onMouseLeave={() => scrollDirector.setCursor('', false)}
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#22A9A2] hover:bg-[#1C8F89] text-white font-sans text-sm font-semibold shadow-[0_4px_24px_rgba(34,169,162,0.35)] hover:shadow-[0_6px_32px_rgba(34,169,162,0.5)] transition-all duration-200 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#22A9A2] hover:bg-[#1C8F89] text-white font-sans text-sm font-semibold shadow-[0_4px_24px_rgba(34,169,162,0.35)] hover:shadow-[0_6px_32px_rgba(34,169,162,0.5)] active:scale-[0.98] transition-all duration-300 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <span>Get in touch</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
 
-          {/* Right: cols 8–12 — Subscribe To Our Newsletter */}
+          {/* Right: cols 8–12 — Subscribe To Our Newsletter (Apple Frosted Glass Card) */}
           <div className="lg:col-span-5 relative lg:pl-6">
-            <h3 className="text-white font-bold text-base sm:text-lg mb-2 font-display">
-              Subscribe To Our Newsletter
-            </h3>
-            <p className="text-slate-400 text-xs mb-5 font-sans">
-              Stay ahead with enterprise SAP architecture insights, AI innovations, and direct advisory
-              perspectives.
-            </p>
+            <div className="apple-glass-card rounded-2xl p-6 sm:p-7 relative overflow-hidden">
+              {/* Inner ambient specular accent */}
+              <div
+                className="absolute -top-14 -right-14 w-36 h-36 bg-[radial-gradient(circle,_rgba(34,169,162,0.18),_transparent_70%)] pointer-events-none"
+                aria-hidden="true"
+              />
 
-            <form onSubmit={handleNewsletterSubmit} className="space-y-3">
-              <label htmlFor="footer-newsletter-email" className="block text-xs font-medium text-slate-300">
-                Email address
-              </label>
-
-              <div className="flex flex-col sm:flex-row gap-2.5">
-                {/* Honeypot field */}
-                <input
-                  type="text"
-                  name="honeypot"
-                  value={honeypot}
-                  onChange={(e) => setHoneypot(e.target.value)}
-                  className="sr-only"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                />
-
-                <input
-                  id="footer-newsletter-email"
-                  type="email"
-                  value={newsletterEmail}
-                  onChange={(e) => {
-                    setNewsletterEmail(e.target.value);
-                    if (status !== 'idle') setStatus('idle');
-                  }}
-                  placeholder="Email address"
-                  required
-                  aria-describedby={feedback ? 'footer-newsletter-feedback' : undefined}
-                  className="flex-1 px-4 py-3 rounded-xl bg-white/[0.05] border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] text-xs font-sans transition-colors"
-                />
-
-                <button
-                  type="submit"
-                  disabled={status === 'loading'}
-                  className="px-6 py-3 rounded-xl bg-[#22A9A2] hover:bg-[#1C8F89] text-white font-sans font-semibold text-xs flex items-center justify-center gap-2 shrink-0 transition-colors cursor-pointer disabled:opacity-50"
-                >
-                  {status === 'loading' ? (
-                    <span>Subscribing...</span>
-                  ) : status === 'success' ? (
-                    <>
-                      <Check className="w-4 h-4 text-white animate-in zoom-in" />
-                      <span>Subscribed</span>
-                    </>
-                  ) : (
-                    <span>Subscribe</span>
-                  )}
-                </button>
-              </div>
-
-              {feedback && (
-                <div
-                  id="footer-newsletter-feedback"
-                  role="status"
-                  aria-live="polite"
-                  className={`text-xs mt-1.5 font-sans ${
-                    status === 'success' ? 'text-teal-300' : 'text-rose-400'
-                  }`}
-                >
-                  {feedback}
-                </div>
-              )}
-
-              <p className="text-xs text-slate-400 font-sans">
-                By subscribing, you agree to our{' '}
-                <Link
-                  href="/privacy-policy"
-                  className="text-slate-300 hover:text-teal-300 underline underline-offset-2 transition-colors"
-                >
-                  Privacy Policy
-                </Link>
-                .
+              <h3 className="text-white font-bold text-base sm:text-lg mb-2 font-display relative z-10">
+                Subscribe To Our Newsletter
+              </h3>
+              <p className="text-slate-400 text-xs mb-5 font-sans relative z-10 leading-relaxed">
+                Stay ahead with enterprise SAP architecture insights, AI innovations, and direct advisory
+                perspectives.
               </p>
-            </form>
+
+              <form onSubmit={handleNewsletterSubmit} className="space-y-3 relative z-10">
+                <label htmlFor="footer-newsletter-email" className="block text-xs font-medium text-slate-300">
+                  Email address
+                </label>
+
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  {/* Honeypot field */}
+                  <input
+                    type="text"
+                    name="honeypot"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    className="sr-only"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                  />
+
+                  <input
+                    id="footer-newsletter-email"
+                    type="email"
+                    value={newsletterEmail}
+                    onChange={(e) => {
+                      setNewsletterEmail(e.target.value);
+                      if (status !== 'idle') setStatus('idle');
+                    }}
+                    placeholder="Email address"
+                    required
+                    aria-describedby={feedback ? 'footer-newsletter-feedback' : undefined}
+                    className="flex-1 px-4 py-3 rounded-xl bg-white/[0.04] backdrop-blur-md border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-[#22A9A2] focus:bg-white/[0.08] focus:ring-2 focus:ring-[#22A9A2]/30 text-xs font-sans shadow-[inset_0_1px_3px_rgba(0,0,0,0.3)] transition-all duration-200"
+                  />
+
+                  <button
+                    type="submit"
+                    disabled={status === 'loading'}
+                    className="px-6 py-3 rounded-xl bg-[#22A9A2] hover:bg-[#1C8F89] text-white font-sans font-semibold text-xs flex items-center justify-center gap-2 shrink-0 shadow-[0_4px_16px_rgba(34,169,162,0.35)] hover:shadow-[0_6px_24px_rgba(34,169,162,0.5)] active:scale-[0.98] transition-all duration-200 cursor-pointer disabled:opacity-50"
+                  >
+                    {status === 'loading' ? (
+                      <span>Subscribing...</span>
+                    ) : status === 'success' ? (
+                      <>
+                        <Check className="w-4 h-4 text-white animate-in zoom-in" />
+                        <span>Subscribed</span>
+                      </>
+                    ) : (
+                      <span>Subscribe</span>
+                    )}
+                  </button>
+                </div>
+
+                {feedback && (
+                  <div
+                    id="footer-newsletter-feedback"
+                    role="status"
+                    aria-live="polite"
+                    className={`text-xs mt-1.5 font-sans ${
+                      status === 'success' ? 'text-teal-300' : 'text-rose-400'
+                    }`}
+                  >
+                    {feedback}
+                  </div>
+                )}
+
+                <p className="text-xs text-slate-400 font-sans">
+                  By subscribing, you agree to our{' '}
+                  <Link
+                    href="/privacy-policy"
+                    className="text-slate-300 hover:text-teal-300 underline underline-offset-2 transition-colors"
+                  >
+                    Privacy Policy
+                  </Link>
+                  .
+                </p>
+              </form>
+            </div>
           </div>
         </div>
 
-        {/* 2. Credentials Row (Single, Flat Row — No Cards, No Unverified Claims) */}
-        <div className="border-t border-b border-white/10 py-6 my-4 flex flex-wrap items-center justify-between gap-6 sm:gap-12">
-          <div className="flex flex-wrap items-center gap-8 sm:gap-14">
+        {/* 2. Credentials Row (Apple Frosted Glass Strip — Flat Row, Zero Card Nesting) */}
+        <div className="apple-glass-strip rounded-2xl px-6 py-5 my-6 flex flex-wrap items-center justify-between gap-6 sm:gap-12">
+          <div className="flex flex-wrap items-center gap-6 sm:gap-10">
             {/* SAP Gold Partner */}
             <a
               href="https://partnerfinder.sap.com/profile/0001722919"
@@ -259,14 +273,14 @@ export function Footer() {
               aria-label="SAP Gold Partner Profile (External)"
               onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
               onMouseLeave={() => scrollDirector.setCursor('', false)}
-              className="group flex items-center gap-3 transition-opacity"
+              className="group p-2 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-white/20 hover:bg-white/[0.05] transition-all duration-300 hover:scale-[1.03] flex items-center gap-3"
             >
               <Image
                 src="/brand/sap-gold-logo.png"
                 alt="SAP Gold Partner"
                 width={88}
                 height={32}
-                className="h-8 w-auto object-contain grayscale-[0.7] opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-200"
+                className="h-7 w-auto object-contain grayscale-[0.6] opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-200"
               />
             </a>
 
@@ -276,14 +290,14 @@ export function Footer() {
               aria-label="Oracle Partner PeopleSoft CoE Services"
               onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
               onMouseLeave={() => scrollDirector.setCursor('', false)}
-              className="group flex items-center gap-3 transition-opacity"
+              className="group p-2 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-white/20 hover:bg-white/[0.05] transition-all duration-300 hover:scale-[1.03] flex items-center gap-3"
             >
               <Image
                 src="/brand/oracle-partner-logo.png"
                 alt="Oracle Partner"
                 width={88}
                 height={30}
-                className="h-7 w-auto object-contain grayscale-[0.7] opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-200"
+                className="h-6 w-auto object-contain grayscale-[0.6] opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-200"
               />
             </Link>
 
@@ -295,19 +309,19 @@ export function Footer() {
               aria-label="ISO 27001 Certification Registry (External)"
               onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
               onMouseLeave={() => scrollDirector.setCursor('', false)}
-              className="group flex items-center gap-3 transition-opacity"
+              className="group p-2 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-white/20 hover:bg-white/[0.05] transition-all duration-300 hover:scale-[1.03] flex items-center gap-3"
             >
               <Image
                 src="/brand/iso-27001-badge.svg"
                 alt="ISO 27001 Certified ISMS"
                 width={88}
                 height={32}
-                className="h-8 w-auto object-contain grayscale-[0.7] opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-200"
+                className="h-7 w-auto object-contain grayscale-[0.6] opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-200"
               />
             </a>
           </div>
 
-          <div className="text-slate-400 text-xs font-sans">
+          <div className="text-slate-400 text-xs font-sans tracking-wide">
             Global Enterprise Applications &amp; Cloud Systems Integration
           </div>
         </div>
@@ -337,11 +351,11 @@ export function Footer() {
               </button>
             </div>
 
-            {/* Top Core Service Links */}
-            <div className="flex flex-wrap items-center gap-4 mb-5 pb-4 border-b border-white/[0.08]">
+            {/* Top Core Service Links in Apple-style Frosted Glass Pills */}
+            <div className="flex flex-wrap items-center gap-3 mb-5 pb-4 border-b border-white/[0.08]">
               <Link
                 href="/services"
-                className="text-[#22A9A2] hover:text-[#65DCD0] font-semibold text-xs inline-flex items-center gap-1 group"
+                className="px-3 py-1.5 rounded-full apple-glass-btn text-[#22A9A2] hover:text-[#54F0E4] font-semibold text-xs inline-flex items-center gap-1.5 group transition-all"
               >
                 <span>All services</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -351,7 +365,7 @@ export function Footer() {
               </span>
               <Link
                 href="/services/premium-packaged-solutions"
-                className="text-slate-300 hover:text-white text-xs transition-colors"
+                className="px-3 py-1.5 rounded-full apple-glass-btn text-slate-300 hover:text-white text-xs transition-all"
               >
                 Premium packaged solutions
               </Link>
@@ -365,7 +379,7 @@ export function Footer() {
             >
               {CAPABILITY_FAMILIES.map((family) => (
                 <div key={family.id} className="space-y-2">
-                  <span className="text-white/90 font-medium text-xs block pb-0.5 border-b border-white/[0.06]">
+                  <span className="text-white/90 font-medium text-xs block pb-1 border-b border-white/[0.07]">
                     {family.name}
                   </span>
                   <ul className="space-y-1.5">
@@ -373,7 +387,7 @@ export function Footer() {
                       <li key={srv.name}>
                         <Link
                           href={srv.href}
-                          className="text-slate-400 hover:text-teal-300 text-[13px] leading-snug transition-colors line-clamp-1"
+                          className="text-slate-400 hover:text-[#54F0E4] hover:translate-x-1 text-[13px] leading-snug transition-all duration-200 line-clamp-1 block py-0.5"
                         >
                           {srv.name}
                         </Link>
@@ -392,63 +406,63 @@ export function Footer() {
             </h4>
             <ul className="space-y-2.5">
               <li>
-                <Link href="/our-story" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
+                <Link href="/our-story" className="text-slate-400 hover:text-white hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5">
                   Our story
                 </Link>
               </li>
               <li>
-                <Link href="/products" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
+                <Link href="/products" className="text-slate-400 hover:text-white hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5">
                   Products
                 </Link>
               </li>
               <li>
-                <Link href="/case-study" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
+                <Link href="/case-study" className="text-slate-400 hover:text-white hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5">
                   Case Studies
                 </Link>
               </li>
               <li>
-                <Link href="/gallery" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
+                <Link href="/gallery" className="text-slate-400 hover:text-white hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5">
                   Gallery
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
+                <Link href="/blog" className="text-slate-400 hover:text-white hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5">
                   Insights &amp; Blog
                 </Link>
               </li>
               <li>
-                <Link href="/life-at-inkit" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
+                <Link href="/life-at-inkit" className="text-slate-400 hover:text-white hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5">
                   Life at INKIT
                 </Link>
               </li>
               <li>
-                <Link href="/gcc" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
+                <Link href="/gcc" className="text-slate-400 hover:text-white hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5">
                   Centre of Excellence
                 </Link>
               </li>
               <li>
                 <Link
                   href="/careers"
-                  className="group text-slate-400 hover:text-teal-300 text-xs inline-flex items-center gap-1.5 transition-colors"
+                  className="group text-slate-400 hover:text-white hover:translate-x-0.5 text-xs inline-flex items-center gap-1.5 transition-all duration-200 py-0.5"
                 >
                   <span>Careers</span>
                 </Link>
               </li>
               <li>
-                <Link href="/contact-us" className="text-slate-400 hover:text-teal-300 text-xs transition-colors">
+                <Link href="/contact-us" className="text-slate-400 hover:text-white hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5">
                   Contact
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Offices (lg:col-span-3) */}
+          {/* Column 3: Offices (lg:col-span-3) — Apple Frosted Glass Contact Modules */}
           <div className="lg:col-span-3">
             <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-4 font-display">
               Offices
             </h4>
             <div className="space-y-3 font-sans">
-              <div>
+              <div className="p-3 rounded-xl bg-white/[0.025] backdrop-blur-md border border-white/[0.07] hover:border-[#22A9A2]/40 hover:bg-white/[0.045] transition-all duration-200">
                 <span className="text-white/80 font-medium block text-xs mb-1">Headquarters</span>
                 <div className="flex items-start gap-2 text-slate-400 text-xs leading-relaxed">
                   <MapPin className="w-4 h-4 text-[#22A9A2] shrink-0 mt-0.5" />
@@ -456,49 +470,53 @@ export function Footer() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 text-slate-300 text-xs">
-                <Phone className="w-4 h-4 text-[#22A9A2] shrink-0" />
-                <a
-                  href="tel:+61423297917"
-                  className="hover:text-white transition-colors"
-                  aria-label="Call INK IT Solutions"
-                >
-                  04 23297917
-                </a>
+              <div className="p-3 rounded-xl bg-white/[0.025] backdrop-blur-md border border-white/[0.07] hover:border-[#22A9A2]/40 hover:bg-white/[0.045] transition-all duration-200 flex items-center justify-between gap-2 text-slate-300 text-xs">
+                <div className="flex items-center gap-2 truncate">
+                  <Phone className="w-4 h-4 text-[#22A9A2] shrink-0" />
+                  <a
+                    href="tel:+61423297917"
+                    className="hover:text-white transition-colors truncate"
+                    aria-label="Call INK IT Solutions"
+                  >
+                    04 23297917
+                  </a>
+                </div>
                 <button
                   type="button"
                   onClick={() => copyToClipboard('04 23297917', 'Phone number')}
-                  className="p-1 rounded text-slate-400 hover:text-white hover:bg-white/10 transition-colors ml-1"
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 active:scale-90 transition-all ml-1 shrink-0 cursor-pointer"
                   aria-label="Copy phone number"
                 >
                   <Copy className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              <div className="flex items-center gap-2 text-slate-300 text-xs">
-                <Mail className="w-4 h-4 text-[#22A9A2] shrink-0" />
-                <a
-                  href={`mailto:${siteEmail}`}
-                  className="hover:text-white transition-colors"
-                  aria-label="Email INK IT Solutions"
-                >
-                  {siteEmail}
-                </a>
+              <div className="p-3 rounded-xl bg-white/[0.025] backdrop-blur-md border border-white/[0.07] hover:border-[#22A9A2]/40 hover:bg-white/[0.045] transition-all duration-200 flex items-center justify-between gap-2 text-slate-300 text-xs">
+                <div className="flex items-center gap-2 truncate">
+                  <Mail className="w-4 h-4 text-[#22A9A2] shrink-0" />
+                  <a
+                    href={`mailto:${siteEmail}`}
+                    className="hover:text-white transition-colors truncate"
+                    aria-label="Email INK IT Solutions"
+                  >
+                    {siteEmail}
+                  </a>
+                </div>
                 <button
                   type="button"
                   onClick={() => copyToClipboard(siteEmail, 'Email address')}
-                  className="p-1 rounded text-slate-400 hover:text-white hover:bg-white/10 transition-colors ml-1"
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 active:scale-90 transition-all ml-1 shrink-0 cursor-pointer"
                   aria-label="Copy email address"
                 >
                   <Copy className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              <div className="pt-2">
+              <div className="p-3 rounded-xl bg-white/[0.025] backdrop-blur-md border border-white/[0.07] hover:border-[#22A9A2]/40 hover:bg-white/[0.045] transition-all duration-200">
                 <span className="text-white/80 font-medium block text-xs mb-1.5">Global Locations</span>
                 <Link
                   href="/contact-us#offices"
-                  className="text-slate-400 hover:text-teal-300 text-xs leading-relaxed transition-colors block"
+                  className="text-slate-400 hover:text-[#54F0E4] text-xs leading-relaxed transition-colors block"
                 >
                   Melbourne HQ · Adelaide · USA · Malaysia · UAE · KSA · India
                 </Link>
@@ -506,7 +524,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Column 4: Follow (lg:col-span-1) — 44x44px Centered Icon Buttons */}
+          {/* Column 4: Follow (lg:col-span-1) — 44x44px Centered Apple Glass Icon Buttons */}
           <div className="lg:col-span-1">
             <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-4 font-display">
               Follow
@@ -520,7 +538,7 @@ export function Footer() {
                 aria-label="Follow Ink IT Solutions on LinkedIn"
                 onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
                 onMouseLeave={() => scrollDirector.setCursor('', false)}
-                className="btn w-11 h-11 p-0 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#22A9A2] !inline-flex items-center justify-center text-slate-300 hover:text-[#22A9A2] hover:ring-1 hover:ring-[#22A9A2] transition-all"
+                className="btn w-11 h-11 p-0 rounded-xl apple-glass-btn !inline-flex items-center justify-center text-slate-300 hover:text-[#22A9A2] transition-all duration-200"
                 style={{ display: 'inline-flex' }}
               >
                 <svg className="w-5 h-5 fill-current shrink-0 block" width="20" height="20" viewBox="0 0 24 24">
@@ -536,7 +554,7 @@ export function Footer() {
                 aria-label="Follow Ink IT Solutions on Instagram"
                 onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
                 onMouseLeave={() => scrollDirector.setCursor('', false)}
-                className="btn w-11 h-11 p-0 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#22A9A2] !inline-flex items-center justify-center text-slate-300 hover:text-[#22A9A2] hover:ring-1 hover:ring-[#22A9A2] transition-all"
+                className="btn w-11 h-11 p-0 rounded-xl apple-glass-btn !inline-flex items-center justify-center text-slate-300 hover:text-[#22A9A2] transition-all duration-200"
                 style={{ display: 'inline-flex' }}
               >
                 <svg className="w-5 h-5 fill-current shrink-0 block" width="20" height="20" viewBox="0 0 24 24">
@@ -552,7 +570,7 @@ export function Footer() {
                 aria-label="Follow Ink IT Solutions on YouTube"
                 onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
                 onMouseLeave={() => scrollDirector.setCursor('', false)}
-                className="btn w-11 h-11 p-0 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#22A9A2] !inline-flex items-center justify-center text-slate-300 hover:text-[#22A9A2] hover:ring-1 hover:ring-[#22A9A2] transition-all"
+                className="btn w-11 h-11 p-0 rounded-xl apple-glass-btn !inline-flex items-center justify-center text-slate-300 hover:text-[#22A9A2] transition-all duration-200"
                 style={{ display: 'inline-flex' }}
               >
                 <svg className="w-5 h-5 fill-current shrink-0 block" width="20" height="20" viewBox="0 0 24 24">
@@ -568,7 +586,7 @@ export function Footer() {
                 aria-label="Follow Ink IT Solutions on Facebook"
                 onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
                 onMouseLeave={() => scrollDirector.setCursor('', false)}
-                className="btn w-11 h-11 p-0 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#22A9A2] !inline-flex items-center justify-center text-slate-300 hover:text-[#22A9A2] hover:ring-1 hover:ring-[#22A9A2] transition-all"
+                className="btn w-11 h-11 p-0 rounded-xl apple-glass-btn !inline-flex items-center justify-center text-slate-300 hover:text-[#22A9A2] transition-all duration-200"
                 style={{ display: 'inline-flex' }}
               >
                 <svg className="w-5 h-5 fill-current shrink-0 block" width="20" height="20" viewBox="0 0 24 24">
@@ -579,8 +597,8 @@ export function Footer() {
           </div>
         </div>
 
-        {/* 4. Bottom Bar */}
-        <div className="border-t border-white/10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-sans">
+        {/* 4. Bottom Bar (Apple Glass Separation) */}
+        <div className="border-t border-white/[0.08] py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-sans">
           <div>
             © 2026 INK IT SOLUTIONS. All Rights Reserved.
           </div>
@@ -616,7 +634,7 @@ export function Footer() {
             <button
               type="button"
               onClick={scrollToTop}
-              className="text-slate-300 hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer text-xs font-medium"
+              className="apple-glass-btn px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white inline-flex items-center gap-1.5 transition-all duration-200 cursor-pointer text-xs font-medium"
               aria-label="Back to top"
             >
               <span>Back to top</span>

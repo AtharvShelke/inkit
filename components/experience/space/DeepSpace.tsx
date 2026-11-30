@@ -3,8 +3,6 @@
 import React, { useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
-import { GalaxyHaze } from './GalaxyHaze';
-import { DistantGalaxy } from './DistantGalaxy';
 import { Stars } from './Stars';
 import { Constellations } from './Constellations';
 import { NebulaVolume } from './NebulaVolume';
@@ -47,12 +45,6 @@ export function DeepSpace() {
 
   return (
     <group ref={groupRef} renderOrder={-50}>
-      {/* Layer 0: Galaxy Haze + Deep Space Ambient Sky */}
-      <GalaxyHaze />
-
-      {/* Layer 0.5: Majestic Distant Spiral Galaxy */}
-      <DistantGalaxy />
-
       {/* Layer 1: Stars Far, Mid, Near (3 Points layers) */}
       <Stars />
 

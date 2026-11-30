@@ -375,8 +375,8 @@ export function IntroController({ onIntroComplete }: { onIntroComplete?: () => v
         }
       }
 
-      // Failsafe: after 4.5s, allow completion so user is never stuck
-      if (elapsed >= 4500) {
+      // Failsafe: after 6.0s, allow completion so user is never stuck
+      if (elapsed >= 6000) {
         realProgress = 1.0;
       }
       realProgress = Math.min(1.0, realProgress);

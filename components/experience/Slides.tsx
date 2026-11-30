@@ -416,49 +416,49 @@ const StatTiles = React.memo(function StatTiles({ active }: { active: boolean })
   }, [active]);
 
   return (
-    <div className="grid grid-cols-2 gap-3 pt-2">
+    <div className="grid grid-cols-2 gap-2 pt-1">
       <div
-        className="chapter-item-row stat-tile p-3.5 rounded-xl linear-surface hover:border-[#54F0E4]/40 transition-all"
+        className="chapter-item-row stat-tile p-2.5 sm:p-3 rounded-xl linear-surface hover:border-[#54F0E4]/40 transition-all"
         style={{ '--item-delay': '0.04s' } as React.CSSProperties}
       >
-        <div data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)]">
+        <div data-numeric className="text-xl sm:text-2xl font-extrabold text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)]">
           {counts.consultants}+
         </div>
-        <div className="text-[11px] font-sans uppercase tracking-wider text-white font-medium mt-1">Consultants</div>
-        <div className="text-[10px] text-slate-400 font-light mt-0.5 line-clamp-1">Certified SAP &amp; Cloud Engineers</div>
+        <div className="text-[10px] sm:text-[11px] font-sans uppercase tracking-wider text-white font-medium mt-0.5">Consultants</div>
+        <div className="text-[9px] text-slate-400 font-light mt-0.5 line-clamp-1">Certified SAP &amp; Cloud</div>
       </div>
 
       <div
-        className="chapter-item-row stat-tile p-3.5 rounded-xl linear-surface hover:border-[#54F0E4]/40 transition-all"
+        className="chapter-item-row stat-tile p-2.5 sm:p-3 rounded-xl linear-surface hover:border-[#54F0E4]/40 transition-all"
         style={{ '--item-delay': '0.08s' } as React.CSSProperties}
       >
-        <div data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)]">
+        <div data-numeric className="text-xl sm:text-2xl font-extrabold text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)]">
           {counts.packaged}+
         </div>
-        <div className="text-[11px] font-sans uppercase tracking-wider text-white font-medium mt-1">Packaged Solutions</div>
-        <div className="text-[10px] text-slate-400 font-light mt-0.5 line-clamp-1">SAP Qualified Partner Packages &amp; PTF</div>
+        <div className="text-[10px] sm:text-[11px] font-sans uppercase tracking-wider text-white font-medium mt-0.5">Packaged Solutions</div>
+        <div className="text-[9px] text-slate-400 font-light mt-0.5 line-clamp-1">SAP Qualified Packages &amp; PTF</div>
       </div>
 
       <div
-        className="chapter-item-row stat-tile p-3.5 rounded-xl linear-surface hover:border-[#54F0E4]/40 transition-all"
+        className="chapter-item-row stat-tile p-2.5 sm:p-3 rounded-xl linear-surface hover:border-[#54F0E4]/40 transition-all"
         style={{ '--item-delay': '0.12s' } as React.CSSProperties}
       >
-        <div data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)]">
+        <div data-numeric className="text-xl sm:text-2xl font-extrabold text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)]">
           {counts.pocs}+
         </div>
-        <div className="text-[11px] font-sans uppercase tracking-wider text-white font-medium mt-1">Delivered POCs</div>
-        <div className="text-[10px] text-slate-400 font-light mt-0.5 line-clamp-1">Proven Clean-Core ROI Pre-Build</div>
+        <div className="text-[10px] sm:text-[11px] font-sans uppercase tracking-wider text-white font-medium mt-0.5">Delivered POCs</div>
+        <div className="text-[9px] text-slate-400 font-light mt-0.5 line-clamp-1">Proven Clean-Core ROI</div>
       </div>
 
       <div
-        className="chapter-item-row stat-tile p-3.5 rounded-xl linear-surface hover:border-[#54F0E4]/40 transition-all"
+        className="chapter-item-row stat-tile p-2.5 sm:p-3 rounded-xl linear-surface hover:border-[#54F0E4]/40 transition-all"
         style={{ '--item-delay': '0.16s' } as React.CSSProperties}
       >
-        <div data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)]">
+        <div data-numeric className="text-xl sm:text-2xl font-extrabold text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)]">
           {counts.clients}+
         </div>
-        <div className="text-[11px] font-sans uppercase tracking-wider text-white font-medium mt-1">Enterprise Clients</div>
-        <div className="text-[10px] text-slate-400 font-light mt-0.5 line-clamp-1">ANZ, APAC &amp; Global Transformations</div>
+        <div className="text-[10px] sm:text-[11px] font-sans uppercase tracking-wider text-white font-medium mt-0.5">Enterprise Clients</div>
+        <div className="text-[9px] text-slate-400 font-light mt-0.5 line-clamp-1">ANZ, APAC &amp; Global</div>
       </div>
     </div>
   );
@@ -577,10 +577,10 @@ const TestimonialPlate = React.memo(function TestimonialPlate({
           handleTestimonialChange((safeTestimonialIdx + 1) % items.length);
         }
       }}
-      className="chapter-item-row lg:col-span-7 linear-surface-elevated p-5 sm:p-6 rounded-2xl border border-white/10 flex flex-col justify-between space-y-3.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22A9A2]"
+      className="chapter-item-row lg:col-span-7 linear-surface-elevated p-4 sm:p-5 rounded-2xl border border-white/10 flex flex-col justify-between space-y-2.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22A9A2]"
       style={{ '--item-delay': '0.15s' } as React.CSSProperties}
     >
-      <div className="flex items-center justify-between pb-2 border-b border-white/10">
+      <div className="flex items-center justify-between pb-1.5 border-b border-white/10">
         <span className="chapter-eyebrow text-[#65DCD0] flex items-center gap-1.5 font-medium text-xs tracking-wider uppercase">
           <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2]" />
           Verified Client Testimonials
@@ -591,10 +591,10 @@ const TestimonialPlate = React.memo(function TestimonialPlate({
           <button
             type="button"
             onClick={() => handleTestimonialChange((safeTestimonialIdx - 1 + items.length) % items.length)}
-            className="w-8 h-8 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] hover:bg-white/10 transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Previous client testimonial"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-3.5 h-3.5" />
           </button>
           <span className="text-xs font-mono text-slate-400">
             {safeTestimonialIdx + 1}/{items.length}
@@ -602,10 +602,10 @@ const TestimonialPlate = React.memo(function TestimonialPlate({
           <button
             type="button"
             onClick={() => handleTestimonialChange((safeTestimonialIdx + 1) % items.length)}
-            className="w-8 h-8 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] hover:bg-white/10 transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Next client testimonial"
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
@@ -614,7 +614,7 @@ const TestimonialPlate = React.memo(function TestimonialPlate({
       <div
         role="tablist"
         aria-label="Testimonial clients"
-        className="flex items-center gap-1.5 overflow-x-auto py-1 scrollbar-none"
+        className="flex items-center gap-1.5 overflow-x-auto py-0.5 scrollbar-none"
       >
         {items.map((t, idx) => {
           const isActive = safeTestimonialIdx === idx;
@@ -626,7 +626,7 @@ const TestimonialPlate = React.memo(function TestimonialPlate({
               aria-selected={isActive}
               aria-label={`Select testimonial from ${t.client}`}
               onClick={() => handleTestimonialChange(idx)}
-              className={`px-3 py-1 rounded-full text-xs font-sans font-medium whitespace-nowrap transition-all duration-200 cursor-pointer shrink-0 border ${
+              className={`px-2.5 py-0.5 rounded-full text-xs font-sans font-medium whitespace-nowrap transition-all duration-200 cursor-pointer shrink-0 border ${
                 isActive
                   ? 'bg-[#22A9A2]/25 text-white border-[#22A9A2] shadow-[0_0_12px_rgba(34,169,162,0.4),inset_0_1px_0_rgba(255,255,255,0.2)]'
                   : 'bg-white/5 text-slate-400 hover:text-white hover:bg-white/10 border-white/5'
@@ -649,19 +649,19 @@ const TestimonialPlate = React.memo(function TestimonialPlate({
       {/* Testimonial Quote with Aria-Live Switching */}
       <div
         aria-live={isManualNav ? 'polite' : 'off'}
-        className="space-y-3 min-h-[115px] flex flex-col justify-between"
+        className="space-y-2 min-h-[90px] flex flex-col justify-between"
       >
         <div>
-          <h5 className="text-sm sm:text-base font-bold text-[#65DCD0] mb-1.5 flex items-center gap-1.5">
-            <span className="text-[#22A9A2] font-serif text-lg leading-none">“</span>
+          <h5 className="text-xs sm:text-sm font-bold text-[#65DCD0] mb-1 flex items-center gap-1.5">
+            <span className="text-[#22A9A2] font-serif text-base leading-none">“</span>
             <span>{item.quoteTitle}</span>
           </h5>
-          <p className="text-xs sm:text-sm text-slate-200 font-light leading-relaxed pl-3 border-l border-[#22A9A2]/40">
+          <p className="text-xs text-slate-200 font-light leading-relaxed pl-3 border-l border-[#22A9A2]/40 line-clamp-3">
             “{item.quote}”
           </p>
         </div>
 
-        <div className="flex items-center justify-between pt-2.5 border-t border-white/10">
+        <div className="flex items-center justify-between pt-2 border-t border-white/10">
           <div>
             <span className="text-xs sm:text-sm font-bold text-white block">{item.client}</span>
             <span className="text-xs text-slate-400 font-light">{item.role}</span>
@@ -1019,7 +1019,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
   const cmsInsights = useMemo(() => getInsights(), []);
   const allCaseStudies = useMemo(
     () => (initialData?.caseStudies && initialData.caseStudies.length > 0 ? initialData.caseStudies : caseStudiesData),
-    [initialData?.caseStudies]
+    [initialData]
   );
   const [chapterStates, setChapterStates] = useState<ChapterState[]>([
     'idle',
@@ -1051,6 +1051,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
   const touchStartXRef = useRef(0);
   const scrollCueIdleTimerRef = useRef<NodeJS.Timeout | null>(null);
   const chapterWrapperCacheRef = useRef<Map<number, HTMLElement | null>>(new Map());
+  const milestoneIdxRef = useRef(0);
 
   // Subscribe to ScrollDirector
   useEffect(() => {
@@ -1066,6 +1067,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
       if (state.currentStepData) {
         const step = state.currentStepData;
         if (step.subType === 'milestone' && typeof step.subIndex === 'number') {
+          milestoneIdxRef.current = step.subIndex;
           setMilestoneIdx(step.subIndex);
         } else if (step.subType === 'family' && typeof step.subIndex === 'number') {
           if (activeFamilyIdxRef.current !== step.subIndex) {
@@ -1088,6 +1090,23 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
           }
         } else if (step.subType === 'proofTab' && typeof step.subValue === 'string') {
           setActiveProofTab(step.subValue as 'testimonials' | 'cases' | 'insights');
+        }
+      }
+
+      // Chapter 2 (Slide 2: Welcome & Milestones) continuous scroll scrub through all 12 key events
+      const ch2Start = CHAPTER_STARTS[1] ?? 0.106;
+      const ch2End = CHAPTER_STARTS[2] ?? 0.205;
+      if (scroll >= ch2Start && scroll < ch2End) {
+        const milestoneProgress = (scroll - ch2Start) / Math.max(0.001, ch2End - ch2Start);
+        const targetIdx = Math.min(MILESTONES.length - 1, Math.max(0, Math.floor(milestoneProgress * MILESTONES.length)));
+        if (milestoneIdxRef.current !== targetIdx) {
+          milestoneIdxRef.current = targetIdx;
+          setMilestoneIdx(targetIdx);
+          if (typeof window !== 'undefined') {
+            window.dispatchEvent(
+              new CustomEvent('inkit-milestone-highlight', { detail: { index: targetIdx } })
+            );
+          }
         }
       }
 
@@ -1408,6 +1427,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
     const rect = milestoneScrubberRef.current.getBoundingClientRect();
     const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
     const idx = Math.min(MILESTONES.length - 1, Math.max(0, Math.round(ratio * (MILESTONES.length - 1))));
+    milestoneIdxRef.current = idx;
     setMilestoneIdx(idx);
   };
 
@@ -1542,52 +1562,67 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
           }}
         >
           <div
-            className="w-full lg:w-[48%] xl:w-[45%] space-y-4 py-3 px-4 sm:py-5 sm:px-6 rounded-2xl pointer-events-auto text-left"
+            className="w-full lg:w-[48%] xl:w-[46%] max-w-[620px] max-h-[calc(100vh-var(--safe-top)-var(--safe-bottom))] overflow-y-auto scrollbar-none space-y-2 sm:space-y-2.5 py-2 sm:py-3.5 px-3.5 sm:px-5 rounded-3xl pointer-events-auto text-left"
           >
             {/* Eyebrow Pill: Linear-grade with concentric radar beacon */}
-            <div className="chapter-eyebrow inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full linear-pill border-[#22A9A2]/35 text-[#65DCD0] text-xs shadow-[0_0_20px_rgba(34,169,162,0.12)]">
+            <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full linear-pill border-[#22A9A2]/30 text-[#65DCD0] text-[11px] font-semibold tracking-[0.14em] uppercase shadow-[0_0_20px_rgba(34,169,162,0.12)]">
               <span className="relative flex h-2 w-2 items-center justify-center">
                 <span className="radar-ping-ring absolute inline-flex h-full w-full rounded-full bg-[#22A9A2]/60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#22A9A2]" />
               </span>
-              <span className="font-medium tracking-tight">SAP Gold Partner · Clean-Core &amp; Enterprise AI</span>
+              <span>SAP Gold Partner · Clean-Core &amp; Enterprise AI</span>
             </div>
 
-            {/* Title: Display XL */}
+            {/* Title: Display L (Uniform scale across all chapters) */}
             <SplitTitle
               text="Enterprise SAP & Cloud Transformation"
               as="h1"
-              size="display-xl"
-              style={{ fontSize: 'clamp(2.4rem, min(4.2vw, 9.5cqh), 5rem)' }}
+              size="display-l"
             />
 
             {/* Lead: Clear Positioning (What, Who, Value) */}
-            <p className="slide-desc chapter-lead leading-relaxed max-w-[48ch] text-slate-300 text-sm sm:text-base lg:text-[17px] font-normal">
+            <p className="slide-desc chapter-lead text-slate-300 text-xs sm:text-sm leading-relaxed max-w-[48ch] font-normal">
               We help global enterprises modernize SAP S/4HANA, SuccessFactors, CX, PeopleSoft, and BTP—faster, upgrade-safe, and backed by ISO/IEC 27001 governance.
             </p>
 
+            {/* Enterprise Delivery Highlights */}
+            <div className="chapter-item-row grid grid-cols-1 sm:grid-cols-3 gap-1.5 pt-0.5" style={{ '--item-delay': '0.14s' } as React.CSSProperties}>
+              <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.035] border border-white/[0.06]">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#54F0E4] shrink-0" />
+                <span className="text-xs text-slate-200 font-medium truncate">Clean-Core BTP</span>
+              </div>
+              <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.035] border border-white/[0.06]">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
+                <span className="text-xs text-slate-200 font-medium truncate">14-Wk Rapid Delivery</span>
+              </div>
+              <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.035] border border-white/[0.06]">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#9B6BFF] shrink-0" />
+                <span className="text-xs text-slate-200 font-medium truncate">24/7 Managed AMS</span>
+              </div>
+            </div>
+
             {/* Live Telemetry Bar */}
-            <div className="flex flex-wrap items-center gap-2 pt-1 font-mono text-xs">
-              <span className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-[#54F0E4] font-semibold text-[11px]">
+            <div className="chapter-item-row telemetry-strip flex flex-wrap items-center gap-1.5 pt-0.5 font-mono text-xs" style={{ '--item-delay': '0.20s' } as React.CSSProperties}>
+              <span className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-[#54F0E4] font-semibold text-[10.5px] select-none">
                 50+ Global Deployments
               </span>
-              <span className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-white text-[11px]">
+              <span className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-white text-[10.5px] select-none">
                 300+ Senior Consultants
               </span>
-              <span className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-sky-300 text-[11px]">
+              <span className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-sky-300 text-[10.5px] select-none">
                 14-Wk Rapid Packages
               </span>
-              <span className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-teal-300 text-[11px]">
+              <span className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-teal-300 text-[10.5px] select-none">
                 24/7 Managed AMS
               </span>
             </div>
 
             {/* CTAs: High-End Linear × Apple tactile buttons */}
-            <div className="chapter-actions flex flex-wrap items-center gap-3 pt-2">
+            <div className="chapter-actions flex flex-wrap items-center gap-2.5 pt-1">
               <Link
                 href="/contact-us"
                 data-cursor="EXPLORE"
-                className="magnetic-cta group inline-flex items-center gap-2.5 h-[48px] px-6 rounded-full specular-primary-btn text-[#04201E] font-semibold text-sm tracking-normal cursor-pointer"
+                className="magnetic-cta group inline-flex items-center gap-2 h-[42px] sm:h-[46px] px-5 sm:px-6 rounded-full specular-primary-btn text-[#04201E] font-semibold text-xs sm:text-sm tracking-normal cursor-pointer active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
               >
                 <span>Start Project Enquiry</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -1597,7 +1632,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                 type="button"
                 onClick={() => scrollDirector.scrollToChapter(2)}
                 data-cursor="VIEW"
-                className="magnetic-cta inline-flex items-center gap-2 h-[48px] px-6 rounded-full specular-glass-btn text-[#F4F7FA] font-semibold text-sm tracking-normal cursor-pointer"
+                className="magnetic-cta inline-flex items-center gap-2 h-[42px] sm:h-[46px] px-5 sm:px-6 rounded-full specular-glass-btn text-[#F4F7FA] font-semibold text-xs sm:text-sm tracking-normal cursor-pointer active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
               >
                 <span>Explore Capabilities</span>
               </button>
@@ -1606,7 +1641,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                 href="https://www.sap.com/australia/partner/partner-finder/ink-it-solutions-pty-ltd.html"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/[0.09] bg-white/[0.03] text-[10.5px] font-mono uppercase tracking-[0.15em] text-sky-300 hover:border-sky-300/30 hover:bg-sky-400/[0.08] hover:text-sky-200 transition-all"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/[0.09] bg-white/[0.03] text-[10px] font-mono uppercase tracking-[0.15em] text-sky-300 hover:border-sky-300/30 hover:bg-sky-400/[0.08] hover:text-sky-200 transition-all duration-300"
               >
                 <span>Verify SAP Profile</span>
                 <ArrowUpRight className="w-3 h-3" />
@@ -1642,24 +1677,20 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
         }}
       >
         <div
-          className="chapter-content-box w-full flex justify-start"
+          className="chapter-content-box w-full flex justify-start pointer-events-none"
           style={{
             opacity: 'var(--progress-opacity, 1)',
           }}
         >
           <div
-            className="w-full lg:w-[48%] xl:w-[45%] space-y-3.5 p-4 sm:p-6 rounded-2xl text-left"
+            className="w-full lg:w-[50%] xl:w-[48%] max-w-[640px] max-h-[calc(100vh-var(--safe-top)-var(--safe-bottom))] overflow-y-auto scrollbar-none space-y-2 sm:space-y-2.5 py-2 sm:py-3 px-3 sm:px-5 rounded-3xl pointer-events-auto text-left"
           >
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full linear-pill border-[#22A9A2]/30 text-[#65DCD0]">
-                <span>Hello, Welcome to</span>
-              </div>
-              <span className="text-xs font-sans tracking-wider text-slate-300 px-3 py-1 rounded-full linear-pill uppercase">
-                EST. 2014 · MELBOURNE, AUSTRALIA
-              </span>
+            <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full linear-pill border-[#22A9A2]/30 text-[#65DCD0] text-[11px] font-semibold tracking-[0.14em] uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shadow-[0_0_6px_#22A9A2]" />
+              <span>EST. 2014 · Melbourne, Australia</span>
             </div>
 
-            {/* Title: Display L (§B3) */}
+            {/* Title: Display L (Uniform scale across all chapters) */}
             <SplitTitle text="INK IT SOLUTIONS" tealPrefix="INK IT" whiteSuffix="SOLUTIONS" size="display-l" />
 
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1670,65 +1701,85 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                 href="https://www.sap.com/australia/partner/partner-finder/ink-it-solutions-pty-ltd.html"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/[0.09] bg-white/[0.03] text-[10px] font-mono uppercase tracking-[0.16em] text-sky-300 hover:border-sky-300/30 hover:bg-sky-400/[0.08] hover:text-sky-200 transition-all"
+                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-white/[0.09] bg-white/[0.03] text-[10px] font-mono uppercase tracking-[0.16em] text-sky-300 hover:border-sky-300/30 hover:bg-sky-400/[0.08] hover:text-sky-200 transition-all"
               >
                 <span>Verify SAP Partner Profile</span>
                 <ArrowUpRight className="w-3 h-3" />
               </a>
             </div>
 
-            <p className="slide-desc chapter-lead leading-relaxed line-clamp-3">
-              Founded in Australia in 2014, INK IT Solutions is a global IT consultancy specialising in cloud and enterprise applications with a primary focus on SAP solutions. As an <strong className="text-white font-semibold">SAP Gold Partner</strong>, <strong className="text-white font-semibold">SAP PCOE Partner</strong>, <strong className="text-white font-semibold">Oracle Partner</strong>, and <strong className="text-white font-semibold">ISO/IEC 27001:2022 certified</strong> organisation, we deliver end-to-end Customer and People experiences across Australia, APAC, MEA, and the US.
+            <p className="slide-desc chapter-lead text-slate-300 text-xs sm:text-sm leading-snug max-w-[50ch] font-normal">
+              Global IT consultancy specialising in enterprise cloud architectures with a primary focus on SAP solutions.
             </p>
 
-            {/* Verified Animated Business Metrics Strip (Linear Telemetry Bar) */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-xl border border-white/[0.08] bg-gradient-to-r from-white/[0.035] via-white/[0.015] to-white/[0.035] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] text-left">
-              <div className="p-2 rounded-lg hover:bg-white/[0.04] transition-colors">
-                <AnimatedCounter
-                  value="300+"
-                  active={chapterStates[1] !== 'idle'}
-                  className="text-lg sm:text-xl font-extrabold font-mono text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)] block"
-                />
-                <span className="text-[11px] font-sans font-semibold uppercase tracking-wider text-white block mt-0.5">Consultants</span>
-                <span className="text-[10px] text-slate-400 font-light block line-clamp-1 mt-0.5">Certified SAP &amp; Cloud</span>
+            {/* Strategic Credential & Delivery Points */}
+            <div className="chapter-item-row grid grid-cols-2 gap-1.5 pt-0.5" style={{ '--item-delay': '0.12s' } as React.CSSProperties}>
+              <div className="flex items-center gap-2 p-1.5 rounded-lg bg-white/[0.035] border border-white/[0.06] hover:border-[#22A9A2]/30 transition-colors">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#54F0E4] shrink-0" />
+                <span className="text-[11px] text-slate-200 truncate font-medium">SAP Gold &amp; PCOE Partner</span>
               </div>
-              <div className="p-2 rounded-lg hover:bg-white/[0.04] transition-colors border-l border-white/[0.08]">
-                <AnimatedCounter
-                  value="50+"
-                  active={chapterStates[1] !== 'idle'}
-                  className="text-lg sm:text-xl font-extrabold font-mono text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)] block"
-                />
-                <span className="text-[11px] font-sans font-semibold uppercase tracking-wider text-white block mt-0.5">Enterprise Clients</span>
-                <span className="text-[10px] text-slate-400 font-light block line-clamp-1 mt-0.5">Global Enterprises &amp; Unis</span>
+              <div className="flex items-center gap-2 p-1.5 rounded-lg bg-white/[0.035] border border-white/[0.06] hover:border-[#22A9A2]/30 transition-colors">
+                <Award className="w-3.5 h-3.5 text-[#54F0E4] shrink-0" />
+                <span className="text-[11px] text-slate-200 truncate font-medium">ISO/IEC 27001:2022 ISMS</span>
               </div>
-              <div className="p-2 rounded-lg hover:bg-white/[0.04] transition-colors border-l border-white/[0.08]">
-                <AnimatedCounter
-                  value="30+"
-                  active={chapterStates[1] !== 'idle'}
-                  className="text-lg sm:text-xl font-extrabold font-mono text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)] block"
-                />
-                <span className="text-[11px] font-sans font-semibold uppercase tracking-wider text-white block mt-0.5">Packaged Solutions</span>
-                <span className="text-[10px] text-slate-400 font-light block line-clamp-1 mt-0.5">SAP Qualified Packages</span>
+              <div className="flex items-center gap-2 p-1.5 rounded-lg bg-white/[0.035] border border-white/[0.06] hover:border-[#38BDF8]/30 transition-colors">
+                <Layers className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
+                <span className="text-[11px] text-slate-200 truncate font-medium">Oracle Partner &amp; PeopleSoft</span>
               </div>
-              <div className="p-2 rounded-lg hover:bg-white/[0.04] transition-colors border-l border-white/[0.08]">
-                <AnimatedCounter
-                  value="45+"
-                  active={chapterStates[1] !== 'idle'}
-                  className="text-lg sm:text-xl font-extrabold font-mono text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)] block"
-                />
-                <span className="text-[11px] font-sans font-semibold uppercase tracking-wider text-white block mt-0.5">Delivered PoCs</span>
-                <span className="text-[10px] text-slate-400 font-light block line-clamp-1 mt-0.5">Proven Clean-Core ROI</span>
+              <div className="flex items-center gap-2 p-1.5 rounded-lg bg-white/[0.035] border border-white/[0.06] hover:border-[#9B6BFF]/30 transition-colors">
+                <Globe2 className="w-3.5 h-3.5 text-[#9B6BFF] shrink-0" />
+                <span className="text-[11px] text-slate-200 truncate font-medium">Australia · APAC · MEA · US</span>
               </div>
             </div>
 
-            {/* Interactive Milestone Year Scrubber (§E: Linear × Apple Timeline) */}
-            <div className="space-y-2 pt-1 border-t border-white/10">
+            {/* Verified Animated Business Metrics Strip */}
+            <div className="chapter-item-row telemetry-strip grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 sm:p-2 rounded-xl border border-white/[0.08] bg-gradient-to-r from-white/[0.035] via-white/[0.015] to-white/[0.035] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] text-left" style={{ '--item-delay': '0.18s' } as React.CSSProperties}>
+              <div className="p-1 sm:p-1.5 rounded-lg hover:bg-white/[0.06] transition-all">
+                <AnimatedCounter
+                  value="300+"
+                  active={chapterStates[1] !== 'idle'}
+                  className="text-sm sm:text-base font-extrabold font-mono text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)] block"
+                />
+                <span className="text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-wider text-white block mt-0.5">Consultants</span>
+                <span className="text-[9px] text-slate-400 font-light block line-clamp-1">Certified SAP &amp; Cloud</span>
+              </div>
+              <div className="p-1 sm:p-1.5 rounded-lg hover:bg-white/[0.06] transition-all border-l border-white/[0.08]">
+                <AnimatedCounter
+                  value="50+"
+                  active={chapterStates[1] !== 'idle'}
+                  className="text-sm sm:text-base font-extrabold font-mono text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)] block"
+                />
+                <span className="text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-wider text-white block mt-0.5">Enterprise Clients</span>
+                <span className="text-[9px] text-slate-400 font-light block line-clamp-1">Global Enterprises</span>
+              </div>
+              <div className="p-1 sm:p-1.5 rounded-lg hover:bg-white/[0.06] transition-all border-l border-white/[0.08]">
+                <AnimatedCounter
+                  value="30+"
+                  active={chapterStates[1] !== 'idle'}
+                  className="text-sm sm:text-base font-extrabold font-mono text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)] block"
+                />
+                <span className="text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-wider text-white block mt-0.5">Packaged Solutions</span>
+                <span className="text-[9px] text-slate-400 font-light block line-clamp-1">SAP Qualified</span>
+              </div>
+              <div className="p-1 sm:p-1.5 rounded-lg hover:bg-white/[0.06] transition-all border-l border-white/[0.08]">
+                <AnimatedCounter
+                  value="45+"
+                  active={chapterStates[1] !== 'idle'}
+                  className="text-sm sm:text-base font-extrabold font-mono text-[#54F0E4] drop-shadow-[0_0_12px_rgba(84,240,228,0.25)] block"
+                />
+                <span className="text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-wider text-white block mt-0.5">Delivered PoCs</span>
+                <span className="text-[9px] text-slate-400 font-light block line-clamp-1">Clean-Core ROI</span>
+              </div>
+            </div>
+
+            {/* Interactive Milestone Year Scrubber */}
+            <div className="chapter-item-row space-y-1 pt-0.5 border-t border-white/10" style={{ '--item-delay': '0.24s' } as React.CSSProperties}>
               <div className="flex items-center justify-between text-xs font-sans font-medium text-slate-400">
                 <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded-full bg-[#22A9A2]/15 text-[#54F0E4] font-mono text-[11px] font-bold border border-[#22A9A2]/30">
+                  <span className="px-2 py-0.5 rounded-full bg-[#22A9A2]/15 text-[#54F0E4] font-mono text-[10px] font-bold border border-[#22A9A2]/30">
                     {MILESTONES[milestoneIdx].year}
                   </span>
-                  <span className="text-white font-semibold tracking-wide">
+                  <span className="text-white text-xs font-semibold tracking-wide">
                     {MILESTONES[milestoneIdx].tag}
                   </span>
                 </div>
@@ -1737,19 +1788,27 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                     type="button"
                     aria-label="Previous milestone"
                     disabled={milestoneIdx === 0}
-                    onClick={() => setMilestoneIdx((prev) => Math.max(0, prev - 1))}
+                    onClick={() => {
+                      const next = Math.max(0, milestoneIdx - 1);
+                      milestoneIdxRef.current = next;
+                      setMilestoneIdx(next);
+                    }}
                     className="w-5 h-5 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-3 h-3" />
                   </button>
-                  <span className="text-xs font-mono text-slate-400">
+                  <span className="text-[11px] font-mono text-slate-400">
                     {milestoneIdx + 1}/{MILESTONES.length}
                   </span>
                   <button
                     type="button"
                     aria-label="Next milestone"
                     disabled={milestoneIdx === MILESTONES.length - 1}
-                    onClick={() => setMilestoneIdx((prev) => Math.min(MILESTONES.length - 1, prev + 1))}
+                    onClick={() => {
+                      const next = Math.min(MILESTONES.length - 1, milestoneIdx + 1);
+                      milestoneIdxRef.current = next;
+                      setMilestoneIdx(next);
+                    }}
                     className="w-5 h-5 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer"
                   >
                     <ChevronRight className="w-3 h-3" />
@@ -1770,10 +1829,14 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                 onKeyDown={(e) => {
                   if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
                     e.preventDefault();
-                    setMilestoneIdx((prev) => Math.min(MILESTONES.length - 1, prev + 1));
+                    const next = Math.min(MILESTONES.length - 1, milestoneIdx + 1);
+                    milestoneIdxRef.current = next;
+                    setMilestoneIdx(next);
                   } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
                     e.preventDefault();
-                    setMilestoneIdx((prev) => Math.max(0, prev - 1));
+                    const next = Math.max(0, milestoneIdx - 1);
+                    milestoneIdxRef.current = next;
+                    setMilestoneIdx(next);
                   }
                 }}
                 onPointerDown={(e) => {
@@ -1791,7 +1854,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                 onPointerCancel={() => {
                   isDraggingMilestoneRef.current = false;
                 }}
-                className="relative h-7 flex items-center cursor-pointer select-none group focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22A9A2] rounded-md px-1"
+                className="relative h-4 sm:h-5 flex items-center cursor-pointer select-none group focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22A9A2] rounded-md px-1"
               >
                 {/* Background Track Line */}
                 <div className="absolute inset-x-1 h-[2px] bg-white/15 group-hover:bg-white/25 transition-colors" />
@@ -1814,10 +1877,10 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                         key={m.year}
                         className={`transition-all duration-200 flex flex-col items-center ${
                           isSelected
-                            ? 'w-3.5 h-3.5 rounded-full bg-[#54F0E4] ring-4 ring-[#22A9A2]/40 shadow-[0_0_12px_#54F0E4] scale-125'
+                            ? 'w-2.5 h-2.5 rounded-full bg-[#54F0E4] ring-2 ring-[#22A9A2]/50 shadow-[0_0_8px_#54F0E4] scale-110'
                             : isPassed
-                            ? 'w-2 h-2 rounded-full bg-[#22A9A2] ring-2 ring-[#22A9A2]/20'
-                            : 'w-1.5 h-1.5 rounded-full bg-white/30 group-hover:bg-white/60'
+                            ? 'w-1.5 h-1.5 rounded-full bg-[#22A9A2]'
+                            : 'w-1 h-1 rounded-full bg-white/30 group-hover:bg-white/60'
                         }`}
                       />
                     );
@@ -1825,27 +1888,25 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                 </div>
               </div>
 
-              {/* Active Milestone Display Box (Apple Frosted Glass Card) */}
-              <div className="p-3.5 rounded-xl linear-surface border-l-2 border-l-[#22A9A2] transition-all duration-200">
-                <h4 className="text-xs sm:text-sm font-bold text-white mb-1 flex items-center justify-between">
-                  <span>{MILESTONES[milestoneIdx].title}</span>
-                  <span className="text-[10px] font-mono text-[#65DCD0] font-normal">{MILESTONES[milestoneIdx].year}</span>
-                </h4>
-                <p className="text-xs text-slate-300 leading-relaxed font-light line-clamp-3">
+              {/* Active Milestone Display Box */}
+              <div className="p-2 sm:p-2.5 rounded-xl linear-surface border-l-2 border-l-[#22A9A2] transition-all duration-200">
+                <div className="flex items-center justify-between gap-2 mb-0.5">
+                  <h4 className="text-xs sm:text-sm font-bold text-white truncate">
+                    {MILESTONES[milestoneIdx].title}
+                  </h4>
+                  <Link
+                    href="/our-story"
+                    data-cursor="VIEW"
+                    className="group inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#21C9BE] hover:text-[#54F0E4] transition-colors shrink-0"
+                  >
+                    <span>Our Story</span>
+                    <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </Link>
+                </div>
+                <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed font-light line-clamp-2">
                   {MILESTONES[milestoneIdx].description}
                 </p>
               </div>
-            </div>
-
-            <div className="chapter-actions pt-1 flex items-center justify-between">
-              <Link
-                href="/our-story"
-                data-cursor="VIEW"
-                className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#21C9BE] hover:text-[#54F0E4] transition-colors"
-              >
-                <span>Read our story</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
             </div>
           </div>
         </div>
@@ -1877,13 +1938,13 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
         }}
       >
         <div
-          className="chapter-content-box w-full flex justify-end"
+          className="chapter-content-box w-full flex justify-end pointer-events-none"
           style={{
             opacity: 'var(--progress-opacity, 1)',
           }}
         >
           <div
-            className="w-full lg:w-[48%] xl:w-[45%] space-y-3 sm:space-y-4 p-4 sm:p-5 rounded-2xl text-left"
+            className="w-full lg:w-[50%] xl:w-[48%] max-w-[640px] max-h-[calc(100vh-var(--safe-top)-var(--safe-bottom))] overflow-y-auto scrollbar-none space-y-2 sm:space-y-2.5 py-2 sm:py-3 px-3 sm:px-5 rounded-3xl pointer-events-auto text-left"
             onTouchStart={(e) => {
               touchStartXRef.current = e.touches[0].clientX;
             }}
@@ -1896,79 +1957,84 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
               }
             }}
           >
-            {/* Header: What We Do Framing + Sub-beat counter */}
-            <div className="flex items-center justify-between gap-3 pb-2 border-b border-white/10">
-              <div className="space-y-0.5">
-                <SplitTitle text="What We Do" size="display-m" />
-                <p className="text-xs text-slate-300">
-                  Connected SAP &amp; enterprise capabilities across Customer Experience, Core ERP, People &amp; Workforce, Procurement &amp; Supply Chain, and Data, AI &amp; BTP.
-                </p>
+            {/* Uniform Eyebrow Pill */}
+            <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full linear-pill border-[#22A9A2]/30 text-[#65DCD0] text-[11px] font-semibold tracking-[0.14em] uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shadow-[0_0_6px_#22A9A2]" />
+              <span>Enterprise Ecosystem · 25 Solutions</span>
+            </div>
+
+            {/* Title: Display L (Uniform scale across all chapters) */}
+            <SplitTitle text="What We Do" size="display-l" />
+
+            <p className="slide-desc chapter-lead text-slate-300 text-xs sm:text-sm leading-snug max-w-[48ch] font-normal">
+              Connected SAP and cloud capabilities across Customer Experience, Core ERP, People &amp; Workforce, and AI &amp; BTP.
+            </p>
+
+            {/* Domain navigation & Tablist row */}
+            <div className="flex items-center justify-between gap-2 pb-1 border-b border-white/[0.08]">
+              <div
+                role="tablist"
+                aria-label="Capability Families"
+                className="flex flex-wrap gap-1.5"
+              >
+                {CAPABILITY_FAMILIES.map((fam, idx) => {
+                  const isActive = activeFamilyIdx === idx;
+                  return (
+                    <button
+                      key={fam.id}
+                      role="tab"
+                      id={`tab-${fam.id}`}
+                      aria-selected={isActive}
+                      aria-controls={`family-panel-${fam.id}`}
+                      tabIndex={isActive ? 0 : -1}
+                      onKeyDown={(e) => handleFamilyKeyDown(e, idx)}
+                      onClick={() => handleFamilySelect(idx)}
+                      className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22A9A2] ${
+                        isActive
+                          ? 'bg-white/[0.12] text-white border shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]'
+                          : 'bg-white/[0.035] text-slate-300 hover:bg-white/[0.07] border border-transparent'
+                      }`}
+                      style={{
+                        borderColor: isActive ? fam.color : 'transparent',
+                        boxShadow: isActive ? `0 0 16px ${fam.color}35, inset 0 1px 0 rgba(255,255,255,0.2)` : undefined,
+                      }}
+                    >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${isActive ? 'shadow-[0_0_8px_currentColor]' : ''}`}
+                        style={{ backgroundColor: fam.color, color: fam.color }}
+                      />
+                      <span>{fam.name}</span>
+                    </button>
+                  );
+                })}
               </div>
 
-              <div className="flex items-center gap-1.5 shrink-0">
+              <div className="flex items-center gap-1 shrink-0">
                 <button
                   type="button"
                   aria-label="Previous capability family"
                   disabled={activeFamilyIdx === 0}
                   onClick={() => handleFamilySelect(Math.max(0, activeFamilyIdx - 1))}
-                  className="w-7 h-7 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                  className="w-6 h-6 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
                 >
-                  <ChevronLeft className="w-3.5 h-3.5" />
+                  <ChevronLeft className="w-3 h-3" />
                 </button>
-                <div className="text-xs font-sans text-slate-300 font-semibold tracking-wider px-2 py-1 rounded-full bg-white/5 border border-white/10">
-                  <span>{activeFamilyIdx + 1} / 4</span>
-                </div>
+                <span className="text-[11px] font-mono text-slate-300 font-semibold px-1.5 py-0.5 rounded bg-white/5 border border-white/10">
+                  {activeFamilyIdx + 1}/4
+                </span>
                 <button
                   type="button"
                   aria-label="Next capability family"
                   disabled={activeFamilyIdx === 3}
                   onClick={() => handleFamilySelect(Math.min(3, activeFamilyIdx + 1))}
-                  className="w-7 h-7 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                  className="w-6 h-6 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
                 >
-                  <ChevronRight className="w-3.5 h-3.5" />
+                  <ChevronRight className="w-3 h-3" />
                 </button>
               </div>
             </div>
 
-            {/* Interactive Capability Family Tabs (WAI-ARIA Tablist with Arrow Keys: Linear Precision Tabs) */}
-            <div
-              role="tablist"
-              aria-label="Capability Families"
-              className="flex flex-wrap gap-1.5 pb-2 border-b border-white/[0.08]"
-            >
-              {CAPABILITY_FAMILIES.map((fam, idx) => {
-                const isActive = activeFamilyIdx === idx;
-                return (
-                  <button
-                    key={fam.id}
-                    role="tab"
-                    id={`tab-${fam.id}`}
-                    aria-selected={isActive}
-                    aria-controls={`family-panel-${fam.id}`}
-                    tabIndex={isActive ? 0 : -1}
-                    onKeyDown={(e) => handleFamilyKeyDown(e, idx)}
-                    onClick={() => handleFamilySelect(idx)}
-                    className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22A9A2] ${
-                      isActive
-                        ? 'bg-white/[0.12] text-white border shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]'
-                        : 'bg-white/[0.035] text-slate-300 hover:bg-white/[0.07] border border-transparent'
-                    }`}
-                    style={{
-                      borderColor: isActive ? fam.color : 'transparent',
-                      boxShadow: isActive ? `0 0 16px ${fam.color}35, inset 0 1px 0 rgba(255,255,255,0.2)` : undefined,
-                    }}
-                  >
-                    <span
-                      className={`w-2 h-2 rounded-full shrink-0 ${isActive ? 'shadow-[0_0_8px_currentColor]' : ''}`}
-                      style={{ backgroundColor: fam.color, color: fam.color }}
-                    />
-                    <span>{fam.name}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Active Family Services: Focused Spotlight Card + Surrounding Dimmed Track */}
+            {/* Active Family Services: Focused Spotlight Card */}
             {CAPABILITY_FAMILIES.map((family, idx) => {
               const isCurrent = activeFamilyIdx === idx;
               const safeSvcIdx = Math.min(activeServiceIdx, family.services.length - 1);
@@ -1980,20 +2046,20 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                   id={`family-panel-${family.id}`}
                   role="tabpanel"
                   aria-labelledby={`tab-${family.id}`}
-                  className={isCurrent ? 'space-y-3 sm:space-y-4' : 'hidden'}
+                  className={isCurrent ? 'space-y-2 animate-in fade-in-50 duration-300 ease-out' : 'hidden'}
                 >
-                  {/* Focused Spotlight Card (Current large, high contrast, prominent CTA) */}
+                  {/* Focused Spotlight Card */}
                   <div
-                    className="p-4 sm:p-6 rounded-2xl border transition-all duration-300 relative overflow-hidden backdrop-blur-2xl group linear-surface-elevated"
+                    className="p-3 sm:p-3.5 rounded-2xl border transition-all duration-300 relative overflow-hidden backdrop-blur-2xl group linear-surface-elevated hover:border-white/20"
                     style={{
                       borderColor: `${family.color}80`,
                       boxShadow: `0 0 32px ${family.color}25, 0 16px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.18)`,
                     }}
                   >
-                    <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+                    <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-white/10">
                       <div className="flex items-center gap-2">
                         <span
-                          className="w-2.5 h-2.5 rounded-full shrink-0 shadow-[0_0_8px_currentColor]"
+                          className="w-2 h-2 rounded-full shrink-0 shadow-[0_0_8px_currentColor]"
                           style={{ backgroundColor: family.color, color: family.color }}
                         />
                         <span className="text-xs font-semibold uppercase tracking-wider text-[#65DCD0]">
@@ -2002,7 +2068,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                       </div>
                       {/* Sub-counter & Within-Pillar Prev/Next Arrows */}
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs text-slate-300 font-mono font-medium px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/10">
+                        <span className="text-xs text-slate-300 font-mono font-medium px-2 py-0.5 rounded-full bg-white/[0.05] border border-white/10">
                           {safeSvcIdx + 1}/{family.services.length}
                         </span>
                         <button
@@ -2010,7 +2076,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                           aria-label="Previous capability"
                           disabled={safeSvcIdx === 0}
                           onClick={() => setActiveServiceIdx((prev) => Math.max(0, prev - 1))}
-                          className="w-6 h-6 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer"
+                          className="w-5 h-5 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer"
                         >
                           <ChevronLeft className="w-3 h-3" />
                         </button>
@@ -2019,7 +2085,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                           aria-label="Next capability"
                           disabled={safeSvcIdx === family.services.length - 1}
                           onClick={() => setActiveServiceIdx((prev) => Math.min(family.services.length - 1, prev + 1))}
-                          className="w-6 h-6 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer"
+                          className="w-5 h-5 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer"
                         >
                           <ChevronRight className="w-3 h-3" />
                         </button>
@@ -2032,51 +2098,51 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                       const familyMeta = CAPABILITY_PILLAR_META[family.id];
                       return (
                         <>
-                          <div className="pt-3 space-y-2">
+                          <div className="pt-1.5 space-y-1.5">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <h3 className="text-lg sm:text-2xl font-bold text-white tracking-tight leading-snug">
+                              <h3 className="text-sm sm:text-base font-bold text-white tracking-tight leading-snug">
                                 {liveSvc?.title || activeSvc.name}
                               </h3>
                               {liveSvc?.vendor && (
-                                <span className="px-2.5 py-0.5 rounded-full bg-white/[0.08] border border-white/15 text-xs font-mono font-medium text-[#65DCD0]">
+                                <span className="px-2 py-0.5 rounded-full bg-white/[0.08] border border-white/15 text-[10px] font-mono font-medium text-[#65DCD0]">
                                   {liveSvc.vendor}
                                 </span>
                               )}
                             </div>
-                            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-normal line-clamp-2">
+                            <p className="text-xs text-slate-200 leading-snug font-normal line-clamp-2">
                               {liveSvc?.shortDescription || activeSvc.description}
                             </p>
 
-                            {/* 3 Key Enterprise Benefits from inkit_v2 */}
+                            {/* 3 Key Enterprise Benefits */}
                             {familyMeta?.benefits && familyMeta.benefits.length > 0 && (
-                              <div className="pt-1.5 space-y-1">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 pt-0.5">
                                 {familyMeta.benefits.map((b) => (
-                                  <div key={b} className="flex items-center gap-2 text-xs text-slate-300">
-                                    <Check className="w-3.5 h-3.5 text-[#54F0E4] shrink-0" />
-                                    <span>{b}</span>
+                                  <div key={b} className="flex items-center gap-1.5 text-xs text-slate-300">
+                                    <Check className="w-3 h-3 text-[#54F0E4] shrink-0" />
+                                    <span className="truncate">{b}</span>
                                   </div>
                                 ))}
                               </div>
                             )}
 
-                            {/* Featured Customer Case Study Spotlight from inkit_v2 */}
+                            {/* Featured Customer Case Study Spotlight */}
                             {familyMeta?.caseStudy && (
-                              <div className="pt-1.5">
+                              <div className="pt-0.5">
                                 <Link
                                   href={`/case-study/${familyMeta.caseStudy.slug}`}
-                                  className="group flex items-center justify-between gap-2 p-2 rounded-xl bg-white/[0.035] hover:bg-white/[0.07] border border-white/[0.08] hover:border-[#22A9A2]/40 transition-all"
+                                  className="group flex items-center justify-between gap-2 p-1.5 rounded-lg bg-white/[0.035] hover:bg-white/[0.07] border border-white/[0.08] hover:border-[#22A9A2]/40 transition-all"
                                 >
-                                  <div className="flex items-center gap-2 truncate">
-                                    <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-[#22A9A2]/15 text-[#65DCD0] font-semibold shrink-0">
+                                  <div className="flex items-center gap-1.5 truncate">
+                                    <span className="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#22A9A2]/15 text-[#65DCD0] font-semibold shrink-0">
                                       Case Study
                                     </span>
                                     <span className="text-xs text-white font-medium truncate">
                                       {familyMeta.caseStudy.client} — {familyMeta.caseStudy.title}
                                     </span>
                                   </div>
-                                  <div className="flex items-center gap-1.5 shrink-0">
+                                  <div className="flex items-center gap-1 shrink-0">
                                     {familyMeta.caseStudy.metric && (
-                                      <span className="text-[11px] font-mono text-[#54F0E4] font-bold">
+                                      <span className="text-[10px] font-mono text-[#54F0E4] font-bold">
                                         {familyMeta.caseStudy.metric}
                                       </span>
                                     )}
@@ -2087,11 +2153,11 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                             )}
 
                             {liveSvc?.integrationPillars && liveSvc.integrationPillars.length > 0 && (
-                              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                              <div className="flex flex-wrap items-center gap-1 pt-0.5">
                                 {liveSvc.integrationPillars.slice(0, 3).map((pillar) => (
                                   <span
                                     key={pillar}
-                                    className="px-2.5 py-0.5 rounded-md bg-white/[0.05] border border-white/[0.09] text-xs font-mono text-slate-300"
+                                    className="px-2 py-0.5 rounded-md bg-white/[0.05] border border-white/[0.09] text-[11px] font-mono text-slate-300"
                                   >
                                     {pillar}
                                   </span>
@@ -2100,27 +2166,32 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                             )}
                           </div>
 
-                          <div className="pt-4 flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex flex-wrap items-center gap-2.5">
+                          <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/10">
+                            <div className="flex flex-wrap items-center gap-2">
                               <Link
                                 href={activeSvc.href}
                                 data-cursor="EXPLORE"
-                                className="group inline-flex items-center gap-2 px-4.5 py-2 rounded-xl specular-primary-btn text-[#050B17] font-semibold text-xs tracking-wide cursor-pointer"
+                                className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl specular-primary-btn text-[#050B17] font-semibold text-xs tracking-wide cursor-pointer active:scale-[0.98] transition-all"
                               >
                                 <span>Explore architecture</span>
                                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                               </Link>
                               <Link
                                 href={`/contact-us?service=${encodeURIComponent(activeSlug)}`}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl specular-glass-btn text-xs font-semibold text-white cursor-pointer"
+                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl specular-glass-btn text-xs font-semibold text-white cursor-pointer active:scale-[0.98] transition-all"
                               >
                                 <span>Enquire</span>
                               </Link>
                             </div>
 
-                            <span className="text-xs text-slate-400 font-sans hidden sm:inline">
-                              Use ↑ / ↓ keys to step
-                            </span>
+                            <Link
+                              href="/services"
+                              data-cursor="VIEW"
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#21C9BE] hover:text-[#65DCD0] uppercase tracking-wider transition-colors"
+                            >
+                              <span>All services</span>
+                              <ArrowRight className="w-3 h-3" />
+                            </Link>
                           </div>
                         </>
                       );
@@ -2129,18 +2200,6 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                 </div>
               );
             })}
-
-            {/* Action Link: View all services */}
-            <div className="chapter-actions pt-2 flex items-center justify-between border-t border-white/10">
-              <Link
-                href="/services"
-                data-cursor="VIEW"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#21C9BE] hover:text-[#65DCD0] hover:underline uppercase tracking-wider transition-colors"
-              >
-                <span>View all services</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
           </div>
         </div>
       </section>
@@ -2171,28 +2230,39 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
         }}
       >
         <div
-          className="chapter-content-box w-full flex justify-start"
+          className="chapter-content-box w-full flex justify-start pointer-events-none"
           style={{
             opacity: 'var(--progress-opacity, 1)',
           }}
         >
           <div
-            className="w-full lg:w-[48%] xl:w-[45%] space-y-3.5 p-4 sm:p-6 rounded-2xl text-left"
+            className="w-full lg:w-[50%] xl:w-[48%] max-w-[640px] max-h-[calc(100vh-var(--safe-top)-var(--safe-bottom))] overflow-y-auto scrollbar-none space-y-2 sm:space-y-2.5 py-2 sm:py-3 px-3 sm:px-5 rounded-3xl pointer-events-auto text-left"
           >
-            <div className="space-y-1">
-              <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full linear-pill border-[#22A9A2]/30 text-[#65DCD0]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shadow-[0_0_6px_#22A9A2]" />
-                <span>Pre-Built Accelerators</span>
-              </div>
-              <SplitTitle text="Packaged Solutions" size="display-l" />
+            <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full linear-pill border-[#22A9A2]/30 text-[#65DCD0] text-[11px] font-semibold tracking-[0.14em] uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shadow-[0_0_6px_#22A9A2]" />
+              <span>Pre-Built Accelerators · Rapid Go-Live</span>
             </div>
 
-            <p className="slide-desc chapter-lead text-slate-300 text-xs sm:text-sm font-normal line-clamp-2">
+            <SplitTitle text="Packaged Solutions" size="display-l" />
+
+            <p className="slide-desc chapter-lead text-slate-300 text-xs sm:text-sm leading-snug max-w-[48ch] font-normal">
               SAP-certified partner packages and proprietary enterprise accelerators engineered to compress go-live timelines from months to weeks.
             </p>
 
+            {/* Rapid Delivery Highlights */}
+            <div className="chapter-item-row grid grid-cols-2 gap-1.5 pt-0.5 text-xs text-slate-300" style={{ '--item-delay': '0.12s' } as React.CSSProperties}>
+              <div className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-white/[0.035] border border-white/[0.06]">
+                <Check className="w-3 h-3 text-[#54F0E4] shrink-0" />
+                <span className="truncate">SAP-Certified Pre-Built Templates</span>
+              </div>
+              <div className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-white/[0.035] border border-white/[0.06]">
+                <Check className="w-3 h-3 text-[#38BDF8] shrink-0" />
+                <span className="truncate">Zero-Modification Clean Core</span>
+              </div>
+            </div>
+
             {/* Fast Accelerator Selector Tabs (Linear Chips) */}
-            <div className="flex flex-wrap gap-1.5 pb-1">
+            <div className="chapter-item-row flex flex-wrap gap-1.5 pb-0.5" style={{ '--item-delay': '0.16s' } as React.CSSProperties}>
               {PACKAGED_SOLUTIONS.map((pkg, idx) => {
                 const isActive = activePackagedIdx === idx;
                 return (
@@ -2200,7 +2270,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                     key={pkg.slug}
                     type="button"
                     onClick={() => setActivePackagedIdx(idx)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer ${
                       isActive
                         ? 'bg-[#22A9A2] text-[#050B17] font-bold shadow-[0_0_12px_rgba(34,169,162,0.4)]'
                         : 'linear-pill text-slate-300 hover:text-white hover:bg-white/[0.08]'
@@ -2216,10 +2286,10 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
             {(() => {
               const activePkg = PACKAGED_SOLUTIONS[activePackagedIdx] || PACKAGED_SOLUTIONS[0];
               return (
-                <div className="p-4 sm:p-5 rounded-2xl linear-surface-elevated border border-[#22A9A2]/40 shadow-[0_16px_36px_-8px_rgba(34,169,162,0.25),inset_0_1px_0_rgba(255,255,255,0.18)] space-y-3">
-                  <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
+                <div key={activePkg.slug} className="chapter-item-row p-3 sm:p-3.5 rounded-2xl linear-surface-elevated border border-[#22A9A2]/40 shadow-[0_16px_36px_-8px_rgba(34,169,162,0.25),inset_0_1px_0_rgba(255,255,255,0.18)] space-y-2 animate-in fade-in-50 duration-300 ease-out" style={{ '--item-delay': '0.22s' } as React.CSSProperties}>
+                  <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono tracking-wider px-2.5 py-0.5 rounded-full bg-[#22A9A2]/15 text-[#65DCD0] border border-[#22A9A2]/30 uppercase font-semibold">
+                      <span className="text-[10px] font-mono tracking-wider px-2 py-0.5 rounded-full bg-[#22A9A2]/15 text-[#65DCD0] border border-[#22A9A2]/30 uppercase font-semibold">
                         {activePkg.timeline}
                       </span>
                       <span className="text-xs text-slate-300 font-light hidden sm:inline">
@@ -2236,44 +2306,44 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                   </div>
 
                   <div>
-                    <h4 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                    <h4 className="text-sm sm:text-base font-bold text-white tracking-tight">
                       {activePkg.name}
                     </h4>
-                    <p className="text-xs sm:text-[13px] text-slate-200 mt-1 leading-relaxed">
+                    <p className="text-xs text-slate-200 mt-0.5 leading-snug">
                       {activePkg.tagline}
                     </p>
                   </div>
 
                   {/* 3 Quantified Telemetry Metrics */}
-                  <div className="grid grid-cols-3 gap-2 pt-1 border-t border-white/[0.08]">
+                  <div className="grid grid-cols-3 gap-1.5 pt-0.5 border-t border-white/[0.08]">
                     {activePkg.metrics.map((m) => (
                       <div
                         key={m.label}
-                        className="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-center"
+                        className="px-2 py-1 rounded-xl bg-white/[0.04] border border-white/[0.08] text-center"
                       >
-                        <span className="text-sm sm:text-base font-bold font-mono text-[#54F0E4] block">
+                        <span className="text-xs sm:text-sm font-bold font-mono text-[#54F0E4] block">
                           {m.value}
                         </span>
-                        <span className="text-[10px] text-slate-300 font-sans truncate block mt-0.5">
+                        <span className="text-[9.5px] text-slate-300 font-sans truncate block mt-0.5">
                           {m.label}
                         </span>
                       </div>
                     ))}
                   </div>
 
-                  <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/10">
-                    <div className="flex items-center gap-2.5">
+                  <div className="pt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10">
+                    <div className="flex items-center gap-2">
                       <Link
                         href={activePkg.sourceUrl}
                         data-cursor="EXPLORE"
-                        className="group inline-flex items-center gap-2 px-4 py-2 rounded-xl specular-primary-btn text-[#050B17] font-semibold text-xs tracking-wide cursor-pointer"
+                        className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl specular-primary-btn text-[#050B17] font-semibold text-xs tracking-wide cursor-pointer active:scale-[0.98] transition-all"
                       >
                         <span>View Accelerator</span>
                         <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                       </Link>
                       <Link
                         href={`/contact-us?package=${encodeURIComponent(activePkg.slug)}`}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl specular-glass-btn text-xs font-semibold text-white cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl specular-glass-btn text-xs font-semibold text-white cursor-pointer active:scale-[0.98] transition-all"
                       >
                         <span>Enquire</span>
                       </Link>
@@ -2320,37 +2390,33 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
         }}
       >
         <div
-          className="chapter-content-box w-full space-y-4"
+          className="chapter-content-box w-full max-w-6xl mx-auto max-h-[calc(100vh-var(--safe-top)-var(--safe-bottom))] overflow-y-auto scrollbar-none space-y-2 sm:space-y-2.5"
           style={{
             opacity: 'var(--progress-opacity, 1)',
           }}
         >
           <div
-            className="max-w-2xl space-y-2 p-3 sm:p-4 rounded-xl text-left"
+            className="max-w-2xl space-y-1.5 p-1 sm:p-2 text-left"
           >
             {/* Verified Accreditation Badges */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium linear-pill text-[#65DCD0]">
+              <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full linear-pill border-[#22A9A2]/30 text-[#65DCD0] text-[11px] font-semibold tracking-[0.14em] uppercase">
                 <Award className="w-3.5 h-3.5 text-[#54F0E4]" />
-                SAP Gold Partner &amp; Award Winner
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium linear-pill text-emerald-300">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                ISO 27001 Certified ISMS
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium linear-pill text-sky-300">
-                SAP PCoE &amp; Direct Vendor Status
+                <span>Accredited Excellence · ISO 27001 &amp; SAP Gold</span>
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-medium linear-pill text-sky-300">
+                SAP PCoE Partner
               </span>
             </div>
 
             <SplitTitle text="Why Choose Us?" size="display-l" />
-            <p className="slide-desc chapter-lead text-xs sm:text-sm text-slate-300 font-normal">
+            <p className="slide-desc chapter-lead text-slate-300 text-xs sm:text-sm leading-snug max-w-[48ch] font-normal">
               Experience unparalleled quality and commitment across mission-critical enterprise transformations.
             </p>
           </div>
 
           {/* Sequential Step Indicator for Chapter 5 */}
-          <div className="flex items-center justify-between pt-1">
+          <div className="flex items-center justify-between pt-0.5">
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#65DCD0] flex items-center gap-1.5 font-semibold">
               <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] animate-pulse" />
               <span>Value Pillar {activePillarIdx + 1} of 4</span>
@@ -2377,8 +2443,8 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
             </div>
           </div>
 
-          {/* 4 Architectural Value Pillar Cards with Mapped Satellite Highlights (Linear Craft) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 py-2">
+          {/* 4 Architectural Value Pillar Cards with Mapped Satellite Highlights */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 py-1">
             {/* 0: Around the Clock Support */}
             <div
               tabIndex={0}
@@ -2407,43 +2473,43 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                   window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
                 }
               }}
-              className={`chapter-item-row p-4 sm:p-5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 rounded-xl linear-surface ${
+              className={`chapter-item-row p-3 sm:p-3.5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 rounded-xl linear-surface ${
                 activePillarIdx === 0
                   ? 'border-teal-500/80 ring-1 ring-teal-500/50 shadow-[0_16px_40px_-8px_rgba(34,169,162,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] -translate-y-1 bg-white/[0.08]'
                   : 'hover:border-teal-500/50 hover:shadow-[0_16px_40px_-8px_rgba(34,169,162,0.25),inset_0_1px_0_rgba(255,255,255,0.15)] hover:-translate-y-1 opacity-85 hover:opacity-100'
               }`}
               style={{ '--item-delay': '0.04s' } as React.CSSProperties}
             >
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-teal-500/10 text-[#65DCD0] flex items-center justify-center border border-teal-500/25 shrink-0 group-hover:scale-110 group-hover:border-[#22A9A2] transition-all duration-300 shadow-sm shadow-teal-500/10">
-                    <Clock className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+                  <div className="w-8 h-8 rounded-lg bg-teal-500/10 text-[#65DCD0] flex items-center justify-center border border-teal-500/25 shrink-0 group-hover:scale-110 group-hover:border-[#22A9A2] transition-all duration-300">
+                    <Clock className="w-4 h-4 group-hover:rotate-12 transition-transform duration-300" />
                   </div>
-                  <span className="text-[10px] font-mono tracking-wider uppercase text-teal-300/90 bg-teal-500/15 px-2 py-0.5 rounded border border-teal-500/25 font-medium">
+                  <span className="text-[9.5px] font-mono tracking-wider uppercase text-teal-300/90 bg-teal-500/15 px-2 py-0.5 rounded border border-teal-500/25 font-medium">
                     24/7/365 Ops
                   </span>
                 </div>
                 <div>
-                  <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#65DCD0] transition-colors">
+                  <h4 className="chapter-row-title text-xs sm:text-sm font-semibold text-white tracking-wide group-hover:text-[#65DCD0] transition-colors">
                     Around the Clock Support
                   </h4>
-                  <p className="text-[11px] font-mono text-teal-400/80 uppercase tracking-wider mt-0.5">
+                  <p className="text-[10px] font-mono text-teal-400/80 uppercase tracking-wider mt-0.5">
                     Continuous Operations
                   </p>
                 </div>
-                <p className="text-xs text-slate-300/90 leading-relaxed font-light">
+                <p className="text-[11.5px] text-slate-300/90 leading-snug font-light line-clamp-2">
                   Continuous technical and functional operational support to safeguard critical enterprise processes.
                 </p>
               </div>
 
-              <div className="pt-3 mt-3 border-t border-white/5 space-y-1.5 text-[11px] text-slate-400">
+              <div className="pt-2 mt-2 border-t border-white/5 space-y-1 text-[11px] text-slate-400">
                 <div className="flex items-start gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-[#22A9A2] shrink-0 mt-0.5" />
-                  <span>2 GDCs (India &amp; Malaysia) + AU onshore</span>
+                  <Check className="w-3 h-3 text-[#22A9A2] shrink-0 mt-0.5" />
+                  <span className="truncate">2 GDCs (India &amp; Malaysia) + AU</span>
                 </div>
                 <div className="flex items-start gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-[#22A9A2] shrink-0 mt-0.5" />
-                  <span>Follow-the-sun L1–L3 SLA-backed coverage</span>
+                  <Check className="w-3 h-3 text-[#22A9A2] shrink-0 mt-0.5" />
+                  <span className="truncate">Follow-the-sun L1–L3 SLA coverage</span>
                 </div>
               </div>
             </div>
@@ -2476,43 +2542,43 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                   window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
                 }
               }}
-              className={`chapter-item-row p-4 sm:p-5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 rounded-xl linear-surface ${
+              className={`chapter-item-row p-3 sm:p-3.5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 rounded-xl linear-surface ${
                 activePillarIdx === 1
                   ? 'border-sky-500/80 ring-1 ring-sky-500/50 shadow-[0_16px_40px_-8px_rgba(56,189,248,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] -translate-y-1 bg-white/[0.08]'
                   : 'hover:border-blue-500/50 hover:shadow-[0_16px_40px_-8px_rgba(56,189,248,0.25),inset_0_1px_0_rgba(255,255,255,0.15)] hover:-translate-y-1 opacity-85 hover:opacity-100'
               }`}
               style={{ '--item-delay': '0.08s' } as React.CSSProperties}
             >
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-[#38BDF8] flex items-center justify-center border border-blue-500/25 shrink-0 group-hover:scale-110 group-hover:border-[#38BDF8] transition-all duration-300 shadow-sm shadow-blue-500/10">
-                    <Zap className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+                  <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-[#38BDF8] flex items-center justify-center border border-blue-500/25 shrink-0 group-hover:scale-110 group-hover:border-[#38BDF8] transition-all duration-300">
+                    <Zap className="w-4 h-4 group-hover:rotate-12 transition-transform duration-300" />
                   </div>
-                  <span className="text-[10px] font-mono tracking-wider uppercase text-sky-300/90 bg-sky-500/15 px-2 py-0.5 rounded border border-sky-500/25 font-medium">
+                  <span className="text-[9.5px] font-mono tracking-wider uppercase text-sky-300/90 bg-sky-500/15 px-2 py-0.5 rounded border border-sky-500/25 font-medium">
                     30+ Accelerators
                   </span>
                 </div>
                 <div>
-                  <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#38BDF8] transition-colors">
+                  <h4 className="chapter-row-title text-xs sm:text-sm font-semibold text-white tracking-wide group-hover:text-[#38BDF8] transition-colors">
                     Swift Implementation
                   </h4>
-                  <p className="text-[11px] font-mono text-sky-400/80 uppercase tracking-wider mt-0.5">
+                  <p className="text-[10px] font-mono text-sky-400/80 uppercase tracking-wider mt-0.5">
                     Agile Accelerators
                   </p>
                 </div>
-                <p className="text-xs text-slate-300/90 leading-relaxed font-light">
+                <p className="text-[11.5px] text-slate-300/90 leading-snug font-light line-clamp-2">
                   Agile implementation methodologies and pre-configured accelerators to ensure rapid time-to-value.
                 </p>
               </div>
 
-              <div className="pt-3 mt-3 border-t border-white/5 space-y-1.5 text-[11px] text-slate-400">
+              <div className="pt-2 mt-2 border-t border-white/5 space-y-1 text-[11px] text-slate-400">
                 <div className="flex items-start gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-[#38BDF8] shrink-0 mt-0.5" />
-                  <span>HR Imprint &amp; Peoplesoft Test Framework</span>
+                  <Check className="w-3 h-3 text-[#38BDF8] shrink-0 mt-0.5" />
+                  <span className="truncate">HR Imprint &amp; PTF Automation</span>
                 </div>
                 <div className="flex items-start gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-[#38BDF8] shrink-0 mt-0.5" />
-                  <span>Fast-track pathways for S/4HANA &amp; BTP</span>
+                  <Check className="w-3 h-3 text-[#38BDF8] shrink-0 mt-0.5" />
+                  <span className="truncate">Fast-track S/4HANA &amp; BTP</span>
                 </div>
               </div>
             </div>
@@ -2545,43 +2611,43 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                   window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
                 }
               }}
-              className={`chapter-item-row p-4 sm:p-5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 rounded-xl linear-surface ${
+              className={`chapter-item-row p-3 sm:p-3.5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 rounded-xl linear-surface ${
                 activePillarIdx === 2
                   ? 'border-amber-500/80 ring-1 ring-amber-500/50 shadow-[0_16px_40px_-8px_rgba(255,181,71,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] -translate-y-1 bg-white/[0.08]'
                   : 'hover:border-amber-500/50 hover:shadow-[0_16px_40px_-8px_rgba(255,181,71,0.25),inset_0_1px_0_rgba(255,255,255,0.15)] hover:-translate-y-1 opacity-85 hover:opacity-100'
               }`}
               style={{ '--item-delay': '0.12s' } as React.CSSProperties}
             >
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-[#FFB547] flex items-center justify-center border border-amber-500/25 shrink-0 group-hover:scale-110 group-hover:border-[#FFB547] transition-all duration-300 shadow-sm shadow-amber-500/10">
-                    <TrendingUp className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+                  <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-[#FFB547] flex items-center justify-center border border-amber-500/25 shrink-0 group-hover:scale-110 group-hover:border-[#FFB547] transition-all duration-300">
+                    <TrendingUp className="w-4 h-4 group-hover:rotate-12 transition-transform duration-300" />
                   </div>
-                  <span className="text-[10px] font-mono tracking-wider uppercase text-amber-300/90 bg-amber-500/15 px-2 py-0.5 rounded border border-amber-500/25 font-medium">
+                  <span className="text-[9.5px] font-mono tracking-wider uppercase text-amber-300/90 bg-amber-500/15 px-2 py-0.5 rounded border border-amber-500/25 font-medium">
                     Clean Core &amp; ALM
                   </span>
                 </div>
                 <div>
-                  <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#FFB547] transition-colors">
+                  <h4 className="chapter-row-title text-xs sm:text-sm font-semibold text-white tracking-wide group-hover:text-[#FFB547] transition-colors">
                     ROI Driven Strategy
                   </h4>
-                  <p className="text-[11px] font-mono text-amber-400/80 uppercase tracking-wider mt-0.5">
+                  <p className="text-[10px] font-mono text-amber-400/80 uppercase tracking-wider mt-0.5">
                     TCO Reduction
                   </p>
                 </div>
-                <p className="text-xs text-slate-300/90 leading-relaxed font-light">
+                <p className="text-[11.5px] text-slate-300/90 leading-snug font-light line-clamp-2">
                   Measurable business outcomes focused on total cost of ownership reduction and operational efficiency.
                 </p>
               </div>
 
-              <div className="pt-3 mt-3 border-t border-white/5 space-y-1.5 text-[11px] text-slate-400">
+              <div className="pt-2 mt-2 border-t border-white/5 space-y-1 text-[11px] text-slate-400">
                 <div className="flex items-start gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-[#FFB547] shrink-0 mt-0.5" />
-                  <span>Demonstrated TCO reduction across 50+ clients</span>
+                  <Check className="w-3 h-3 text-[#FFB547] shrink-0 mt-0.5" />
+                  <span className="truncate">TCO reduction across 50+ clients</span>
                 </div>
                 <div className="flex items-start gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-[#FFB547] shrink-0 mt-0.5" />
-                  <span>Clean Core architecture for agility</span>
+                  <Check className="w-3 h-3 text-[#FFB547] shrink-0 mt-0.5" />
+                  <span className="truncate">Clean Core architecture for agility</span>
                 </div>
               </div>
             </div>
@@ -2614,50 +2680,50 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                   window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
                 }
               }}
-              className={`chapter-item-row p-4 sm:p-5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 rounded-xl linear-surface ${
+              className={`chapter-item-row p-3 sm:p-3.5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 rounded-xl linear-surface ${
                 activePillarIdx === 3
                   ? 'border-violet-500/80 ring-1 ring-violet-500/50 shadow-[0_16px_40px_-8px_rgba(155,107,255,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] -translate-y-1 bg-white/[0.08]'
                   : 'hover:border-violet-500/50 hover:shadow-[0_16px_40px_-8px_rgba(155,107,255,0.25),inset_0_1px_0_rgba(255,255,255,0.15)] hover:-translate-y-1 opacity-85 hover:opacity-100'
               }`}
               style={{ '--item-delay': '0.16s' } as React.CSSProperties}
             >
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-[#9B6BFF] flex items-center justify-center border border-violet-500/25 shrink-0 group-hover:scale-110 group-hover:border-[#9B6BFF] transition-all duration-300 shadow-sm shadow-violet-500/10">
-                    <Users2 className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+                  <div className="w-8 h-8 rounded-lg bg-violet-500/10 text-[#9B6BFF] flex items-center justify-center border border-violet-500/25 shrink-0 group-hover:scale-110 group-hover:border-[#9B6BFF] transition-all duration-300">
+                    <Users2 className="w-4 h-4 group-hover:rotate-12 transition-transform duration-300" />
                   </div>
-                  <span className="text-[10px] font-mono tracking-wider uppercase text-purple-300/90 bg-purple-500/15 px-2 py-0.5 rounded border border-purple-500/25 font-medium">
+                  <span className="text-[9.5px] font-mono tracking-wider uppercase text-purple-300/90 bg-purple-500/15 px-2 py-0.5 rounded border border-purple-500/25 font-medium">
                     Award Winner
                   </span>
                 </div>
                 <div>
-                  <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#9B6BFF] transition-colors">
+                  <h4 className="chapter-row-title text-xs sm:text-sm font-semibold text-white tracking-wide group-hover:text-[#9B6BFF] transition-colors">
                     Customer Driven Focus
                   </h4>
-                  <p className="text-[11px] font-mono text-purple-400/80 uppercase tracking-wider mt-0.5">
+                  <p className="text-[10px] font-mono text-purple-400/80 uppercase tracking-wider mt-0.5">
                     Embedded Culture
                   </p>
                 </div>
-                <p className="text-xs text-slate-300/90 leading-relaxed font-light">
+                <p className="text-[11.5px] text-slate-300/90 leading-snug font-light line-clamp-2">
                   Dedicated collaborative consulting culture embedding our experts directly into client transformation teams.
                 </p>
               </div>
 
-              <div className="pt-3 mt-3 border-t border-white/5 space-y-1.5 text-[11px] text-slate-400">
+              <div className="pt-2 mt-2 border-t border-white/5 space-y-1 text-[11px] text-slate-400">
                 <div className="flex items-start gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-[#9B6BFF] shrink-0 mt-0.5" />
-                  <span>Winner: SAP ANZ Partner Maturity Award 2025</span>
+                  <Check className="w-3 h-3 text-[#9B6BFF] shrink-0 mt-0.5" />
+                  <span className="truncate">SAP ANZ Partner Maturity Award</span>
                 </div>
                 <div className="flex items-start gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-[#9B6BFF] shrink-0 mt-0.5" />
-                  <span>SAP Direct Vendor &amp; PCoE Certified Partner</span>
+                  <Check className="w-3 h-3 text-[#9B6BFF] shrink-0 mt-0.5" />
+                  <span className="truncate">SAP Direct Vendor &amp; PCoE Certified</span>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Delivery Governance Footer Strip */}
-          <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 text-xs text-slate-400">
+          <div className="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 text-xs text-slate-400">
             <span className="inline-flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2]" />
               <span>SAP Activate Framework · ISO/IEC 27001:2022 ISMS · Clean-Core Architecture</span>
@@ -2699,23 +2765,24 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
         }}
       >
         <div
-          className="chapter-content-box w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch"
+          className="chapter-content-box w-full max-w-6xl mx-auto max-h-[calc(100vh-var(--safe-top)-var(--safe-bottom))] overflow-y-auto scrollbar-none grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 items-stretch"
           style={{
             opacity: 'var(--progress-opacity, 1)',
           }}
         >
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-4 p-5 sm:p-6 rounded-2xl border border-white/10 linear-surface-elevated">
-            <div className="space-y-2">
-              <p className="chapter-eyebrow text-[#21C9BE]">
-                we deliver proof of value solutions
-              </p>
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-2.5 p-3.5 sm:p-4 rounded-2xl border border-white/10 linear-surface-elevated">
+            <div className="space-y-1.5">
+              <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full linear-pill border-[#22A9A2]/30 text-[#65DCD0] text-[11px] font-semibold tracking-[0.14em] uppercase">
+                <Sparkles className="w-3.5 h-3.5 text-[#54F0E4]" />
+                <span>Verified Enterprise Proof</span>
+              </div>
               <SplitTitle text="The Inside Scoop" size="display-l" />
-              <p className="chapter-row-desc text-slate-300 text-xs sm:text-sm">
-                Verified client testimonials, case studies &amp; technical insights
+              <p className="slide-desc chapter-lead text-slate-300 text-xs sm:text-sm leading-snug font-normal">
+                Verified client testimonials, case studies, and enterprise technical insights.
               </p>
 
               <div
-                className="inline-flex items-center gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/10 pt-1"
+                className="inline-flex items-center gap-1 p-0.5 rounded-xl bg-white/[0.04] border border-white/10 pt-0.5"
                 role="tablist"
                 aria-label="Proof showcase view"
               >
@@ -2732,9 +2799,9 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                     role="tab"
                     aria-selected={activeProofTab === tab.id}
                     onClick={() => setActiveProofTab(tab.id)}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer ${
                       activeProofTab === tab.id
-                        ? 'bg-[#22A9A2] text-[#050B17]'
+                        ? 'bg-[#22A9A2] text-[#050B17] shadow-[0_0_12px_rgba(34,169,162,0.4)]'
                         : 'text-slate-300 hover:text-white hover:bg-white/[0.06]'
                     }`}
                   >
@@ -2759,7 +2826,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
           {activeProofTab === 'cases' && (
             <div
               data-surface="true"
-              className="chapter-item-row lg:col-span-7 linear-surface-elevated p-5 sm:p-6 rounded-2xl border border-white/10 flex flex-col justify-between space-y-3.5"
+              className="chapter-item-row lg:col-span-7 linear-surface-elevated p-5 sm:p-6 rounded-2xl border border-white/10 flex flex-col justify-between space-y-3.5 animate-in fade-in-50 duration-300 ease-out"
               style={{ '--item-delay': '0.15s' } as React.CSSProperties}
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-2.5">
@@ -3002,18 +3069,18 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
         }}
       >
         <div
-          className="chapter-content-box w-full max-w-6xl mx-auto space-y-4 sm:space-y-5"
+          className="chapter-content-box w-full max-w-6xl mx-auto max-h-[calc(100vh-var(--safe-top)-var(--safe-bottom))] overflow-y-auto scrollbar-none space-y-2.5 sm:space-y-3"
           style={{
             opacity: 'var(--progress-opacity, 1)',
           }}
         >
           {/* Header Row: Title & Pause Toggle (No eyebrow, no Ch6 proof line §4.3) */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 max-w-full">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 max-w-full">
             <div
               className="max-w-xl space-y-1"
             >
               <SplitTitle text="Our clients" size="display-l" />
-              <p className="slide-desc chapter-lead text-slate-300 text-sm sm:text-base">
+              <p className="slide-desc chapter-lead text-slate-300 text-xs sm:text-sm leading-snug max-w-[48ch] font-normal">
                 Trusted by enterprise leaders across Australia, New Zealand, and global markets.
               </p>
             </div>
@@ -3025,7 +3092,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                 onClick={() => setMarqueePaused((prev) => !prev)}
                 aria-label={marqueePaused ? 'Resume client marquee motion' : 'Pause client marquee motion'}
                 title={marqueePaused ? 'Resume marquee' : 'Pause marquee'}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-sans text-slate-300 hover:text-white hover:border-[#22A9A2] transition-colors cursor-pointer"
+                className="apple-glass-btn inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-sans text-slate-300 hover:text-white transition-all cursor-pointer"
               >
                 {marqueePaused ? <Play className="w-3.5 h-3.5 text-[#65DCD0]" /> : <Pause className="w-3.5 h-3.5" />}
                 <span>{marqueePaused ? 'Resume motion' : 'Pause motion'}</span>
@@ -3034,7 +3101,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
           </div>
 
           {/* Two Opposing Full-Bleed Marquees with Drag Inertia (§4.3) */}
-          <div className="space-y-3 py-1">
+          <div className="space-y-2 py-0.5">
             <DraggableMarquee
               clients={CLIENTS_ROW_1}
               direction="left"
@@ -3159,34 +3226,34 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
         }}
       >
         <div
-          className="chapter-content-box w-full flex justify-end"
+          className="chapter-content-box w-full flex justify-end pointer-events-none"
           style={{
             opacity: 'var(--progress-opacity, 1)',
           }}
         >
           <div
-            className="w-full lg:w-[48%] xl:w-[45%] space-y-3.5 sm:space-y-4 p-5 sm:p-6 rounded-2xl text-left linear-surface-elevated border border-white/10"
+            className="w-full lg:w-[50%] xl:w-[48%] max-w-[640px] max-h-[calc(100vh-var(--safe-top)-var(--safe-bottom))] overflow-y-auto scrollbar-none space-y-2 sm:space-y-2.5 py-2 sm:py-3 px-3 sm:px-5 rounded-3xl pointer-events-auto text-left"
           >
-            <div className="space-y-1">
-              <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full linear-pill border-[#22A9A2]/30 text-[#65DCD0]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shadow-[0_0_6px_#22A9A2]" />
-                <span>Next Steps · Direct Architect Access</span>
-              </div>
-              <SplitTitle text="Experience Premium and Personalised Consultations" mobileText="Personalised Consultations" size="display-m" />
+            <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full linear-pill border-[#22A9A2]/30 text-[#65DCD0] text-[11px] font-semibold tracking-[0.14em] uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shadow-[0_0_6px_#22A9A2]" />
+              <span>Next Steps · Direct Architect Access</span>
             </div>
 
-            <p className="slide-desc chapter-lead leading-relaxed text-slate-300 text-xs sm:text-sm">
+            {/* Title: Display L (Uniform scale across all chapters) */}
+            <SplitTitle text="Experience Personalised Consultations" mobileText="Personalised Consultations" size="display-l" />
+
+            <p className="slide-desc chapter-lead text-slate-300 text-xs sm:text-sm leading-snug max-w-[48ch] font-normal">
               Architecture-first advice and tailored enterprise roadmaps backed by SAP Gold &amp; PCOE and ISO/IEC 27001:2022 governance.
             </p>
 
-            {/* Linear Enterprise Trust & Delivery Strip */}
-            <div className="grid grid-cols-3 gap-2">
+            {/* Linear Enterprise Trust & Delivery Strip with Apple Micro-Interactions */}
+            <div className="chapter-item-row grid grid-cols-3 gap-1.5" style={{ '--item-delay': '0.14s' } as React.CSSProperties}>
               {DELIVERY_PILLARS.map((pillar) => {
                 const Icon = pillar.icon;
                 return (
                   <div
                     key={pillar.label}
-                    className={`rounded-xl linear-surface p-2.5 transition-colors border border-white/[0.06] ${pillar.borderHover}`}
+                    className={`rounded-xl linear-surface p-2 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02] border border-white/[0.06] ${pillar.borderHover}`}
                   >
                     <div className="flex items-center gap-1.5">
                       <Icon className={`w-3.5 h-3.5 ${pillar.accent}`} />
@@ -3194,7 +3261,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                         {pillar.label}
                       </span>
                     </div>
-                    <p className="mt-1 text-[11px] font-medium text-white truncate">
+                    <p className="mt-0.5 text-[10.5px] font-medium text-white truncate">
                       {pillar.value}
                     </p>
                   </div>
@@ -3203,12 +3270,12 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
             </div>
 
             {/* Interactive Transformation Focus Selector Chips */}
-            <div className="space-y-1.5 pt-0.5">
+            <div className="chapter-item-row space-y-1 pt-0.5" style={{ '--item-delay': '0.22s' } as React.CSSProperties}>
               <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
                 <span className="text-[#65DCD0] uppercase tracking-wider">Transformation Focus:</span>
                 <span className="text-slate-500 hidden sm:inline">Tailors consultation agenda</span>
               </div>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1">
                 {TRANSFORMATION_TOPICS.map((topic) => {
                   const isSelected = consultationDomain === topic;
                   return (
@@ -3216,7 +3283,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                       key={topic}
                       type="button"
                       onClick={() => setConsultationDomain(topic)}
-                      className={`px-2.5 py-1 rounded-full text-xs font-mono transition-all cursor-pointer ${
+                      className={`px-2 py-0.5 rounded-full text-[11px] font-mono transition-all duration-200 cursor-pointer ${
                         isSelected
                           ? 'bg-[#22A9A2]/25 text-[#65DCD0] border border-[#22A9A2] shadow-[0_0_10px_rgba(34,169,162,0.3)]'
                           : 'linear-pill text-slate-300 hover:text-white hover:border-white/20'
@@ -3230,26 +3297,26 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
             </div>
 
             {/* Global Delivery Hubs & Headquarters */}
-            <div className="flex items-center gap-2 text-xs text-slate-300 pt-1 border-t border-white/10">
+            <div className="flex items-center gap-2 text-xs text-slate-300 pt-0.5 border-t border-white/10">
               <MapPin className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
-              <span className="truncate">{initialData?.siteConfig?.address || 'Melbourne (HQ) · Adelaide · Kuala Lumpur · Dubai · Riyadh · India · US'}</span>
+              <span className="truncate text-[11.5px]">{initialData?.siteConfig?.address || 'Melbourne (HQ) · Adelaide · Kuala Lumpur · Dubai · Riyadh · India · US'}</span>
             </div>
 
             {/* Quick Links Row (Email, Phone, LinkedIn) */}
-            <div className="grid grid-cols-3 gap-2">
+            <div className="chapter-item-row grid grid-cols-3 gap-1.5" style={{ '--item-delay': '0.26s' } as React.CSSProperties}>
               <button
                 type="button"
                 onClick={handleCopyEmail}
                 data-cursor="VIEW"
                 aria-label="Copy email address"
-                className="flex items-center gap-2 p-2 rounded-xl linear-surface hover:border-[#22A9A2]/40 transition-all text-left cursor-pointer group"
+                className="flex items-center gap-1.5 p-1.5 rounded-xl linear-surface hover:border-[#22A9A2]/40 transition-all duration-200 text-left cursor-pointer group hover:scale-[1.02] active:scale-[0.98]"
               >
-                <div className="w-6 h-6 rounded-md bg-[#22A9A2]/20 text-[#65DCD0] flex items-center justify-center shrink-0 border border-[#22A9A2]/30 group-hover:scale-105 transition-transform">
+                <div className="w-5 h-5 rounded-md bg-[#22A9A2]/20 text-[#65DCD0] flex items-center justify-center shrink-0 border border-[#22A9A2]/30 group-hover:scale-105 transition-transform">
                   {copiedEmail ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                 </div>
                 <div className="truncate">
-                  <div className="text-[9px] text-slate-400 uppercase font-mono">Email</div>
-                  <div className="text-[11px] text-white font-medium truncate">info@inkitsolutions.com.au</div>
+                  <div className="text-[8.5px] text-slate-400 uppercase font-mono">Email</div>
+                  <div className="text-[10.5px] text-white font-medium truncate">info@inkitsolutions.com.au</div>
                 </div>
               </button>
 
@@ -3257,14 +3324,14 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                 href="tel:+61423297917"
                 data-cursor="OPEN"
                 aria-label="Call INK IT Solutions"
-                className="flex items-center gap-2 p-2 rounded-xl linear-surface hover:border-[#38BDF8]/40 transition-all text-left group"
+                className="flex items-center gap-1.5 p-1.5 rounded-xl linear-surface hover:border-[#38BDF8]/40 transition-all duration-200 text-left group hover:scale-[1.02] active:scale-[0.98]"
               >
-                <div className="w-6 h-6 rounded-md bg-[#38BDF8]/20 text-[#38BDF8] flex items-center justify-center shrink-0 border border-[#38BDF8]/30 group-hover:scale-105 transition-transform">
+                <div className="w-5 h-5 rounded-md bg-[#38BDF8]/20 text-[#38BDF8] flex items-center justify-center shrink-0 border border-[#38BDF8]/30 group-hover:scale-105 transition-transform">
                   <Phone className="w-3 h-3" />
                 </div>
                 <div className="truncate">
-                  <div className="text-[9px] text-slate-400 uppercase font-mono">Phone</div>
-                  <div className="text-[11px] text-white font-medium truncate">04 23297917</div>
+                  <div className="text-[8.5px] text-slate-400 uppercase font-mono">Phone</div>
+                  <div className="text-[10.5px] text-white font-medium truncate">04 23297917</div>
                 </div>
               </a>
 
@@ -3274,20 +3341,20 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                 rel="noopener noreferrer"
                 data-cursor="OPEN"
                 aria-label="Visit LinkedIn profile"
-                className="flex items-center gap-2 p-2 rounded-xl linear-surface hover:border-[#9B6BFF]/40 transition-all text-left group"
+                className="flex items-center gap-1.5 p-1.5 rounded-xl linear-surface hover:border-[#9B6BFF]/40 transition-all duration-200 text-left group hover:scale-[1.02] active:scale-[0.98]"
               >
-                <div className="w-6 h-6 rounded-md bg-[#9B6BFF]/20 text-[#9B6BFF] flex items-center justify-center shrink-0 border border-[#9B6BFF]/30 group-hover:scale-105 transition-transform">
+                <div className="w-5 h-5 rounded-md bg-[#9B6BFF]/20 text-[#9B6BFF] flex items-center justify-center shrink-0 border border-[#9B6BFF]/30 group-hover:scale-105 transition-transform">
                   <LinkedinIcon className="w-3 h-3" />
                 </div>
                 <div className="truncate">
-                  <div className="text-[9px] text-slate-400 uppercase font-mono">LinkedIn</div>
-                  <div className="text-[11px] text-white font-medium truncate">Connect</div>
+                  <div className="text-[8.5px] text-slate-400 uppercase font-mono">LinkedIn</div>
+                  <div className="text-[10.5px] text-white font-medium truncate">Connect</div>
                 </div>
               </a>
             </div>
 
             {/* Specular Action Buttons */}
-            <div className="chapter-actions pt-1 flex flex-wrap items-center gap-3">
+            <div className="chapter-actions pt-0.5 flex flex-wrap items-center gap-2.5">
               <Link
                 href={`/contact-us?topic=${encodeURIComponent(consultationDomain)}`}
                 data-cursor="EXPLORE"
@@ -3297,14 +3364,14 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                 onMouseLeave={() => {
                   scrollDirector.setSatellitesNudged(false);
                 }}
-                className="magnetic-cta group inline-flex items-center gap-2 h-[44px] px-5 rounded-full specular-primary-btn text-[#04201E] font-semibold text-xs sm:text-sm tracking-normal cursor-pointer"
+                className="magnetic-cta group inline-flex items-center gap-2 h-[40px] sm:h-[44px] px-4.5 rounded-full specular-primary-btn text-[#04201E] font-semibold text-xs sm:text-sm tracking-normal cursor-pointer active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
               >
                 <span>Start Project Enquiry</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link
                 href={`/contact-us?mode=consultation&topic=${encodeURIComponent(consultationDomain)}`}
-                className="inline-flex items-center gap-1.5 h-[44px] px-4 rounded-full specular-glass-btn text-xs sm:text-sm font-semibold text-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-[40px] sm:h-[44px] px-4 rounded-full specular-glass-btn text-xs sm:text-sm font-semibold text-white cursor-pointer active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
               >
                 <span>Book Consultation</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-slate-300" />

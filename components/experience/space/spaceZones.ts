@@ -25,7 +25,7 @@ export const SPACE_ZONE_CONFIGS: SpaceZoneConfig[] = [
     stars: 1.0,
     cometsPerMin: 2,
     asteroids: 0.4,
-    galaxy: 0.45, // Celestial galaxy haze framing the upper-right sky behind Orion
+    galaxy: 0.0, // Galaxy removed per user request
     constellation: 'orion',
   },
   // Chapter 2: Welcome (About) — Ursa Major (Big Dipper Milestones)
@@ -69,7 +69,7 @@ export const SPACE_ZONE_CONFIGS: SpaceZoneConfig[] = [
     stars: 1.0,
     cometsPerMin: 1,
     asteroids: 0.3,
-    galaxy: 0.6,
+    galaxy: 0.0,
     constellation: 'leo',
   },
   // Chapter 6: Proof (Testimonials) — Canis Major with Sirius

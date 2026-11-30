@@ -1,18 +1,20 @@
 import { Suspense } from 'react';
-import { connection } from 'next/server';
 import { ExperienceRoot } from '@/components/experience/ExperienceRoot';
+import { ExperienceFallback } from '@/components/experience/ExperienceFallback';
 import { getHomepageData } from '@/lib/content';
 
-async function HomepageWithLiveData() {
-  await connection();
+export const instant = false;
+
+async function ExperienceLoader() {
   const initialData = await getHomepageData();
   return <ExperienceRoot initialData={initialData} />;
 }
 
 export default function HomePage() {
   return (
-    <Suspense fallback={<ExperienceRoot />}>
-      <HomepageWithLiveData />
+    <Suspense fallback={<ExperienceFallback />}>
+      <ExperienceLoader />
     </Suspense>
   );
 }
+
