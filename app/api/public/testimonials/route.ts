@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getPublishedTestimonials } from '@/lib/content';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET(req: NextRequest) {
   try {
     const featured = req.nextUrl.searchParams.get('featured') === 'true';

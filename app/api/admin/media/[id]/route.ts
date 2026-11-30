@@ -5,6 +5,8 @@ import { AdminRole } from '@prisma/client';
 import fs from 'node:fs';
 import path from 'node:path';
 
+export const dynamic = 'force-dynamic';
+
 export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getAdminSessionFromCookies();
   if (!session || !roleHasPermission(session.user.role, [AdminRole.CONTENT_ADMIN])) {
