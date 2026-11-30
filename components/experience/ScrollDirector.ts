@@ -284,8 +284,8 @@ class ScrollDirectorClass {
           this.state.targetScroll = anim.targetScroll;
           this.programmaticAnim = null;
         } else {
-          // easeInOutCubic
-          const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          // Quintic C2 easeInOut matching stage smootherstep
+          const ease = p < 0.5 ? 16 * Math.pow(p, 5) : 1 - Math.pow(-2 * p + 2, 5) / 2;
           this.state.targetScroll = anim.startScroll + (anim.targetScroll - anim.startScroll) * ease;
         }
         const max = getMaxScroll();
@@ -300,12 +300,12 @@ class ScrollDirectorClass {
       if (!this.hasReducedMotion && !isScreenshot) {
         const prevScroll = this.state.currentScroll;
 
-        // One smoothing stage: smoothDamp with smoothTime = 0.32s
+        // One smoothing stage: smoothDamp with smoothTime = 0.28s for crisp trackpad response
         this.state.currentScroll = smoothDamp(
           this.state.currentScroll,
           this.state.targetScroll,
           this.scrollVelocityRef,
-          0.32,
+          0.28,
           Infinity,
           clampedDt
         );

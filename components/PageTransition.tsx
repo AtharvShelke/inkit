@@ -11,11 +11,20 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (getReducedMotion() || !pageWrapperRef.current) return;
-    gsap.fromTo(
-      pageWrapperRef.current,
-      { opacity: 0.94 },
-      { opacity: 1, duration: 0.2, ease: 'power2.out' }
-    );
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        pageWrapperRef.current,
+        { opacity: 0.86, y: 6 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.36,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        }
+      );
+    }, pageWrapperRef);
+    return () => ctx.revert();
   }, [pathname]);
 
   return (

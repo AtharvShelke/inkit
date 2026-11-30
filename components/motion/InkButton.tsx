@@ -3,7 +3,7 @@
 import React, { useRef, useState, useCallback } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
-import { GSAP_EASE, getReducedMotion } from '@/lib/motion';
+import { getReducedMotion } from '@/lib/motion';
 
 export interface InkButtonProps {
   href?: string;
@@ -70,8 +70,8 @@ export function InkButton({
     gsap.to(buttonRef.current, {
       x: 0,
       y: 0,
-      duration: 0.65,
-      ease: GSAP_EASE.elastic,
+      duration: 0.45,
+      ease: 'power3.out',
       overwrite: 'auto',
     });
   }, []);
@@ -95,15 +95,15 @@ export function InkButton({
 
   // Base styling per variant
   const baseClasses =
-    'relative inline-flex items-center justify-center select-none overflow-hidden rounded-full font-medium transition-colors duration-200 cursor-pointer min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2';
+    'relative inline-flex items-center justify-center select-none overflow-hidden rounded-full font-medium transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] cursor-pointer min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2';
 
   const variantClasses = {
     primary:
-      'bg-[#22A9A2] hover:bg-[#1C8F89] text-white shadow-[0_0_24px_rgba(34,169,162,0.30)] hover:shadow-[0_0_32px_rgba(34,169,162,0.48)] border-t border-white/25',
+      'bg-gradient-to-b from-[#24BEB6] to-[#1A948E] hover:from-[#29CFC7] hover:to-[#1EA59E] text-[#041817] font-semibold border border-[#65DCD0]/35 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.32),0_4px_20px_rgba(34,169,162,0.28)] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.42),0_8px_28px_rgba(34,169,162,0.42)]',
     secondary:
-      'bg-white/[0.04] hover:bg-white/[0.08] text-[#F4F7F6] border border-white/12 hover:border-[#22A9A2]/60 shadow-[0_0_20px_rgba(255,255,255,0.03)] backdrop-blur-md',
+      'bg-white/[0.045] hover:bg-white/[0.09] text-[#F4F7FA] border border-white/[0.12] hover:border-[#22A9A2]/55 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_4px_16px_rgba(0,0,0,0.35)] backdrop-blur-xl',
     outline:
-      'bg-transparent hover:bg-white/[0.06] text-[#F4F7FA] border border-white/15 hover:border-[#22A9A2]/60 shadow-xs backdrop-blur-md',
+      'bg-white/[0.02] hover:bg-white/[0.07] text-[#F4F7FA] border border-white/15 hover:border-[#22A9A2]/60 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-xl',
     ghost:
       'bg-transparent hover:bg-white/[0.06] text-slate-300 hover:text-white',
   }[variant];

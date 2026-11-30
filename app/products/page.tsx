@@ -60,7 +60,7 @@ export default function ProductsPage() {
               <div className="pt-1 flex flex-wrap items-center gap-2.5">
                 <Link
                   href="#consultation"
-                  className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-semibold text-xs shadow-[0_0_20px_rgba(34,169,162,0.3)] transition-all cursor-pointer"
+                  className="apple-cta-primary inline-flex items-center gap-2 h-10 px-5 rounded-full text-[#041817] font-semibold text-xs cursor-pointer"
                 >
                   <span>Schedule a ChatInk Demo</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -68,7 +68,7 @@ export default function ProductsPage() {
 
                 <Link
                   href="/docs/chatink"
-                  className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border border-white/15 hover:border-white/30 bg-white/[0.03] hover:bg-white/[0.06] text-[#54F0E4] hover:text-white font-medium text-xs transition-all cursor-pointer"
+                  className="apple-cta-secondary inline-flex items-center gap-2 h-10 px-4 rounded-full text-[#54F0E4] hover:text-white font-medium text-xs cursor-pointer"
                 >
                   <span>Product Documentation</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#54F0E4]" />
@@ -78,7 +78,7 @@ export default function ProductsPage() {
                   href={chatink.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border border-white/15 hover:border-white/30 bg-white/[0.03] hover:bg-white/[0.06] text-white font-medium text-xs transition-all cursor-pointer"
+                  className="apple-cta-secondary inline-flex items-center gap-2 h-10 px-4 rounded-full text-white font-medium text-xs cursor-pointer"
                 >
                   <span>View on SAP Partner Profile</span>
                   <ExternalLink className="w-3.5 h-3.5 text-slate-400" />

@@ -1,8 +1,10 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { motion, AnimatePresence } from 'motion/react';
+import { MOTION } from '@/lib/motion';
 import {
   ArrowRight,
   ChevronLeft,
@@ -30,8 +32,9 @@ function LinkedinIcon({ className }: { className?: string }) {
     </svg>
   );
 }
-import { scrollDirector, CHAPTER_TITLES, CHAPTER_STARTS } from './ScrollDirector';
+import { scrollDirector, CHAPTER_TITLES, CHAPTER_STARTS, CHAPTER_RAIL_NAMES } from './ScrollDirector';
 import { SplitTitle } from './SplitTitle';
+import { handleSpotlightMove } from '@/lib/spotlight';
 import { CAPABILITY_FAMILIES } from '@/data/capabilityFamilies';
 import { TESTIMONIALS } from '@/data/testimonials';
 import { MILESTONES } from '@/data/milestones';
@@ -47,12 +50,10 @@ const CHAPTER_RANGES = CHAPTER_STARTS.map((start, i) => ({
 }));
 
 const StatTiles = React.memo(function StatTiles({ active }: { active: boolean }) {
-  const [counts, setCounts] = useState({
-    consultants: 300,
-    packaged: 30,
-    pocs: 45,
-    clients: 50,
-  });
+  const consultantsRef = useRef<HTMLDivElement>(null);
+  const packagedRef = useRef<HTMLDivElement>(null);
+  const pocsRef = useRef<HTMLDivElement>(null);
+  const clientsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!active) return;
@@ -60,6 +61,10 @@ const StatTiles = React.memo(function StatTiles({ active }: { active: boolean })
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (isReduced) {
+      if (consultantsRef.current) consultantsRef.current.textContent = '300';
+      if (packagedRef.current) packagedRef.current.textContent = '30+';
+      if (pocsRef.current) pocsRef.current.textContent = '45';
+      if (clientsRef.current) clientsRef.current.textContent = '50+';
       return;
     }
 
@@ -72,12 +77,10 @@ const StatTiles = React.memo(function StatTiles({ active }: { active: boolean })
       const elapsed = now - startTime;
       const progress = Math.min(1, elapsed / duration);
       const ease = easeOutExpo(progress);
-      setCounts({
-        consultants: Math.round(ease * 300),
-        packaged: Math.round(ease * 30),
-        pocs: Math.round(ease * 45),
-        clients: Math.round(ease * 50),
-      });
+      if (consultantsRef.current) consultantsRef.current.textContent = `${Math.round(ease * 300)}`;
+      if (packagedRef.current) packagedRef.current.textContent = `${Math.round(ease * 30)}+`;
+      if (pocsRef.current) pocsRef.current.textContent = `${Math.round(ease * 45)}`;
+      if (clientsRef.current) clientsRef.current.textContent = `${Math.round(ease * 50)}+`;
       if (progress < 1) {
         frameId = requestAnimationFrame(step);
       }
@@ -93,8 +96,8 @@ const StatTiles = React.memo(function StatTiles({ active }: { active: boolean })
         className="chapter-item-row stat-tile p-3 border-b border-white/[0.08]"
         style={{ '--item-delay': '0.04s' } as React.CSSProperties}
       >
-        <div data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#65DCD0]">
-          {counts.consultants}
+        <div ref={consultantsRef} data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#65DCD0]">
+          300
         </div>
         <div className="text-xs text-slate-300 font-medium mt-1">Consultants</div>
       </div>
@@ -103,8 +106,8 @@ const StatTiles = React.memo(function StatTiles({ active }: { active: boolean })
         className="chapter-item-row stat-tile p-3 border-b border-white/[0.08]"
         style={{ '--item-delay': '0.08s' } as React.CSSProperties}
       >
-        <div data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#65DCD0]">
-          {counts.packaged}+
+        <div ref={packagedRef} data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#65DCD0]">
+          30+
         </div>
         <div className="text-xs text-slate-300 font-medium mt-1">Packaged Solutions</div>
       </div>
@@ -113,8 +116,8 @@ const StatTiles = React.memo(function StatTiles({ active }: { active: boolean })
         className="chapter-item-row stat-tile p-3"
         style={{ '--item-delay': '0.12s' } as React.CSSProperties}
       >
-        <div data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#65DCD0]">
-          {counts.pocs}
+        <div ref={pocsRef} data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#65DCD0]">
+          45
         </div>
         <div className="text-xs text-slate-300 font-medium mt-1">POCs</div>
       </div>
@@ -123,8 +126,8 @@ const StatTiles = React.memo(function StatTiles({ active }: { active: boolean })
         className="chapter-item-row stat-tile p-3"
         style={{ '--item-delay': '0.16s' } as React.CSSProperties}
       >
-        <div data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#65DCD0]">
-          {counts.clients}+
+        <div ref={clientsRef} data-numeric className="text-2xl sm:text-3xl font-extrabold text-[#65DCD0]">
+          50+
         </div>
         <div className="text-xs text-slate-300 font-medium mt-1">Clients</div>
       </div>
@@ -241,7 +244,8 @@ const TestimonialPlate = React.memo(function TestimonialPlate({
           handleTestimonialChange((testimonialIdx + 1) % TESTIMONIALS.length);
         }
       }}
-      className="chapter-item-row lg:col-span-7 bg-black/70 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-white/10 flex flex-col justify-between space-y-3 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22A9A2]"
+      onPointerMove={handleSpotlightMove}
+      className="linear-spotlight chapter-item-row lg:col-span-7 bg-[#081322]/72 backdrop-blur-2xl backdrop-saturate-150 p-5 sm:p-6 rounded-2xl border border-white/[0.11] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.09),0_20px_50px_-12px_rgba(0,0,0,0.6)] flex flex-col justify-between space-y-3 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22A9A2]"
       style={{ '--item-delay': '0.15s' } as React.CSSProperties}
     >
       <div className="flex items-center justify-between pb-2 border-b border-white/10">
@@ -254,18 +258,18 @@ const TestimonialPlate = React.memo(function TestimonialPlate({
           <button
             type="button"
             onClick={() => handleTestimonialChange((testimonialIdx - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)}
-            className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] active:scale-95 transition-all cursor-pointer"
             aria-label="Previous client testimonial"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
-          <span className="text-xs font-sans text-slate-400">
+          <span data-numeric="true" className="text-xs font-sans text-slate-400 tabular-nums">
             {testimonialIdx + 1} / {TESTIMONIALS.length}
           </span>
           <button
             type="button"
             onClick={() => handleTestimonialChange((testimonialIdx + 1) % TESTIMONIALS.length)}
-            className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] active:scale-95 transition-all cursor-pointer"
             aria-label="Next client testimonial"
           >
             <ChevronRight className="w-4 h-4" />
@@ -289,10 +293,10 @@ const TestimonialPlate = React.memo(function TestimonialPlate({
               aria-selected={isActive}
               aria-label={`Select testimonial from ${t.client}`}
               onClick={() => handleTestimonialChange(idx)}
-              className={`px-2.5 py-1 rounded-full text-xs font-sans font-medium whitespace-nowrap transition-all duration-200 cursor-pointer shrink-0 border ${
+              className={`relative px-2.5 py-1 rounded-full text-xs font-sans font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer shrink-0 border ${
                 isActive
-                  ? 'bg-[#22A9A2]/20 text-white border-[#22A9A2] shadow-[0_0_12px_rgba(34,169,162,0.3)]'
-                  : 'bg-white/5 text-slate-400 hover:text-white hover:bg-white/10 border-white/5'
+                  ? 'text-white border-[#22A9A2]/60 bg-[#22A9A2]/20 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_0_12px_rgba(34,169,162,0.28)]'
+                  : 'bg-white/[0.04] text-slate-400 hover:text-white hover:bg-white/[0.08] border-white/[0.06]'
               }`}
             >
               <span>{t.client}</span>
@@ -309,19 +313,27 @@ const TestimonialPlate = React.memo(function TestimonialPlate({
         />
       </div>
 
-      {/* Testimonial Quote with Aria-Live Switching */}
+      {/* Testimonial Quote with Aria-Live Switching & Smooth Crossfade */}
       <div
         aria-live={isManualNav ? 'polite' : 'off'}
         className="space-y-2.5 min-h-[110px] flex flex-col justify-between"
       >
-        <div>
-          <h5 className="text-sm sm:text-base font-bold text-[#65DCD0] mb-1">
-            {item.quoteTitle}
-          </h5>
-          <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
-            “{item.quote}”
-          </p>
-        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={item.id}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.24, ease: MOTION.easings.smooth }}
+          >
+            <h5 className="text-sm sm:text-base font-bold text-[#65DCD0] mb-1">
+              {item.quoteTitle}
+            </h5>
+            <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+              “{item.quote}”
+            </p>
+          </motion.div>
+        </AnimatePresence>
 
         <div className="flex items-center justify-between pt-2 border-t border-white/10">
           <div>
@@ -655,7 +667,22 @@ const DraggableMarquee = React.memo(function DraggableMarquee({
   );
 });
 
+const subscribeReducedMotion = (cb: () => void) => {
+  if (typeof window === 'undefined') return () => {};
+  const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
+  mql.addEventListener('change', cb);
+  return () => mql.removeEventListener('change', cb);
+};
+
+const getReducedMotionSnapshot = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export function Slides() {
+  const isReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => false
+  );
   const [activeChapter, setActiveChapter] = useState<number>(0);
   const [chapterStates, setChapterStates] = useState<ChapterState[]>([
     'idle',
@@ -780,7 +807,16 @@ export function Slides() {
           activeEl.style.setProperty('--parallax-y', `${parallaxY.toFixed(2)}vh`);
           activeEl.style.setProperty('--velocity-skew', `${skew.toFixed(2)}deg`);
           activeEl.style.setProperty('--progress-opacity', `${progressOpacity.toFixed(3)}`);
+          activeEl.style.setProperty('--chapter-progress', `${p.toFixed(3)}`);
         }
+
+        // Reset stale opacity/skew on inactive chapters so exits/re-entries start clean
+        chapterWrapperCacheRef.current.forEach((el, idx) => {
+          if (idx !== ch && el) {
+            el.style.setProperty('--velocity-skew', '0deg');
+            el.style.setProperty('--progress-opacity', '1');
+          }
+        });
       }
     });
 
@@ -944,29 +980,29 @@ export function Slides() {
       })
     );
 
-    // 2. Start entering when previous chapter reaches >= 70% of exit (≈ 180ms)
+    // 2. Start entering when previous chapter reaches >= 70% of exit (≈ 160ms)
     const enterTimer = setTimeout(() => {
       if (transitionTokenRef.current !== token) return;
       setChapterStates((states) =>
         states.map((s, i) => (i === activeChapter ? 'entering' : s))
       );
-    }, 180);
+    }, 160);
 
-    // 3. Complete exit for previous chapter (250ms)
+    // 3. Complete exit for previous chapter (260ms)
     const exitTimer = setTimeout(() => {
       if (transitionTokenRef.current !== token) return;
       setChapterStates((states) =>
         states.map((s, i) => (i === prev ? 'idle' : s))
       );
-    }, 250);
+    }, 260);
 
-    // 4. Complete entrance -> active state (400ms, filter guaranteed 'none')
+    // 4. Complete entrance -> active state (920ms, after 0.9s word mask completes, filter guaranteed 'none')
     const activeTimer = setTimeout(() => {
       if (transitionTokenRef.current !== token) return;
       setChapterStates((states) =>
         states.map((s, i) => (i === activeChapter ? 'active' : s))
       );
-    }, 400);
+    }, 920);
 
     return () => {
       clearTimeout(enterTimer);
@@ -975,18 +1011,17 @@ export function Slides() {
     };
   }, [activeChapter]);
 
-  // Pointer-linked proximity on Ch1 and Ch2 titles (§B4)
+  // Pointer-linked proximity on active chapter titles (§B4)
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const isPointerFine = window.matchMedia('(pointer: fine)').matches;
-    const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!isPointerFine || isReduced) return;
+    if (!isPointerFine || isReducedMotion) return;
 
     let charRects: { el: HTMLElement; cx: number; cy: number }[] = [];
 
     const updateCharRects = () => {
       const chars = document.querySelectorAll<HTMLElement>(
-        '#slide-ch1-hero-left .char, #slide-ch2-clean-core .char'
+        `.chapter-safe-wrapper[data-chapter="${activeChapter}"] .char`
       );
       charRects = Array.from(chars).map((el) => {
         const rect = el.getBoundingClientRect();
@@ -998,7 +1033,7 @@ export function Slides() {
       });
     };
 
-    updateCharRects();
+    const rafInit = requestAnimationFrame(updateCharRects);
     window.addEventListener('resize', updateCharRects, { passive: true });
     if (document.fonts) {
       document.fonts.ready.then(updateCharRects);
@@ -1017,29 +1052,27 @@ export function Slides() {
     };
 
     const loop = () => {
-      if (activeChapterRef.current === 0 || activeChapterRef.current === 1) {
-        if (mouseX !== prevMouseX || mouseY !== prevMouseY) {
-          prevMouseX = mouseX;
-          prevMouseY = mouseY;
-          let anyLift = false;
-          for (let i = 0; i < charRects.length; i++) {
-            const c = charRects[i];
-            const dx = mouseX - c.cx;
-            const dy = mouseY - c.cy;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 140) {
-              anyLift = true;
-              const factor = Math.pow(1 - dist / 140, 2);
-              const lift = (8 * factor).toFixed(1);
-              c.el.style.setProperty('--lift', `${lift}px`);
-              c.el.style.setProperty('--lift-tint', factor.toFixed(2));
-            } else if (isLifted) {
-              c.el.style.setProperty('--lift', '0px');
-              c.el.style.setProperty('--lift-tint', '0');
-            }
+      if (mouseX !== prevMouseX || mouseY !== prevMouseY) {
+        prevMouseX = mouseX;
+        prevMouseY = mouseY;
+        let anyLift = false;
+        for (let i = 0; i < charRects.length; i++) {
+          const c = charRects[i];
+          const dx = mouseX - c.cx;
+          const dy = mouseY - c.cy;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 140) {
+            anyLift = true;
+            const factor = Math.pow(1 - dist / 140, 2);
+            const lift = (7 * factor).toFixed(1);
+            c.el.style.setProperty('--lift', `${lift}px`);
+            c.el.style.setProperty('--lift-tint', factor.toFixed(2));
+          } else if (isLifted) {
+            c.el.style.setProperty('--lift', '0px');
+            c.el.style.setProperty('--lift-tint', '0');
           }
-          isLifted = anyLift;
         }
+        isLifted = anyLift;
       }
       frameId = requestAnimationFrame(loop);
     };
@@ -1048,11 +1081,16 @@ export function Slides() {
     frameId = requestAnimationFrame(loop);
 
     return () => {
+      cancelAnimationFrame(rafInit);
       window.removeEventListener('resize', updateCharRects);
       window.removeEventListener('mousemove', handlePointerMove);
       cancelAnimationFrame(frameId);
+      charRects.forEach((c) => {
+        c.el.style.setProperty('--lift', '0px');
+        c.el.style.setProperty('--lift-tint', '0');
+      });
     };
-  }, []);
+  }, [activeChapter, isReducedMotion]);
 
   // Runtime guard: compute fit = min(1, wrapper.clientHeight / content.scrollHeight)
   // applies --fit (min 0.72) to font sizes
@@ -1151,21 +1189,27 @@ export function Slides() {
         {`Chapter ${activeChapter + 1} of 8: ${CHAPTER_TITLES[activeChapter]}`}
       </div>
 
-      {/* Global Bottom-Left Chapter Counter (Inter, Tabular Figures) */}
+      {/* Global Bottom-Left Chapter Counter (Inter, Tabular Figures + Active Chapter Label) */}
       <div
-        className="chapter-counter fixed bottom-6 left-[var(--safe-x,24px)] z-20 pointer-events-none flex items-center gap-1.5 text-xs font-sans text-slate-400 select-none"
+        className="chapter-counter fixed bottom-6 left-[var(--safe-x,24px)] z-20 pointer-events-none flex items-center gap-2 text-xs font-sans text-slate-400 select-none"
         aria-hidden="true"
       >
-        <span data-numeric className="font-semibold text-white tabular-nums tracking-wider text-sm">
-          {activeChapter + 1}
-        </span>
-        <span className="text-white/30 text-xs">/</span>
-        <span data-numeric className="tabular-nums tracking-wider text-xs text-slate-400">
-          8
+        <div className="flex items-center gap-1">
+          <span data-numeric className="font-semibold text-white tabular-nums tracking-wider text-sm">
+            {String(activeChapter + 1).padStart(2, '0')}
+          </span>
+          <span className="text-white/30 text-xs">/</span>
+          <span data-numeric className="tabular-nums tracking-wider text-xs text-slate-400">
+            08
+          </span>
+        </div>
+        <span className="w-3 h-[1px] bg-[#22A9A2]/60" />
+        <span className="text-xs font-medium tracking-wide text-slate-300/90 hidden sm:inline">
+          {CHAPTER_RAIL_NAMES[activeChapter]}
         </span>
       </div>
 
-      {/* Chapter 1 Scroll Cue (Bottom-Center, Animated Line, Hides > 0.02, Reappears after 6s idle) */}
+      {/* Chapter 1 Scroll Cue (Bottom-Center, Animated Travelling Light Bead, Hides > 0.02, Reappears after 6s idle) */}
       {activeChapter === 0 && (
         <div
           className={`scroll-cue fixed bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 transition-opacity duration-500 z-20 pointer-events-none select-none ${
@@ -1176,7 +1220,9 @@ export function Slides() {
           <span className="text-xs font-sans font-semibold tracking-widest uppercase text-slate-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
             Scroll
           </span>
-          <div className="w-[1px] h-6 bg-gradient-to-b from-[#22A9A2] to-transparent animate-pulse" />
+          <div className="relative w-[1px] h-7 bg-white/15 overflow-hidden rounded-full">
+            <div className="scroll-cue-bead absolute top-0 left-0 w-full h-3 bg-gradient-to-b from-transparent via-[#65DCD0] to-transparent" />
+          </div>
         </div>
       )}
 
@@ -1209,7 +1255,7 @@ export function Slides() {
           className="chapter-content-box w-full flex justify-end pointer-events-none"
           style={{
             transform:
-              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
+              'scale(var(--fit, 1)) translate3d(0, calc(var(--parallax-y, 0vh) * 0.25), 0) skewY(calc(var(--velocity-skew, 0deg) * 0.45))',
             transformOrigin: 'center center',
             opacity: 'var(--progress-opacity, 1)',
           }}
@@ -1218,25 +1264,25 @@ export function Slides() {
             className="w-full lg:w-[48%] xl:w-[46%] space-y-4 sm:space-y-5 p-4 sm:p-6 rounded-2xl pointer-events-auto"
           >
             {/* Eyebrow Pill (§B3) */}
-            <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] animate-pulse" />
+            <div className="chapter-eyebrow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] ring-4 ring-[#22A9A2]/15" />
               <span>Your Customers &amp; Employees Deserve Better</span>
             </div>
 
             {/* Title: Display XL (§B3) */}
-            <SplitTitle text="Let’s do it Together" as="h1" size="display-xl" />
+            <SplitTitle text="Let’s do it Together" accentWords={['Together']} as="h1" size="display-xl" />
 
             {/* Lead: Container-height scaled (§B3) */}
             <p className="slide-desc chapter-lead leading-relaxed">
               Join us in redefining service excellence. Together, we can create a lasting impact and build loyal, satisfied customers.
             </p>
 
-            {/* CTAs: Staggered entrance (§B4) with Magnetic Pull (§E) */}
+            {/* CTAs: Staggered entrance (§B4) with Apple Beveled Pill & Magnetic Pull (§E) */}
             <div className="chapter-actions flex flex-wrap items-center gap-3.5 pt-1">
               <Link
                 href="/services"
                 data-cursor="EXPLORE"
-                className="magnetic-cta inline-flex items-center gap-2.5 h-[48px] px-6 rounded-full bg-[#12B8AD] hover:bg-[#21C9BE] text-[#04201E] font-semibold text-[15px] tracking-normal shadow-[0_0_24px_rgba(34,169,162,0.35)] transition-all duration-300 hover:scale-[1.02] cursor-pointer"
+                className="magnetic-cta apple-cta-primary inline-flex items-center gap-2.5 h-[48px] px-7 rounded-full text-[#041817] font-semibold text-[15px] tracking-tight cursor-pointer"
               >
                 <span>Our services</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1245,35 +1291,38 @@ export function Slides() {
               <Link
                 href="/contact-us"
                 data-cursor="VIEW"
-                className="magnetic-cta inline-flex items-center gap-2 h-[48px] px-6 rounded-full border border-white/20 hover:border-white/40 bg-transparent text-[#F4F7FA] font-semibold text-[15px] tracking-normal transition-all duration-300 hover:bg-white/[0.06] cursor-pointer"
+                className="magnetic-cta apple-cta-secondary inline-flex items-center gap-2 h-[48px] px-7 rounded-full text-[#F4F7FA] font-semibold text-[15px] tracking-tight cursor-pointer"
               >
                 <span>Get in touch</span>
               </Link>
             </div>
 
-            {/* Accreditations & Partnerships Strip (Full-Color Badges on Frosted Chips) */}
-            <div className="chapter-item-row pt-2.5 sm:pt-3 border-t border-white/10 space-y-2">
-              <div className="flex items-center justify-between text-[11px] font-sans">
+            {/* Accreditations & Partnerships Strip (Refined Obsidian Glass Chips) */}
+            <div className="chapter-item-row pt-3 sm:pt-3.5 space-y-2.5">
+              <div className="kinetic-rule h-px w-full bg-white/10 -mt-1 mb-2" aria-hidden="true" />
+              <div className="flex items-center justify-between text-xs font-sans">
                 <span className="font-semibold text-[#65DCD0] uppercase tracking-wider">
                   Partners &amp; Accreditations
                 </span>
-                <span className="text-slate-400 font-light hidden sm:inline text-[11px]">
+                <span className="text-slate-400 font-light hidden sm:inline text-xs">
                   {VENDOR_STATUS_NOTE.text}
                 </span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {ACCREDITATIONS.map((item) => (
+                {ACCREDITATIONS.map((item, idx) => (
                   <a
                     key={item.id}
                     href={item.destinationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="OPEN"
+                    onPointerMove={handleSpotlightMove}
                     title={`${item.title} — ${item.factLine}`}
-                    className="p-2 sm:p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#22A9A2]/40 backdrop-blur-md flex flex-col justify-between group transition-all duration-200 hover:-translate-y-0.5"
+                    style={{ '--item-delay': `${(idx * 0.05).toFixed(2)}s` } as React.CSSProperties}
+                    className="chapter-item-row linear-spotlight p-2.5 rounded-xl bg-white/[0.035] hover:bg-white/[0.075] border border-white/[0.10] hover:border-[#22A9A2]/45 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-xl flex flex-col justify-between group transition-all duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5"
                   >
-                    <div className="h-8 sm:h-9 w-full flex items-center justify-center bg-white/95 rounded-lg px-2 py-1 mb-1.5 shadow-sm group-hover:bg-white transition-colors">
+                    <div className="h-8 sm:h-9 w-full flex items-center justify-center bg-white/[0.88] rounded-lg px-2 py-1 mb-1.5 shadow-xs group-hover:bg-white transition-colors">
                       <Image
                         src={item.badgeSrc}
                         alt={item.badgeAlt}
@@ -1284,12 +1333,12 @@ export function Slides() {
                     </div>
                     <div>
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-[11px] font-bold text-white group-hover:text-[#65DCD0] transition-colors truncate">
+                        <span className="text-xs font-bold text-white group-hover:text-[#65DCD0] transition-colors truncate">
                           {item.title}
                         </span>
-                        <ExternalLink className="w-2.5 h-2.5 text-slate-400 group-hover:text-[#65DCD0] shrink-0 transition-colors" />
+                        <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[#65DCD0] shrink-0 transition-colors" />
                       </div>
-                      <div className="text-[10px] text-slate-300 font-light truncate mt-0.5">
+                      <div className="text-xs text-slate-300/90 font-light truncate mt-0.5">
                         {item.factLine}
                       </div>
                     </div>
@@ -1298,7 +1347,7 @@ export function Slides() {
               </div>
 
               {/* Sourced status note for mobile */}
-              <div className="flex sm:hidden items-center gap-1.5 text-[10px] text-slate-400">
+              <div className="flex sm:hidden items-center gap-1.5 text-xs text-slate-400">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shrink-0" />
                 <span className="truncate">{VENDOR_STATUS_NOTE.text}</span>
               </div>
@@ -1342,7 +1391,7 @@ export function Slides() {
           className="chapter-content-box w-full flex justify-start"
           style={{
             transform:
-              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
+              'scale(var(--fit, 1)) translate3d(0, calc(var(--parallax-y, 0vh) * 0.25), 0) skewY(calc(var(--velocity-skew, 0deg) * 0.45))',
             transformOrigin: 'center center',
             opacity: 'var(--progress-opacity, 1)',
           }}
@@ -1354,7 +1403,7 @@ export function Slides() {
               <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0]">
                 <span>Hello, Welcome to</span>
               </div>
-              <span className="text-xs font-sans tracking-wider text-slate-400 px-3 py-1 rounded-full bg-white/5 border border-white/10 uppercase">
+              <span className="chapter-eyebrow text-xs font-sans tracking-wider text-slate-400 px-3 py-1 rounded-full bg-white/5 border border-white/10 uppercase">
                 EST. 2014 · MELBOURNE, AUSTRALIA
               </span>
             </div>
@@ -1362,19 +1411,40 @@ export function Slides() {
             {/* Title: Display L (§B3) */}
             <SplitTitle text="INK IT SOLUTIONS" tealPrefix="INK IT" whiteSuffix="SOLUTIONS" size="display-l" />
 
-            <p className="slide-desc chapter-lead leading-relaxed line-clamp-2">
+            <p className="slide-desc chapter-lead leading-relaxed">
               We are a global IT consulting company that specialises in cutting-edge cloud and enterprise applications with a primary focus on SAP solutions. Established in 2014, we offer end-to-end Customer and People experiences through our SAP solutions.
             </p>
 
             {/* Interactive Milestone Year Scrubber (§E) */}
-            <div className="space-y-2 pt-1 border-t border-white/10">
+            <div className="chapter-item-row space-y-2.5 pt-2" style={{ '--item-delay': '0.06s' } as React.CSSProperties}>
+              <div className="kinetic-rule h-px w-full bg-white/10 mb-2" aria-hidden="true" />
               <div className="flex items-center justify-between text-xs font-sans font-medium text-slate-400">
                 <span className="text-[#65DCD0] font-semibold tracking-wide">
                   {MILESTONES[milestoneIdx].year} · {MILESTONES[milestoneIdx].tag}
                 </span>
-                <span className="text-xs text-slate-400">
-                  {milestoneIdx + 1} / {MILESTONES.length}
-                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    aria-label="Previous milestone"
+                    disabled={milestoneIdx === 0}
+                    onClick={() => setMilestoneIdx((prev) => Math.max(0, prev - 1))}
+                    className="w-6 h-6 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-3 h-3" />
+                  </button>
+                  <span data-numeric="true" className="text-xs text-slate-400 tabular-nums px-1">
+                    {milestoneIdx + 1} / {MILESTONES.length}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Next milestone"
+                    disabled={milestoneIdx === MILESTONES.length - 1}
+                    onClick={() => setMilestoneIdx((prev) => Math.min(MILESTONES.length - 1, prev + 1))}
+                    className="w-6 h-6 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#22A9A2] disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-3 h-3" />
+                  </button>
+                </div>
               </div>
 
               {/* 12 Ticks Scrubber Slider */}
@@ -1413,19 +1483,27 @@ export function Slides() {
                 }}
                 className="relative h-7 flex items-center cursor-pointer select-none group focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22A9A2] rounded-md px-1"
               >
-                {/* Track Line */}
-                <div className="absolute inset-x-1 h-[2px] bg-white/15 group-hover:bg-white/25 transition-colors" />
+                {/* Track Line + Smooth Progress Fill */}
+                <div className="absolute inset-x-1 h-[2px] bg-white/15 group-hover:bg-white/25 transition-colors rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-gradient-to-r from-[#22A9A2] to-[#65DCD0] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    style={{ width: `${(milestoneIdx / Math.max(1, MILESTONES.length - 1)) * 100}%` }}
+                  />
+                </div>
 
                 {/* 12 Ticks */}
                 <div className="relative w-full flex justify-between items-center z-10 pointer-events-none">
                   {MILESTONES.map((m, idx) => {
                     const isSelected = milestoneIdx === idx;
+                    const isPassed = idx < milestoneIdx;
                     return (
                       <div
                         key={m.year}
-                        className={`transition-all duration-200 flex flex-col items-center ${
+                        className={`transition-all duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col items-center ${
                           isSelected
-                            ? 'w-3 h-3 rounded-full bg-[#22A9A2] ring-4 ring-[#22A9A2]/30 scale-125'
+                            ? 'w-3 h-3 rounded-full bg-[#54F0E4] ring-4 ring-[#22A9A2]/30 scale-125 shadow-[0_0_10px_#22A9A2]'
+                            : isPassed
+                            ? 'w-2 h-2 rounded-full bg-[#22A9A2]/80'
                             : 'w-1.5 h-1.5 rounded-full bg-white/30 group-hover:bg-white/60'
                         }`}
                       />
@@ -1435,13 +1513,23 @@ export function Slides() {
               </div>
 
               {/* Active Milestone Display Box */}
-              <div className="p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] transition-all duration-200">
-                <h4 className="text-xs sm:text-sm font-bold text-white mb-1">
-                  {MILESTONES[milestoneIdx].title}
-                </h4>
-                <p className="text-xs text-slate-300 leading-relaxed font-light line-clamp-3">
-                  {MILESTONES[milestoneIdx].description}
-                </p>
+              <div className="p-3.5 rounded-xl bg-[#081322]/65 backdrop-blur-xl border border-white/[0.10] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-all duration-200">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={MILESTONES[milestoneIdx].year}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.2, ease: MOTION.easings.smooth }}
+                  >
+                    <h4 className="text-xs sm:text-sm font-bold text-white mb-1">
+                      {MILESTONES[milestoneIdx].title}
+                    </h4>
+                    <p className="text-xs text-slate-300 leading-relaxed font-light line-clamp-3">
+                      {MILESTONES[milestoneIdx].description}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </div>
 
@@ -1488,7 +1576,7 @@ export function Slides() {
           className="chapter-content-box w-full flex justify-end"
           style={{
             transform:
-              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
+              'scale(var(--fit, 1)) translate3d(0, calc(var(--parallax-y, 0vh) * 0.25), 0) skewY(calc(var(--velocity-skew, 0deg) * 0.45))',
             transformOrigin: 'center center',
             opacity: 'var(--progress-opacity, 1)',
           }}
@@ -1556,20 +1644,26 @@ export function Slides() {
                     tabIndex={isActive ? 0 : -1}
                     onKeyDown={(e) => handleFamilyKeyDown(e, idx)}
                     onClick={() => handleFamilySelect(idx)}
-                    className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22A9A2] ${
+                    className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22A9A2] ${
                       isActive
-                        ? 'bg-white/15 text-white border shadow-sm'
-                        : 'bg-white/5 text-slate-300 hover:bg-white/10 border border-transparent'
+                        ? 'text-white font-semibold'
+                        : 'bg-white/[0.04] text-slate-300 hover:bg-white/[0.08] border border-transparent'
                     }`}
-                    style={{
-                      borderColor: isActive ? fam.color : 'transparent',
-                    }}
                   >
+                    {isActive && (
+                      <motion.span
+                        layoutId="ch3-family-active-tab"
+                        transition={MOTION.springs.snappy}
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-full bg-white/[0.12] border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)]"
+                        style={{ borderColor: fam.color }}
+                      />
+                    )}
                     <span
-                      className="w-2 h-2 rounded-full shrink-0"
+                      className="relative z-10 w-2 h-2 rounded-full shrink-0"
                       style={{ backgroundColor: fam.color }}
                     />
-                    <span>{fam.name}</span>
+                    <span className="relative z-10">{fam.name}</span>
                   </button>
                 );
               })}
@@ -1589,14 +1683,16 @@ export function Slides() {
                   aria-labelledby={`tab-${family.id}`}
                   className={isCurrent ? 'space-y-3 sm:space-y-4' : 'hidden'}
                 >
-                  {/* Focused Spotlight Card (Current large, high contrast, prominent CTA) */}
+                  {/* Focused Spotlight Card (Dynamic Satellite Color Harmonized) */}
                   <div
-                    className="p-4 sm:p-6 rounded-2xl border transition-all duration-300 relative overflow-hidden backdrop-blur-xl group"
+                    onPointerMove={handleSpotlightMove}
+                    className="chapter-item-row linear-spotlight p-4 sm:p-6 rounded-2xl border transition-all duration-300 relative overflow-hidden backdrop-blur-2xl backdrop-saturate-150 group"
                     style={{
-                      background: 'radial-gradient(ellipse at top left, rgba(34, 169, 162, 0.12) 0%, rgba(5, 11, 23, 0.85) 65%)',
-                      borderColor: family.color,
-                      boxShadow: `0 0 30px ${family.color}25, 0 16px 36px rgba(0,0,0,0.5)`,
-                    }}
+                      '--item-delay': '0.06s',
+                      background: `radial-gradient(ellipse at top left, ${family.color}22 0%, rgba(8, 18, 32, 0.84) 68%)`,
+                      borderColor: `${family.color}88`,
+                      boxShadow: `inset 0 1px 0 0 rgba(255,255,255,0.12), 0 0 36px ${family.color}22, 0 20px 44px -12px rgba(0,0,0,0.6)`,
+                    } as React.CSSProperties}
                   >
                     <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
                       <div className="flex items-center gap-2">
@@ -1610,7 +1706,7 @@ export function Slides() {
                       </div>
                       {/* Sub-counter & Within-Pillar Prev/Next Arrows */}
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs text-slate-300 font-sans font-medium px-2 py-0.5 rounded-full bg-white/5 border border-white/10">
+                        <span data-numeric="true" className="text-xs text-slate-300 font-sans font-medium px-2 py-0.5 rounded-full bg-white/5 border border-white/10 tabular-nums">
                           {safeSvcIdx + 1} / {family.services.length}
                         </span>
                         <button
@@ -1634,26 +1730,37 @@ export function Slides() {
                       </div>
                     </div>
 
-                    <div className="pt-3 space-y-2">
-                      <h3 className="text-lg sm:text-2xl font-bold text-white tracking-tight leading-snug">
-                        {activeSvc.name}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-normal line-clamp-2">
-                        {activeSvc.description}
-                      </p>
+                    <div className="pt-3 min-h-[76px]">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={activeSvc.name}
+                          initial={isReducedMotion ? false : { opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={isReducedMotion ? undefined : { opacity: 0, y: -6 }}
+                          transition={{ duration: 0.22, ease: MOTION.easings.smooth }}
+                          className="space-y-2"
+                        >
+                          <h3 className="text-lg sm:text-2xl font-bold text-white tracking-tight leading-snug">
+                            {activeSvc.name}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-normal line-clamp-2">
+                            {activeSvc.description}
+                          </p>
+                        </motion.div>
+                      </AnimatePresence>
                     </div>
 
                     <div className="pt-4 flex items-center justify-between">
                       <Link
                         href={activeSvc.href}
                         data-cursor="EXPLORE"
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-semibold text-xs tracking-wide shadow-[0_0_20px_rgba(34,169,162,0.35)] hover:scale-[1.02] transition-all cursor-pointer"
+                        className="apple-cta-primary inline-flex items-center gap-2 px-4 py-2 rounded-full text-[#041817] font-semibold text-xs tracking-wide cursor-pointer"
                       >
                         <span>Explore capability</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
 
-                      <span className="text-[11px] text-slate-400 font-sans hidden sm:inline">
+                      <span className="text-xs text-slate-400 font-sans hidden sm:inline">
                         Use ↑ / ↓ arrow keys to step
                       </span>
                     </div>
@@ -1661,7 +1768,7 @@ export function Slides() {
 
                   {/* Surrounding Services Track (Neighbours dimmed, clickable to spotlight) */}
                   <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-[11px] text-slate-400 px-1">
+                    <div className="flex items-center justify-between text-xs text-slate-400 px-1">
                       <span>Other {family.name} Capabilities</span>
                       <span className="hidden sm:inline">Click any capability to spotlight</span>
                     </div>
@@ -1698,13 +1805,13 @@ export function Slides() {
                                 );
                               }
                             }}
-                            className={`p-2 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
+                            className={`p-2.5 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
                               isSvcActive
-                                ? 'bg-white/15 border-[#22A9A2] text-white shadow-[0_0_12px_rgba(34,169,162,0.25)] opacity-100 scale-[1.01]'
-                                : 'bg-white/[0.03] border-white/[0.08] text-slate-300 hover:text-white hover:bg-white/[0.07] opacity-60 hover:opacity-100'
+                                ? 'bg-white/[0.12] border-[#22A9A2]/80 text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_0_14px_rgba(34,169,162,0.22)] opacity-100'
+                                : 'bg-white/[0.03] border-white/[0.08] text-slate-300 hover:text-white hover:bg-white/[0.07] opacity-70 hover:opacity-100'
                             }`}
                           >
-                            <div className="text-[11px] sm:text-xs font-semibold truncate flex items-center justify-between">
+                            <div className="text-xs font-semibold truncate flex items-center justify-between">
                               <span className="truncate">{svc.name}</span>
                               {isSvcActive && (
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] shrink-0 ml-1 shadow-[0_0_6px_#22A9A2]" />
@@ -1763,7 +1870,7 @@ export function Slides() {
           className="chapter-content-box w-full flex justify-start"
           style={{
             transform:
-              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
+              'scale(var(--fit, 1)) translate3d(0, calc(var(--parallax-y, 0vh) * 0.25), 0) skewY(calc(var(--velocity-skew, 0deg) * 0.45))',
             transformOrigin: 'center center',
             opacity: 'var(--progress-opacity, 1)',
           }}
@@ -1778,18 +1885,21 @@ export function Slides() {
               <SplitTitle text="PREMIUM PACKAGED SOLUTIONS" size="display-l" />
             </div>
 
-            <p className="slide-desc chapter-lead line-clamp-2">
+            <p className="slide-desc chapter-lead">
               Our packaged solutions are certified, innovative solutions which not only allow customers to have a simple, cost effective answer to their problem but also helps them collaborate effectively with their respective employees and clients.
             </p>
 
-            {/* Two Confirmed Products with Hover Expand showing Live Facts */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            {/* Two Confirmed Products with Smooth Grid-Row Hover/Focus Accordion */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <Link
                 href="/services/premium-packaged-solutions/peoplesoft-test-framework"
                 data-cursor="VIEW"
+                onPointerMove={handleSpotlightMove}
                 onMouseEnter={() => setHoveredProduct('peoplesoft')}
                 onMouseLeave={() => setHoveredProduct(null)}
-                className="chapter-item-row p-3.5 sm:p-4 rounded-xl border border-white/[0.08] hover:border-[#38BDF8]/60 bg-white/[0.03] hover:bg-white/[0.07] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(56,189,248,0.25)] transition-all duration-300 group block"
+                onFocus={() => setHoveredProduct('peoplesoft')}
+                onBlur={() => setHoveredProduct(null)}
+                className="linear-spotlight chapter-item-row p-4 rounded-xl border border-white/[0.10] hover:border-[#38BDF8]/55 focus-visible:border-[#38BDF8]/55 bg-[#081322]/65 hover:bg-[#0B192B]/80 backdrop-blur-xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_12px_32px_rgba(56,189,248,0.18)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group block"
                 style={{ '--item-delay': '0.04s' } as React.CSSProperties}
               >
                 <div className="flex items-center justify-between">
@@ -1798,24 +1908,28 @@ export function Slides() {
                   </span>
                   <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#38BDF8] group-hover:translate-x-1 transition-transform" />
                 </div>
-                <h4 className="chapter-row-title text-xs sm:text-sm font-bold text-white group-hover:text-[#38BDF8] transition-colors mt-1.5">
+                <h4 className="chapter-row-title text-xs sm:text-sm font-bold text-white group-hover:text-[#38BDF8] transition-colors mt-2">
                   PeopleSoft Pre-built Tools
                 </h4>
                 <p className="chapter-row-desc text-xs text-slate-300 leading-snug mt-1 font-light line-clamp-2">
                   Automated testing framework (PTF) and pre-configured accelerators to ensure rapid time-to-value and low TCO.
                 </p>
-                {/* Live Expanded Facts on Hover */}
+                {/* Live Expanded Facts on Hover (Smooth Grid-Row Accordion) */}
                 <div
-                  className={`mt-2 pt-2 border-t border-white/10 text-xs text-[#7DD3FC] space-y-1 transition-all duration-200 ${
-                    hoveredProduct === 'peoplesoft' ? 'block opacity-100' : 'hidden opacity-0'
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    hoveredProduct === 'peoplesoft' ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 font-medium">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
-                    <span>Execute tests with greater accuracy in less time</span>
-                  </div>
-                  <div className="text-slate-400 font-light">
-                    Automated PTF scenarios for zero human errors
+                  <div className="overflow-hidden">
+                    <div className="mt-2.5 pt-2.5 border-t border-white/10 text-xs text-[#7DD3FC] space-y-1">
+                      <div className="flex items-center gap-1.5 font-medium">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
+                        <span>Execute tests with greater accuracy in less time</span>
+                      </div>
+                      <div className="text-slate-400 font-light">
+                        Automated PTF scenarios for zero human errors
+                      </div>
+                    </div>
                   </div>
                 </div>
               </Link>
@@ -1823,9 +1937,12 @@ export function Slides() {
               <Link
                 href="/services/premium-packaged-solutions/hr-imprint"
                 data-cursor="VIEW"
+                onPointerMove={handleSpotlightMove}
                 onMouseEnter={() => setHoveredProduct('hr-imprint')}
                 onMouseLeave={() => setHoveredProduct(null)}
-                className="chapter-item-row p-3.5 sm:p-4 rounded-xl border border-white/[0.08] hover:border-[#22A9A2]/60 bg-white/[0.03] hover:bg-white/[0.07] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(34,169,162,0.25)] transition-all duration-300 group block"
+                onFocus={() => setHoveredProduct('hr-imprint')}
+                onBlur={() => setHoveredProduct(null)}
+                className="linear-spotlight chapter-item-row p-4 rounded-xl border border-white/[0.10] hover:border-[#22A9A2]/55 focus-visible:border-[#22A9A2]/55 bg-[#081322]/65 hover:bg-[#0B192B]/80 backdrop-blur-xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_12px_32px_rgba(34,169,162,0.18)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group block"
                 style={{ '--item-delay': '0.08s' } as React.CSSProperties}
               >
                 <div className="flex items-center justify-between">
@@ -1834,24 +1951,28 @@ export function Slides() {
                   </span>
                   <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#65DCD0] group-hover:translate-x-1 transition-transform" />
                 </div>
-                <h4 className="chapter-row-title text-xs sm:text-sm font-bold text-white group-hover:text-[#65DCD0] transition-colors mt-1.5">
+                <h4 className="chapter-row-title text-xs sm:text-sm font-bold text-white group-hover:text-[#65DCD0] transition-colors mt-2">
                   HR Imprint
                 </h4>
                 <p className="chapter-row-desc text-xs text-slate-300 leading-snug mt-1 font-light line-clamp-2">
                   Ink-built SAP qualified packaged solution for human experience and end-to-end workforce payroll transformation.
                 </p>
-                {/* Live Expanded Facts on Hover */}
+                {/* Live Expanded Facts on Hover (Smooth Grid-Row Accordion) */}
                 <div
-                  className={`mt-2 pt-2 border-t border-white/10 text-xs text-[#65DCD0] space-y-1 transition-all duration-200 ${
-                    hoveredProduct === 'hr-imprint' ? 'block opacity-100' : 'hidden opacity-0'
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    hoveredProduct === 'hr-imprint' ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 font-medium">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2]" />
-                    <span>SAP Qualified Partner-Packaged Solution</span>
-                  </div>
-                  <div className="text-slate-400 font-light">
-                    Go live in just 14 weeks with quality &amp; confidence
+                  <div className="overflow-hidden">
+                    <div className="mt-2.5 pt-2.5 border-t border-white/10 text-xs text-[#65DCD0] space-y-1">
+                      <div className="flex items-center gap-1.5 font-medium">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2]" />
+                        <span>SAP Qualified Partner-Packaged Solution</span>
+                      </div>
+                      <div className="text-slate-400 font-light">
+                        Go live in just 14 weeks with quality &amp; confidence
+                      </div>
+                    </div>
                   </div>
                 </div>
               </Link>
@@ -1862,7 +1983,7 @@ export function Slides() {
               <Link
                 href="/services/premium-packaged-solutions"
                 data-cursor="VIEW"
-                className="magnetic-cta inline-flex items-center gap-2 h-[48px] px-6 rounded-full border border-white/20 hover:border-white/40 bg-transparent text-[#F4F7FA] font-semibold text-[15px] tracking-normal transition-all duration-300 hover:bg-white/[0.06] cursor-pointer"
+                className="magnetic-cta apple-cta-secondary inline-flex items-center gap-2 h-[48px] px-7 rounded-full text-[#F4F7FA] font-semibold text-[15px] tracking-tight cursor-pointer"
               >
                 <span>View all</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1901,7 +2022,7 @@ export function Slides() {
           className="chapter-content-box w-full space-y-6"
           style={{
             transform:
-              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
+              'scale(var(--fit, 1)) translate3d(0, calc(var(--parallax-y, 0vh) * 0.25), 0) skewY(calc(var(--velocity-skew, 0deg) * 0.45))',
             transformOrigin: 'center center',
             opacity: 'var(--progress-opacity, 1)',
           }}
@@ -1910,16 +2031,16 @@ export function Slides() {
             className="max-w-2xl space-y-2.5 p-3 sm:p-4 rounded-xl"
           >
             {/* Verified Accreditation Badges */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0]">
-                <Award className="w-3 h-3 text-[#65DCD0]" />
+            <div className="chapter-eyebrow flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0]">
+                <Award className="w-3.5 h-3.5 text-[#65DCD0]" />
                 SAP Gold Partner &amp; Award Winner
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">
-                <ShieldCheck className="w-3 h-3 text-emerald-400" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                 ISO 27001 Certified ISMS
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-blue-500/10 border border-blue-500/20 text-sky-300">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 border border-blue-500/20 text-sky-300">
                 SAP PCoE &amp; Direct Vendor Status
               </span>
             </div>
@@ -1930,25 +2051,28 @@ export function Slides() {
             </p>
 
             {/* Verified Live Enterprise Scale Counters */}
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-1 text-left">
+            <div
+              className="chapter-item-row flex flex-wrap items-center gap-4 sm:gap-6 pt-1 text-left"
+              style={{ '--item-delay': '0.02s' } as React.CSSProperties}
+            >
               <div className="flex items-baseline gap-1.5">
-                <span className="text-base sm:text-lg font-bold text-white font-mono">300+</span>
-                <span className="text-[11px] text-slate-400 uppercase tracking-wider">Consultants</span>
+                <span data-numeric="true" className="text-base sm:text-lg font-bold text-white font-mono">300+</span>
+                <span className="text-xs text-slate-400 uppercase tracking-wider">Consultants</span>
               </div>
               <div className="w-px h-3.5 bg-white/20 hidden sm:block" />
               <div className="flex items-baseline gap-1.5">
-                <span className="text-base sm:text-lg font-bold text-[#65DCD0] font-mono">50+</span>
-                <span className="text-[11px] text-slate-400 uppercase tracking-wider">Clients</span>
+                <span data-numeric="true" className="text-base sm:text-lg font-bold text-[#65DCD0] font-mono">50+</span>
+                <span className="text-xs text-slate-400 uppercase tracking-wider">Clients</span>
               </div>
               <div className="w-px h-3.5 bg-white/20 hidden sm:block" />
               <div className="flex items-baseline gap-1.5">
-                <span className="text-base sm:text-lg font-bold text-[#38BDF8] font-mono">30+</span>
-                <span className="text-[11px] text-slate-400 uppercase tracking-wider">Packaged Solutions</span>
+                <span data-numeric="true" className="text-base sm:text-lg font-bold text-[#38BDF8] font-mono">30+</span>
+                <span className="text-xs text-slate-400 uppercase tracking-wider">Packaged Solutions</span>
               </div>
               <div className="w-px h-3.5 bg-white/20 hidden sm:block" />
               <div className="flex items-baseline gap-1.5">
-                <span className="text-base sm:text-lg font-bold text-[#FFB547] font-mono">2</span>
-                <span className="text-[11px] text-slate-400 uppercase tracking-wider">Global Delivery Centres</span>
+                <span data-numeric="true" className="text-base sm:text-lg font-bold text-[#FFB547] font-mono">2</span>
+                <span className="text-xs text-slate-400 uppercase tracking-wider">Global Delivery Centres</span>
               </div>
             </div>
           </div>
@@ -1977,20 +2101,21 @@ export function Slides() {
                   );
                 }
               }}
+              onPointerMove={handleSpotlightMove}
               onBlur={() => {
                 if (typeof window !== 'undefined') {
                   window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
                 }
               }}
-              className="chapter-item-row p-4 sm:p-5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 rounded-xl bg-slate-900/40 backdrop-blur-[2px] border border-white/10 hover:border-teal-500/30 hover:bg-slate-900/60"
+              className="linear-spotlight chapter-item-row p-4 sm:p-5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] rounded-2xl bg-[#081322]/65 backdrop-blur-xl border border-white/[0.10] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] hover:border-teal-500/40 hover:bg-[#0B192B]/80 hover:-translate-y-0.5"
               style={{ '--item-delay': '0.04s' } as React.CSSProperties}
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-teal-500/10 text-[#65DCD0] flex items-center justify-center border border-teal-500/20 shrink-0 group-hover:scale-110 group-hover:border-[#22A9A2] transition-all duration-300 shadow-sm shadow-teal-500/10">
-                    <Clock className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+                  <div className="w-10 h-10 rounded-xl bg-teal-500/10 text-[#65DCD0] flex items-center justify-center border border-teal-500/20 shrink-0 group-hover:scale-105 group-hover:border-[#22A9A2] transition-all duration-300 shadow-sm shadow-teal-500/10">
+                    <Clock className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] font-mono tracking-wider uppercase text-teal-300/90 bg-teal-500/10 px-2 py-0.5 rounded border border-teal-500/20">
+                  <span data-numeric="true" className="text-xs font-mono tracking-wider uppercase text-teal-300/90 bg-teal-500/10 px-2 py-0.5 rounded border border-teal-500/20">
                     24/7/365 Ops
                   </span>
                 </div>
@@ -1998,7 +2123,7 @@ export function Slides() {
                   <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#65DCD0] transition-colors">
                     Around the Clock Support
                   </h4>
-                  <p className="text-[11px] font-mono text-teal-400/80 uppercase tracking-wider mt-0.5">
+                  <p className="text-xs font-sans font-medium text-teal-400/85 uppercase tracking-wider mt-0.5">
                     Continuous Operations
                   </p>
                 </div>
@@ -2007,7 +2132,7 @@ export function Slides() {
                 </p>
               </div>
 
-              <div className="pt-3 mt-3 border-t border-white/5 space-y-1.5 text-[11px] text-slate-400">
+              <div className="pt-3 mt-3 border-t border-white/[0.08] space-y-1.5 text-xs text-slate-400">
                 <div className="flex items-start gap-1.5">
                   <Check className="w-3.5 h-3.5 text-[#22A9A2] shrink-0 mt-0.5" />
                   <span>2 GDCs (India &amp; Malaysia) + AU onshore</span>
@@ -2041,20 +2166,21 @@ export function Slides() {
                   );
                 }
               }}
+              onPointerMove={handleSpotlightMove}
               onBlur={() => {
                 if (typeof window !== 'undefined') {
                   window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
                 }
               }}
-              className="chapter-item-row p-4 sm:p-5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 rounded-xl bg-slate-900/40 backdrop-blur-[2px] border border-white/10 hover:border-blue-500/30 hover:bg-slate-900/60"
+              className="linear-spotlight chapter-item-row p-4 sm:p-5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] rounded-2xl bg-[#081322]/65 backdrop-blur-xl border border-white/[0.10] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] hover:border-blue-500/40 hover:bg-[#0B192B]/80 hover:-translate-y-0.5"
               style={{ '--item-delay': '0.08s' } as React.CSSProperties}
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-[#38BDF8] flex items-center justify-center border border-blue-500/20 shrink-0 group-hover:scale-110 group-hover:border-[#38BDF8] transition-all duration-300 shadow-sm shadow-blue-500/10">
-                    <Zap className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-[#38BDF8] flex items-center justify-center border border-blue-500/20 shrink-0 group-hover:scale-105 group-hover:border-[#38BDF8] transition-all duration-300 shadow-sm shadow-blue-500/10">
+                    <Zap className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] font-mono tracking-wider uppercase text-sky-300/90 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/20">
+                  <span data-numeric="true" className="text-xs font-mono tracking-wider uppercase text-sky-300/90 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/20">
                     30+ Accelerators
                   </span>
                 </div>
@@ -2062,7 +2188,7 @@ export function Slides() {
                   <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#38BDF8] transition-colors">
                     Swift Implementation
                   </h4>
-                  <p className="text-[11px] font-mono text-sky-400/80 uppercase tracking-wider mt-0.5">
+                  <p className="text-xs font-sans font-medium text-sky-400/85 uppercase tracking-wider mt-0.5">
                     Agile Accelerators
                   </p>
                 </div>
@@ -2071,7 +2197,7 @@ export function Slides() {
                 </p>
               </div>
 
-              <div className="pt-3 mt-3 border-t border-white/5 space-y-1.5 text-[11px] text-slate-400">
+              <div className="pt-3 mt-3 border-t border-white/[0.08] space-y-1.5 text-xs text-slate-400">
                 <div className="flex items-start gap-1.5">
                   <Check className="w-3.5 h-3.5 text-[#38BDF8] shrink-0 mt-0.5" />
                   <span>HR Imprint &amp; Peoplesoft Test Framework</span>
@@ -2105,20 +2231,21 @@ export function Slides() {
                   );
                 }
               }}
+              onPointerMove={handleSpotlightMove}
               onBlur={() => {
                 if (typeof window !== 'undefined') {
                   window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
                 }
               }}
-              className="chapter-item-row p-4 sm:p-5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 rounded-xl bg-slate-900/40 backdrop-blur-[2px] border border-white/10 hover:border-amber-500/30 hover:bg-slate-900/60"
+              className="linear-spotlight chapter-item-row p-4 sm:p-5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] rounded-2xl bg-[#081322]/65 backdrop-blur-xl border border-white/[0.10] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] hover:border-amber-500/40 hover:bg-[#0B192B]/80 hover:-translate-y-0.5"
               style={{ '--item-delay': '0.12s' } as React.CSSProperties}
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-[#FFB547] flex items-center justify-center border border-amber-500/20 shrink-0 group-hover:scale-110 group-hover:border-[#FFB547] transition-all duration-300 shadow-sm shadow-amber-500/10">
-                    <TrendingUp className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+                  <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-[#FFB547] flex items-center justify-center border border-amber-500/20 shrink-0 group-hover:scale-105 group-hover:border-[#FFB547] transition-all duration-300 shadow-sm shadow-amber-500/10">
+                    <TrendingUp className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] font-mono tracking-wider uppercase text-amber-300/90 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                  <span className="text-xs font-sans font-medium tracking-wider uppercase text-amber-300/90 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                     Clean Core &amp; ALM
                   </span>
                 </div>
@@ -2126,7 +2253,7 @@ export function Slides() {
                   <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#FFB547] transition-colors">
                     ROI Driven Strategy
                   </h4>
-                  <p className="text-[11px] font-mono text-amber-400/80 uppercase tracking-wider mt-0.5">
+                  <p className="text-xs font-sans font-medium text-amber-400/85 uppercase tracking-wider mt-0.5">
                     TCO Reduction
                   </p>
                 </div>
@@ -2135,7 +2262,7 @@ export function Slides() {
                 </p>
               </div>
 
-              <div className="pt-3 mt-3 border-t border-white/5 space-y-1.5 text-[11px] text-slate-400">
+              <div className="pt-3 mt-3 border-t border-white/[0.08] space-y-1.5 text-xs text-slate-400">
                 <div className="flex items-start gap-1.5">
                   <Check className="w-3.5 h-3.5 text-[#FFB547] shrink-0 mt-0.5" />
                   <span>Demonstrated TCO reduction across 50+ clients</span>
@@ -2169,20 +2296,21 @@ export function Slides() {
                   );
                 }
               }}
+              onPointerMove={handleSpotlightMove}
               onBlur={() => {
                 if (typeof window !== 'undefined') {
                   window.dispatchEvent(new CustomEvent('inkit-satellite-clear'));
                 }
               }}
-              className="chapter-item-row p-4 sm:p-5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 rounded-xl bg-slate-900/40 backdrop-blur-[2px] border border-white/10 hover:border-violet-500/30 hover:bg-slate-900/60"
+              className="linear-spotlight chapter-item-row p-4 sm:p-5 flex flex-col justify-between group cursor-pointer focus:outline-none focus-visible:bg-white/5 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] rounded-2xl bg-[#081322]/65 backdrop-blur-xl border border-white/[0.10] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] hover:border-violet-500/40 hover:bg-[#0B192B]/80 hover:-translate-y-0.5"
               style={{ '--item-delay': '0.16s' } as React.CSSProperties}
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-[#9B6BFF] flex items-center justify-center border border-violet-500/20 shrink-0 group-hover:scale-110 group-hover:border-[#9B6BFF] transition-all duration-300 shadow-sm shadow-violet-500/10">
-                    <Users2 className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+                  <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-[#9B6BFF] flex items-center justify-center border border-violet-500/20 shrink-0 group-hover:scale-105 group-hover:border-[#9B6BFF] transition-all duration-300 shadow-sm shadow-violet-500/10">
+                    <Users2 className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] font-mono tracking-wider uppercase text-purple-300/90 bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20">
+                  <span className="text-xs font-sans font-medium tracking-wider uppercase text-purple-300/90 bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20">
                     Award Winner
                   </span>
                 </div>
@@ -2190,7 +2318,7 @@ export function Slides() {
                   <h4 className="chapter-row-title text-sm sm:text-base font-semibold text-white tracking-wide group-hover:text-[#9B6BFF] transition-colors">
                     Customer Driven Focus
                   </h4>
-                  <p className="text-[11px] font-mono text-purple-400/80 uppercase tracking-wider mt-0.5">
+                  <p className="text-xs font-sans font-medium text-purple-400/85 uppercase tracking-wider mt-0.5">
                     Embedded Culture
                   </p>
                 </div>
@@ -2199,7 +2327,7 @@ export function Slides() {
                 </p>
               </div>
 
-              <div className="pt-3 mt-3 border-t border-white/5 space-y-1.5 text-[11px] text-slate-400">
+              <div className="pt-3 mt-3 border-t border-white/[0.08] space-y-1.5 text-xs text-slate-400">
                 <div className="flex items-start gap-1.5">
                   <Check className="w-3.5 h-3.5 text-[#9B6BFF] shrink-0 mt-0.5" />
                   <span>Winner: SAP ANZ Partner Maturity Award 2025</span>
@@ -2213,16 +2341,19 @@ export function Slides() {
           </div>
 
           {/* Bottom Footprint & Trust Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-slate-400">
+          <div
+            className="chapter-item-row flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-slate-400"
+            style={{ '--item-delay': '0.20s' } as React.CSSProperties}
+          >
             <div className="flex items-center gap-2">
               <Globe2 className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
-              <span className="text-[11px] sm:text-xs">
+              <span className="text-xs">
                 <strong className="text-slate-200 font-medium">Global Delivery Footprint:</strong> Melbourne (HQ), Sydney, Brisbane, Canberra, Adelaide, Perth · India &amp; Malaysia GDCs · Singapore &amp; UAE
               </span>
             </div>
             <Link
               href="/about-us"
-              className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs text-[#65DCD0] hover:text-white transition-colors ml-auto sm:ml-0"
+              className="inline-flex items-center gap-1.5 text-xs text-[#65DCD0] hover:text-white transition-colors ml-auto sm:ml-0"
             >
               <span>Explore our story</span>
               <ArrowRight className="w-3 h-3" />
@@ -2260,19 +2391,23 @@ export function Slides() {
           className="chapter-content-box w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch"
           style={{
             transform:
-              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
+              'scale(var(--fit, 1)) translate3d(0, calc(var(--parallax-y, 0vh) * 0.25), 0) skewY(calc(var(--velocity-skew, 0deg) * 0.45))',
             transformOrigin: 'center center',
             opacity: 'var(--progress-opacity, 1)',
           }}
         >
           {/* Left: 4 Verified Stats separated by hairlines (lg:col-span-5) */}
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-4 p-5 rounded-2xl border border-white/[0.08]">
+          <div
+            className="chapter-item-row lg:col-span-5 flex flex-col justify-between space-y-4 p-5 sm:p-6 rounded-2xl bg-[#081322]/55 backdrop-blur-xl border border-white/[0.10] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]"
+            style={{ '--item-delay': '0.04s' } as React.CSSProperties}
+          >
             <div className="space-y-1">
               <p className="chapter-eyebrow text-[#21C9BE]">
                 we deliver proof of value solutions
               </p>
               <SplitTitle text="The Inside Scoop" size="display-l" />
               <p className="chapter-row-desc italic">Hear it from our clients</p>
+              <div className="kinetic-rule h-px w-full bg-white/10 pt-2" aria-hidden="true" />
             </div>
 
             {/* 4 Stats Rows with Geist Mono tabular figures */}
@@ -2313,7 +2448,7 @@ export function Slides() {
           className="chapter-content-box w-full space-y-4 sm:space-y-5"
           style={{
             transform:
-              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
+              'scale(var(--fit, 1)) translate3d(0, calc(var(--parallax-y, 0vh) * 0.25), 0) skewY(calc(var(--velocity-skew, 0deg) * 0.45))',
             transformOrigin: 'center center',
             opacity: 'var(--progress-opacity, 1)',
           }}
@@ -2330,13 +2465,13 @@ export function Slides() {
             </div>
 
             {/* Single a11y Pause / Play toggle button (WCAG 2.2 AA) */}
-            <div className="flex items-center gap-3">
+            <div className="chapter-actions flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMarqueePaused((prev) => !prev)}
                 aria-label={marqueePaused ? 'Resume client marquee motion' : 'Pause client marquee motion'}
                 title={marqueePaused ? 'Resume marquee' : 'Pause marquee'}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-sans text-slate-300 hover:text-white hover:border-[#22A9A2] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] text-xs font-sans text-slate-300 hover:text-white hover:border-[#22A9A2] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-all cursor-pointer"
               >
                 {marqueePaused ? <Play className="w-3.5 h-3.5 text-[#65DCD0]" /> : <Pause className="w-3.5 h-3.5" />}
                 <span>{marqueePaused ? 'Resume motion' : 'Pause motion'}</span>
@@ -2344,18 +2479,15 @@ export function Slides() {
             </div>
           </div>
 
-          {/* Two Opposing Full-Bleed Marquees with Drag Inertia (§4.3) */}
-          <div className="space-y-3 py-1">
+          {/* Two Opposing Full-Bleed Marquees with Edge Fade Mask & Drag Inertia (§4.3) */}
+          <div className="chapter-item-row space-y-3 py-1 marquee-edge-mask" style={{ '--item-delay': '0.08s' } as React.CSSProperties}>
             <DraggableMarquee
               clients={CLIENTS_ROW_1}
               direction="left"
               speedSec={60}
               paused={marqueePaused || chapterStates[6] === 'idle'}
               onSelectTestimonial={handleSelectTestimonialClient}
-              isReducedMotion={Boolean(
-                typeof window !== 'undefined' &&
-                window.matchMedia('(prefers-reduced-motion: reduce)').matches
-              )}
+              isReducedMotion={isReducedMotion}
             />
             <DraggableMarquee
               clients={CLIENTS_ROW_2}
@@ -2363,15 +2495,12 @@ export function Slides() {
               speedSec={72}
               paused={marqueePaused || chapterStates[6] === 'idle'}
               onSelectTestimonial={handleSelectTestimonialClient}
-              isReducedMotion={Boolean(
-                typeof window !== 'undefined' &&
-                window.matchMedia('(prefers-reduced-motion: reduce)').matches
-              )}
+              isReducedMotion={isReducedMotion}
             />
           </div>
 
           {/* Testimonial Cue hint */}
-          <div className="flex items-center justify-between text-xs text-slate-400 pt-1">
+          <div className="chapter-bottom-cue flex items-center justify-between text-xs text-slate-400 pt-1">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2]" />
               <span>Click highlighted client logos to read their verified testimonials</span>
@@ -2410,7 +2539,7 @@ export function Slides() {
           className="chapter-content-box w-full flex justify-end"
           style={{
             transform:
-              'scale(var(--fit, 1)) skewY(var(--velocity-skew, 0deg))',
+              'scale(var(--fit, 1)) translate3d(0, calc(var(--parallax-y, 0vh) * 0.25), 0) skewY(calc(var(--velocity-skew, 0deg) * 0.45))',
             transformOrigin: 'center center',
             opacity: 'var(--progress-opacity, 1)',
           }}
@@ -2430,35 +2559,40 @@ export function Slides() {
             </p>
 
             {/* Quick Links Row (§E: Email click-to-copy, Phone, LinkedIn) */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 border-t border-white/10">
+            <div className="kinetic-rule h-px w-full bg-white/10" aria-hidden="true" />
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={handleCopyEmail}
+                onPointerMove={handleSpotlightMove}
                 data-cursor="VIEW"
                 aria-label="Copy email address"
-                className="flex items-center gap-2 p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-left cursor-pointer group"
+                style={{ '--item-delay': '0.04s' } as React.CSSProperties}
+                className="chapter-item-row linear-spotlight flex items-center gap-2.5 p-2.5 rounded-xl bg-[#081322]/65 hover:bg-[#0B192B]/85 backdrop-blur-xl border border-white/[0.10] hover:border-[#22A9A2]/45 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-all text-left cursor-pointer group"
               >
-                <div className="w-7 h-7 rounded-md bg-[#22A9A2]/20 text-[#65DCD0] flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-lg bg-[#22A9A2]/20 text-[#65DCD0] flex items-center justify-center shrink-0">
                   {copiedEmail ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 </div>
-                <div className="truncate">
+                <div className="min-w-0">
                   <div className="text-xs text-slate-400 uppercase font-sans">Email (Copy)</div>
-                  <div className="text-xs text-white font-medium truncate">info@inkitsolutions</div>
+                  <div className="text-xs text-white font-medium truncate">info@inkitsolutions.com.au</div>
                 </div>
               </button>
 
               <a
                 href="tel:+61423297917"
+                onPointerMove={handleSpotlightMove}
                 data-cursor="OPEN"
                 aria-label="Call INK IT Solutions"
-                className="flex items-center gap-2 p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-left group"
+                style={{ '--item-delay': '0.08s' } as React.CSSProperties}
+                className="chapter-item-row linear-spotlight flex items-center gap-2.5 p-2.5 rounded-xl bg-[#081322]/65 hover:bg-[#0B192B]/85 backdrop-blur-xl border border-white/[0.10] hover:border-[#38BDF8]/45 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-all text-left group"
               >
-                <div className="w-7 h-7 rounded-md bg-[#38BDF8]/20 text-[#38BDF8] flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-lg bg-[#38BDF8]/20 text-[#38BDF8] flex items-center justify-center shrink-0">
                   <Phone className="w-3.5 h-3.5" />
                 </div>
-                <div className="truncate">
+                <div className="min-w-0">
                   <div className="text-xs text-slate-400 uppercase font-sans">Phone</div>
-                  <div className="text-xs text-white font-medium truncate">04 23297917</div>
+                  <div data-numeric="true" className="text-xs text-white font-medium truncate">04 23297917</div>
                 </div>
               </a>
 
@@ -2466,14 +2600,16 @@ export function Slides() {
                 href="https://www.linkedin.com/company/ink-it-solutions/?originalSubdomain=in"
                 target="_blank"
                 rel="noopener noreferrer"
+                onPointerMove={handleSpotlightMove}
                 data-cursor="OPEN"
                 aria-label="Visit LinkedIn profile"
-                className="flex items-center gap-2 p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-left group"
+                style={{ '--item-delay': '0.12s' } as React.CSSProperties}
+                className="chapter-item-row linear-spotlight flex items-center gap-2.5 p-2.5 rounded-xl bg-[#081322]/65 hover:bg-[#0B192B]/85 backdrop-blur-xl border border-white/[0.10] hover:border-[#9B6BFF]/45 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-all text-left group"
               >
-                <div className="w-7 h-7 rounded-md bg-[#9B6BFF]/20 text-[#9B6BFF] flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-lg bg-[#9B6BFF]/20 text-[#9B6BFF] flex items-center justify-center shrink-0">
                   <LinkedinIcon className="w-3.5 h-3.5" />
                 </div>
-                <div className="truncate">
+                <div className="min-w-0">
                   <div className="text-xs text-slate-400 uppercase font-sans">LinkedIn</div>
                   <div className="text-xs text-white font-medium truncate">Connect</div>
                 </div>
@@ -2481,7 +2617,10 @@ export function Slides() {
             </div>
 
             {/* Address */}
-            <div className="flex items-center gap-2 text-xs text-slate-400 pt-1">
+            <div
+              className="chapter-item-row flex items-center gap-2 text-xs text-slate-400 pt-1"
+              style={{ '--item-delay': '0.16s' } as React.CSSProperties}
+            >
               <MapPin className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
               <span>Suite 119, 370 St Kilda Road, Melbourne, VIC – 3004</span>
             </div>
@@ -2497,7 +2636,7 @@ export function Slides() {
                 onMouseLeave={() => {
                   scrollDirector.setSatellitesNudged(false);
                 }}
-                className="magnetic-cta inline-flex items-center gap-2.5 h-[48px] px-6 rounded-full bg-[#12B8AD] hover:bg-[#21C9BE] text-[#04201E] font-semibold text-[15px] tracking-normal shadow-[0_0_28px_rgba(34,169,162,0.45)] transition-all duration-300 hover:scale-[1.03] cursor-pointer"
+                className="magnetic-cta apple-cta-primary inline-flex items-center gap-2.5 h-[48px] px-7 rounded-full text-[#041817] font-semibold text-[15px] tracking-tight cursor-pointer"
               >
                 <span>Get in touch</span>
                 <ArrowRight className="w-4 h-4" />

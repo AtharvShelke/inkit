@@ -1,25 +1,23 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowRight, Search, ChevronRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import { MOTION } from '@/lib/motion';
 import { scrollDirector } from './ScrollDirector';
 import { openCommandPalette } from '../CommandPalette';
 
+const emptySubscribe = () => () => {};
+
 export function Header() {
   const pathname = usePathname() || '/';
-  if (pathname.startsWith('/admin') || pathname.startsWith('/docs')) return null;
-
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [isCondensed, setIsCondensed] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const contactBtnRef = useRef<HTMLAnchorElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -131,6 +129,8 @@ export function Header() {
     { href: '/gcc', label: 'CoE', active: isCoEActive },
   ];
 
+  if (pathname.startsWith('/admin') || pathname.startsWith('/docs')) return null;
+
   return (
     <>
       {/* Header Scrim: subtle gradient 0->80px with masked backdrop blur */}
@@ -169,38 +169,48 @@ export function Header() {
           />
         </Link>
 
-        {/* Centre Nav (Desktop >=1024px: Sleek Floating Glass Capsule Dock) */}
+        {/* Centre Nav (Desktop >=1024px: Apple Liquid Glass Capsule Dock) */}
         <nav
           aria-label="Main Navigation"
-          className="hidden lg:flex items-center gap-0.5 xl:gap-1 p-1 rounded-full bg-white/[0.035] hover:bg-white/[0.05] backdrop-blur-xl border border-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_2px_10px_rgba(0,0,0,0.25)] transition-all duration-300"
+          className="hidden lg:flex items-center gap-0.5 xl:gap-1 p-1 rounded-full bg-[#081322]/65 hover:bg-[#0B192B]/75 backdrop-blur-2xl backdrop-saturate-150 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_4px_20px_rgba(0,0,0,0.28)] transition-all duration-300"
         >
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className={`relative px-3.5 py-1.5 rounded-full text-[13px] font-medium tracking-tight transition-all duration-200 flex items-center ${
+              className={`relative px-3 xl:px-3.5 py-1.5 rounded-full text-[13px] font-medium tracking-tight transition-colors duration-200 flex items-center ${
                 item.active
-                  ? 'text-white bg-white/[0.12] border border-white/[0.12] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.15),0_1px_3px_rgba(0,0,0,0.2)] font-semibold'
-                  : 'text-white/70 hover:text-white hover:bg-white/[0.07] border border-transparent'
+                  ? 'text-white font-semibold'
+                  : 'text-white/70 hover:text-white hover:bg-white/[0.05]'
               }`}
             >
               {item.active && (
-                <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] mr-1.5 flex-shrink-0" aria-hidden="true" />
+                <motion.span
+                  layoutId="header-active-capsule"
+                  transition={MOTION.springs.snappy}
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full bg-white/[0.12] border border-white/[0.14] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18),0_1px_4px_rgba(0,0,0,0.25)]"
+                />
               )}
-              <span>{item.label}</span>
+              <span className="relative z-10 flex items-center">
+                {item.active && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2] mr-1.5 flex-shrink-0 shadow-[0_0_6px_#22A9A2]" aria-hidden="true" />
+                )}
+                <span>{item.label}</span>
+              </span>
             </Link>
           ))}
         </nav>
 
         {/* Right Side: SAP Gold Badge + Careers + Spotlight Search (⌘K) + Apple-grade Contact CTA */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-2.5">
           {/* SAP Gold Partner badge */}
           <a
             href="https://partnerfinder.sap.com/profile/0001722919"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="SAP Gold Partner Profile (opens in new tab)"
-            className="hidden xl:flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-white/15 transition-all duration-200 group"
+            className="hidden xl:flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.035] hover:bg-white/[0.07] border border-white/[0.08] hover:border-white/15 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-all duration-200 group"
           >
             <Image
               src="/brand/sap-gold-logo.png"
@@ -209,19 +219,19 @@ export function Header() {
               height={22}
               className="h-4 w-auto object-contain brightness-105 group-hover:scale-105 transition-transform duration-200"
             />
-            <span className="text-[11px] font-medium tracking-tight text-amber-200/80 group-hover:text-amber-100 hidden 2xl:inline">Gold Partner</span>
+            <span className="text-xs font-medium tracking-tight text-amber-200/85 group-hover:text-amber-100 hidden 2xl:inline">Gold Partner</span>
           </a>
 
           {/* Search Trigger (⌘K Spotlight) */}
           <button
             onClick={openCommandPalette}
-            className="flex items-center gap-2 h-8 px-3 rounded-full bg-white/[0.035] hover:bg-white/[0.07] border border-white/[0.08] hover:border-white/15 transition-all duration-200 text-white/70 hover:text-white group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2]"
+            className="flex items-center gap-2 h-8 px-3 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.09] hover:border-white/18 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-all duration-200 active:scale-[0.97] text-white/75 hover:text-white group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2]"
             aria-label="Open command palette (Ctrl+K)"
             title="Search (⌘K / Ctrl+K)"
           >
-            <Search className="w-3.5 h-3.5 text-white/50 group-hover:text-white/80 transition-colors" />
-            <span className="text-[12px] font-medium text-white/60 group-hover:text-white/90 hidden md:inline">Search</span>
-            <kbd className="hidden sm:inline-flex items-center text-[10px] px-1.5 py-0.5 rounded bg-white/[0.07] text-white/50 font-mono border border-white/[0.08] group-hover:text-white/75">⌘K</kbd>
+            <Search className="w-3.5 h-3.5 text-white/55 group-hover:text-white/90 transition-colors" />
+            <span className="text-xs font-medium text-white/65 group-hover:text-white/95 hidden md:inline">Search</span>
+            <kbd className="hidden sm:inline-flex items-center text-xs px-1.5 py-0.5 rounded bg-white/[0.07] text-white/55 font-mono border border-white/[0.08] group-hover:text-white/80">⌘K</kbd>
           </button>
 
           {/* Careers link */}
@@ -259,15 +269,21 @@ export function Header() {
         </div>
 
         {/* Mobile Drawer (Apple iOS Modal Sheet Style, WCAG 2.2 AA Focus Trap, Portaled to document.body) */}
-        {mounted && mobileOpen && typeof document !== 'undefined' &&
+        {mounted && typeof document !== 'undefined' &&
           createPortal(
-            <div
-              ref={drawerRef}
-              role="dialog"
-              aria-modal="true"
-              aria-label="Navigation Menu"
-              className="fixed inset-0 z-[9999] bg-[#050B17]/96 backdrop-blur-3xl p-6 sm:p-8 flex flex-col justify-between lg:hidden text-[#F4F7FA] animate-in fade-in duration-200 pointer-events-auto"
-            >
+            <AnimatePresence>
+              {mobileOpen && (
+                <motion.div
+                  ref={drawerRef}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Navigation Menu"
+                  initial={{ opacity: 0, y: -12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.24, ease: MOTION.easings.smooth }}
+                  className="fixed inset-0 z-[9999] bg-[#050B17]/94 backdrop-blur-3xl backdrop-saturate-150 p-6 sm:p-8 flex flex-col justify-between lg:hidden text-[#F4F7FA] pointer-events-auto"
+                >
               {/* Drawer Header */}
               <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
                 <Link
@@ -340,9 +356,9 @@ export function Header() {
                     }}
                     className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-white/70 text-xs font-medium transition-colors"
                   >
-                    <Search className="w-3.5 h-3.5 text-white/50" />
-                    <span>Search</span>
-                    <kbd className="text-[10px] px-1 py-0.2 rounded bg-white/[0.06] text-white/50 font-mono">⌘K</kbd>
+                      <Search className="w-3.5 h-3.5 text-white/50" />
+                      <span>Search</span>
+                      <kbd className="text-xs px-1.5 py-0.5 rounded bg-white/[0.06] text-white/55 font-mono">⌘K</kbd>
                   </button>
 
                   <div className="flex items-center gap-2">
@@ -377,13 +393,15 @@ export function Header() {
                 <Link
                   href="/contact-us"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-gradient-to-b from-[#22A9A2] to-[#1C8D87] hover:from-[#27BCB4] hover:to-[#209B95] text-white text-sm font-semibold tracking-normal border border-[#42D9CC]/35 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28),0_1px_3px_rgba(0,0,0,0.3)] transition-all duration-150"
+                  className="apple-cta-primary w-full flex items-center justify-center gap-2 py-3 rounded-full text-[#041817] text-sm font-semibold tracking-tight"
                 >
                   <span>Contact Us</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
-            </div>,
+                </motion.div>
+              )}
+            </AnimatePresence>,
             document.body
           )}
       </header>

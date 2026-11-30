@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { companyMilestones } from '@/data/company';
 import { Eyebrow } from '@/components/brand/Eyebrow';
 import { MOTION } from '@/lib/motion';
+import { handleSpotlightMove } from '@/lib/spotlight';
 
 export function MilestoneTimeline() {
   const [selectedTag, setSelectedTag] = useState<string>('all');
@@ -35,19 +36,30 @@ export function MilestoneTimeline() {
 
       {/* Filter Chips */}
       <div className="flex flex-wrap items-center justify-center gap-1.5">
-        {tags.map((tag) => (
-          <button
-            key={tag}
-            onClick={() => setSelectedTag(tag)}
-            className={`px-3 py-1 rounded-lg text-xs font-medium tracking-normal transition-all cursor-pointer ${
-              selectedTag === tag
-                ? 'bg-[#22A9A2] text-[#050B17] font-semibold shadow-xs'
-                : 'bg-white/[0.03] border border-white/10 text-slate-300 hover:text-white hover:border-white/20'
-            }`}
-          >
-            {tag === 'all' ? 'All Eras' : tag}
-          </button>
-        ))}
+        {tags.map((tag) => {
+          const isSelected = selectedTag === tag;
+          return (
+            <button
+              key={tag}
+              onClick={() => setSelectedTag(tag)}
+              className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-normal transition-colors cursor-pointer ${
+                isSelected
+                  ? 'text-[#041817] font-semibold'
+                  : 'bg-white/[0.03] border border-white/10 text-slate-300 hover:text-white hover:border-white/20'
+              }`}
+            >
+              {isSelected && (
+                <motion.span
+                  layoutId="milestone-tag-pill"
+                  transition={MOTION.springs.snappy}
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full bg-gradient-to-b from-[#25BFB7] to-[#1A948E] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.3)]"
+                />
+              )}
+              <span className="relative z-10">{tag === 'all' ? 'All Eras' : tag}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Interactive Path Pipeline */}
@@ -79,11 +91,14 @@ export function MilestoneTimeline() {
                 </div>
 
                 {/* Milestone Detail Card */}
-                <div className={`p-3.5 sm:p-4 rounded-xl border transition-all ${
-                  isCurrent 
-                    ? 'bg-white/[0.04] border-[#22A9A2]/60 ring-1 ring-[#22A9A2]/30' 
-                    : 'bg-white/[0.015] border-white/10 hover:border-white/20 hover:bg-white/[0.03]'
-                }`}>
+                <div
+                  onPointerMove={handleSpotlightMove}
+                  className={`linear-spotlight p-3.5 sm:p-4 rounded-xl border transition-all ${
+                    isCurrent
+                      ? 'liquid-glass border-[#22A9A2]/60 ring-1 ring-[#22A9A2]/30'
+                      : 'bg-white/[0.015] border-white/10 hover:border-white/20 hover:bg-white/[0.03]'
+                  }`}
+                >
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#22A9A2]/15 text-[#54F0E4] border border-[#22A9A2]/30">
                       {m.tag}

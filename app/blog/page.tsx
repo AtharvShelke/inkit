@@ -11,10 +11,11 @@ import {
   X,
   Tag
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import { AtmosphericBackground } from '@/components/brand';
 import { MOTION } from '@/lib/motion';
 import { Eyebrow } from '@/components/brand/Eyebrow';
+import { handleSpotlightMove } from '@/lib/spotlight';
 
 interface BlogPostRecord {
   id: string;
@@ -101,7 +102,10 @@ export default function BlogPage() {
 
         {/* Featured Lead Post */}
         {featuredPost && (
-          <div className="relative z-10 p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/40 transition-all group overflow-hidden">
+          <div
+            onPointerMove={handleSpotlightMove}
+            className="linear-spotlight relative z-10 p-5 sm:p-6 rounded-2xl liquid-glass hover:border-[#22A9A2]/45 transition-all duration-300 group overflow-hidden"
+          >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
               <div className="lg:col-span-7 space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
@@ -155,21 +159,32 @@ export default function BlogPage() {
         )}
 
         {/* Full-Width Filter and Search Bar */}
-        <div className="relative z-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/10 backdrop-blur-md">
+        <div className="relative z-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#081322]/68 border border-white/[0.10] backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]">
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
-            {categoryNames.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium tracking-normal transition-all whitespace-nowrap cursor-pointer shrink-0 ${
-                  selectedCategory === cat
-                    ? 'bg-[#22A9A2] text-[#050B17] font-semibold shadow-[0_0_15px_rgba(34,169,162,0.35)]'
-                    : 'text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/5'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+            {categoryNames.map((cat) => {
+              const isSelected = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-normal transition-colors whitespace-nowrap cursor-pointer shrink-0 ${
+                    isSelected
+                      ? 'text-[#041817] font-semibold'
+                      : 'text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.06]'
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="blog-cat-pill"
+                      transition={MOTION.springs.snappy}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full bg-gradient-to-b from-[#25BFB7] to-[#1A948E] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.3)]"
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              );
+            })}
           </div>
 
           <div className="relative w-full md:w-80 shrink-0">

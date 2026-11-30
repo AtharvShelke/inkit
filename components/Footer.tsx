@@ -22,13 +22,13 @@ import { scrollDirector } from '@/components/experience/ScrollDirector';
 
 export function Footer() {
   const pathname = usePathname();
-  if (pathname?.startsWith('/admin') || pathname?.startsWith('/docs')) return null;
-
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
   const [servicesOpenMobile, setServicesOpenMobile] = useState(false);
+
+  if (pathname?.startsWith('/admin') || pathname?.startsWith('/docs')) return null;
 
   const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -136,7 +136,7 @@ export function Footer() {
               href="/contact-us"
               onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
               onMouseLeave={() => scrollDirector.setCursor('', false)}
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#22A9A2] hover:bg-[#1C8F89] text-white font-sans text-sm font-semibold shadow-[0_4px_24px_rgba(34,169,162,0.35)] hover:shadow-[0_6px_32px_rgba(34,169,162,0.5)] transition-all duration-200 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="apple-cta-primary inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-[#041817] font-sans text-sm font-semibold group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <span>Get in touch</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -182,13 +182,13 @@ export function Footer() {
                   placeholder="Email address"
                   required
                   aria-describedby={feedback ? 'footer-newsletter-feedback' : undefined}
-                  className="flex-1 px-4 py-3 rounded-xl bg-white/[0.05] border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] text-xs font-sans transition-colors"
+                  className="flex-1 px-4 py-3 rounded-xl bg-white/[0.045] border border-white/[0.12] text-white placeholder-slate-400 focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] text-xs font-sans shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] transition-all"
                 />
 
                 <button
                   type="submit"
                   disabled={status === 'loading'}
-                  className="px-6 py-3 rounded-xl bg-[#22A9A2] hover:bg-[#1C8F89] text-white font-sans font-semibold text-xs flex items-center justify-center gap-2 shrink-0 transition-colors cursor-pointer disabled:opacity-50"
+                  className="apple-cta-primary px-6 py-3 rounded-xl text-[#041817] font-sans font-semibold text-xs flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-50"
                 >
                   {status === 'loading' ? (
                     <span>Subscribing...</span>

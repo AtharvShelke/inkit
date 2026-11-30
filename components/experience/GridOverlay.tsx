@@ -23,14 +23,16 @@ export function GridOverlay() {
       document.documentElement.classList.contains('ink-intro-bypassed') ||
       (window as unknown as { __inkit_spa_active?: boolean }).__inkit_spa_active === true;
 
+    let rafId: number | undefined;
     if (isBypass) {
-      setGridDrawn(true);
+      rafId = requestAnimationFrame(() => setGridDrawn(true));
     }
 
     window.addEventListener('inkit-intro-exit-start', handleReady);
     window.addEventListener('inkit-chrome-ready', handleReady);
     window.addEventListener('inkit-intro-done', handleReady);
     return () => {
+      if (rafId !== undefined) cancelAnimationFrame(rafId);
       window.removeEventListener('inkit-intro-exit-start', handleReady);
       window.removeEventListener('inkit-chrome-ready', handleReady);
       window.removeEventListener('inkit-intro-done', handleReady);
@@ -65,7 +67,7 @@ export function GridOverlay() {
     <div className="pointer-events-none select-none z-[5] fixed inset-0 overflow-hidden" aria-hidden="true">
       {/* Horizontal Line at top: 70px */}
       <div
-        className="grid-horizontal-line fixed top-[70px] left-0 right-0 h-[1px] bg-white/[0.12] z-[5]"
+        className="grid-horizontal-line fixed top-[70px] left-0 right-0 h-[1px] bg-white/[0.08] z-[5]"
         style={{
           transform: gridDrawn ? 'scaleX(1)' : 'scaleX(0)',
           transformOrigin: 'left',
@@ -79,7 +81,7 @@ export function GridOverlay() {
       >
         {/* Line 1 (Outer Left) */}
         <div
-          className="relative w-[1px] h-full bg-white/[0.12]"
+          className="relative w-[1px] h-full bg-white/[0.08]"
           style={{
             transform: gridDrawn ? 'scaleY(1)' : 'scaleY(0)',
             transformOrigin: 'top',
@@ -106,7 +108,7 @@ export function GridOverlay() {
 
         {/* Line 2 (Mid-Left, hidden below 768px; masked on Slide 1 so it never cuts across the 3D fingerprint core) */}
         <div
-          className="hidden md:block relative w-[1px] h-full bg-white/[0.12]"
+          className="hidden md:block relative w-[1px] h-full bg-white/[0.08]"
           style={{
             transform: gridDrawn ? 'scaleY(1)' : 'scaleY(0)',
             transformOrigin: 'top',
@@ -135,7 +137,7 @@ export function GridOverlay() {
 
         {/* Line 3 (Center, starts below header rule: top: 70px, hidden below 768px) */}
         <div
-          className="hidden md:block relative w-[1px] mt-[70px] h-[calc(100vh-70px)] bg-white/[0.12]"
+          className="hidden md:block relative w-[1px] mt-[70px] h-[calc(100vh-70px)] bg-white/[0.08]"
           style={{
             transform: gridDrawn ? 'scaleY(1)' : 'scaleY(0)',
             transformOrigin: 'top',
@@ -162,7 +164,7 @@ export function GridOverlay() {
 
         {/* Line 4 (Mid-Right, hidden below 768px) */}
         <div
-          className="hidden md:block relative w-[1px] h-full bg-white/[0.12]"
+          className="hidden md:block relative w-[1px] h-full bg-white/[0.08]"
           style={{
             transform: gridDrawn ? 'scaleY(1)' : 'scaleY(0)',
             transformOrigin: 'top',
@@ -185,7 +187,7 @@ export function GridOverlay() {
 
         {/* Line 5 (Outer Right) */}
         <div
-          className="relative w-[1px] h-full bg-white/[0.12]"
+          className="relative w-[1px] h-full bg-white/[0.08]"
           style={{
             transform: gridDrawn ? 'scaleY(1)' : 'scaleY(0)',
             transformOrigin: 'top',

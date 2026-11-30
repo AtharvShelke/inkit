@@ -6,13 +6,11 @@ import { useScene } from '@/components/motion/SceneContext';
 
 export function ScrollProgress() {
   const pathname = usePathname();
-  if (pathname?.startsWith('/admin') || pathname?.startsWith('/docs')) return null;
-
   const [scrollProgress, setScrollProgress] = useState(0);
   const { scenes, activeSceneIndex, activeSceneId } = useScene();
 
   useEffect(() => {
-    if (pathname === '/') return;
+    if (pathname === '/' || pathname?.startsWith('/admin') || pathname?.startsWith('/docs')) return;
     const handleScroll = () => {
       const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
       if (totalScroll > 0) {
@@ -34,7 +32,7 @@ export function ScrollProgress() {
     }
   };
 
-  if (pathname === '/') return null;
+  if (pathname === '/' || pathname?.startsWith('/admin') || pathname?.startsWith('/docs')) return null;
 
   return (
     <>

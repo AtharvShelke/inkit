@@ -29,6 +29,7 @@ import { ConsultationSection } from '@/components/ConsultationSection';
 import { Eyebrow } from '@/components/brand/Eyebrow';
 import { AtmosphericBackground } from '@/components/brand';
 import { MOTION } from '@/lib/motion';
+import { handleSpotlightMove } from '@/lib/spotlight';
 
 export default function ServicesPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -123,7 +124,7 @@ export default function ServicesPage() {
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/10">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#54F0E4] shrink-0" />
-                  <span className="font-medium text-white">100% Clean Core</span>
+                  <span className="font-medium text-white">SAP Clean Core</span>
                   <span className="text-slate-400">Methodology</span>
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/10">
@@ -143,7 +144,7 @@ export default function ServicesPage() {
         </section>
 
         {/* Unified Full-Width Command Console & Filter Matrix */}
-        <div className="relative z-10 p-3.5 sm:p-4 rounded-xl bg-white/[0.02] border border-white/10 backdrop-blur-md space-y-3.5">
+        <div className="relative z-10 p-3.5 sm:p-4 rounded-2xl bg-[#081322]/68 border border-white/[0.10] backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_40px_-12px_rgba(0,0,0,0.5)] space-y-3.5">
           
           {/* Row 1: Category Filter Tabs */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
@@ -154,15 +155,23 @@ export default function ServicesPage() {
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-medium tracking-normal transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 shrink-0 ${
+                  className={`relative px-3.5 py-2 rounded-full text-xs font-medium tracking-normal transition-colors whitespace-nowrap cursor-pointer flex items-center gap-2 shrink-0 ${
                     isSelected
-                      ? 'bg-[#22A9A2] text-[#050B17] font-semibold shadow-[0_0_15px_rgba(34,169,162,0.35)]'
-                      : 'text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/5'
+                      ? 'text-[#041817] font-semibold'
+                      : 'text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.06]'
                   }`}
                 >
-                  <span>{cat.label}</span>
-                  <span className={`px-1.5 py-0.5 rounded text-xs font-mono font-medium ${
-                    isSelected ? 'bg-[#050B17]/20 text-[#050B17]' : 'bg-white/10 text-slate-400'
+                  {isSelected && (
+                    <motion.span
+                      layoutId="services-cat-pill"
+                      transition={MOTION.springs.snappy}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full bg-gradient-to-b from-[#25BFB7] to-[#1A948E] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.3),0_0_16px_rgba(34,169,162,0.35)]"
+                    />
+                  )}
+                  <span className="relative z-10">{cat.label}</span>
+                  <span className={`relative z-10 px-1.5 py-0.5 rounded-full text-xs font-mono font-medium ${
+                    isSelected ? 'bg-[#041817]/20 text-[#041817]' : 'bg-white/10 text-slate-400'
                   }`}>
                     {count}
                   </span>
@@ -236,34 +245,50 @@ export default function ServicesPage() {
                 Showing <span className="text-white font-medium">{filteredServices.length}</span> of {servicesData.length} capabilities
               </span>
 
-              {/* View Mode Switcher */}
-              <div className="flex items-center bg-white/[0.03] border border-white/10 p-0.5 rounded-lg">
+              {/* View Mode Switcher (Apple Segmented Control) */}
+              <div className="flex items-center bg-white/[0.035] border border-white/[0.10] p-0.5 rounded-full">
                 <button
                   onClick={() => setViewMode('grid')}
-                  className={`p-1.5 rounded text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+                  className={`relative px-3 py-1.5 rounded-full text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer ${
                     viewMode === 'grid'
-                      ? 'bg-[#22A9A2] text-[#050B17] font-semibold shadow-xs'
+                      ? 'text-[#041817] font-semibold'
                       : 'text-slate-400 hover:text-white'
                   }`}
                   title="Expansive Bento Matrix View"
                   aria-label="Switch to Bento Matrix View"
                 >
-                  <LayoutGrid className="w-3.5 h-3.5" />
-                  <span className="hidden md:inline">Bento Matrix</span>
+                  {viewMode === 'grid' && (
+                    <motion.span
+                      layoutId="services-view-pill"
+                      transition={MOTION.springs.snappy}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full bg-gradient-to-b from-[#25BFB7] to-[#1A948E] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.3)]"
+                    />
+                  )}
+                  <LayoutGrid className="relative z-10 w-3.5 h-3.5" />
+                  <span className="relative z-10 hidden md:inline">Bento Matrix</span>
                 </button>
 
                 <button
                   onClick={() => setViewMode('console')}
-                  className={`p-1.5 rounded text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+                  className={`relative px-3 py-1.5 rounded-full text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer ${
                     viewMode === 'console'
-                      ? 'bg-[#22A9A2] text-[#050B17] font-semibold shadow-xs'
+                      ? 'text-[#041817] font-semibold'
                       : 'text-slate-400 hover:text-white'
                   }`}
                   title="Interactive Split Console View"
                   aria-label="Switch to Interactive Split Console View"
                 >
-                  <Columns2 className="w-3.5 h-3.5" />
-                  <span className="hidden md:inline">Split Console</span>
+                  {viewMode === 'console' && (
+                    <motion.span
+                      layoutId="services-view-pill"
+                      transition={MOTION.springs.snappy}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full bg-gradient-to-b from-[#25BFB7] to-[#1A948E] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.3)]"
+                    />
+                  )}
+                  <Columns2 className="relative z-10 w-3.5 h-3.5" />
+                  <span className="relative z-10 hidden md:inline">Split Console</span>
                 </button>
               </div>
 
@@ -287,11 +312,12 @@ export default function ServicesPage() {
                   <motion.div
                     layout
                     key={service.slug}
+                    onPointerMove={handleSpotlightMove}
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: MOTION.durations.base, ease: MOTION.easings.smooth }}
-                    className={`rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/60 hover:bg-white/[0.04] transition-all duration-300 flex flex-col justify-between group overflow-hidden relative ${
+                    className={`linear-spotlight rounded-2xl bg-[#081322]/65 backdrop-blur-xl border border-white/[0.10] hover:border-[#22A9A2]/50 hover:bg-[#0B192B]/78 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] hover:-translate-y-0.5 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col justify-between group overflow-hidden relative ${
                       isFeatured ? 'col-span-1 md:col-span-2 xl:col-span-2 p-4 sm:p-5' : 'col-span-1 p-4'
                     }`}
                   >
@@ -449,10 +475,11 @@ export default function ServicesPage() {
             <div className="lg:col-span-7 xl:col-span-8">
               <motion.div
                 key={activeService.slug}
+                onPointerMove={handleSpotlightMove}
                 initial={{ opacity: 0, x: 8 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: MOTION.durations.base, ease: MOTION.easings.smooth }}
-                className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-md space-y-4 relative overflow-hidden h-full flex flex-col justify-between"
+                className="linear-spotlight p-5 sm:p-6 rounded-2xl liquid-glass space-y-4 relative overflow-hidden h-full flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   

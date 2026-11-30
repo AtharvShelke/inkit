@@ -58,7 +58,7 @@ export function ContactForm({ defaultService }: ContactFormProps) {
   };
 
   return (
-    <div className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-xl">
+    <div className="p-5 sm:p-6 rounded-2xl bg-[#081322]/68 border border-white/[0.10] backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_20px_48px_-12px_rgba(0,0,0,0.55)]">
       <div className="mb-2">
         <Eyebrow variant="dark" icon={<Sparkles className="w-3.5 h-3.5 text-[#22A9A2]" />}>
           Executive advisory
@@ -186,7 +186,7 @@ export function ContactForm({ defaultService }: ContactFormProps) {
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="group w-full flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] font-semibold text-xs sm:text-sm tracking-normal transition-all shadow-[0_0_20px_rgba(34,169,162,0.3)] hover:shadow-[0_0_28px_rgba(34,169,162,0.45)] cursor-pointer disabled:opacity-50"
+            className="apple-cta-primary group w-full flex items-center justify-center gap-2 px-5 py-3 rounded-full text-[#041817] font-semibold text-xs sm:text-sm tracking-tight cursor-pointer disabled:opacity-50"
           >
             <span>{status === 'loading' ? 'Transmitting Details...' : 'Send Confidential Advisory Request'}</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

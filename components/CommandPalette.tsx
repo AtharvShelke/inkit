@@ -1,7 +1,9 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { usePageTransition } from '@/components/transition';
+import { MOTION } from '@/lib/motion';
 import { 
   Search, 
   X, 
@@ -241,23 +243,31 @@ export function CommandPalette() {
     }
   };
 
-  if (!isOpen) return null;
-
   return (
-    <div
-      className="command-palette-backdrop fixed inset-0 z-[1000] flex items-start justify-center pt-20 px-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-150"
-      onClick={() => setIsOpen(false)}
-      role="presentation"
-    >
-      <div
-        ref={dialogRef}
-        id="command-palette-dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Command search palette"
-        className="w-full max-w-2xl rounded-3xl bg-black/90 border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.8)] backdrop-blur-2xl overflow-hidden flex flex-col text-[#F4F7FA]"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18, ease: MOTION.easings.smooth }}
+          className="command-palette-backdrop fixed inset-0 z-[1000] flex items-start justify-center pt-20 px-4 bg-[#02050B]/70 backdrop-blur-md"
+          onClick={() => setIsOpen(false)}
+          role="presentation"
+        >
+          <motion.div
+            ref={dialogRef}
+            id="command-palette-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Command search palette"
+            initial={{ opacity: 0, scale: 0.96, y: -8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.97, y: -6 }}
+            transition={MOTION.springs.snappy}
+            className="w-full max-w-2xl rounded-3xl bg-[#07111E]/88 border border-white/[0.14] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_32px_80px_-16px_rgba(0,0,0,0.85)] backdrop-blur-3xl backdrop-saturate-150 overflow-hidden flex flex-col text-[#F4F7FA]"
+            onClick={(e) => e.stopPropagation()}
+          >
         {/* Top Search Input Bar */}
         <div className="flex items-center gap-3 px-5 py-4 border-b border-white/10 bg-black/60">
           <Search className="w-5 h-5 text-[#22A9A2] shrink-0" />
@@ -355,14 +365,16 @@ export function CommandPalette() {
         </div>
 
         {/* Footer shortcuts */}
-        <div className="px-5 py-2.5 bg-[#071320] border-t border-white/10 flex items-center justify-between text-xs font-sans text-slate-400">
-          <span>Navigate with ↑ / ↓ or Esc to dismiss</span>
+        <div className="px-5 py-2.5 bg-[#050C17]/80 border-t border-white/10 flex items-center justify-between text-xs font-sans text-slate-400">
+          <span>Navigate with ↑ / ↓ · ↵ to open · Esc to dismiss</span>
           <div className="flex items-center gap-2">
             <span className="px-1.5 py-0.5 rounded bg-white/10 border border-white/10 text-white font-medium">⌘K / Ctrl+K</span>
             <span>Global Search</span>
           </div>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

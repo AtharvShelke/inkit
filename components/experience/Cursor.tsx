@@ -78,7 +78,9 @@ export function Cursor() {
       // 2. Interactive hover targets
       const cursorTarget = el.closest('[data-cursor], a, button, canvas, [data-surface="true"]');
       if (cursorTarget) {
-        scrollDirector.setCursor('', true);
+        const attrLabel = cursorTarget.getAttribute('data-cursor') || '';
+        const label = attrLabel === 'DRAG' ? 'DRAG' : '';
+        scrollDirector.setCursor(label, true);
         return;
       }
 
@@ -147,12 +149,12 @@ export function Cursor() {
       {/* Outer Ring lerps at 0.15/frame and expands on hover (§E5) */}
       <div
         ref={outerRef}
-        className="custom-cursor cursor-outer fixed top-0 left-0 w-[40px] h-[40px] rounded-full border-[1.5px] border-white/70 pointer-events-none z-[9998] transition-[width,height,background-color,border-color] duration-300 ease-out will-change-transform flex items-center justify-center overflow-hidden"
+        className="custom-cursor cursor-outer fixed top-0 left-0 w-[40px] h-[40px] rounded-full border-[1.5px] border-white/70 pointer-events-none z-[9998] transition-[width,height,background-color,border-color,opacity] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform flex items-center justify-center overflow-hidden backdrop-blur-[1px]"
         aria-hidden="true"
       >
         <span
           ref={labelRef}
-          className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#65DCD0] select-none pointer-events-none"
+          className="font-sans text-xs font-semibold uppercase tracking-wider text-[#65DCD0] select-none pointer-events-none"
         />
       </div>
     </>

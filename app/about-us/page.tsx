@@ -70,7 +70,7 @@ export default function AboutUsPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-white/10">
-            <div className="space-y-2 p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/10">
+            <div className="space-y-2 p-4 sm:p-5 rounded-2xl bg-[#081322]/60 backdrop-blur-xl border border-white/[0.10] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]">
               <h3 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#22A9A2]" />
                 Clean Core Discipline
@@ -80,7 +80,7 @@ export default function AboutUsPage() {
               </p>
             </div>
 
-            <div className="space-y-2 p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/10">
+            <div className="space-y-2 p-4 sm:p-5 rounded-2xl bg-[#081322]/60 backdrop-blur-xl border border-white/[0.10] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]">
               <h3 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#22A9A2]" />
                 Agile Time-to-Value
@@ -90,7 +90,7 @@ export default function AboutUsPage() {
               </p>
             </div>
 
-            <div className="space-y-2 p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/10">
+            <div className="space-y-2 p-4 sm:p-5 rounded-2xl bg-[#081322]/60 backdrop-blur-xl border border-white/[0.10] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]">
               <h3 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#22A9A2]" />
                 Global Delivery, Local Advisory

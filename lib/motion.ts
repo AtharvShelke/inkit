@@ -35,6 +35,11 @@ export const MOTION = {
     snap: 'cubic-bezier(0.4, 0, 0.2, 1)',
     sharp: 'cubic-bezier(0.4, 0, 0.2, 1)',
   },
+  springs: {
+    apple: { type: 'spring' as const, stiffness: 380, damping: 34, mass: 0.9 },
+    snappy: { type: 'spring' as const, stiffness: 460, damping: 36, mass: 0.8 },
+    gentle: { type: 'spring' as const, stiffness: 260, damping: 28, mass: 1.0 },
+  },
   stagger: {
     text: 0.035,       // Text line/word reveals
     cards: 0.08,       // Card grids and orbital nodes

@@ -18,6 +18,7 @@ interface SplitTitleProps {
   className?: string;
   tealPrefix?: string;
   whiteSuffix?: string;
+  accentWords?: string[];
   size?: SplitTitleSize;
   as?: 'h1' | 'h2' | 'h3';
   style?: React.CSSProperties;
@@ -126,6 +127,7 @@ export function SplitTitle({
   className = '',
   tealPrefix,
   whiteSuffix,
+  accentWords,
   size = 'h2',
   as: Component = 'h2',
   style,
@@ -167,10 +169,15 @@ export function SplitTitle({
     });
   } else {
     const rawWords = chosenText.split(/\s+/).filter(Boolean);
-    wordItems = rawWords.map((w) => ({
-      word: w,
-      chars: Array.from(w),
-    }));
+    const accentSet = new Set(accentWords?.map((w) => w.toLowerCase()) || []);
+    wordItems = rawWords.map((w) => {
+      const normalized = w.replace(/[^\w]/g, '').toLowerCase();
+      return {
+        word: w,
+        chars: Array.from(w),
+        colorClass: accentSet.has(normalized) ? 'text-[#65DCD0]' : undefined,
+      };
+    });
   }
 
   return (
@@ -181,13 +188,14 @@ export function SplitTitle({
     >
       <span className="line block">
         {wordItems.map((item, wIdx) => {
-          const wordDelay = Math.min(0.7, wIdx * 0.07).toFixed(3);
+          const wordDelay = Math.min(0.55, wIdx * 0.065).toFixed(3);
           const exitDelay = Math.min(0.15, wIdx * 0.03).toFixed(3);
 
           return (
             <React.Fragment key={`w-${wIdx}`}>
               <span className="word-mask">
                 <span
+                  data-word={item.word}
                   className={`word ${item.colorClass || ''}`}
                   style={
                     {
@@ -197,7 +205,7 @@ export function SplitTitle({
                   }
                 >
                   {item.chars.map((ch, cIdx) => {
-                    const charDelay = Math.min(0.25, cIdx * 0.012).toFixed(3);
+                    const charDelay = Math.min(0.22, cIdx * 0.014).toFixed(3);
 
                     return (
                       <span

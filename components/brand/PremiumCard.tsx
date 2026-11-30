@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { handleSpotlightMove } from '@/lib/spotlight';
 
 export interface PremiumCardProps {
   as?: 'div' | 'article' | 'section';
@@ -24,10 +25,11 @@ export function PremiumCard({
   return (
     <Component
       onClick={onClick}
+      onPointerMove={interactive ? handleSpotlightMove : undefined}
       style={style}
-      className={`relative rounded-2xl lg:rounded-3xl bg-black/60 backdrop-blur-xl border border-white/10 text-white p-6 sm:p-8 shadow-[0_12px_36px_-10px_rgba(0,0,0,0.5)] transition-all duration-300 overflow-hidden ${
+      className={`linear-spotlight relative rounded-2xl lg:rounded-3xl bg-[#081322]/68 backdrop-blur-2xl backdrop-saturate-150 border border-white/[0.10] text-white p-6 sm:p-8 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_40px_-12px_rgba(0,0,0,0.55)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden ${
         interactive
-          ? 'hover:border-[#22A9A2]/40 hover:shadow-[0_16px_44px_-10px_rgba(0,0,0,0.6),0_0_24px_rgba(34,169,162,0.12)] hover:-translate-y-1'
+          ? 'hover:bg-[#0B192B]/78 hover:border-[#22A9A2]/40 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_20px_48px_-12px_rgba(0,0,0,0.65),0_0_24px_rgba(34,169,162,0.14)] hover:-translate-y-0.5'
           : ''
       } ${className}`}
     >

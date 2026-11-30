@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 export interface AtmosphericBackgroundProps {
   variant?: 'default' | 'dense' | 'minimal' | 'subtle' | 'glow-left' | 'glow-right' | 'glow-center';
@@ -17,6 +17,43 @@ export function AtmosphericBackground({
   className = '',
   children,
 }: AtmosphericBackgroundProps) {
+  const auraRef = useRef<HTMLDivElement>(null);
+
+  // Stripe/Linear-inspired cursor-reactive ambient aura (GPU translate3d only, zero React rerenders)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isFine = window.matchMedia('(pointer: fine)').matches;
+    if (isReduced || !isFine) return;
+
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.25;
+    let curX = targetX;
+    let curY = targetY;
+    let rafId: number;
+
+    const onMove = (e: PointerEvent) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+    };
+
+    const tick = () => {
+      curX += (targetX - curX) * 0.06;
+      curY += (targetY - curY) * 0.06;
+      if (auraRef.current) {
+        auraRef.current.style.transform = `translate3d(${(curX - 340).toFixed(1)}px, ${(curY - 340).toFixed(1)}px, 0)`;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('pointermove', onMove, { passive: true });
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   const glowOpacity = intensity === 'deep' ? 'opacity-40' : intensity === 'medium' ? 'opacity-30' : 'opacity-25';
 
   const glowStyles = {
@@ -55,6 +92,28 @@ export function AtmosphericBackground({
       <div
         className={`absolute inset-0 ${glowOpacity} will-change-transform`}
         style={{ background: glowStyles }}
+      />
+
+      {/* Stripe/Linear Soft Diagonal Light Beam */}
+      <div
+        className="absolute -top-1/4 left-1/4 w-[900px] h-[520px] -rotate-12 opacity-[0.07] pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(90deg, transparent 0%, rgba(101, 220, 208, 0.35) 50%, transparent 100%)',
+          filter: 'blur(72px)',
+        }}
+      />
+
+      {/* Cursor-Reactive Ambient Spotlight Aura */}
+      <div
+        ref={auraRef}
+        className="fixed top-0 left-0 w-[680px] h-[680px] rounded-full pointer-events-none opacity-[0.11] will-change-transform hidden md:block"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(34, 169, 162, 0.45) 0%, rgba(56, 189, 248, 0.14) 40%, transparent 70%)',
+          filter: 'blur(64px)',
+          transform: 'translate3d(20vw, 10vh, 0)',
+        }}
       />
 
       {/* Precision Datum Grid & 5 Hairlines matching Landing Page GridOverlay */}

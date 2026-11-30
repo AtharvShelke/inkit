@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { MOTION } from '@/lib/motion';
 import {
   scrollDirector,
   CHAPTER_STARTS,
@@ -58,15 +60,25 @@ export function StoriesProgress() {
 
         return (
           <div key={idx} className="relative flex items-center justify-end">
-            {/* Tooltip on hover/focus (Inter 12px, §E1) */}
-            {isHoveredOrFocused && (
-              <div
-                role="tooltip"
-                className="absolute right-5 px-2.5 py-1 rounded-md text-[12px] font-sans font-medium text-white bg-[#050B17]/90 border border-white/15 backdrop-blur-md shadow-xl pointer-events-none whitespace-nowrap animate-in fade-in zoom-in-95 duration-150 z-30"
-              >
-                {chapterName}
-              </div>
-            )}
+            {/* Apple-grade Frosted Tooltip on hover/focus */}
+            <AnimatePresence>
+              {isHoveredOrFocused && (
+                <motion.div
+                  role="tooltip"
+                  initial={{ opacity: 0, x: 6, scale: 0.96 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: 4, scale: 0.96 }}
+                  transition={MOTION.springs.snappy}
+                  className="absolute right-8 px-3 py-1 rounded-full text-xs font-sans font-medium text-white bg-[#081322]/90 border border-white/[0.14] backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_12px_28px_rgba(0,0,0,0.5)] pointer-events-none whitespace-nowrap z-30 flex items-center gap-1.5"
+                >
+                  <span className="font-mono text-[#65DCD0] tabular-nums" data-numeric="true">
+                    0{idx + 1}
+                  </span>
+                  <span className="text-white/30">·</span>
+                  <span>{chapterName}</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             <button
               data-chapter-index={idx}
@@ -77,21 +89,25 @@ export function StoriesProgress() {
               onBlur={() => setFocusedIdx(null)}
               aria-current={isActive ? 'step' : undefined}
               aria-label={`Go to ${chapterName} (Chapter ${idx + 1} of 8)`}
-              className={`stories-progress-dash relative h-[38px] rounded-[2px] cursor-pointer overflow-hidden p-0 border-none transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] ${
-                isActive
-                  ? 'w-[5px] bg-[#22A9A2]/40 shadow-[0_0_8px_rgba(34,169,162,0.6)]'
-                  : 'w-[2px] hover:w-[4px] bg-white/15'
-              }`}
+              className="group relative px-2.5 py-0.5 -mx-2.5 cursor-pointer bg-transparent border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-full"
             >
-              <div
-                ref={(el) => {
-                  fillRefs.current[idx] = el;
-                }}
-                className={`w-full h-full rounded-[2px] absolute top-0 left-0 origin-top will-change-transform ${
-                  isActive ? 'bg-[#22A9A2]' : 'bg-[#21C9BE]'
+              <span
+                className={`stories-progress-dash relative block h-[38px] rounded-full overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  isActive
+                    ? 'w-[4.5px] bg-[#22A9A2]/35 shadow-[0_0_10px_rgba(34,169,162,0.55)]'
+                    : 'w-[2px] group-hover:w-[3.5px] bg-white/15 group-hover:bg-white/30'
                 }`}
-                style={{ transform: 'scaleY(0)' }}
-              />
+              >
+                <div
+                  ref={(el) => {
+                    fillRefs.current[idx] = el;
+                  }}
+                  className={`w-full h-full rounded-full absolute top-0 left-0 origin-top will-change-transform ${
+                    isActive ? 'bg-[#54F0E4]' : 'bg-[#22A9A2]'
+                  }`}
+                  style={{ transform: 'scaleY(0)' }}
+                />
+              </span>
             </button>
           </div>
         );

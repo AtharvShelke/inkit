@@ -2,6 +2,9 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import { motion } from 'motion/react';
+import { MOTION } from '@/lib/motion';
+import { handleSpotlightMove } from '@/lib/spotlight';
 import { 
   BarChart3, 
   ArrowRight, 
@@ -129,19 +132,30 @@ export default function CaseStudiesPage() {
 
             {/* Filter Tabs */}
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-medium tracking-normal transition-all whitespace-nowrap cursor-pointer shrink-0 ${
-                    selectedCategory === cat
-                      ? 'bg-[#22A9A2] text-[#050B17] font-semibold shadow-[0_0_12px_rgba(34,169,162,0.35)]'
-                      : 'text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/5'
-                  }`}
-                >
-                  {cat.toUpperCase()}
-                </button>
-              ))}
+              {categories.map((cat) => {
+                const isSelected = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`relative px-3 py-1.5 rounded-full text-xs font-medium tracking-normal transition-colors whitespace-nowrap cursor-pointer shrink-0 ${
+                      isSelected
+                        ? 'text-[#041817] font-semibold'
+                        : 'text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.06]'
+                    }`}
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="case-study-cat-pill"
+                        transition={MOTION.springs.snappy}
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-full bg-gradient-to-b from-[#25BFB7] to-[#1A948E] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.3),0_0_14px_rgba(34,169,162,0.3)]"
+                      />
+                    )}
+                    <span className="relative z-10">{cat.toUpperCase()}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -162,7 +176,8 @@ export default function CaseStudiesPage() {
               {filteredStudies.map((study) => (
                 <article
                   key={study.id}
-                  className="rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/50 hover:bg-white/[0.03] transition-all duration-300 flex flex-col justify-between overflow-hidden group shadow-lg"
+                  onPointerMove={handleSpotlightMove}
+                  className="linear-spotlight rounded-2xl liquid-glass hover:border-[#22A9A2]/50 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
                 >
                   <div>
                     {/* Thumbnail Image */}

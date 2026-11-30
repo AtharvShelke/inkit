@@ -16,6 +16,7 @@ import {
 import { gccData } from '@/data/gcc';
 import { AtmosphericBackground } from '@/components/brand';
 import { Eyebrow } from '@/components/brand/Eyebrow';
+import { handleSpotlightMove } from '@/lib/spotlight';
 
 export default function GCCPage() {
   const [formData, setFormData] = useState({
@@ -112,7 +113,8 @@ export default function GCCPage() {
               <div
                 key={prog.id}
                 id={prog.id === 'young-talent-program' ? 'young-talent' : 'incubation'}
-                className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/40 transition-all flex flex-col justify-between group space-y-5"
+                onPointerMove={handleSpotlightMove}
+                className="linear-spotlight p-5 sm:p-6 rounded-2xl liquid-glass hover:border-[#22A9A2]/45 transition-all duration-300 flex flex-col justify-between group space-y-5"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
@@ -176,7 +178,7 @@ export default function GCCPage() {
                   </span>
                   <a
                     href="#apply"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] text-xs font-semibold tracking-wide transition-all shadow-[0_0_15px_rgba(34,169,162,0.3)] cursor-pointer"
+                    className="apple-cta-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-[#041817] text-xs font-semibold tracking-wide cursor-pointer"
                   >
                     <span>Apply for {prog.title.split('(')[0]}</span>
                     <ArrowRight className="w-3.5 h-3.5" />

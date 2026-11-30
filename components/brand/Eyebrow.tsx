@@ -42,7 +42,10 @@ export function Eyebrow({
     <Component
       className={`inline-flex items-center gap-2 text-[13px] font-sans font-semibold tracking-wide ${resolvedTextColor} ${className}`}
     >
-      <span className={`w-2 h-2 rounded-full shrink-0 shadow-[0_0_8px_rgba(34,169,162,0.8)] ${resolvedDotColor}`} aria-hidden="true" />
+      <span
+        className={`w-2 h-2 rounded-full shrink-0 ring-4 ring-[#22A9A2]/15 shadow-[0_0_8px_rgba(34,169,162,0.75)] ${resolvedDotColor}`}
+        aria-hidden="true"
+      />
       {icon && (
         <span className="shrink-0 flex items-center text-teal-300" aria-hidden="true">
           {icon}

@@ -5,6 +5,7 @@ import { globalOffices, OfficeLocation } from '@/data/company';
 import { CONTENT_SOURCES } from '@/data/content-sources';
 import { MapPin, Phone, Mail, Globe2, Building2, CheckCircle2, Clock, ExternalLink, ArrowRight } from 'lucide-react';
 import { Eyebrow } from '@/components/brand';
+import { handleSpotlightMove } from '@/lib/spotlight';
 
 export function GlobalOfficesMap() {
   const [selectedOffice, setSelectedOffice] = useState<OfficeLocation>(globalOffices[0]);
@@ -49,10 +50,10 @@ export function GlobalOfficesMap() {
               <button
                 key={office.id}
                 onClick={() => setSelectedOffice(office)}
-                className={`w-full text-left p-3 rounded-xl border transition-all flex items-start justify-between group cursor-pointer ${
+                className={`w-full text-left p-3.5 rounded-xl border transition-all duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] flex items-start justify-between group cursor-pointer ${
                   isSelected
-                    ? 'bg-white/[0.06] border-[#22A9A2] text-white shadow-xs'
-                    : 'bg-white/[0.02] border-white/5 hover:border-white/15 hover:bg-white/[0.04]'
+                    ? 'bg-[#081322]/80 border-[#22A9A2]/70 text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10),0_8px_24px_rgba(0,0,0,0.4)]'
+                    : 'bg-white/[0.025] border-white/[0.08] hover:border-white/20 hover:bg-white/[0.05]'
                 }`}
               >
                 <div>
@@ -78,7 +79,10 @@ export function GlobalOfficesMap() {
         </div>
 
         {/* Selected Hub Detail Card */}
-        <div className="lg:col-span-7 p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 space-y-4 flex flex-col justify-between">
+        <div
+          onPointerMove={handleSpotlightMove}
+          className="linear-spotlight lg:col-span-7 p-5 sm:p-6 rounded-2xl liquid-glass space-y-4 flex flex-col justify-between"
+        >
           <div className="space-y-3.5">
             <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
               <div>

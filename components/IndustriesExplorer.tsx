@@ -16,6 +16,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { MOTION } from '@/lib/motion';
 import { MaskLines, InkButton } from '@/components/motion';
 import { Eyebrow } from '@/components/brand';
+import { handleSpotlightMove } from '@/lib/spotlight';
 
 interface IndustryItem {
   id: string;
@@ -136,10 +137,10 @@ export function IndustriesExplorer() {
                 key={ind.id}
                 onClick={() => setActiveId(ind.id)}
                 onMouseEnter={() => setActiveId(ind.id)}
-                className={`w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center justify-between cursor-pointer relative overflow-hidden group ${
+                className={`w-full text-left p-3.5 rounded-xl border transition-all duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] flex items-center justify-between cursor-pointer relative overflow-hidden group ${
                   isSelected
-                    ? 'bg-white/[0.06] border-[#22A9A2] text-white shadow-xs'
-                    : 'bg-white/[0.02] border-white/5 hover:border-white/15 hover:bg-white/[0.04]'
+                    ? 'bg-[#081322]/80 border-[#22A9A2]/70 text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10),0_8px_24px_rgba(0,0,0,0.4)]'
+                    : 'bg-white/[0.025] border-white/[0.08] hover:border-white/20 hover:bg-white/[0.05]'
                 }`}
               >
                 <div className="flex items-center gap-2.5 relative z-10">
@@ -171,11 +172,12 @@ export function IndustriesExplorer() {
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}
+              onPointerMove={handleSpotlightMove}
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: MOTION.durations.base, ease: MOTION.easings.expressive }}
-              className="h-full rounded-2xl bg-white/[0.02] border border-white/10 p-5 sm:p-6 flex flex-col justify-between space-y-4 relative overflow-hidden"
+              transition={{ duration: 0.28, ease: MOTION.easings.smooth }}
+              className="linear-spotlight h-full rounded-2xl liquid-glass p-5 sm:p-6 flex flex-col justify-between space-y-4 relative overflow-hidden"
             >
               <div className="space-y-4 relative z-10">
                 <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
