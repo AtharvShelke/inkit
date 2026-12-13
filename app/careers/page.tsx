@@ -273,10 +273,10 @@ export default function CareersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#030712] text-slate-100 font-sans selection:bg-[#22A9A2] selection:text-white pt-24 pb-20">
+    <div className="min-h-screen bg-[#fcfbf9] text-[#18181b] font-sans selection:bg-[#22A9A2] selection:text-white pt-24 pb-20">
       {/* Background Ambience */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-gradient-to-b from-[#22A9A2]/15 via-teal-900/5 to-transparent blur-3xl opacity-70" />
+        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-gradient-to-b from-[#22A9A2]/10 via-teal-500/5 to-transparent blur-3xl opacity-70" />
         <div className="absolute top-[40%] -right-40 w-[600px] h-[500px] bg-teal-500/5 rounded-full blur-3xl" />
         <div className="absolute bottom-0 -left-40 w-[600px] h-[500px] bg-emerald-500/5 rounded-full blur-3xl" />
       </div>
@@ -286,31 +286,31 @@ export default function CareersPage() {
         <div className="flex items-center gap-2 mb-6">
           <Link
             href="/"
-            className="text-xs uppercase tracking-wider text-slate-400 hover:text-teal-300 transition-colors"
+            className="text-xs uppercase tracking-wider text-slate-500 hover:text-[#00857b] transition-colors"
           >
             Home
           </Link>
-          <span className="text-slate-600 text-xs">/</span>
-          <span className="text-xs uppercase tracking-wider text-[#22A9A2] font-semibold">
+          <span className="text-slate-400 text-xs">/</span>
+          <span className="text-xs uppercase tracking-wider text-[#00857b] font-semibold">
             Careers & Culture
           </span>
         </div>
 
         {/* Hero Section */}
         <div className="mb-14 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-[#22A9A2] text-xs font-semibold uppercase tracking-wider mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/25 text-[#00857b] text-xs font-semibold uppercase tracking-wider mb-5">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Join 300+ Enterprise Consultants Worldwide</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white max-w-4xl leading-[1.1] mb-6">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 max-w-4xl leading-[1.1] mb-6">
             Shape the Future of{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-[#22A9A2] to-emerald-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00857b] via-[#22A9A2] to-emerald-600">
               Clean Core Enterprise Cloud
             </span>
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
             At INK IT Solutions, we architect mission-critical transformations for ASX 200 and Fortune 500
             enterprises. We engineer decoupled, high-resilience architectures on SAP S/4HANA, BTP, Joule AI,
             and Oracle/PeopleSoft platforms across Australia, Asia-Pacific, India, and the Middle East.
@@ -331,13 +331,13 @@ export default function CareersPage() {
             return (
               <div
                 key={idx}
-                className="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-xs hover:border-teal-500/30 hover:bg-white/[0.05] transition-all group"
+                className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#22A9A2]/50 hover:shadow-md transition-all group"
               >
-                <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-[#22A9A2] mb-4 group-hover:scale-105 group-hover:bg-[#22A9A2] group-hover:text-white transition-all">
+                <div className="w-10 h-10 rounded-xl bg-[#22A9A2]/10 border border-[#22A9A2]/25 flex items-center justify-center text-[#00857b] mb-4 group-hover:scale-105 group-hover:bg-[#22A9A2] group-hover:text-white transition-all">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-white text-base mb-1.5">{benefit.title}</h3>
-                <p className="text-xs text-slate-400 leading-relaxed">{benefit.description}</p>
+                <h3 className="font-bold text-slate-900 text-base mb-1.5">{benefit.title}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{benefit.description}</p>
               </div>
             );
           })}
@@ -347,22 +347,22 @@ export default function CareersPage() {
         <div className="mb-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                 Current Opportunities
               </h2>
-              <p className="text-xs sm:text-sm text-slate-400 mt-1">
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
                 Explore open positions across our global delivery centers or remote hubs.
               </p>
             </div>
 
-            <div className="text-xs text-slate-400 font-medium">
-              Showing <span className="text-[#22A9A2] font-bold">{filteredJobs.length}</span> open{' '}
+            <div className="text-xs text-slate-500 font-medium">
+              Showing <span className="text-[#00857b] font-bold">{filteredJobs.length}</span> open{' '}
               {filteredJobs.length === 1 ? 'position' : 'positions'}
             </div>
           </div>
 
           {/* Search & Multi-filter Controls */}
-          <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md space-y-4">
+          <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {/* Keyword Search */}
               <div className="relative">
@@ -371,13 +371,13 @@ export default function CareersPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by role or technology..."
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-900/80 border border-white/[0.1] text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-colors"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2] transition-colors"
                 />
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-2.5 top-2.5 text-slate-500 hover:text-white"
+                    className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-700"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -389,10 +389,10 @@ export default function CareersPage() {
                 <select
                   value={selectedDept}
                   onChange={(e) => setSelectedDept(e.target.value)}
-                  className="w-full py-2 px-3 text-xs rounded-xl bg-slate-900/80 border border-white/[0.1] text-white focus:outline-none focus:border-teal-500 transition-colors appearance-none cursor-pointer"
+                  className="w-full py-2 px-3 text-xs rounded-xl bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:border-[#22A9A2] transition-colors appearance-none cursor-pointer"
                 >
                   {DEPARTMENTS.map((dept) => (
-                    <option key={dept} value={dept} className="bg-slate-900 text-white">
+                    <option key={dept} value={dept}>
                       {dept}
                     </option>
                   ))}
@@ -405,10 +405,10 @@ export default function CareersPage() {
                 <select
                   value={selectedLocation}
                   onChange={(e) => setSelectedLocation(e.target.value)}
-                  className="w-full py-2 px-3 text-xs rounded-xl bg-slate-900/80 border border-white/[0.1] text-white focus:outline-none focus:border-teal-500 transition-colors appearance-none cursor-pointer"
+                  className="w-full py-2 px-3 text-xs rounded-xl bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:border-[#22A9A2] transition-colors appearance-none cursor-pointer"
                 >
                   {LOCATIONS.map((loc) => (
-                    <option key={loc} value={loc} className="bg-slate-900 text-white">
+                    <option key={loc} value={loc}>
                       {loc}
                     </option>
                   ))}
@@ -421,10 +421,10 @@ export default function CareersPage() {
                 <select
                   value={selectedWorkType}
                   onChange={(e) => setSelectedWorkType(e.target.value)}
-                  className="w-full py-2 px-3 text-xs rounded-xl bg-slate-900/80 border border-white/[0.1] text-white focus:outline-none focus:border-teal-500 transition-colors appearance-none cursor-pointer"
+                  className="w-full py-2 px-3 text-xs rounded-xl bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:border-[#22A9A2] transition-colors appearance-none cursor-pointer"
                 >
                   {WORK_TYPES.map((type) => (
-                    <option key={type} value={type} className="bg-slate-900 text-white">
+                    <option key={type} value={type}>
                       {type}
                     </option>
                   ))}
@@ -435,13 +435,13 @@ export default function CareersPage() {
 
             {/* Clear Filters Bar if active */}
             {hasActiveFilters && (
-              <div className="flex items-center justify-between pt-2 border-t border-white/[0.05] text-xs">
-                <span className="text-slate-400">
+              <div className="flex items-center justify-between pt-2 border-t border-slate-200 text-xs">
+                <span className="text-slate-500">
                   Filters applied. Found {filteredJobs.length} matching positions.
                 </span>
                 <button
                   onClick={clearFilters}
-                  className="text-[#22A9A2] hover:text-teal-300 font-semibold inline-flex items-center gap-1 transition-colors"
+                  className="text-[#00857b] hover:text-[#006e65] font-semibold inline-flex items-center gap-1 transition-colors"
                 >
                   <X className="w-3.5 h-3.5" />
                   Reset all filters
@@ -454,19 +454,19 @@ export default function CareersPage() {
         {/* Job Listings List */}
         <div className="space-y-4 mb-16">
           {filteredJobs.length === 0 ? (
-            <div className="p-12 text-center rounded-2xl bg-white/[0.02] border border-white/[0.08]">
-              <div className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 mx-auto mb-3">
+            <div className="p-12 text-center rounded-2xl bg-white border border-slate-200">
+              <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mx-auto mb-3">
                 <Search className="w-5 h-5" />
               </div>
-              <h3 className="font-semibold text-white text-base mb-1">No matching opportunities found</h3>
-              <p className="text-xs text-slate-400 max-w-md mx-auto mb-5">
+              <h3 className="font-semibold text-slate-900 text-base mb-1">No matching opportunities found</h3>
+              <p className="text-xs text-slate-500 max-w-md mx-auto mb-5">
                 We didn't find any positions matching your specific search filters. You can reset filters or
                 submit an open expression of interest.
               </p>
               <div className="flex items-center justify-center gap-3">
                 <button
                   onClick={clearFilters}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-white/[0.06] text-white hover:bg-white/[0.1] transition-colors"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition-colors"
                 >
                   Clear Filters
                 </button>
@@ -487,8 +487,8 @@ export default function CareersPage() {
                   key={job.id}
                   className={`rounded-2xl transition-all border ${
                     isExpanded
-                      ? 'bg-white/[0.05] border-teal-500/40 shadow-lg shadow-teal-950/20'
-                      : 'bg-white/[0.02] border-white/[0.08] hover:border-teal-500/25 hover:bg-white/[0.04]'
+                      ? 'bg-white border-[#22A9A2]/60 shadow-md'
+                      : 'bg-white border-slate-200 hover:border-[#22A9A2]/40 shadow-xs'
                   }`}
                 >
                   {/* Card Header / Summary Bar */}
@@ -498,23 +498,23 @@ export default function CareersPage() {
                       <div className="space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
                           {job.isFeatured && (
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/20 text-[#22A9A2] border border-teal-500/30">
+                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#22A9A2]/10 text-[#00857b] border border-[#22A9A2]/30">
                               FEATURED ROLE
                             </span>
                           )}
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-slate-800 text-slate-300 border border-slate-700">
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-700 border border-slate-200">
                             {job.department}
                           </span>
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-slate-800 text-slate-300 border border-slate-700">
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-700 border border-slate-200">
                             {job.workType}
                           </span>
                         </div>
 
-                        <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                        <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                           {job.title}
                         </h3>
 
-                        <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400">
+                        <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
                           <span className="inline-flex items-center gap-1.5">
                             <MapPin className="w-3.5 h-3.5 text-[#22A9A2]" />
                             {job.location}
@@ -524,7 +524,7 @@ export default function CareersPage() {
                             {job.experienceLevel} ({job.experienceYrs})
                           </span>
                           {job.salaryRange && (
-                            <span className="inline-flex items-center gap-1.5 text-slate-300 font-medium">
+                            <span className="inline-flex items-center gap-1.5 text-slate-700 font-medium">
                               {job.salaryRange}
                             </span>
                           )}
@@ -535,7 +535,7 @@ export default function CareersPage() {
                       <div className="flex items-center gap-2.5 shrink-0 pt-2 lg:pt-0">
                         <button
                           onClick={() => setExpandedJobId(isExpanded ? null : job.id)}
-                          className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] inline-flex items-center gap-1.5 transition-colors"
+                          className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <span>{isExpanded ? 'Hide Details' : 'View Details'}</span>
                           {isExpanded ? (
@@ -547,7 +547,7 @@ export default function CareersPage() {
 
                         <button
                           onClick={() => handleOpenApply(job)}
-                          className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#22A9A2] hover:bg-[#1b8c86] shadow-sm shadow-teal-500/20 inline-flex items-center gap-1.5 transition-colors"
+                          className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#22A9A2] hover:bg-[#1b8c86] shadow-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <span>Apply Now</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -555,28 +555,28 @@ export default function CareersPage() {
                       </div>
                     </div>
 
-                    <p className="mt-3 text-xs sm:text-sm text-slate-300 line-clamp-2 leading-relaxed">
+                    <p className="mt-3 text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed">
                       {job.overview}
                     </p>
                   </div>
 
                   {/* Expanded Details Drawer */}
                   {isExpanded && (
-                    <div className="border-t border-white/[0.06] p-5 sm:p-6 bg-slate-950/40 rounded-b-2xl space-y-6 text-xs sm:text-sm text-slate-300 animate-in fade-in duration-200">
+                    <div className="border-t border-slate-200 p-5 sm:p-6 bg-slate-50/80 rounded-b-2xl space-y-6 text-xs sm:text-sm text-slate-600 animate-in fade-in duration-200">
                       {/* Overview */}
                       <div>
-                        <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-2">
+                        <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">
                           About the Role
                         </h4>
-                        <p className="leading-relaxed text-slate-300">{job.overview}</p>
+                        <p className="leading-relaxed text-slate-600">{job.overview}</p>
                       </div>
 
                       {/* Responsibilities */}
                       <div>
-                        <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-2">
+                        <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">
                           Key Responsibilities
                         </h4>
-                        <ul className="space-y-1.5 list-disc pl-5 text-slate-300">
+                        <ul className="space-y-1.5 list-disc pl-5 text-slate-600">
                           {job.responsibilities.map((resp, rIdx) => (
                             <li key={rIdx} className="leading-relaxed">
                               {resp}
@@ -587,10 +587,10 @@ export default function CareersPage() {
 
                       {/* Requirements */}
                       <div>
-                        <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-2">
+                        <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">
                           Qualifications & Experience
                         </h4>
-                        <ul className="space-y-1.5 list-disc pl-5 text-slate-300">
+                        <ul className="space-y-1.5 list-disc pl-5 text-slate-600">
                           {job.requirements.map((req, qIdx) => (
                             <li key={qIdx} className="leading-relaxed">
                               {req}
@@ -601,10 +601,10 @@ export default function CareersPage() {
 
                       {/* Benefits */}
                       <div>
-                        <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-2">
+                        <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">
                           What We Offer
                         </h4>
-                        <ul className="space-y-1.5 list-disc pl-5 text-teal-300/90">
+                        <ul className="space-y-1.5 list-disc pl-5 text-[#00857b]">
                           {job.benefits.map((ben, bIdx) => (
                             <li key={bIdx} className="leading-relaxed">
                               {ben}
@@ -614,13 +614,13 @@ export default function CareersPage() {
                       </div>
 
                       {/* Bottom Apply CTA */}
-                      <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between">
-                        <span className="text-[11px] text-slate-400">
-                          Job Ref: <span className="font-mono text-slate-300">{job.slug}</span>
+                      <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
+                        <span className="text-[11px] text-slate-500">
+                          Job Ref: <span className="font-mono text-slate-700">{job.slug}</span>
                         </span>
                         <button
                           onClick={() => handleOpenApply(job)}
-                          className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-[#22A9A2] hover:bg-[#1b8c86] inline-flex items-center gap-1.5 transition-colors shadow-sm"
+                          className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-[#22A9A2] hover:bg-[#1b8c86] inline-flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
                         >
                           <span>Apply for this Role</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -635,19 +635,19 @@ export default function CareersPage() {
         </div>
 
         {/* General Expression of Interest Banner */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-teal-950/40 via-slate-900/60 to-slate-900/40 border border-teal-500/20 backdrop-blur-md flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
-            <h3 className="text-2xl font-bold text-white tracking-tight">
+            <h3 className="text-2xl font-bold text-slate-900 tracking-tight">
               Don't See Your Exact Practice Area?
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
               We are perpetually scouting exceptional architects, principal consultants, and enterprise delivery
               leads across our global network. Submit an open profile to our Talent Acquisition team.
             </p>
           </div>
           <button
             onClick={handleOpenGeneralApply}
-            className="px-6 py-3 rounded-2xl text-xs font-bold uppercase tracking-wider text-white bg-[#22A9A2] hover:bg-[#1b8c86] transition-all shrink-0 shadow-lg shadow-teal-500/20 inline-flex items-center gap-2"
+            className="px-6 py-3 rounded-2xl text-xs font-bold uppercase tracking-wider text-white bg-[#22A9A2] hover:bg-[#1b8c86] transition-all shrink-0 shadow-sm inline-flex items-center gap-2 cursor-pointer"
           >
             <span>Submit General Profile</span>
             <ArrowRight className="w-4 h-4" />
@@ -659,12 +659,12 @@ export default function CareersPage() {
       {/* Interactive Application Modal with Resume Upload */}
       {/* ========================================================================= */}
       {isApplyModalOpen && selectedJobForApply && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
-          <div className="relative w-full max-w-2xl my-8 bg-slate-900 border border-white/[0.12] rounded-3xl shadow-2xl p-6 sm:p-8 text-slate-100 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm overflow-y-auto">
+          <div className="relative w-full max-w-2xl my-8 bg-white border border-slate-200 rounded-3xl shadow-2xl p-6 sm:p-8 text-slate-900 max-h-[90vh] overflow-y-auto">
             {/* Close Button */}
             <button
               onClick={resetModalState}
-              className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors"
+              className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
               title="Close modal"
             >
               <X className="w-5 h-5" />
@@ -673,26 +673,26 @@ export default function CareersPage() {
             {submittedAppId ? (
               // Success Screen
               <div className="py-8 text-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-[#22A9A2] mx-auto">
+                <div className="w-16 h-16 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 flex items-center justify-center text-[#00857b] mx-auto">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl font-bold text-white tracking-tight">
+                <h3 className="text-2xl font-bold text-slate-900 tracking-tight">
                   Application Successfully Received!
                 </h3>
-                <p className="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
+                <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
                   Thank you for applying for{' '}
-                  <span className="text-[#22A9A2] font-semibold">{selectedJobForApply.title}</span>. Our Talent
+                  <span className="text-[#00857b] font-semibold">{selectedJobForApply.title}</span>. Our Talent
                   Acquisition team will review your qualifications and reach out shortly.
                 </p>
 
-                <div className="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/60 max-w-sm mx-auto text-xs text-slate-300 font-mono">
-                  Application Reference ID: <span className="text-teal-300 font-bold">{submittedAppId}</span>
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 max-w-sm mx-auto text-xs text-slate-600 font-mono">
+                  Application Reference ID: <span className="text-[#00857b] font-bold">{submittedAppId}</span>
                 </div>
 
                 <div className="pt-4">
                   <button
                     onClick={resetModalState}
-                    className="px-6 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#1b8c86] text-xs font-semibold text-white transition-colors"
+                    className="px-6 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#1b8c86] text-xs font-semibold text-white transition-colors cursor-pointer"
                   >
                     Done
                   </button>
@@ -703,20 +703,20 @@ export default function CareersPage() {
               <div>
                 {/* Modal Header */}
                 <div className="mb-6">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#22A9A2] block mb-1">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#00857b] block mb-1">
                     Candidate Application
                   </span>
-                  <h3 className="text-2xl font-extrabold text-white tracking-tight">
+                  <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">
                     {selectedJobForApply.title}
                   </h3>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-slate-500 mt-1">
                     {selectedJobForApply.location} &bull; {selectedJobForApply.department}
                   </p>
                 </div>
 
                 {submitError && (
-                  <div className="mb-5 p-3 rounded-xl bg-red-500/10 border border-red-500/30 flex items-start gap-2.5 text-xs text-red-300">
-                    <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                  <div className="mb-5 p-3 rounded-xl bg-red-50 border border-red-200 flex items-start gap-2.5 text-xs text-red-700">
+                    <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                     <span>{submitError}</span>
                   </div>
                 )}
@@ -725,8 +725,8 @@ export default function CareersPage() {
                   {/* Name & Email Row */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Full Name <span className="text-teal-400">*</span>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Full Name <span className="text-[#00857b]">*</span>
                       </label>
                       <input
                         type="text"
@@ -734,12 +734,12 @@ export default function CareersPage() {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="e.g. Sarah Jenkins"
-                        className="w-full px-3.5 py-2 text-xs rounded-xl bg-slate-800/90 border border-white/[0.1] text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500"
+                        className="w-full px-3.5 py-2 text-xs rounded-xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Corporate / Personal Email <span className="text-teal-400">*</span>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Corporate / Personal Email <span className="text-[#00857b]">*</span>
                       </label>
                       <input
                         type="email"
@@ -747,7 +747,7 @@ export default function CareersPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="sarah.jenkins@example.com"
-                        className="w-full px-3.5 py-2 text-xs rounded-xl bg-slate-800/90 border border-white/[0.1] text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500"
+                        className="w-full px-3.5 py-2 text-xs rounded-xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2]"
                       />
                     </div>
                   </div>
@@ -755,8 +755,8 @@ export default function CareersPage() {
                   {/* Phone & Location Row */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Phone Number <span className="text-teal-400">*</span>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Phone Number <span className="text-[#00857b]">*</span>
                       </label>
                       <input
                         type="tel"
@@ -764,11 +764,11 @@ export default function CareersPage() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+61 400 123 456"
-                        className="w-full px-3.5 py-2 text-xs rounded-xl bg-slate-800/90 border border-white/[0.1] text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500"
+                        className="w-full px-3.5 py-2 text-xs rounded-xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                         Current City / Location
                       </label>
                       <input
@@ -776,7 +776,7 @@ export default function CareersPage() {
                         value={applicantLocation}
                         onChange={(e) => setApplicantLocation(e.target.value)}
                         placeholder="e.g. Melbourne, Australia"
-                        className="w-full px-3.5 py-2 text-xs rounded-xl bg-slate-800/90 border border-white/[0.1] text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500"
+                        className="w-full px-3.5 py-2 text-xs rounded-xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2]"
                       />
                     </div>
                   </div>
@@ -784,7 +784,7 @@ export default function CareersPage() {
                   {/* Experience & LinkedIn Row */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                         Total Enterprise Experience (Years)
                       </label>
                       <input
@@ -794,11 +794,11 @@ export default function CareersPage() {
                         value={experienceYrs}
                         onChange={(e) => setExperienceYrs(e.target.value)}
                         placeholder="e.g. 8"
-                        className="w-full px-3.5 py-2 text-xs rounded-xl bg-slate-800/90 border border-white/[0.1] text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500"
+                        className="w-full px-3.5 py-2 text-xs rounded-xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                         LinkedIn Profile URL
                       </label>
                       <input
@@ -806,14 +806,14 @@ export default function CareersPage() {
                         value={linkedinUrl}
                         onChange={(e) => setLinkedinUrl(e.target.value)}
                         placeholder="https://linkedin.com/in/username"
-                        className="w-full px-3.5 py-2 text-xs rounded-xl bg-slate-800/90 border border-white/[0.1] text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500"
+                        className="w-full px-3.5 py-2 text-xs rounded-xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2]"
                       />
                     </div>
                   </div>
 
                   {/* Resume Upload Drag & Drop Zone */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                       Upload Resume / CV (PDF, DOC, DOCX up to 10MB)
                     </label>
 
@@ -826,17 +826,17 @@ export default function CareersPage() {
                     />
 
                     {resumeFile ? (
-                      <div className="p-3.5 rounded-xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-between text-xs">
+                      <div className="p-3.5 rounded-xl bg-[#22A9A2]/10 border border-[#22A9A2]/30 flex items-center justify-between text-xs">
                         <div className="flex items-center gap-2.5 min-w-0">
                           <FileText className="w-5 h-5 text-[#22A9A2] shrink-0" />
                           <div className="min-w-0">
-                            <p className="font-semibold text-white truncate">{resumeFile.name}</p>
-                            <p className="text-[10px] text-slate-400">
+                            <p className="font-semibold text-slate-900 truncate">{resumeFile.name}</p>
+                            <p className="text-[10px] text-slate-500">
                               {(resumeFile.size / 1024 / 1024).toFixed(2)} MB &bull;{' '}
                               {uploadingResume ? (
-                                <span className="text-teal-400 animate-pulse">Uploading to vault...</span>
+                                <span className="text-[#00857b] animate-pulse">Uploading to vault...</span>
                               ) : (
-                                <span className="text-emerald-400 font-semibold">Attached & Verified</span>
+                                <span className="text-emerald-600 font-semibold">Attached & Verified</span>
                               )}
                             </p>
                           </div>
@@ -848,7 +848,7 @@ export default function CareersPage() {
                             setResumeUrl(null);
                             if (fileInputRef.current) fileInputRef.current.value = '';
                           }}
-                          className="text-slate-400 hover:text-red-400 p-1"
+                          className="text-slate-400 hover:text-red-600 p-1"
                           title="Remove file"
                         >
                           <X className="w-4 h-4" />
@@ -857,20 +857,20 @@ export default function CareersPage() {
                     ) : (
                       <div
                         onClick={() => fileInputRef.current?.click()}
-                        className="border-2 border-dashed border-white/[0.15] hover:border-teal-500/50 rounded-2xl p-6 text-center cursor-pointer bg-slate-800/40 hover:bg-slate-800/60 transition-all group"
+                        className="border-2 border-dashed border-slate-300 hover:border-[#22A9A2] rounded-2xl p-6 text-center cursor-pointer bg-slate-50 hover:bg-slate-100/70 transition-all group"
                       >
                         <UploadCloud className="w-8 h-8 text-slate-400 group-hover:text-[#22A9A2] mx-auto mb-2 transition-colors" />
-                        <p className="text-xs font-semibold text-white">
+                        <p className="text-xs font-semibold text-slate-900">
                           Click to browse or drag & drop your resume file
                         </p>
-                        <p className="text-[11px] text-slate-400 mt-1">
+                        <p className="text-[11px] text-slate-500 mt-1">
                           Supported formats: PDF, DOC, DOCX (Max: 10MB)
                         </p>
                       </div>
                     )}
 
                     {resumeUploadError && (
-                      <p className="text-red-400 text-[11px] mt-1.5 flex items-center gap-1">
+                      <p className="text-red-600 text-[11px] mt-1.5 flex items-center gap-1">
                         <AlertCircle className="w-3.5 h-3.5" />
                         {resumeUploadError}
                       </p>
@@ -879,7 +879,7 @@ export default function CareersPage() {
 
                   {/* Summary / Cover Note */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                       Key Highlights / Cover Note
                     </label>
                     <textarea
@@ -887,14 +887,14 @@ export default function CareersPage() {
                       value={summary}
                       onChange={(e) => setSummary(e.target.value)}
                       placeholder="Briefly describe your certifications, ERP modules implemented, or availability window..."
-                      className="w-full px-3.5 py-2 text-xs rounded-xl bg-slate-800/90 border border-white/[0.1] text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500"
+                      className="w-full px-3.5 py-2 text-xs rounded-xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2] focus:ring-1 focus:ring-[#22A9A2]"
                     />
                   </div>
 
                   {/* Modal Footer / Actions */}
-                  <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
-                    <p className="text-[11px] text-slate-400 flex items-center gap-1.5">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                  <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
+                    <p className="text-[11px] text-slate-500 flex items-center gap-1.5">
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                       GDPR & Australian Privacy Act compliant
                     </p>
 
@@ -902,14 +902,14 @@ export default function CareersPage() {
                       <button
                         type="button"
                         onClick={resetModalState}
-                        className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-colors"
+                        className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
                         disabled={isSubmitting || uploadingResume}
-                        className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-[#22A9A2] hover:bg-[#1b8c86] transition-colors disabled:opacity-50 inline-flex items-center gap-2 shadow-sm"
+                        className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-[#22A9A2] hover:bg-[#1b8c86] transition-colors disabled:opacity-50 inline-flex items-center gap-2 shadow-sm cursor-pointer"
                       >
                         {isSubmitting ? (
                           <>

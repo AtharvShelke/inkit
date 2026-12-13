@@ -10,6 +10,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
   const pageWrapperRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    document.documentElement.setAttribute('data-theme', pathname === '/' ? 'dark' : 'light');
     if (getReducedMotion() || !pageWrapperRef.current) return;
     gsap.fromTo(
       pageWrapperRef.current,

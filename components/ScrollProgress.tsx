@@ -40,7 +40,7 @@ export function ScrollProgress() {
     <>
       {/* 1. 2px Emerald Top Bar (Fades in only when scrolling past hero) */}
       <div
-        className={`fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none bg-white/[0.05] transition-opacity duration-300 ${scrollProgress > 1 ? 'opacity-100' : 'opacity-0'}`}
+        className={`fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none bg-slate-900/[0.06] transition-opacity duration-300 ${scrollProgress > 1 ? 'opacity-100' : 'opacity-0'}`}
         aria-hidden="true"
       >
         <div
@@ -55,7 +55,7 @@ export function ScrollProgress() {
           aria-label="Scene navigation"
           className={`fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-center select-none transition-opacity duration-300 ${scrollProgress > 4 ? 'opacity-35 hover:opacity-90' : 'opacity-0 pointer-events-none'}`}
         >
-          <div className="relative h-32 w-[2px] bg-white/10 rounded-full">
+          <div className="relative h-32 w-[2px] bg-slate-900/10 rounded-full">
             {/* Active progress indicator */}
             <div
               className="absolute top-0 left-0 w-[2px] bg-[#22A9A2] rounded-full transition-all duration-100 ease-out"
@@ -81,13 +81,13 @@ export function ScrollProgress() {
                     className={`block transition-all duration-200 ${
                       isActive
                         ? 'w-2 h-[2px] bg-[#22A9A2] scale-x-125'
-                        : 'w-1.5 h-[1px] bg-white/30 group-hover:bg-[#22A9A2] group-hover:w-2'
+                        : 'w-1.5 h-[1px] bg-slate-400/60 group-hover:bg-[#22A9A2] group-hover:w-2'
                     }`}
                   />
                   {/* Floating Tooltip */}
                   <span
                     role="tooltip"
-                    className="pointer-events-none absolute right-full mr-3 px-2 py-0.5 rounded bg-[#030712]/90 border border-white/10 text-white text-xs font-sans whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shadow-xl"
+                    className="pointer-events-none absolute right-full mr-3 px-2 py-0.5 rounded bg-white/95 border border-slate-200 text-slate-900 text-xs font-sans whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shadow-lg"
                   >
                     {sceneLabel}
                   </span>

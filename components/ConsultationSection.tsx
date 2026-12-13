@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { ArrowRight, CheckCircle2, Clock, ShieldCheck } from 'lucide-react';
 import { Blob } from './brand/Blob';
@@ -24,6 +25,8 @@ export function ConsultationSection({
   heading = 'Experience Premium and Personalised Consultations',
   description = 'Meet directly with our Senior Enterprise Architects in Melbourne, Adelaide, or via our Global Delivery Centers to evaluate Clean Core readiness, AI roadmap feasibility, and migration blueprints.',
 }: ConsultationSectionProps) {
+  const pathname = usePathname() || '/';
+  const isLight = pathname !== '/';
   const containerRef = useRef<HTMLElement>(null);
   const [pointerOffset, setPointerOffset] = useState({ x: 0, y: 0 });
   const [isCtaHovered, setIsCtaHovered] = useState(false);
@@ -59,7 +62,9 @@ export function ConsultationSection({
       ref={containerRef}
       onMouseMove={handleMouseMove}
       id="consultation"
-      className="relative border-t border-white/10 pt-10 sm:pt-14 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto select-none overflow-hidden"
+      className={`relative border-t pt-10 sm:pt-14 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto select-none overflow-hidden ${
+        isLight ? 'border-slate-200' : 'border-white/10'
+      }`}
       aria-label="Executive Architecture Consultation"
     >
       {/* 6 Floating Brand Blobs with Pointer Parallax */}
@@ -83,29 +88,31 @@ export function ConsultationSection({
           </div>
         ))}
 
-      <div className="relative z-10 text-center space-y-4 sm:space-y-5 text-white max-w-2xl mx-auto">
+      <div className={`relative z-10 text-center space-y-4 sm:space-y-5 max-w-2xl mx-auto ${isLight ? 'text-slate-900' : 'text-white'}`}>
         {/* 3D Fingerprint Mark Convergence Centerpiece */}
         <div className="relative inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 mx-auto z-10">
           <CtaConvergence isHovered={isCtaHovered} />
         </div>
 
         <div className="space-y-2.5 relative z-10">
-          <Eyebrow className="justify-center" variant="dark">
+          <Eyebrow className="justify-center" variant={isLight ? 'light' : 'dark'}>
             Strategic client advisory
           </Eyebrow>
           <MaskLines
             as="h2"
-            className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#F4F7FA] leading-tight text-balance"
+            className={`font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight text-balance ${
+              isLight ? 'text-slate-900' : 'text-[#F4F7FA]'
+            }`}
           >
             {heading}
           </MaskLines>
-          <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed max-w-[54ch] mx-auto">
+          <p className={`text-xs sm:text-sm font-sans leading-relaxed max-w-[54ch] mx-auto ${isLight ? 'text-slate-600' : 'text-slate-300'}`}>
             {description}
           </p>
         </div>
 
         {/* Trust Signals */}
-        <div className="flex flex-wrap items-center justify-center gap-4 pt-1 text-xs font-medium text-slate-300 relative z-10">
+        <div className={`flex flex-wrap items-center justify-center gap-4 pt-1 text-xs font-medium relative z-10 ${isLight ? 'text-slate-700' : 'text-slate-300'}`}>
           <span className="flex items-center gap-2">
             <CheckCircle2 className="w-3.5 h-3.5 text-[#22A9A2]" />
             Direct Access to Senior Architects
@@ -143,7 +150,9 @@ export function ConsultationSection({
             <InkButton
               href={enquiryHref}
               variant="outline"
-              className="px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wide text-white hover:bg-white/10"
+              className={`px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wide ${
+                isLight ? 'text-slate-800 border-slate-300 hover:bg-slate-100' : 'text-white hover:bg-white/10'
+              }`}
             >
               <span>{serviceSlug ? 'Start Project Enquiry' : 'Explore all services'}</span>
             </InkButton>

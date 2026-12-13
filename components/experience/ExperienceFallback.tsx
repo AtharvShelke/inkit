@@ -115,6 +115,7 @@ export function ExperienceFallback({ initialData }: { initialData?: HomepagePayl
           Founded in Melbourne in 2014, we are an SAP Gold Partner, SAP PCOE Partner, Oracle Partner, and ISO/IEC 27001:2022 certified consultancy delivering SAP, PeopleSoft, and cloud platforms across APAC, MEA, and the US.
         </p>
         <MetricStrip
+          theme="dark"
           items={[
             { value: '300+', label: 'Consultants Worldwide' },
             { value: '50+', label: 'Enterprise Clients' },
@@ -386,7 +387,7 @@ export function ExperienceFallback({ initialData }: { initialData?: HomepagePayl
       {/* SAP Activate Methodology & Published Case Studies / Insights */}
       {(activateStages.length > 0 || caseStudies.length > 0 || blogPosts.length > 0) && (
         <section className="space-y-10 pb-8">
-          <SpatialDivider />
+          <SpatialDivider theme="dark" />
           {activateStages.length > 0 && (
             <div className="space-y-4">
               <div className="space-y-1">

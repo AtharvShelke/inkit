@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import { usePageTransition } from '@/components/transition';
 import { 
   Search, 
@@ -30,6 +31,8 @@ export function openCommandPalette() {
 }
 
 export function CommandPalette() {
+  const pathname = usePathname() || '/';
+  const isLight = pathname !== '/';
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -290,7 +293,9 @@ export function CommandPalette() {
 
   return (
     <div
-      className="command-palette-backdrop fixed inset-0 z-[1000] flex items-start justify-center pt-20 px-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-150"
+      className={`command-palette-backdrop fixed inset-0 z-[1000] flex items-start justify-center pt-20 px-4 backdrop-blur-md animate-in fade-in duration-150 ${
+        isLight ? 'bg-slate-900/30' : 'bg-black/60'
+      }`}
       onClick={() => setIsOpen(false)}
       role="presentation"
     >
@@ -300,11 +305,19 @@ export function CommandPalette() {
         role="dialog"
         aria-modal="true"
         aria-label="Command search palette"
-        className="w-full max-w-2xl rounded-3xl bg-black/90 border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.8)] backdrop-blur-2xl overflow-hidden flex flex-col text-[#F4F7FA]"
+        className={`w-full max-w-2xl rounded-3xl backdrop-blur-2xl overflow-hidden flex flex-col border ${
+          isLight
+            ? 'bg-white/95 border-slate-200 shadow-[0_25px_70px_rgba(15,23,42,0.18)] text-slate-900'
+            : 'bg-black/90 border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.8)] text-[#F4F7FA]'
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Search Input Bar */}
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-white/10 bg-black/60">
+        <div
+          className={`flex items-center gap-3 px-5 py-4 border-b ${
+            isLight ? 'border-slate-200 bg-slate-50/80' : 'border-white/10 bg-black/60'
+          }`}
+        >
           <Search className="w-5 h-5 text-[#22A9A2] shrink-0" />
           <input
             ref={inputRef}
@@ -316,13 +329,19 @@ export function CommandPalette() {
             }}
             onKeyDown={handleInputKeyDown}
             placeholder="Search chapters, 25 services, products, story, contact... (or Esc to close)"
-            className="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none"
+            className={`w-full bg-transparent text-sm placeholder-slate-400 focus:outline-none ${
+              isLight ? 'text-slate-900' : 'text-white'
+            }`}
             aria-autocomplete="list"
             aria-controls="command-palette-results"
           />
           <button
             onClick={() => setIsOpen(false)}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+              isLight
+                ? 'text-slate-400 hover:text-slate-900 hover:bg-slate-200/70'
+                : 'text-slate-400 hover:text-white hover:bg-white/10'
+            }`}
             aria-label="Close command search"
           >
             <X className="w-4 h-4" />
@@ -341,37 +360,55 @@ export function CommandPalette() {
                 onClick={() => handleSelect(item.url)}
                 onMouseEnter={() => setSelectedIndex(idx)}
                 className={`w-full text-left p-3 rounded-2xl flex items-start justify-between gap-3 transition-all cursor-pointer ${
-                  isSelected
-                    ? 'bg-white/10 border border-[#22A9A2]/40 text-white shadow-sm'
-                    : 'text-slate-300 hover:bg-white/5 border border-transparent'
+                  isLight
+                    ? isSelected
+                      ? 'bg-[#22A9A2]/10 border border-[#22A9A2]/35 text-slate-900 shadow-xs'
+                      : 'text-slate-700 hover:bg-slate-100/80 border border-transparent'
+                    : isSelected
+                      ? 'bg-white/10 border border-[#22A9A2]/40 text-white shadow-sm'
+                      : 'text-slate-300 hover:bg-white/5 border border-transparent'
                 }`}
               >
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`text-xs font-sans px-2.5 py-0.5 rounded-full font-medium ${
-                        item.category === 'Chapter'
-                          ? 'bg-[#22A9A2]/20 text-[#65DCD0] border border-[#22A9A2]/30'
-                          : item.category === 'Service'
-                          ? 'bg-teal-500/10 text-teal-300 border border-teal-500/20'
-                          : item.category === 'Product'
-                          ? 'bg-blue-500/10 text-blue-300 border border-blue-500/20'
-                          : item.category === 'Case Study'
-                          ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20'
-                          : item.category === 'Global Office'
-                          ? 'bg-sky-500/10 text-sky-300 border border-sky-500/20'
-                          : item.category === 'External'
-                          ? 'bg-violet-500/10 text-violet-300 border border-violet-500/20'
-                          : 'bg-amber-500/10 text-amber-300 border border-amber-500/20'
+                      className={`text-xs font-sans px-2.5 py-0.5 rounded-full font-medium border ${
+                        isLight
+                          ? item.category === 'Chapter'
+                            ? 'bg-[#22A9A2]/15 text-[#00857b] border-[#22A9A2]/30'
+                            : item.category === 'Service'
+                            ? 'bg-teal-50 text-teal-700 border-teal-200'
+                            : item.category === 'Product'
+                            ? 'bg-blue-50 text-blue-700 border-blue-200'
+                            : item.category === 'Case Study'
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                            : item.category === 'Global Office'
+                            ? 'bg-sky-50 text-sky-700 border-sky-200'
+                            : item.category === 'External'
+                            ? 'bg-violet-50 text-violet-700 border-violet-200'
+                            : 'bg-amber-50 text-amber-700 border-amber-200'
+                          : item.category === 'Chapter'
+                            ? 'bg-[#22A9A2]/20 text-[#65DCD0] border-[#22A9A2]/30'
+                            : item.category === 'Service'
+                            ? 'bg-teal-500/10 text-teal-300 border-teal-500/20'
+                            : item.category === 'Product'
+                            ? 'bg-blue-500/10 text-blue-300 border-blue-500/20'
+                            : item.category === 'Case Study'
+                            ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
+                            : item.category === 'Global Office'
+                            ? 'bg-sky-500/10 text-sky-300 border-sky-500/20'
+                            : item.category === 'External'
+                            ? 'bg-violet-500/10 text-violet-300 border-violet-500/20'
+                            : 'bg-amber-500/10 text-amber-300 border-amber-500/20'
                       }`}
                     >
                       {item.category}
                     </span>
-                    <h4 className="text-xs sm:text-sm font-semibold text-white truncate max-w-md">
+                    <h4 className={`text-xs sm:text-sm font-semibold truncate max-w-md ${isLight ? 'text-slate-900' : 'text-white'}`}>
                       {item.title}
                     </h4>
                   </div>
-                  <p className="text-xs text-slate-400 line-clamp-1 pl-0.5">
+                  <p className={`text-xs line-clamp-1 pl-0.5 ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
                     {item.snippet}
                   </p>
                 </div>
@@ -388,10 +425,10 @@ export function CommandPalette() {
 
           {filteredItems.length === 0 && (
             <div className="text-center py-12 space-y-2">
-              <p className="text-xs text-slate-400">No capabilities found matching &quot;{query}&quot;.</p>
+              <p className={`text-xs ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>No capabilities found matching &quot;{query}&quot;.</p>
               <button
                 onClick={() => handleSelect('/services')}
-                className="text-xs text-[#22A9A2] hover:underline font-semibold cursor-pointer"
+                className="text-xs text-[#00857b] hover:underline font-semibold cursor-pointer"
               >
                 Browse All Services →
               </button>
@@ -400,10 +437,20 @@ export function CommandPalette() {
         </div>
 
         {/* Footer shortcuts */}
-        <div className="px-5 py-2.5 bg-[#071320] border-t border-white/10 flex items-center justify-between text-xs font-sans text-slate-400">
+        <div
+          className={`px-5 py-2.5 border-t flex items-center justify-between text-xs font-sans ${
+            isLight ? 'bg-slate-50 border-slate-200 text-slate-500' : 'bg-[#071320] border-white/10 text-slate-400'
+          }`}
+        >
           <span>Navigate with ↑ / ↓ or Esc to dismiss</span>
           <div className="flex items-center gap-2">
-            <span className="px-1.5 py-0.5 rounded bg-white/10 border border-white/10 text-white font-medium">⌘K / Ctrl+K</span>
+            <span
+              className={`px-1.5 py-0.5 rounded border font-medium ${
+                isLight ? 'bg-white border-slate-200 text-slate-700' : 'bg-white/10 border-white/10 text-white'
+              }`}
+            >
+              ⌘K / Ctrl+K
+            </span>
             <span>Global Search</span>
           </div>
         </div>

@@ -75,6 +75,7 @@ const NAV_ITEMS: NavItem[] = [
 export function Header() {
   const pathname = usePathname() || '/';
   const hideChrome = pathname.startsWith('/admin') || pathname.startsWith('/docs');
+  const isLight = pathname !== '/';
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -225,7 +226,9 @@ export function Header() {
       <div
         className="header-scrim pointer-events-none fixed top-0 left-0 right-0 h-[80px] z-35"
         style={{
-          background: 'linear-gradient(to bottom, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0) 100%)',
+          background: isLight
+            ? 'linear-gradient(to bottom, rgba(252, 251, 249, 0.85) 0%, rgba(252, 251, 249, 0) 100%)'
+            : 'linear-gradient(to bottom, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0) 100%)',
           backdropFilter: isCondensed ? 'blur(16px)' : 'blur(8px)',
           WebkitMaskImage: 'linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0))',
           maskImage: 'linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0))',
@@ -235,19 +238,23 @@ export function Header() {
 
       <header
         className={`site-header main-header fixed top-0 left-0 right-0 z-40 w-full h-[64px] flex items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-10 pointer-events-auto transition-all duration-300 ease-out ${
-          isCondensed || pathname !== '/'
-            ? 'bg-[#050B17]/80 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_8px_32px_rgba(0,0,0,0.36)]'
-            : 'bg-transparent border-b border-transparent'
+          isLight
+            ? 'bg-[#fcfbf9]/90 backdrop-blur-2xl backdrop-saturate-150 border-b border-slate-200/80 shadow-[0_4px_20px_rgba(15,23,42,0.04)]'
+            : isCondensed
+              ? 'bg-[#050B17]/80 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_8px_32px_rgba(0,0,0,0.36)]'
+              : 'bg-transparent border-b border-transparent'
         }`}
       >
-        {/* Left: Official Ink IT White Logo (Apple-level clean, zero blur/halo/drop-shadow) */}
+        {/* Left: Official Ink IT Logo */}
         <Link
           href="/"
-          className="flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050B17] rounded-lg p-1 -m-1 transition-opacity duration-200 opacity-90 hover:opacity-100"
+          className={`flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] focus-visible:ring-offset-2 rounded-lg p-1 -m-1 transition-opacity duration-200 opacity-95 hover:opacity-100 ${
+            isLight ? 'focus-visible:ring-offset-[#fcfbf9]' : 'focus-visible:ring-offset-[#050B17]'
+          }`}
           aria-label="Ink IT Solutions Homepage"
         >
           <Image
-            src="/brand/logo-white.svg"
+            src={isLight ? '/brand/logo.svg' : '/brand/logo-white.svg'}
             alt="Ink IT Solutions"
             width={140}
             height={32}
@@ -262,7 +269,11 @@ export function Header() {
           ref={navRef}
           aria-label="Main Navigation"
           onMouseLeave={() => setHoveredNav(null)}
-          className="hidden lg:flex items-center gap-0.5 xl:gap-1 p-1 rounded-full bg-white/[0.035] hover:bg-white/[0.05] backdrop-blur-xl border border-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_2px_10px_rgba(0,0,0,0.25)] transition-all duration-300"
+          className={`hidden lg:flex items-center gap-0.5 xl:gap-1 p-1 rounded-full backdrop-blur-xl transition-all duration-300 ${
+            isLight
+              ? 'bg-slate-900/[0.04] hover:bg-slate-900/[0.06] border border-slate-900/[0.08] shadow-[0_2px_10px_rgba(15,23,42,0.04)]'
+              : 'bg-white/[0.035] hover:bg-white/[0.05] border border-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_2px_10px_rgba(0,0,0,0.25)]'
+          }`}
         >
           {NAV_ITEMS.map((item) => {
             const isHighlighted =
@@ -277,16 +288,24 @@ export function Header() {
                   href={item.href}
                   onMouseEnter={() => setHoveredNav(item.label)}
                   className={`relative px-3.5 py-1.5 rounded-full text-[13px] font-medium tracking-tight transition-colors duration-200 flex items-center ${
-                    active || isHighlighted
-                      ? 'text-white'
-                      : 'text-white/75 hover:text-white'
+                    isLight
+                      ? active || isHighlighted
+                        ? 'text-slate-900'
+                        : 'text-slate-600 hover:text-slate-900'
+                      : active || isHighlighted
+                        ? 'text-white'
+                        : 'text-white/75 hover:text-white'
                   }`}
                 >
                   {(isHighlighted || (active && !hoveredNav && !activeDropdown)) && (
                     <motion.span
                       layoutId="inkit-nav-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="pointer-events-none absolute inset-0 -z-10 rounded-full border border-white/[0.12] bg-white/[0.10] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                      className={`pointer-events-none absolute inset-0 -z-10 rounded-full ${
+                        isLight
+                          ? 'border border-slate-900/[0.08] bg-white shadow-xs'
+                          : 'border border-white/[0.12] bg-white/[0.10] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]'
+                      }`}
                     />
                   )}
                   <span>{item.label}</span>
@@ -319,22 +338,30 @@ export function Header() {
                     )
                   }
                   className={`relative inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[13px] font-medium tracking-tight transition-colors duration-200 cursor-pointer ${
-                    isOpen || isHighlighted || hasActiveSub
-                      ? 'text-white'
-                      : 'text-white/75 hover:text-white'
+                    isLight
+                      ? isOpen || isHighlighted || hasActiveSub
+                        ? 'text-slate-900'
+                        : 'text-slate-600 hover:text-slate-900'
+                      : isOpen || isHighlighted || hasActiveSub
+                        ? 'text-white'
+                        : 'text-white/75 hover:text-white'
                   }`}
                 >
                   {(isHighlighted || (hasActiveSub && !hoveredNav && !activeDropdown)) && (
                     <motion.span
                       layoutId="inkit-nav-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="pointer-events-none absolute inset-0 -z-10 rounded-full border border-white/[0.12] bg-white/[0.10] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                      className={`pointer-events-none absolute inset-0 -z-10 rounded-full ${
+                        isLight
+                          ? 'border border-slate-900/[0.08] bg-white shadow-xs'
+                          : 'border border-white/[0.12] bg-white/[0.10] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]'
+                      }`}
                     />
                   )}
                   <span>{item.label}</span>
                   <ChevronDown
                     className={`h-3 w-3 text-slate-400 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[#54F0E4]' : ''
+                      isOpen ? (isLight ? 'rotate-180 text-[#00857b]' : 'rotate-180 text-[#54F0E4]') : ''
                     }`}
                   />
                 </button>
@@ -358,10 +385,18 @@ export function Header() {
                         isOfferings ? 'w-[440px]' : 'w-56'
                       }`}
                     >
-                      <div className="relative overflow-hidden rounded-2xl border border-white/[0.12] bg-[#07101E]/95 p-2 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl">
+                      <div
+                        className={`relative overflow-hidden rounded-2xl p-2 backdrop-blur-2xl ${
+                          isLight
+                            ? 'border border-slate-200 bg-white/95 shadow-[0_20px_48px_-12px_rgba(15,23,42,0.14)]'
+                            : 'border border-white/[0.12] bg-[#07101E]/95 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.14)]'
+                        }`}
+                      >
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-x-5 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#54F0E4]/40 to-transparent"
+                          className={`pointer-events-none absolute inset-x-5 top-0 h-[1px] bg-gradient-to-r from-transparent to-transparent ${
+                            isLight ? 'via-[#22A9A2]/40' : 'via-[#54F0E4]/40'
+                          }`}
                         />
                         <div
                           className={
@@ -378,26 +413,40 @@ export function Header() {
                                 href={sub.href}
                                 onClick={() => setActiveDropdown(null)}
                                 className={`group flex items-center justify-between rounded-xl px-3 py-2 text-[12.5px] tracking-tight transition-all duration-150 ${
-                                  subActive
-                                    ? 'bg-white/[0.1] font-medium text-white'
-                                    : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
+                                  isLight
+                                    ? subActive
+                                      ? 'bg-[#22A9A2]/10 font-medium text-[#00857b]'
+                                      : 'text-slate-700 hover:bg-slate-100/80 hover:text-slate-900'
+                                    : subActive
+                                      ? 'bg-white/[0.1] font-medium text-white'
+                                      : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
                                 }`}
                               >
                                 <span className="truncate">{sub.label}</span>
-                                <ArrowUpRight className="h-3 w-3 shrink-0 text-[#54F0E4] opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-90" />
+                                <ArrowUpRight
+                                  className={`h-3 w-3 shrink-0 opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-90 ${
+                                    isLight ? 'text-[#00857b]' : 'text-[#54F0E4]'
+                                  }`}
+                                />
                               </Link>
                             );
                           })}
                         </div>
 
                         {isOfferings && (
-                          <div className="mt-2 border-t border-white/[0.08] pt-1.5 flex items-center justify-between gap-2">
+                          <div
+                            className={`mt-2 pt-1.5 flex items-center justify-between gap-2 border-t ${
+                              isLight ? 'border-slate-200/80' : 'border-white/[0.08]'
+                            }`}
+                          >
                             <Link
                               href="/services"
                               onClick={() => setActiveDropdown(null)}
                               className={`group flex-1 flex items-center justify-between rounded-xl px-3 py-2 text-[12px] font-medium tracking-tight transition-all duration-150 ${
-                                pathname === '/services'
-                                  ? 'bg-[#22A9A2]/20 text-white'
+                                isLight
+                                  ? pathname === '/services'
+                                    ? 'bg-[#22A9A2]/15 text-[#00857b]'
+                                    : 'text-[#00857b] hover:bg-[#22A9A2]/10 hover:text-[#006e65]'
                                   : 'text-[#65DCD0] hover:bg-[#22A9A2]/10 hover:text-white'
                               }`}
                             >
@@ -423,7 +472,11 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="SAP Gold Partner Profile (opens in new tab)"
-            className="hidden xl:flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-white/15 transition-all duration-200 group"
+            className={`hidden xl:flex items-center gap-2 px-2.5 py-1 rounded-full transition-all duration-200 group border ${
+              isLight
+                ? 'bg-slate-900/[0.03] hover:bg-slate-900/[0.06] border-slate-900/[0.08] hover:border-slate-900/15'
+                : 'bg-white/[0.03] hover:bg-white/[0.06] border-white/[0.08] hover:border-white/15'
+            }`}
           >
             <Image
               src="/brand/sap-gold-logo.png"
@@ -432,19 +485,49 @@ export function Header() {
               height={22}
               className="h-4 w-auto object-contain brightness-105 group-hover:scale-105 transition-transform duration-200"
             />
-            <span className="text-[11px] font-medium tracking-tight text-amber-200/80 group-hover:text-amber-100 hidden 2xl:inline">Gold Partner</span>
+            <span
+              className={`text-[11px] font-medium tracking-tight hidden 2xl:inline ${
+                isLight
+                  ? 'text-amber-700 group-hover:text-amber-900'
+                  : 'text-amber-200/80 group-hover:text-amber-100'
+              }`}
+            >
+              Gold Partner
+            </span>
           </a>
 
           {/* Search Trigger (⌘K Spotlight) */}
           <button
             onClick={openCommandPalette}
-            className="flex items-center gap-2 h-8 px-3 rounded-full bg-white/[0.035] hover:bg-white/[0.07] border border-white/[0.08] hover:border-white/15 transition-all duration-200 text-white/70 hover:text-white group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2]"
+            className={`flex items-center gap-2 h-8 px-3 rounded-full transition-all duration-200 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] border ${
+              isLight
+                ? 'bg-slate-900/[0.04] hover:bg-slate-900/[0.08] border-slate-900/[0.08] hover:border-slate-900/15 text-slate-600 hover:text-slate-900'
+                : 'bg-white/[0.035] hover:bg-white/[0.07] border-white/[0.08] hover:border-white/15 text-white/70 hover:text-white'
+            }`}
             aria-label="Open command palette (Ctrl+K)"
             title="Search (⌘K / Ctrl+K)"
           >
-            <Search className="w-3.5 h-3.5 text-white/50 group-hover:text-white/80 transition-colors" />
-            <span className="text-[12px] font-medium text-white/60 group-hover:text-white/90 hidden md:inline">Search</span>
-            <kbd className="hidden sm:inline-flex items-center text-[10px] px-1.5 py-0.5 rounded bg-white/[0.07] text-white/50 font-mono border border-white/[0.08] group-hover:text-white/75">⌘K</kbd>
+            <Search
+              className={`w-3.5 h-3.5 transition-colors ${
+                isLight ? 'text-slate-500 group-hover:text-slate-800' : 'text-white/50 group-hover:text-white/80'
+              }`}
+            />
+            <span
+              className={`text-[12px] font-medium hidden md:inline ${
+                isLight ? 'text-slate-600 group-hover:text-slate-900' : 'text-white/60 group-hover:text-white/90'
+              }`}
+            >
+              Search
+            </span>
+            <kbd
+              className={`hidden sm:inline-flex items-center text-[10px] px-1.5 py-0.5 rounded font-mono border ${
+                isLight
+                  ? 'bg-white text-slate-500 border-slate-200 group-hover:text-slate-700'
+                  : 'bg-white/[0.07] text-white/50 border-white/[0.08] group-hover:text-white/75'
+              }`}
+            >
+              ⌘K
+            </kbd>
           </button>
 
           {/* Apple-grade Precision Contact CTA */}
@@ -454,7 +537,7 @@ export function Header() {
             data-cursor="EXPLORE"
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
-            className="magnetic-cta hidden sm:inline-flex items-center gap-1.5 h-8 px-4 sm:px-4.5 rounded-full bg-gradient-to-b from-[#22A9A2] to-[#1C8D87] hover:from-[#27BCB4] hover:to-[#209B95] text-white text-[12px] font-medium tracking-normal border border-[#42D9CC]/35 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28),0_1px_3px_rgba(0,0,0,0.3)] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.38),0_2px_8px_rgba(0,0,0,0.4)] active:scale-[0.97] transition-all duration-150 cursor-pointer group"
+            className="magnetic-cta hidden sm:inline-flex items-center gap-1.5 h-8 px-4 sm:px-4.5 rounded-full bg-gradient-to-b from-[#22A9A2] to-[#1C8D87] hover:from-[#27BCB4] hover:to-[#209B95] text-white text-[12px] font-medium tracking-normal border border-[#42D9CC]/35 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28),0_1px_3px_rgba(0,0,0,0.2)] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.38),0_2px_8px_rgba(0,0,0,0.25)] active:scale-[0.97] transition-all duration-150 cursor-pointer group"
           >
             <span>Start a Conversation</span>
             <ArrowRight className="w-3.5 h-3.5 text-white/80 group-hover:text-white group-hover:translate-x-0.5 transition-all duration-150" />
@@ -464,7 +547,11 @@ export function Header() {
           <button
             ref={hamburgerBtnRef}
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden w-8.5 h-8.5 flex items-center justify-center text-white/85 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition-colors"
+            className={`lg:hidden w-8.5 h-8.5 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-full border transition-colors ${
+              isLight
+                ? 'text-slate-700 hover:text-slate-900 bg-slate-900/[0.04] hover:bg-slate-900/[0.08] border-slate-900/[0.08]'
+                : 'text-white/85 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border-white/[0.08]'
+            }`}
             aria-label={mobileOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
             aria-expanded={mobileOpen}
           >
@@ -480,17 +567,23 @@ export function Header() {
               role="dialog"
               aria-modal="true"
               aria-label="Navigation Menu"
-              className="fixed inset-0 z-[9999] bg-[#050B17]/96 backdrop-blur-3xl p-6 sm:p-8 flex flex-col justify-between lg:hidden text-[#F4F7FA] animate-in fade-in duration-200 pointer-events-auto"
+              className={`fixed inset-0 z-[9999] backdrop-blur-3xl p-6 sm:p-8 flex flex-col justify-between lg:hidden animate-in fade-in duration-200 pointer-events-auto ${
+                isLight ? 'bg-[#fcfbf9]/98 text-slate-900' : 'bg-[#050B17]/96 text-[#F4F7FA]'
+              }`}
             >
               {/* Drawer Header */}
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+              <div
+                className={`flex items-center justify-between border-b pb-4 ${
+                  isLight ? 'border-slate-200' : 'border-white/[0.08]'
+                }`}
+              >
                 <Link
                   href="/"
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center"
                 >
                   <Image
-                    src="/brand/logo-white.svg"
+                    src={isLight ? '/brand/logo.svg' : '/brand/logo-white.svg'}
                     alt="Ink IT Solutions"
                     width={132}
                     height={28}
@@ -504,7 +597,11 @@ export function Header() {
                     setMobileOpen(false);
                     hamburgerBtnRef.current?.focus();
                   }}
-                  className="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] flex items-center justify-center text-white/80 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#22A9A2]"
+                  className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#22A9A2] ${
+                    isLight
+                      ? 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-700 hover:text-slate-900'
+                      : 'bg-white/[0.06] hover:bg-white/[0.12] border-white/[0.08] text-white/80 hover:text-white'
+                  }`}
                   aria-label="Close navigation"
                 >
                   <X className="w-4.5 h-4.5" />
@@ -520,17 +617,21 @@ export function Header() {
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
                         className={`inline-flex items-center gap-2 text-base font-medium transition-colors ${
-                          pathname === item.href
-                            ? 'text-[#54F0E4]'
-                            : 'text-white hover:text-[#65DCD0]'
+                          isLight
+                            ? pathname === item.href
+                              ? 'text-[#00857b]'
+                              : 'text-slate-900 hover:text-[#00857b]'
+                            : pathname === item.href
+                              ? 'text-[#54F0E4]'
+                              : 'text-white hover:text-[#65DCD0]'
                         }`}
                       >
                         <span>{item.label}</span>
-                        <ChevronRight className="w-4 h-4 text-[#54F0E4]" />
+                        <ChevronRight className={`w-4 h-4 ${isLight ? 'text-[#00857b]' : 'text-[#54F0E4]'}`} />
                       </Link>
                     ) : (
                       <>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#65DCD0]">
+                        <p className={`font-mono text-[10px] uppercase tracking-[0.2em] ${isLight ? 'text-[#00857b]' : 'text-[#65DCD0]'}`}>
                           {item.label}
                         </p>
                         <ul className="space-y-1.5">
@@ -540,9 +641,13 @@ export function Header() {
                                 href={sub.href}
                                 onClick={() => setMobileOpen(false)}
                                 className={`block text-sm transition-colors ${
-                                  pathname === sub.href
-                                    ? 'text-[#54F0E4] font-medium'
-                                    : 'text-slate-300 hover:text-white'
+                                  isLight
+                                    ? pathname === sub.href
+                                      ? 'text-[#00857b] font-medium'
+                                      : 'text-slate-600 hover:text-slate-900'
+                                    : pathname === sub.href
+                                      ? 'text-[#54F0E4] font-medium'
+                                      : 'text-slate-300 hover:text-white'
                                 }`}
                               >
                                 {sub.label}
@@ -554,7 +659,9 @@ export function Header() {
                               <Link
                                 href="/services"
                                 onClick={() => setMobileOpen(false)}
-                                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#54F0E4] hover:text-white transition-colors"
+                                className={`inline-flex items-center gap-1.5 text-sm font-medium transition-colors ${
+                                  isLight ? 'text-[#00857b] hover:text-[#006e65]' : 'text-[#54F0E4] hover:text-white'
+                                }`}
                               >
                                 <span>Explore more services</span>
                                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -569,7 +676,7 @@ export function Header() {
               </nav>
 
               {/* Drawer Footer */}
-              <div className="pt-4 border-t border-white/[0.08] space-y-4">
+              <div className={`pt-4 border-t space-y-4 ${isLight ? 'border-slate-200' : 'border-white/[0.08]'}`}>
                 <div className="flex items-center justify-between">
                   {/* Spotlight Search button in drawer */}
                   <button
@@ -577,11 +684,21 @@ export function Header() {
                       setMobileOpen(false);
                       setTimeout(openCommandPalette, 150);
                     }}
-                    className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-white/70 text-xs font-medium transition-colors"
+                    className={`flex items-center gap-2 px-3.5 py-2 rounded-full border text-xs font-medium transition-colors ${
+                      isLight
+                        ? 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-700'
+                        : 'bg-white/[0.04] hover:bg-white/[0.08] border-white/[0.08] text-white/70'
+                    }`}
                   >
-                    <Search className="w-3.5 h-3.5 text-white/50" />
+                    <Search className={`w-3.5 h-3.5 ${isLight ? 'text-slate-500' : 'text-white/50'}`} />
                     <span>Search</span>
-                    <kbd className="text-[10px] px-1 py-0.2 rounded bg-white/[0.06] text-white/50 font-mono">⌘K</kbd>
+                    <kbd
+                      className={`text-[10px] px-1 py-0.2 rounded font-mono ${
+                        isLight ? 'bg-white text-slate-500 border border-slate-200' : 'bg-white/[0.06] text-white/50'
+                      }`}
+                    >
+                      ⌘K
+                    </kbd>
                   </button>
 
                   <div className="flex items-center gap-2">
@@ -589,7 +706,9 @@ export function Header() {
                       href="https://partnerfinder.sap.com/profile/0001722919"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center px-2.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]"
+                      className={`flex items-center px-2.5 py-1.5 rounded-lg border ${
+                        isLight ? 'bg-slate-100 border-slate-200' : 'bg-white/[0.04] border-white/[0.08]'
+                      }`}
                     >
                       <Image
                         src="/brand/sap-gold-logo.png"
@@ -604,7 +723,11 @@ export function Header() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="LinkedIn"
-                      className="p-2 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white/70 hover:text-white transition-colors"
+                      className={`p-2 rounded-lg border transition-colors ${
+                        isLight
+                          ? 'bg-slate-100 border-slate-200 text-slate-600 hover:text-slate-900'
+                          : 'bg-white/[0.04] border-white/[0.08] text-white/70 hover:text-white'
+                      }`}
                     >
                       <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                         <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.79v8.37H6.46v-8.37M7.86 6.88a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26Z" />
@@ -632,18 +755,24 @@ export function Header() {
         <div
           role="region"
           aria-label="Site announcement"
-          className="fixed top-[68px] left-1/2 -translate-x-1/2 z-30 max-w-2xl w-[calc(100%-2rem)] px-3.5 py-2 rounded-full bg-[#081426]/92 border border-[#22A9A2]/35 backdrop-blur-xl shadow-lg flex items-center justify-between gap-3 text-xs text-slate-200 pointer-events-auto"
+          className={`fixed top-[68px] left-1/2 -translate-x-1/2 z-30 max-w-2xl w-[calc(100%-2rem)] px-3.5 py-2 rounded-full backdrop-blur-xl shadow-lg flex items-center justify-between gap-3 text-xs pointer-events-auto border ${
+            isLight
+              ? 'bg-white/95 border-[#22A9A2]/30 text-slate-700'
+              : 'bg-[#081426]/92 border-[#22A9A2]/35 text-slate-200'
+          }`}
         >
           <div className="flex items-center gap-2 min-w-0 truncate">
-            <span className="inline-block w-2 h-2 rounded-full bg-[#54F0E4] shrink-0" />
-            <span className="font-semibold text-white shrink-0">{announcement.title}</span>
-            <span className="text-slate-300 truncate">{announcement.content}</span>
+            <span className={`inline-block w-2 h-2 rounded-full shrink-0 ${isLight ? 'bg-[#22A9A2]' : 'bg-[#54F0E4]'}`} />
+            <span className={`font-semibold shrink-0 ${isLight ? 'text-slate-900' : 'text-white'}`}>{announcement.title}</span>
+            <span className={`truncate ${isLight ? 'text-slate-600' : 'text-slate-300'}`}>{announcement.content}</span>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             {announcement.link && (
               <Link
                 href={announcement.link}
-                className="text-[#54F0E4] hover:text-white font-semibold underline-offset-2 hover:underline"
+                className={`font-semibold underline-offset-2 hover:underline ${
+                  isLight ? 'text-[#00857b] hover:text-[#006e65]' : 'text-[#54F0E4] hover:text-white'
+                }`}
               >
                 {announcement.linkText || 'View'}
               </Link>
@@ -651,7 +780,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setAnnouncementDismissed(true)}
-              className="text-slate-400 hover:text-white p-0.5 cursor-pointer"
+              className={`p-0.5 cursor-pointer ${isLight ? 'text-slate-400 hover:text-slate-700' : 'text-slate-400 hover:text-white'}`}
               aria-label="Dismiss announcement"
             >
               <X className="w-3.5 h-3.5" />

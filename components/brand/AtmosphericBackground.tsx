@@ -6,6 +6,7 @@ export interface AtmosphericBackgroundProps {
   variant?: 'default' | 'dense' | 'minimal' | 'subtle' | 'glow-left' | 'glow-right' | 'glow-center';
   grid?: boolean;
   intensity?: 'subtle' | 'medium' | 'deep';
+  theme?: 'light' | 'dark';
   className?: string;
   children?: React.ReactNode;
 }
@@ -14,9 +15,51 @@ export function AtmosphericBackground({
   variant = 'default',
   grid = true,
   intensity = 'subtle',
+  theme = 'light',
   className = '',
   children,
 }: AtmosphericBackgroundProps) {
+  if (theme === 'light') {
+    const lightGlow = {
+      default:
+        'radial-gradient(120% 90% at 25% 15%, rgba(34, 169, 162, 0.08) 0%, transparent 65%), radial-gradient(100% 80% at 85% 10%, rgba(56, 189, 248, 0.06) 0%, transparent 60%)',
+      dense:
+        'radial-gradient(100% 80% at 50% 15%, rgba(34, 169, 162, 0.10) 0%, transparent 70%), radial-gradient(90% 70% at 15% 85%, rgba(34, 169, 162, 0.07) 0%, transparent 60%)',
+      minimal:
+        'radial-gradient(110% 70% at 50% 15%, rgba(34, 169, 162, 0.06) 0%, transparent 70%)',
+      subtle:
+        'radial-gradient(110% 70% at 50% 15%, rgba(34, 169, 162, 0.07) 0%, transparent 70%)',
+      'glow-left':
+        'radial-gradient(100% 80% at 20% 25%, rgba(34, 169, 162, 0.09) 0%, transparent 70%)',
+      'glow-right':
+        'radial-gradient(100% 80% at 80% 25%, rgba(34, 169, 162, 0.08) 0%, rgba(56, 189, 248, 0.05) 45%, transparent 70%)',
+      'glow-center':
+        'radial-gradient(90% 80% at 50% 20%, rgba(34, 169, 162, 0.09) 0%, transparent 75%)',
+    }[variant];
+
+    return (
+      <div
+        className={`absolute inset-0 pointer-events-none overflow-hidden select-none z-0 ${className}`}
+        aria-hidden="true"
+      >
+        {/* Warm off-white canvas */}
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundColor: '#fcfbf9',
+            backgroundImage:
+              'radial-gradient(140% 100% at 50% 0%, #ffffff 0%, #fcfbf9 55%, #f7f6f2 100%)',
+          }}
+        />
+        <div className="absolute inset-0" style={{ background: lightGlow }} />
+        {grid && (
+          <div className="absolute inset-0 opacity-[0.35] bg-architectural-grid" />
+        )}
+        {children}
+      </div>
+    );
+  }
+
   const glowOpacity = intensity === 'deep' ? 'opacity-40' : intensity === 'medium' ? 'opacity-30' : 'opacity-25';
 
   const glowStyles = {

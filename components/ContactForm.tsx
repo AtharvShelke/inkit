@@ -171,17 +171,17 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
   };
 
   return (
-    <div className="p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-xl space-y-6">
+    <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-6">
       {/* Mode Switcher */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
         <div className="space-y-1.5">
-          <Eyebrow variant="dark" icon={<Sparkles className="w-3.5 h-3.5 text-[#22A9A2]" />}>
+          <Eyebrow variant="light" icon={<Sparkles className="w-3.5 h-3.5 text-[#22A9A2]" />}>
             Executive advisory
           </Eyebrow>
-          <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
             {mode === 'enquiry' ? 'Initiate a Project Enquiry' : 'Schedule an Architecture Consultation'}
           </h2>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-slate-600">
             {mode === 'enquiry'
               ? 'Structured scope capture routed directly to our global SAP & Cloud practice leads.'
               : 'Request a 1:1 technical briefing with an INK IT principal architect.'}
@@ -189,7 +189,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
         </div>
 
         <div
-          className="inline-flex p-1 rounded-xl bg-white/[0.04] border border-white/10 self-start"
+          className="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 self-start"
           role="tablist"
           aria-label="Contact mode"
         >
@@ -204,8 +204,8 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
             }}
             className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
               mode === 'enquiry'
-                ? 'bg-[#22A9A2] text-[#050B17]'
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-[#22A9A2] text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <MessageSquare className="w-3.5 h-3.5" />
@@ -222,8 +222,8 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
             }}
             className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
               mode === 'consultation'
-                ? 'bg-[#22A9A2] text-[#050B17]'
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-[#22A9A2] text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <Calendar className="w-3.5 h-3.5" />
@@ -236,9 +236,9 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
       {successMsg && (
         <div
           role="status"
-          className="p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-xs sm:text-sm flex items-start gap-3"
+          className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm flex items-start gap-3"
         >
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
           <div>{successMsg}</div>
         </div>
       )}
@@ -246,7 +246,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
       {errorMsg && (
         <div
           role="alert"
-          className="p-4 rounded-xl bg-red-500/15 border border-red-400/35 text-red-200 text-xs sm:text-sm"
+          className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm"
         >
           {errorMsg}
         </div>
@@ -268,10 +268,10 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                 onClick={() => setStep(s.id as 1 | 2 | 3)}
                 className={`py-2 px-3 rounded-lg border text-left font-semibold cursor-pointer transition-colors ${
                   step === s.id
-                    ? 'bg-[#22A9A2]/20 border-[#22A9A2] text-[#54F0E4]'
+                    ? 'bg-[#22A9A2]/10 border-[#22A9A2] text-[#00857b]'
                     : step > s.id
-                      ? 'bg-white/[0.06] border-white/15 text-white'
-                      : 'bg-white/[0.02] border-white/10 text-slate-400'
+                      ? 'bg-slate-100 border-slate-300 text-slate-900'
+                      : 'bg-slate-50 border-slate-200 text-slate-500'
                 }`}
               >
                 {s.label}
@@ -282,7 +282,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
           {step === 1 && (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-200 mb-2">
+                <label className="block text-xs font-semibold text-slate-700 mb-2">
                   Primary Practice or Solution Area
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -293,8 +293,8 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                       onClick={() => setServiceOfInterest(opt)}
                       className={`px-3 py-1.5 rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                         serviceOfInterest === opt
-                          ? 'bg-[#22A9A2] text-[#050B17] border-[#22A9A2] font-semibold'
-                          : 'bg-white/[0.04] text-slate-300 border-white/10 hover:text-white'
+                          ? 'bg-[#22A9A2] text-white border-[#22A9A2] font-semibold'
+                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:text-slate-900 hover:border-slate-300'
                       }`}
                     >
                       {opt}
@@ -304,7 +304,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
               </div>
 
               <div>
-                <label htmlFor="enquiry-custom-focus" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                <label htmlFor="enquiry-custom-focus" className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Or Specify Custom Service / Topic
                 </label>
                 <input
@@ -313,7 +313,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                   value={serviceOfInterest}
                   onChange={(e) => setServiceOfInterest(e.target.value)}
                   placeholder="e.g., SAP S/4HANA Brownfield Migration"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
                 />
               </div>
 
@@ -321,7 +321,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] text-xs sm:text-sm font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#1C8F89] text-white text-xs sm:text-sm font-semibold cursor-pointer"
                 >
                   <span>Next: Project Scope</span>
                   <ArrowRight className="w-4 h-4" />
@@ -333,7 +333,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
           {step === 2 && (
             <div className="space-y-4">
               <div>
-                <label htmlFor="enquiry-message" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                <label htmlFor="enquiry-message" className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Tell us about your objectives, timeline, and current landscape *
                 </label>
                 <textarea
@@ -343,7 +343,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share your current ERP/HR/CX landscape, key bottlenecks, and desired timeline..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
                 />
               </div>
 
@@ -351,7 +351,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-semibold text-slate-200 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Back</span>
@@ -366,7 +366,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                     setErrorMsg(null);
                     setStep(3);
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] text-xs sm:text-sm font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#1C8F89] text-white text-xs sm:text-sm font-semibold cursor-pointer"
                 >
                   <span>Next: Your Details</span>
                   <ArrowRight className="w-4 h-4" />
@@ -379,7 +379,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="enquiry-name" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label htmlFor="enquiry-name" className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Full Name *
                   </label>
                   <input
@@ -388,11 +388,11 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Alex Morgan"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="enquiry-email" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label htmlFor="enquiry-email" className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Corporate Email *
                   </label>
                   <input
@@ -402,11 +402,11 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="alex.morgan@company.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="enquiry-company" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label htmlFor="enquiry-company" className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Organization / Company
                   </label>
                   <input
@@ -414,11 +414,11 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Enterprise Pty Ltd"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="enquiry-phone" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label htmlFor="enquiry-phone" className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Phone Number
                   </label>
                   <input
@@ -426,15 +426,15 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+61 4XX XXX XXX"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
                   />
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-slate-300 flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#22A9A2] shrink-0" />
                 <span>
-                  Focus: <strong className="text-white">{serviceOfInterest || 'General Advisory'}</strong>
+                  Focus: <strong className="text-slate-900">{serviceOfInterest || 'General Advisory'}</strong>
                 </span>
               </div>
 
@@ -442,7 +442,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-semibold text-slate-200 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Back</span>
@@ -450,7 +450,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] text-xs sm:text-sm font-semibold disabled:opacity-60 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#1C8F89] text-white text-xs sm:text-sm font-semibold disabled:opacity-60 cursor-pointer"
                 >
                   {submitting ? (
                     <>
@@ -473,7 +473,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
         <form onSubmit={handleConsultationSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="consult-name" className="block text-xs font-semibold text-slate-200 mb-1.5">
+              <label htmlFor="consult-name" className="block text-xs font-semibold text-slate-700 mb-1.5">
                 Full Name *
               </label>
               <input
@@ -482,11 +482,11 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Alex Morgan"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
               />
             </div>
             <div>
-              <label htmlFor="consult-email" className="block text-xs font-semibold text-slate-200 mb-1.5">
+              <label htmlFor="consult-email" className="block text-xs font-semibold text-slate-700 mb-1.5">
                 Corporate Email *
               </label>
               <input
@@ -496,11 +496,11 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="alex.morgan@company.com"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
               />
             </div>
             <div>
-              <label htmlFor="consult-company" className="block text-xs font-semibold text-slate-200 mb-1.5">
+              <label htmlFor="consult-company" className="block text-xs font-semibold text-slate-700 mb-1.5">
                 Company / Organization *
               </label>
               <input
@@ -509,11 +509,11 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
                 placeholder="Enterprise Pty Ltd"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
               />
             </div>
             <div>
-              <label htmlFor="consult-role" className="block text-xs font-semibold text-slate-200 mb-1.5">
+              <label htmlFor="consult-role" className="block text-xs font-semibold text-slate-700 mb-1.5">
                 Job Title / Role
               </label>
               <input
@@ -521,14 +521,14 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                 value={jobTitle}
                 onChange={(e) => setJobTitle(e.target.value)}
                 placeholder="CIO / Enterprise Architect"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label htmlFor="consult-solution" className="block text-xs font-semibold text-slate-200 mb-1.5">
+              <label htmlFor="consult-solution" className="block text-xs font-semibold text-slate-700 mb-1.5">
                 Solution Area *
               </label>
               <select
@@ -536,7 +536,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                 required
                 value={serviceOfInterest || SOLUTION_OPTIONS[0]}
                 onChange={(e) => setServiceOfInterest(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#0B1928] border border-white/15 text-xs sm:text-sm text-white"
+                className="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-[#22A9A2]"
               >
                 {SOLUTION_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
@@ -546,7 +546,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
               </select>
             </div>
             <div>
-              <label htmlFor="consult-date" className="block text-xs font-semibold text-slate-200 mb-1.5">
+              <label htmlFor="consult-date" className="block text-xs font-semibold text-slate-700 mb-1.5">
                 Preferred Date
               </label>
               <input
@@ -554,18 +554,18 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
                 type="date"
                 value={preferredDate}
                 onChange={(e) => setPreferredDate(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-xs sm:text-sm text-white"
+                className="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-[#22A9A2]"
               />
             </div>
             <div>
-              <label htmlFor="consult-tz" className="block text-xs font-semibold text-slate-200 mb-1.5">
+              <label htmlFor="consult-tz" className="block text-xs font-semibold text-slate-700 mb-1.5">
                 Preferred Timezone
               </label>
               <select
                 id="consult-tz"
                 value={timezone}
                 onChange={(e) => setTimezone(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#0B1928] border border-white/15 text-xs sm:text-sm text-white"
+                className="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-[#22A9A2]"
               >
                 {TIMEZONE_OPTIONS.map((tz) => (
                   <option key={tz} value={tz}>
@@ -577,7 +577,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
           </div>
 
           <div>
-            <label htmlFor="consult-notes" className="block text-xs font-semibold text-slate-200 mb-1.5">
+            <label htmlFor="consult-notes" className="block text-xs font-semibold text-slate-700 mb-1.5">
               Briefing Agenda / Questions
             </label>
             <textarea
@@ -586,19 +586,19 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Outline key architecture questions, migration targets, or stakeholders joining the session..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-sm text-white"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#22A9A2]"
             />
           </div>
 
           <div className="flex items-center justify-between pt-2">
-            <span className="text-xs text-slate-400 inline-flex items-center gap-1.5">
+            <span className="text-xs text-slate-500 inline-flex items-center gap-1.5">
               <Mail className="w-3.5 h-3.5 text-[#22A9A2]" />
               Calendar invitation sent by our advisory team
             </span>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] text-xs sm:text-sm font-semibold disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#1C8F89] text-white text-xs sm:text-sm font-semibold disabled:opacity-60 cursor-pointer"
             >
               {submitting ? (
                 <>
@@ -623,7 +623,7 @@ export function ContactForm(props: ContactFormProps) {
   return (
     <Suspense
       fallback={
-        <div className="p-8 rounded-2xl bg-[#081426]/80 border border-white/10 text-sm text-slate-300">
+        <div className="p-8 rounded-2xl bg-white border border-slate-200 text-sm text-slate-600">
           Loading enquiry workspace...
         </div>
       }

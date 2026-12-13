@@ -98,7 +98,7 @@ export default function RootLayout({
         {/* Critical synchronous pre-hydration intro bypass & chrome ready check (§Phase 1.2) */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var force=window.location.search.indexOf('intro=1')!==-1||window.location.search.indexOf('forceIntro')!==-1;var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;var sc=window.__SCREENSHOT==='1'||window.location.search.indexOf('intro=0')!==-1||window.location.search.indexOf('screenshot=1')!==-1;var isSubpage=typeof window!=='undefined'&&window.location&&window.location.pathname!=='/';if(!force&&(isSubpage||r||sc)){document.documentElement.classList.add('ink-intro-bypassed');document.documentElement.setAttribute('data-chrome','ready');}else{document.documentElement.setAttribute('data-chrome','pending');}}catch(e){document.documentElement.setAttribute('data-chrome','ready');}})();`,
+            __html: `(function(){try{var force=window.location.search.indexOf('intro=1')!==-1||window.location.search.indexOf('forceIntro')!==-1;var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;var sc=window.__SCREENSHOT==='1'||window.location.search.indexOf('intro=0')!==-1||window.location.search.indexOf('screenshot=1')!==-1;var isSubpage=typeof window!=='undefined'&&window.location&&window.location.pathname!=='/';document.documentElement.setAttribute('data-theme',isSubpage?'light':'dark');if(!force&&(isSubpage||r||sc)){document.documentElement.classList.add('ink-intro-bypassed');document.documentElement.setAttribute('data-chrome','ready');}else{document.documentElement.setAttribute('data-chrome','pending');}}catch(e){document.documentElement.setAttribute('data-chrome','ready');}})();`,
           }}
         />
         {/* Eagerly ensure Plus Jakarta Sans 800 display font is requested (§B1) */}
@@ -126,7 +126,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-black text-[#F4F7FA] flex flex-col font-sans relative"
+        className="min-h-screen bg-[var(--background)] text-[var(--foreground)] flex flex-col font-sans relative"
       >
         {/* WCAG 2.2 AA Skip Link */}
         <a

@@ -10,7 +10,7 @@ export function ServiceFaqAccordion({ faqs }: { faqs: ServiceFaqItem[] }) {
   if (!faqs || faqs.length === 0) return null;
 
   return (
-    <div className="divide-y divide-white/10 rounded-2xl bg-[#081426]/80 border border-white/10 overflow-hidden">
+    <div className="divide-y divide-slate-200 rounded-2xl bg-white border border-slate-200 shadow-xs overflow-hidden">
       {faqs.map((faq, idx) => {
         const isOpen = openIndex === idx;
         return (
@@ -21,17 +21,17 @@ export function ServiceFaqAccordion({ faqs }: { faqs: ServiceFaqItem[] }) {
               aria-expanded={isOpen}
               className="w-full flex items-center justify-between gap-4 text-left cursor-pointer"
             >
-              <span className="text-sm sm:text-base font-bold text-white">
+              <span className="text-sm sm:text-base font-bold text-slate-900">
                 {faq.question}
               </span>
               <ChevronDown
-                className={`w-4 h-4 text-[#54F0E4] shrink-0 transition-transform duration-200 ${
+                className={`w-4 h-4 text-[#00857b] shrink-0 transition-transform duration-200 ${
                   isOpen ? 'rotate-180' : ''
                 }`}
               />
             </button>
             {isOpen && (
-              <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {faq.answer}
               </p>
             )}

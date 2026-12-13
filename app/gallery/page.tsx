@@ -202,7 +202,7 @@ export default function GalleryPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#050B17] text-[#F4F7FA] overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#fcfbf9] text-[#18181b] overflow-x-hidden">
       <AtmosphericBackground variant="subtle" intensity="medium" />
 
       <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-14 space-y-10">
@@ -210,28 +210,28 @@ export default function GalleryPage() {
         <section className="text-center max-w-3xl mx-auto space-y-3">
           <Eyebrow
             className="justify-center"
-            variant="dark"
+            variant="light"
             icon={<Images className="w-3.5 h-3.5 text-[#22A9A2]" />}
           >
             Corporate Moments &amp; Celebrations
           </Eyebrow>
           <MaskLines
             as="h1"
-            className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-[1.15]"
+            className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.15]"
           >
             Life, Culture &amp; Milestones
           </MaskLines>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal max-w-2xl mx-auto">
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
             Explore authentic moments from SAP customer summits, go-live celebrations, annual galas, and engineering hubs across Australia, APAC, and North America.
           </p>
         </section>
 
         {/* Controls Bar */}
-        <section className="p-3 sm:p-4 rounded-xl bg-white/[0.02] border border-white/10 backdrop-blur-md space-y-3">
+        <section className="p-3 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-xs space-y-3">
           <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
               <div
-                className="inline-flex p-0.5 rounded-lg bg-white/[0.03] border border-white/10"
+                className="inline-flex p-0.5 rounded-lg bg-slate-100 border border-slate-200"
                 role="tablist"
                 aria-label="Gallery view mode"
               >
@@ -242,8 +242,8 @@ export default function GalleryPage() {
                   onClick={() => setViewMode('photos')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium cursor-pointer transition-all ${
                     viewMode === 'photos'
-                      ? 'bg-[#22A9A2] text-[#050B17] font-semibold'
-                      : 'text-slate-300 hover:text-white'
+                      ? 'bg-[#22A9A2] text-white font-semibold'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   <ImageIcon className="w-3.5 h-3.5" />
@@ -256,8 +256,8 @@ export default function GalleryPage() {
                   onClick={() => setViewMode('albums')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium cursor-pointer transition-all ${
                     viewMode === 'albums'
-                      ? 'bg-[#22A9A2] text-[#050B17] font-semibold'
-                      : 'text-slate-300 hover:text-white'
+                      ? 'bg-[#22A9A2] text-white font-semibold'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   <FolderOpen className="w-3.5 h-3.5" />
@@ -273,8 +273,8 @@ export default function GalleryPage() {
                     onClick={() => setSelectedCategory(cat)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer transition-all ${
                       selectedCategory === cat
-                        ? 'bg-[#22A9A2]/20 text-[#54F0E4] border border-[#22A9A2]'
-                        : 'text-slate-300 hover:text-white bg-white/[0.03] border border-white/5'
+                        ? 'bg-[#22A9A2]/15 text-[#00857b] border border-[#22A9A2]'
+                        : 'text-slate-600 hover:text-slate-900 bg-slate-50 border border-slate-200'
                     }`}
                   >
                     {cat}
@@ -289,10 +289,10 @@ export default function GalleryPage() {
                   value={selectedYear}
                   onChange={(e) => setSelectedYear(e.target.value)}
                   aria-label="Filter by year"
-                  className="px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-xs text-slate-200"
+                  className="px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-slate-700"
                 >
                   {years.map((yr) => (
-                    <option key={yr} value={yr} className="bg-[#050B17] text-white">
+                    <option key={yr} value={yr}>
                       {yr === 'All' ? 'All Years' : yr}
                     </option>
                   ))}
@@ -306,13 +306,13 @@ export default function GalleryPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search albums, events, captions..."
-                  className="w-full pl-9 pr-8 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white text-xs placeholder-slate-400 focus:outline-none focus:border-[#22A9A2]"
+                  className="w-full pl-9 pr-8 py-2 rounded-lg bg-white border border-slate-200 text-slate-900 text-xs placeholder-slate-400 focus:outline-none focus:border-[#22A9A2]"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
                     aria-label="Clear search"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -322,7 +322,7 @@ export default function GalleryPage() {
 
               <Link
                 href="/life-at-inkit"
-                className="text-xs font-semibold text-[#54F0E4] hover:underline whitespace-nowrap"
+                className="text-xs font-semibold text-[#00857b] hover:underline whitespace-nowrap"
               >
                 Life at INKIT →
               </Link>
@@ -336,17 +336,17 @@ export default function GalleryPage() {
             {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
               <div
                 key={n}
-                className="h-72 rounded-xl bg-white/[0.03] animate-pulse border border-white/5"
+                className="h-72 rounded-xl bg-slate-100 animate-pulse border border-slate-200"
               />
             ))}
           </div>
         ) : error ? (
-          <div className="p-10 rounded-2xl bg-white/[0.02] border border-red-500/30 text-center space-y-3">
-            <p className="text-sm text-red-200">{error}</p>
+          <div className="p-10 rounded-2xl bg-white border border-red-200 text-center space-y-3">
+            <p className="text-sm text-red-700">{error}</p>
             <button
               type="button"
               onClick={loadGallery}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#22A9A2] text-[#050B17] text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#22A9A2] text-white text-xs font-semibold cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Retry</span>
@@ -354,10 +354,10 @@ export default function GalleryPage() {
           </div>
         ) : viewMode === 'photos' ? (
           filteredPhotoCards.length === 0 ? (
-            <div className="text-center py-16 p-8 rounded-2xl bg-white/[0.02] border border-white/10">
-              <Images className="w-10 h-10 text-slate-500 mx-auto mb-3" />
-              <h2 className="text-lg font-bold text-white">No gallery items found</h2>
-              <p className="text-xs text-slate-400 mt-1">
+            <div className="text-center py-16 p-8 rounded-2xl bg-white border border-slate-200">
+              <Images className="w-10 h-10 text-slate-400 mx-auto mb-3" />
+              <h2 className="text-lg font-bold text-slate-900">No gallery items found</h2>
+              <p className="text-xs text-slate-500 mt-1">
                 Try adjusting your search query, category filter, or Event Albums tab.
               </p>
             </div>
@@ -373,9 +373,9 @@ export default function GalleryPage() {
                     key={item.id}
                     type="button"
                     onClick={() => openPhotoItemLightbox(item)}
-                    className="group relative text-left rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/50 overflow-hidden cursor-pointer transition-all duration-300 flex flex-col justify-between hover:shadow-[0_0_25px_rgba(34,169,162,0.15)]"
+                    className="group relative text-left rounded-xl bg-white border border-slate-200 hover:border-[#22A9A2]/60 shadow-xs hover:shadow-md overflow-hidden cursor-pointer transition-all duration-300 flex flex-col justify-between"
                   >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900/40">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={displayImage}
@@ -383,9 +383,9 @@ export default function GalleryPage() {
                         loading="lazy"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#050B17] via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-50 group-hover:opacity-30 transition-opacity" />
 
-                      <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#050B17]/80 backdrop-blur-md border border-white/15 text-xs font-semibold text-[#54F0E4] flex items-center gap-1.5 shadow-lg">
+                      <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 text-xs font-semibold text-[#00857b] flex items-center gap-1.5 shadow-sm">
                         <Images className="w-3 h-3 text-[#22A9A2]" />
                         <span>
                           {imageCount} {imageCount === 1 ? 'Photo' : 'Photos'}
@@ -393,22 +393,22 @@ export default function GalleryPage() {
                       </div>
 
                       <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                        <div className="w-9 h-9 rounded-full bg-[#22A9A2] text-[#050B17] flex items-center justify-center shadow-lg transform scale-90 group-hover:scale-100 transition-transform">
+                        <div className="w-9 h-9 rounded-full bg-[#22A9A2] text-white flex items-center justify-center shadow-lg transform scale-90 group-hover:scale-100 transition-transform">
                           <Maximize2 className="w-4 h-4" />
                         </div>
                       </div>
                     </div>
 
-                    <div className="p-3.5 sm:p-4 space-y-1.5 border-t border-white/[0.06] w-full">
-                      <div className="flex items-center justify-between text-xs text-[#22A9A2] font-semibold uppercase tracking-wider">
+                    <div className="p-3.5 sm:p-4 space-y-1.5 border-t border-slate-100 w-full">
+                      <div className="flex items-center justify-between text-xs text-[#00857b] font-semibold uppercase tracking-wider">
                         <span>{item.category || 'Event'}</span>
                         <span className="text-slate-400 font-mono">#{item.displayOrder}</span>
                       </div>
-                      <h3 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#54F0E4] transition-colors line-clamp-2 leading-snug">
+                      <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#00857b] transition-colors line-clamp-2 leading-snug">
                         {item.eventName}
                       </h3>
                       {item.caption && (
-                        <p className="text-xs text-slate-400 line-clamp-1 font-normal">
+                        <p className="text-xs text-slate-500 line-clamp-1 font-normal">
                           {item.caption}
                         </p>
                       )}
@@ -419,10 +419,10 @@ export default function GalleryPage() {
             </div>
           )
         ) : filteredAlbums.length === 0 ? (
-          <div className="text-center py-16 p-8 rounded-2xl bg-white/[0.02] border border-white/10">
-            <FolderOpen className="w-10 h-10 text-slate-500 mx-auto mb-3" />
-            <h2 className="text-lg font-bold text-white">No event albums published</h2>
-            <p className="text-xs text-slate-400 mt-1">
+          <div className="text-center py-16 p-8 rounded-2xl bg-white border border-slate-200">
+            <FolderOpen className="w-10 h-10 text-slate-400 mx-auto mb-3" />
+            <h2 className="text-lg font-bold text-slate-900">No event albums published</h2>
+            <p className="text-xs text-slate-500 mt-1">
               Switch to Photo Highlights or manage Life at INKIT albums in Admin.
             </p>
           </div>
@@ -436,10 +436,10 @@ export default function GalleryPage() {
                   key={album.id}
                   type="button"
                   onClick={() => openAlbumLightbox(album)}
-                  className="group text-left rounded-xl overflow-hidden bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/50 hover:shadow-[0_0_25px_rgba(34,169,162,0.15)] transition-all cursor-pointer flex flex-col justify-between"
+                  className="group text-left rounded-xl overflow-hidden bg-white border border-slate-200 hover:border-[#22A9A2]/60 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
                 >
                   <div>
-                    <div className="relative aspect-[16/10] w-full bg-slate-900/50 overflow-hidden">
+                    <div className="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden">
                       {cover ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -449,32 +449,32 @@ export default function GalleryPage() {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-slate-500">
+                        <div className="w-full h-full flex items-center justify-center text-slate-400">
                           <FolderOpen className="w-10 h-10" />
                         </div>
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#050B17]/80 via-transparent to-transparent" />
-                      <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#050B17]/85 border border-white/15 text-xs font-mono text-[#54F0E4]">
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                      <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-white/95 border border-slate-200 text-xs font-mono text-[#00857b] font-semibold">
                         {count} photos
                       </span>
                     </div>
                     <div className="p-4 space-y-1.5">
                       {album.eventType && (
-                        <div className="text-xs font-mono text-[#54F0E4] uppercase">
+                        <div className="text-xs font-mono text-[#00857b] uppercase">
                           {album.eventType}
                         </div>
                       )}
-                      <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-[#54F0E4] transition-colors">
+                      <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[#00857b] transition-colors">
                         {album.title}
                       </h3>
                       {album.shortDescription && (
-                        <p className="text-xs text-slate-300 line-clamp-2">
+                        <p className="text-xs text-slate-600 line-clamp-2">
                           {album.shortDescription}
                         </p>
                       )}
                     </div>
                   </div>
-                  <div className="px-4 pb-4 pt-2 border-t border-white/[0.06] flex flex-wrap items-center gap-4 text-xs text-slate-400 w-full">
+                  <div className="px-4 pb-4 pt-2 border-t border-slate-100 flex flex-wrap items-center gap-4 text-xs text-slate-500 w-full">
                     {album.location && (
                       <span className="inline-flex items-center gap-1">
                         <MapPin className="w-3.5 h-3.5 text-[#22A9A2]" />

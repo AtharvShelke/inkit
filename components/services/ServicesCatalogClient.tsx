@@ -91,7 +91,7 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
   return (
     <div className="space-y-8">
       {/* Unified Command Console & Filter Matrix */}
-      <div className="relative z-10 p-3.5 sm:p-4 rounded-xl bg-white/[0.02] border border-white/10 backdrop-blur-md space-y-3.5">
+      <div className="relative z-10 p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-xs space-y-3.5">
         {/* Row 1: Capability Family Tabs */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
           <button
@@ -99,16 +99,16 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
             onClick={() => setSelectedFamily('all')}
             className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 shrink-0 ${
               selectedFamily === 'all'
-                ? 'bg-[#22A9A2] text-[#050B17] font-semibold shadow-[0_0_15px_rgba(34,169,162,0.35)]'
-                : 'text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/5'
+                ? 'bg-[#22A9A2] text-white font-semibold shadow-xs'
+                : 'text-slate-600 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 border border-slate-200'
             }`}
           >
             <span>All Capabilities</span>
             <span
               className={`px-1.5 py-0.5 rounded text-xs font-mono font-medium ${
                 selectedFamily === 'all'
-                  ? 'bg-[#050B17]/20 text-[#050B17]'
-                  : 'bg-white/10 text-slate-400'
+                  ? 'bg-white/20 text-white'
+                  : 'bg-white text-slate-600 border border-slate-200'
               }`}
             >
               {initialServices.length}
@@ -125,14 +125,14 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
                 onClick={() => setSelectedFamily(fam.id)}
                 className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 shrink-0 ${
                   isSelected
-                    ? 'bg-[#22A9A2] text-[#050B17] font-semibold shadow-[0_0_15px_rgba(34,169,162,0.35)]'
-                    : 'text-slate-300 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/5'
+                    ? 'bg-[#22A9A2] text-white font-semibold shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 border border-slate-200'
                 }`}
               >
                 <span>{fam.name}</span>
                 <span
                   className={`px-1.5 py-0.5 rounded text-xs font-mono font-medium ${
-                    isSelected ? 'bg-[#050B17]/20 text-[#050B17]' : 'bg-white/10 text-slate-400'
+                    isSelected ? 'bg-white/20 text-white' : 'bg-white text-slate-600 border border-slate-200'
                   }`}
                 >
                   {count}
@@ -143,7 +143,7 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
         </div>
 
         {/* Row 2: Secondary Filters & Dual View Mode Switcher */}
-        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 pt-3 border-t border-white/[0.06]">
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 pt-3 border-t border-slate-200">
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Industry Sector */}
             <div className="relative min-w-[175px]">
@@ -152,10 +152,10 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
                 value={selectedIndustry}
                 onChange={(e) => setSelectedIndustry(e.target.value)}
                 aria-label="Filter by industry sector"
-                className="w-full appearance-none pl-8 pr-8 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-xs text-slate-200 focus:outline-none focus:border-[#22A9A2] cursor-pointer"
+                className="w-full appearance-none pl-8 pr-8 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-[#22A9A2] cursor-pointer"
               >
                 {INDUSTRIES.map((ind) => (
-                  <option key={ind.id} value={ind.id} className="bg-[#050B17] text-white">
+                  <option key={ind.id} value={ind.id}>
                     {ind.label}
                   </option>
                 ))}
@@ -169,10 +169,10 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
                 value={selectedVendor}
                 onChange={(e) => setSelectedVendor(e.target.value)}
                 aria-label="Filter by technology ecosystem"
-                className="w-full appearance-none pl-3 pr-8 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-xs text-slate-200 focus:outline-none focus:border-[#22A9A2] cursor-pointer"
+                className="w-full appearance-none pl-3 pr-8 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-[#22A9A2] cursor-pointer"
               >
                 {vendors.map((v) => (
-                  <option key={v} value={v} className="bg-[#050B17] text-white">
+                  <option key={v} value={v}>
                     {v === 'all' ? 'All Ecosystems' : v}
                   </option>
                 ))}
@@ -189,13 +189,13 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search capabilities, pillars, tech..."
                 aria-label="Search capabilities"
-                className="w-full pl-8 pr-8 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white text-xs placeholder-slate-400 focus:outline-none focus:border-[#22A9A2]"
+                className="w-full pl-8 pr-8 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-xs placeholder-slate-400 focus:outline-none focus:border-[#22A9A2]"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
                   aria-label="Clear search"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -207,7 +207,7 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
               <button
                 type="button"
                 onClick={resetFilters}
-                className="px-2.5 py-1.5 rounded-lg text-xs text-[#22A9A2] hover:text-[#54F0E4] hover:bg-white/[0.04] transition-colors cursor-pointer inline-flex items-center gap-1"
+                className="px-2.5 py-1.5 rounded-lg text-xs text-[#00857b] hover:text-[#006e65] hover:bg-slate-100 transition-colors cursor-pointer inline-flex items-center gap-1 font-medium"
               >
                 <X className="w-3 h-3" />
                 <span>Reset filters</span>
@@ -216,20 +216,20 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
           </div>
 
           <div className="flex items-center justify-between lg:justify-end gap-4 shrink-0">
-            <span className="text-xs text-slate-400 font-sans">
-              Showing <span className="text-white font-medium">{filteredServices.length}</span> of{' '}
+            <span className="text-xs text-slate-500 font-sans">
+              Showing <span className="text-slate-900 font-semibold">{filteredServices.length}</span> of{' '}
               {initialServices.length} capabilities
             </span>
 
             {/* Dual View Mode Switcher: Bento Matrix vs Split Console */}
-            <div className="flex items-center bg-white/[0.03] border border-white/10 p-0.5 rounded-lg">
+            <div className="flex items-center bg-slate-100 border border-slate-200 p-0.5 rounded-lg">
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
                 className={`p-1.5 rounded text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
                   viewMode === 'grid'
-                    ? 'bg-[#22A9A2] text-[#050B17] font-semibold shadow-xs'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-[#22A9A2] text-white font-semibold shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
                 aria-label="Switch to Bento Matrix View"
               >
@@ -241,8 +241,8 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
                 onClick={() => setViewMode('console')}
                 className={`p-1.5 rounded text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
                   viewMode === 'console'
-                    ? 'bg-[#22A9A2] text-[#050B17] font-semibold shadow-xs'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-[#22A9A2] text-white font-semibold shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
                 aria-label="Switch to Split Console View"
               >
@@ -254,9 +254,9 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
         </div>
 
         {activeFamilyMeta && (
-          <div className="pt-2.5 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+          <div className="pt-2.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
             <span>
-              <strong className="text-[#54F0E4]">{activeFamilyMeta.name}:</strong>{' '}
+              <strong className="text-[#00857b]">{activeFamilyMeta.name}:</strong>{' '}
               {activeFamilyMeta.services.map((s) => s.name).join(' · ')}
             </span>
           </div>
@@ -265,16 +265,16 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
 
       {/* Empty State */}
       {filteredServices.length === 0 ? (
-        <div className="p-10 rounded-2xl bg-white/[0.02] border border-white/10 text-center space-y-3">
+        <div className="p-10 rounded-2xl bg-white border border-slate-200 text-center space-y-3">
           <Layers className="w-8 h-8 text-[#22A9A2] mx-auto" />
-          <h3 className="text-base font-bold text-white">No matching service capabilities</h3>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
+          <h3 className="text-base font-bold text-slate-900">No matching service capabilities</h3>
+          <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
             Try clearing your search or switching ecosystem filters to browse all enterprise offerings.
           </p>
           <button
             type="button"
             onClick={resetFilters}
-            className="px-4 py-2 rounded-lg bg-[#22A9A2] text-[#050B17] text-xs font-semibold cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-[#22A9A2] text-white text-xs font-semibold cursor-pointer"
           >
             Reset Filters
           </button>
@@ -296,8 +296,8 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: MOTION.durations.base, ease: MOTION.easings.smooth }}
                   key={service.slug}
-                  className={`p-5 sm:p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#22A9A2]/50 hover:bg-white/[0.04] hover:shadow-[0_0_25px_rgba(34,169,162,0.12)] transition-all duration-300 flex flex-col justify-between group relative overflow-hidden ${
-                    isFeatured ? 'lg:col-span-2 bg-gradient-to-br from-white/[0.04] to-transparent' : ''
+                  className={`p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#22A9A2]/60 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group relative overflow-hidden ${
+                    isFeatured ? 'lg:col-span-2 bg-gradient-to-br from-[#22A9A2]/[0.04] to-white' : ''
                   }`}
                 >
                   {/* Subtle Corner Optical Bloom */}
@@ -308,43 +308,43 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
 
                   <div className="space-y-3 relative z-10">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold tracking-wider text-[#54F0E4] px-2.5 py-0.5 rounded-full bg-[#22A9A2]/15 border border-[#22A9A2]/30">
+                      <span className="text-xs font-semibold tracking-wider text-[#00857b] px-2.5 py-0.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/25">
                         {service.familyTitle}
                       </span>
-                      <span className="text-xs font-mono text-slate-400">{service.vendor}</span>
+                      <span className="text-xs font-mono text-slate-500">{service.vendor}</span>
                     </div>
 
                     <div className="space-y-1.5">
-                      <h2 className="text-base sm:text-lg font-bold text-white group-hover:text-[#54F0E4] transition-colors leading-snug">
+                      <h2 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#00857b] transition-colors leading-snug">
                         <Link href={`/services/${service.slug}`}>{service.title}</Link>
                       </h2>
-                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal line-clamp-3">
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal line-clamp-3">
                         {service.shortDescription}
                       </p>
                     </div>
 
                     {isFeatured && service.businessImpact.length > 0 && (
-                      <div className="flex flex-wrap gap-4 pt-2 border-t border-white/[0.08]">
+                      <div className="flex flex-wrap gap-4 pt-2 border-t border-slate-200">
                         {service.businessImpact.slice(0, 3).map((imp, idx) => (
                           <div key={idx} className="space-y-0.5">
                             <span
-                              className="text-base font-extrabold font-mono text-[#54F0E4] block"
+                              className="text-base font-extrabold font-mono text-[#00857b] block"
                               data-numeric="true"
                             >
                               {imp.metric}
                             </span>
-                            <span className="text-xs text-slate-400 block">{imp.label}</span>
+                            <span className="text-xs text-slate-500 block">{imp.label}</span>
                           </div>
                         ))}
                       </div>
                     )}
 
                     {service.benefits.length > 0 && (
-                      <div className="pt-2 space-y-1.5 border-t border-white/[0.08]">
+                      <div className="pt-2 space-y-1.5 border-t border-slate-100">
                         {service.benefits.slice(0, isFeatured ? 3 : 2).map((b, i) => (
                           <div
                             key={i}
-                            className="flex items-start gap-2 text-xs text-slate-300 leading-snug"
+                            className="flex items-start gap-2 text-xs text-slate-600 leading-snug"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5 text-[#22A9A2] shrink-0 mt-0.5" />
                             <span className="line-clamp-1">{b}</span>
@@ -357,7 +357,7 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
                       {service.integrationPillars.slice(0, isFeatured ? 4 : 3).map((pillar, i) => (
                         <span
                           key={i}
-                          className="text-xs text-slate-300 px-2.5 py-0.5 rounded bg-white/[0.04] border border-white/10 font-sans"
+                          className="text-xs text-slate-600 px-2.5 py-0.5 rounded bg-slate-100 border border-slate-200 font-sans"
                         >
                           {pillar}
                         </span>
@@ -365,10 +365,10 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
                     </div>
                   </div>
 
-                  <div className="pt-4 mt-4 border-t border-white/[0.08] flex items-center justify-between relative z-10">
+                  <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between relative z-10">
                     <Link
                       href={`/services/${service.slug}`}
-                      className="text-xs font-semibold text-[#22A9A2] group-hover:text-[#54F0E4] inline-flex items-center gap-1.5 transition-colors"
+                      className="text-xs font-semibold text-[#00857b] group-hover:text-[#006e65] inline-flex items-center gap-1.5 transition-colors"
                     >
                       <span>Explore architecture</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -376,7 +376,7 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
 
                     <Link
                       href={`/contact-us?service=${encodeURIComponent(service.slug)}`}
-                      className="inline-flex items-center gap-1 text-xs text-slate-300 hover:text-white px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
+                      className="inline-flex items-center gap-1 text-xs text-slate-700 hover:text-slate-900 px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors"
                     >
                       <Sparkles className="w-3 h-3 text-[#22A9A2]" />
                       <span>Enquire</span>
@@ -392,8 +392,8 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-[640px] relative z-10">
           {/* Left Directory */}
           <div className="lg:col-span-5 xl:col-span-4 space-y-2 max-h-[760px] overflow-y-auto pr-1">
-            <div className="p-3 rounded-lg bg-white/[0.02] border border-white/10 text-xs text-slate-400 flex items-center justify-between mb-2">
-              <span className="font-semibold text-white uppercase tracking-wider">
+            <div className="p-3 rounded-lg bg-white border border-slate-200 text-xs text-slate-500 flex items-center justify-between mb-2">
+              <span className="font-semibold text-slate-900 uppercase tracking-wider">
                 CAPABILITY DIRECTORY
               </span>
               <span>{filteredServices.length} items</span>
@@ -408,22 +408,22 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
                   onClick={() => setActiveServiceSlug(service.slug)}
                   className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer block space-y-1.5 ${
                     isActive
-                      ? 'bg-[#22A9A2]/15 border-[#22A9A2] shadow-[0_0_15px_rgba(34,169,162,0.25)]'
-                      : 'bg-white/[0.02] border-white/10 hover:border-white/20 hover:bg-white/[0.04]'
+                      ? 'bg-[#22A9A2]/10 border-[#22A9A2] shadow-xs'
+                      : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
                       className={`text-xs font-semibold px-2 py-0.5 rounded ${
-                        isActive ? 'bg-[#22A9A2] text-[#050B17]' : 'bg-white/10 text-slate-300'
+                        isActive ? 'bg-[#22A9A2] text-white' : 'bg-slate-100 text-slate-600'
                       }`}
                     >
                       {service.familyTitle}
                     </span>
-                    <span className="text-xs font-mono text-slate-400">{service.vendor}</span>
+                    <span className="text-xs font-mono text-slate-500">{service.vendor}</span>
                   </div>
-                  <div className="text-sm font-bold text-white">{service.title}</div>
-                  <div className="text-xs text-slate-400 line-clamp-1">
+                  <div className="text-sm font-bold text-slate-900">{service.title}</div>
+                  <div className="text-xs text-slate-500 line-clamp-1">
                     {service.shortDescription}
                   </div>
                 </button>
@@ -439,37 +439,37 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
                 initial={{ opacity: 0, x: 10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.25 }}
-                className="p-6 sm:p-8 rounded-2xl bg-[#081426]/85 border border-white/15 backdrop-blur-xl space-y-6"
+                className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-6"
               >
-                <div className="space-y-2 border-b border-white/10 pb-5">
+                <div className="space-y-2 border-b border-slate-200 pb-5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1.5 text-[#54F0E4] font-semibold">
+                    <span className="inline-flex items-center gap-1.5 text-[#00857b] font-semibold">
                       <Activity className="w-3.5 h-3.5" />
                       {activeService.category}
                     </span>
-                    <span className="font-mono text-slate-400">{activeService.vendor}</span>
+                    <span className="font-mono text-slate-500">{activeService.vendor}</span>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
                     {activeService.title}
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {activeService.fullDescription || activeService.shortDescription}
                   </p>
                 </div>
 
                 {activeService.architectureModules.length > 0 && (
                   <div className="space-y-3">
-                    <h3 className="text-xs font-mono uppercase tracking-wider text-[#54F0E4]">
+                    <h3 className="text-xs font-mono uppercase tracking-wider text-[#00857b]">
                       Architecture &amp; Delivery Layers
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {activeService.architectureModules.slice(0, 4).map((m, i) => (
                         <div
                           key={i}
-                          className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1"
+                          className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1"
                         >
-                          <div className="text-xs font-bold text-white">{m.title}</div>
-                          <p className="text-xs text-slate-300 leading-relaxed line-clamp-3">
+                          <div className="text-xs font-bold text-slate-900">{m.title}</div>
+                          <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
                             {m.description}
                           </p>
                         </div>
@@ -478,17 +478,17 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-white/10">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
                   <div className="space-y-2">
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
-                      <Cpu className="w-3.5 h-3.5 text-[#54F0E4]" />
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
+                      <Cpu className="w-3.5 h-3.5 text-[#00857b]" />
                       <span>Integration Stack</span>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {activeService.integrationPillars.map((p) => (
                         <span
                           key={p}
-                          className="px-2.5 py-0.5 rounded bg-[#22A9A2]/15 border border-[#22A9A2]/30 text-xs text-[#54F0E4]"
+                          className="px-2.5 py-0.5 rounded bg-[#22A9A2]/10 border border-[#22A9A2]/25 text-xs text-[#00857b] font-medium"
                         >
                           {p}
                         </span>
@@ -497,7 +497,7 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
                   </div>
 
                   <div className="space-y-2">
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
                       <Building2 className="w-3.5 h-3.5 text-[#22A9A2]" />
                       <span>Target Sectors</span>
                     </div>
@@ -505,7 +505,7 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
                       {activeService.targetIndustries.map((ind) => (
                         <span
                           key={ind}
-                          className="px-2.5 py-0.5 rounded bg-white/[0.05] border border-white/10 text-xs text-slate-200"
+                          className="px-2.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs text-slate-700"
                         >
                           {ind}
                         </span>
@@ -514,17 +514,17 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
+                <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center gap-3">
                   <Link
                     href={`/services/${activeService.slug}`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] text-xs font-semibold"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#1C8F89] text-white text-xs font-semibold"
                   >
                     <span>Open Full Service Blueprint</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   <Link
                     href={`/contact-us?service=${encodeURIComponent(activeService.slug)}`}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-xs font-semibold text-white"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold text-slate-800"
                   >
                     <span>Enquire About {activeService.title}</span>
                   </Link>

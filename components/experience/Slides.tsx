@@ -1713,22 +1713,30 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
             </p>
 
             {/* Strategic Credential & Delivery Points */}
-            <div className="chapter-item-row grid grid-cols-2 gap-1.5 pt-0.5" style={{ '--item-delay': '0.12s' } as React.CSSProperties}>
-              <div className="flex items-center gap-2 p-1.5 rounded-lg bg-white/[0.035] border border-white/[0.06] hover:border-[#22A9A2]/30 transition-colors">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#54F0E4] shrink-0" />
-                <span className="text-[11px] text-slate-200 truncate font-medium">SAP Gold &amp; PCOE Partner</span>
+            <div className="chapter-item-row grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5" style={{ '--item-delay': '0.12s' } as React.CSSProperties}>
+              <div className="flex items-center gap-2.5 p-2 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:border-[#22A9A2]/35 transition-colors">
+                <div className="w-14 h-8 rounded-md bg-white/95 flex items-center justify-center px-1.5 shrink-0 shadow-sm">
+                  <Image src="/brand/sap-gold-logo.png" alt="SAP Gold Partner" width={56} height={24} className="w-auto h-5 object-contain" />
+                </div>
+                <span className="text-xs text-slate-100 truncate font-medium">SAP Gold &amp; PCOE Partner</span>
               </div>
-              <div className="flex items-center gap-2 p-1.5 rounded-lg bg-white/[0.035] border border-white/[0.06] hover:border-[#22A9A2]/30 transition-colors">
-                <Award className="w-3.5 h-3.5 text-[#54F0E4] shrink-0" />
-                <span className="text-[11px] text-slate-200 truncate font-medium">ISO/IEC 27001:2022 ISMS</span>
+              <div className="flex items-center gap-2.5 p-2 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:border-[#22A9A2]/35 transition-colors">
+                <div className="w-14 h-8 rounded-md bg-white/95 flex items-center justify-center px-1.5 shrink-0 shadow-sm">
+                  <Image src="/brand/iso-27001-badge.svg" alt="ISO 27001" width={56} height={24} className="w-auto h-5 object-contain" />
+                </div>
+                <span className="text-xs text-slate-100 truncate font-medium">ISO/IEC 27001:2022 ISMS</span>
               </div>
-              <div className="flex items-center gap-2 p-1.5 rounded-lg bg-white/[0.035] border border-white/[0.06] hover:border-[#38BDF8]/30 transition-colors">
-                <Layers className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
-                <span className="text-[11px] text-slate-200 truncate font-medium">Oracle Partner &amp; PeopleSoft</span>
+              <div className="flex items-center gap-2.5 p-2 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:border-[#38BDF8]/35 transition-colors">
+                <div className="w-14 h-8 rounded-md bg-white/95 flex items-center justify-center px-1.5 shrink-0 shadow-sm">
+                  <Image src="/brand/oracle-partner-logo.png" alt="Oracle Partner" width={56} height={24} className="w-auto h-5 object-contain" />
+                </div>
+                <span className="text-xs text-slate-100 truncate font-medium">Oracle Partner &amp; PeopleSoft</span>
               </div>
-              <div className="flex items-center gap-2 p-1.5 rounded-lg bg-white/[0.035] border border-white/[0.06] hover:border-[#9B6BFF]/30 transition-colors">
-                <Globe2 className="w-3.5 h-3.5 text-[#9B6BFF] shrink-0" />
-                <span className="text-[11px] text-slate-200 truncate font-medium">Australia · APAC · MEA · US</span>
+              <div className="flex items-center gap-2.5 p-2 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:border-[#9B6BFF]/35 transition-colors">
+                <div className="w-14 h-8 rounded-md bg-[#9B6BFF]/15 border border-[#9B6BFF]/30 flex items-center justify-center shrink-0">
+                  <Globe2 className="w-4 h-4 text-[#9B6BFF]" />
+                </div>
+                <span className="text-xs text-slate-100 truncate font-medium">Australia · APAC · MEA · US</span>
               </div>
             </div>
 
@@ -2285,10 +2293,20 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
             {/* Active Packaged Solution Feature Card (High-End Linear Card) */}
             {(() => {
               const activePkg = PACKAGED_SOLUTIONS[activePackagedIdx] || PACKAGED_SOLUTIONS[0];
+              const pkgBadge = activePkg.slug.includes('chatink')
+                ? { src: '/images/brand/chatink-logo.png', alt: 'ChatInk' }
+                : activePkg.slug.includes('sapblox')
+                  ? { src: '/images/brand/sapblox-logo.png', alt: 'SAPBlox' }
+                  : activePkg.slug.includes('peoplesoft')
+                    ? { src: '/brand/oracle-partner-logo.png', alt: 'Oracle Partner' }
+                    : { src: '/brand/sap-gold-logo.png', alt: 'SAP Gold Partner' };
               return (
                 <div key={activePkg.slug} className="chapter-item-row p-3 sm:p-3.5 rounded-2xl linear-surface-elevated border border-[#22A9A2]/40 shadow-[0_16px_36px_-8px_rgba(34,169,162,0.25),inset_0_1px_0_rgba(255,255,255,0.18)] space-y-2 animate-in fade-in-50 duration-300 ease-out" style={{ '--item-delay': '0.22s' } as React.CSSProperties}>
                   <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-1.5">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <div className="h-8 px-2.5 rounded-lg bg-white/95 flex items-center justify-center shrink-0 shadow-sm">
+                        <Image src={pkgBadge.src} alt={pkgBadge.alt} width={84} height={24} className="w-auto h-5 object-contain" />
+                      </div>
                       <span className="text-[10px] font-mono tracking-wider px-2 py-0.5 rounded-full bg-[#22A9A2]/15 text-[#65DCD0] border border-[#22A9A2]/30 uppercase font-semibold">
                         {activePkg.timeline}
                       </span>
@@ -2825,8 +2843,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
 
           {activeProofTab === 'cases' && (
             <div
-              data-surface="true"
-              className="chapter-item-row lg:col-span-7 linear-surface-elevated p-5 sm:p-6 rounded-2xl border border-white/10 flex flex-col justify-between space-y-3.5 animate-in fade-in-50 duration-300 ease-out"
+              className="chapter-item-row lg:col-span-7 flex flex-col justify-between space-y-3 animate-in fade-in-50 duration-300 ease-out"
               style={{ '--item-delay': '0.15s' } as React.CSSProperties}
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-2.5">
@@ -2879,50 +2896,117 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                 });
 
                 const displayList = filtered.slice(0, 3);
+                const [leadCase, ...secondaryCases] = displayList;
 
-                return displayList.length > 0 ? (
-                  <div className="divide-y divide-white/[0.08] space-y-1">
-                    {displayList.map((cs) => {
-                      const res = cs.results && cs.results.length > 0 ? cs.results[0] : null;
+                return displayList.length > 0 && leadCase ? (
+                  <div className="space-y-3">
+                    {/* Featured Lead Case Study Card */}
+                    {(() => {
+                      const leadRes = leadCase.results && leadCase.results.length > 0 ? leadCase.results[0] : null;
+                      const leadImg = leadCase.mainImage || leadCase.thumbnailImage;
                       return (
                         <Link
-                          key={cs.slug}
-                          href={`/case-study/${cs.slug}`}
-                          className="group block py-2.5 first:pt-0 last:pb-0 hover:bg-white/[0.035] px-2.5 -mx-2.5 rounded-xl transition-all"
+                          href={`/case-study/${leadCase.slug}`}
+                          data-surface="true"
+                          className="group grid grid-cols-1 sm:grid-cols-12 rounded-2xl linear-surface-elevated border border-white/10 hover:border-[#22A9A2]/45 overflow-hidden transition-all"
                         >
-                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
-                            <span className="font-semibold text-[#65DCD0]">
-                              {cs.client || cs.title}
-                            </span>
-                            <span className="text-[11px] text-slate-400 font-mono">
-                              {[cs.industry, cs.region].filter(Boolean).join(' • ') || 'Enterprise Cloud'}
-                            </span>
-                          </div>
-                          <div className="flex items-center justify-between gap-3">
-                            <div className="space-y-0.5 min-w-0">
-                              <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#54F0E4] transition-colors truncate">
-                                {cs.title}
+                          {leadImg && (
+                            <div className="sm:col-span-5 relative h-36 sm:h-auto sm:min-h-[148px] overflow-hidden bg-slate-900/80">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={leadImg}
+                                alt={leadCase.title}
+                                loading="lazy"
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#050B17]/80 via-[#050B17]/20 to-transparent" />
+                              {leadRes && (
+                                <span className="absolute bottom-2.5 left-2.5 text-[11px] font-mono font-bold text-[#65DCD0] bg-[#050B17]/85 backdrop-blur-sm border border-[#22A9A2]/35 px-2 py-0.5 rounded-md">
+                                  {leadRes.metric} {leadRes.label}
+                                </span>
+                              )}
+                            </div>
+                          )}
+                          <div className={`${leadImg ? 'sm:col-span-7' : 'sm:col-span-12'} p-4 flex flex-col justify-between gap-2`}>
+                            <div className="space-y-1">
+                              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <span className="font-semibold text-[#65DCD0]">
+                                  {leadCase.client || leadCase.title}
+                                </span>
+                                <span className="text-[11px] text-slate-400 font-mono">
+                                  {[leadCase.industry, leadCase.region].filter(Boolean).join(' • ') || 'Enterprise Cloud'}
+                                </span>
+                              </div>
+                              <h4 className="text-sm sm:text-base font-bold text-white group-hover:text-[#54F0E4] transition-colors line-clamp-2">
+                                {leadCase.title}
                               </h4>
-                              {('clientOverview' in cs && cs.clientOverview) || ('summary' in cs && cs.summary) ? (
-                                <p className="text-[11px] text-slate-300 font-light line-clamp-1">
-                                  {('clientOverview' in cs && cs.clientOverview) || ('summary' in cs && cs.summary)}
+                              {('clientOverview' in leadCase && leadCase.clientOverview) || ('summary' in leadCase && leadCase.summary) ? (
+                                <p className="text-xs text-slate-300 font-light line-clamp-2">
+                                  {('clientOverview' in leadCase && leadCase.clientOverview) || ('summary' in leadCase && leadCase.summary)}
                                 </p>
                               ) : null}
                             </div>
-                            {res ? (
-                              <span className="text-xs font-mono font-bold text-[#65DCD0] bg-[#22A9A2]/15 border border-[#22A9A2]/25 px-2.5 py-1 rounded-md shrink-0">
-                                {res.metric} {res.label}
+                            <div className="flex items-center justify-between pt-1">
+                              <span className="text-[11px] font-semibold text-[#54F0E4] inline-flex items-center gap-1 group-hover:gap-1.5 transition-all">
+                                Read Case Study <ArrowRight className="w-3 h-3" />
                               </span>
-                            ) : (
-                              <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#54F0E4] group-hover:translate-x-0.5 shrink-0 transition-all duration-200" />
-                            )}
+                            </div>
                           </div>
                         </Link>
                       );
-                    })}
+                    })()}
+
+                    {/* Secondary Visual Cards */}
+                    {secondaryCases.length > 0 && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {secondaryCases.map((cs) => {
+                          const res = cs.results && cs.results.length > 0 ? cs.results[0] : null;
+                          const thumb = cs.thumbnailImage || cs.mainImage;
+                          return (
+                            <Link
+                              key={cs.slug}
+                              href={`/case-study/${cs.slug}`}
+                              data-surface="true"
+                              className="group rounded-xl linear-surface-elevated border border-white/10 hover:border-[#22A9A2]/40 overflow-hidden flex flex-col transition-all"
+                            >
+                              {thumb && (
+                                <div className="relative h-24 sm:h-28 w-full overflow-hidden bg-slate-900/80">
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img
+                                    src={thumb}
+                                    alt={cs.title}
+                                    loading="lazy"
+                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                  />
+                                  <div className="absolute inset-0 bg-gradient-to-t from-[#050B17]/85 via-[#050B17]/20 to-transparent" />
+                                  {res && (
+                                    <span className="absolute bottom-2 left-2.5 text-[11px] font-mono font-bold text-[#65DCD0] bg-[#050B17]/85 backdrop-blur-sm border border-[#22A9A2]/30 px-2 py-0.5 rounded-md">
+                                      {res.metric} {res.label}
+                                    </span>
+                                  )}
+                                </div>
+                              )}
+                              <div className="p-3 flex-1 flex flex-col justify-between gap-1.5">
+                                <div className="space-y-1">
+                                  <span className="text-[11px] font-semibold text-[#65DCD0] block truncate">
+                                    {cs.client || cs.industry || 'Enterprise Cloud'}
+                                  </span>
+                                  <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#54F0E4] transition-colors line-clamp-2">
+                                    {cs.title}
+                                  </h4>
+                                </div>
+                                <span className="text-[11px] text-slate-400 font-mono truncate">
+                                  {[cs.industry, cs.region].filter(Boolean).join(' • ') || 'Enterprise Cloud'}
+                                </span>
+                              </div>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 ) : (
-                  <div className="py-4 text-center text-xs text-slate-400">
+                  <div className="py-6 text-center text-xs text-slate-400 linear-surface-elevated rounded-2xl border border-white/10">
                     No case studies found in this category.
                   </div>
                 );
@@ -2932,8 +3016,7 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
 
           {activeProofTab === 'insights' && (
             <div
-              data-surface="true"
-              className="chapter-item-row lg:col-span-7 linear-surface-elevated p-5 sm:p-6 rounded-2xl border border-white/10 flex flex-col justify-between space-y-3.5"
+              className="chapter-item-row lg:col-span-7 flex flex-col justify-between space-y-3"
               style={{ '--item-delay': '0.15s' } as React.CSSProperties}
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-2.5">
@@ -2976,55 +3059,128 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
                   {cmsInsights.pressReleases.slice(0, 3).map((press) => (
                     <div
                       key={press.id}
-                      className="group py-2.5 first:pt-0 last:pb-0 hover:bg-white/[0.035] px-2.5 -mx-2.5 rounded-xl transition-all"
+                      className="group flex items-center gap-3 py-2.5 first:pt-0 last:pb-0 hover:bg-white/[0.035] px-2.5 -mx-2.5 rounded-xl transition-all"
                     >
-                      <div className="flex items-center justify-between gap-2 text-xs mb-1">
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#65DCD0] px-2 py-0.5 rounded bg-[#22A9A2]/10 border border-[#22A9A2]/20 font-semibold">
-                          {press.type || 'Press Release'}
-                        </span>
-                        <span className="text-[11px] text-slate-400 font-mono">
-                          {press.publishedDate}
-                        </span>
-                      </div>
-                      <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#54F0E4] transition-colors line-clamp-1">
-                        {press.title}
-                      </h4>
-                      {press.excerpt && (
-                        <p className="text-[11px] text-slate-300 font-light line-clamp-1 mt-0.5">
-                          {press.excerpt}
-                        </p>
+                      {press.thumbnailImage && (
+                        <div className="w-16 h-11 rounded-lg overflow-hidden shrink-0 border border-white/10 bg-slate-900/60 hidden sm:block">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={press.thumbnailImage}
+                            alt={press.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </div>
                       )}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between gap-2 text-xs mb-1">
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-[#65DCD0] px-2 py-0.5 rounded bg-[#22A9A2]/10 border border-[#22A9A2]/20 font-semibold">
+                            {press.type || 'Press Release'}
+                          </span>
+                          <span className="text-[11px] text-slate-400 font-mono">
+                            {press.publishedDate}
+                          </span>
+                        </div>
+                        <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#54F0E4] transition-colors line-clamp-1">
+                          {press.title}
+                        </h4>
+                        {press.excerpt && (
+                          <p className="text-[11px] text-slate-300 font-light line-clamp-1 mt-0.5">
+                            {press.excerpt}
+                          </p>
+                        )}
+                      </div>
                     </div>
                   ))}
                 </div>
-              ) : (
-                <div className="divide-y divide-white/[0.08] space-y-1">
-                  {cmsInsights.blogs.slice(0, 3).map((blog) => (
+              ) : (() => {
+                const blogList = cmsInsights.blogs.slice(0, 3);
+                const [leadBlog, ...secondaryBlogs] = blogList;
+                return leadBlog ? (
+                  <div className="space-y-3">
+                    {/* Featured Lead Article Card */}
                     <Link
-                      key={blog.id}
-                      href={`/blog/${blog.slug}`}
-                      className="group block py-2.5 first:pt-0 last:pb-0 hover:bg-white/[0.035] px-2.5 -mx-2.5 rounded-xl transition-all"
+                      href={`/blog/${leadBlog.slug}`}
+                      data-surface="true"
+                      className="group grid grid-cols-1 sm:grid-cols-12 rounded-2xl linear-surface-elevated border border-white/10 hover:border-[#22A9A2]/45 overflow-hidden transition-all"
                     >
-                      <div className="flex items-center justify-between gap-2 text-xs mb-1">
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#65DCD0] px-2 py-0.5 rounded bg-[#22A9A2]/10 border border-[#22A9A2]/20 font-semibold">
-                          {blog.category}
-                        </span>
-                        <span className="text-[11px] text-slate-400 font-mono">
-                          {blog.publishedDate}
+                      {leadBlog.thumbnailImage && (
+                        <div className="sm:col-span-5 relative h-36 sm:h-auto sm:min-h-[144px] overflow-hidden bg-slate-900/80">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={leadBlog.thumbnailImage}
+                            alt={leadBlog.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#050B17]/75 via-[#050B17]/15 to-transparent" />
+                        </div>
+                      )}
+                      <div className={`${leadBlog.thumbnailImage ? 'sm:col-span-7' : 'sm:col-span-12'} p-4 flex flex-col justify-between gap-2`}>
+                        <div className="space-y-1.5">
+                          <div className="flex items-center justify-between gap-2 text-xs">
+                            <span className="font-mono text-[10px] uppercase tracking-wider text-[#65DCD0] px-2 py-0.5 rounded bg-[#22A9A2]/10 border border-[#22A9A2]/25 font-semibold">
+                              {leadBlog.category}
+                            </span>
+                            <span className="text-[11px] text-slate-400 font-mono">
+                              {leadBlog.publishedDate}
+                            </span>
+                          </div>
+                          <h4 className="text-sm sm:text-base font-bold text-white group-hover:text-[#54F0E4] transition-colors line-clamp-2">
+                            {leadBlog.title}
+                          </h4>
+                          {leadBlog.excerpt && (
+                            <p className="text-xs text-slate-300 font-light line-clamp-2">
+                              {leadBlog.excerpt}
+                            </p>
+                          )}
+                        </div>
+                        <span className="text-[11px] font-semibold text-[#54F0E4] inline-flex items-center gap-1 group-hover:gap-1.5 transition-all">
+                          Read Guide <ArrowRight className="w-3 h-3" />
                         </span>
                       </div>
-                      <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#54F0E4] transition-colors line-clamp-1">
-                        {blog.title}
-                      </h4>
-                      {blog.excerpt && (
-                        <p className="text-[11px] text-slate-300 font-light line-clamp-1 mt-0.5">
-                          {blog.excerpt}
-                        </p>
-                      )}
                     </Link>
-                  ))}
-                </div>
-              )}
+
+                    {/* Secondary Visual Article Grid */}
+                    {secondaryBlogs.length > 0 && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {secondaryBlogs.map((blog) => (
+                          <Link
+                            key={blog.id}
+                            href={`/blog/${blog.slug}`}
+                            data-surface="true"
+                            className="group rounded-xl linear-surface-elevated border border-white/10 hover:border-[#22A9A2]/40 overflow-hidden flex flex-col transition-all"
+                          >
+                            {blog.thumbnailImage && (
+                              <div className="relative h-24 sm:h-28 w-full overflow-hidden bg-slate-900/80">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={blog.thumbnailImage}
+                                  alt={blog.title}
+                                  loading="lazy"
+                                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#050B17]/80 via-[#050B17]/15 to-transparent" />
+                                <span className="absolute bottom-2 left-2.5 font-mono text-[10px] uppercase tracking-wider text-[#65DCD0] bg-[#050B17]/85 backdrop-blur-sm border border-[#22A9A2]/25 px-2 py-0.5 rounded font-semibold">
+                                  {blog.category}
+                                </span>
+                              </div>
+                            )}
+                            <div className="p-3 flex-1 flex flex-col justify-between gap-1.5">
+                              <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#54F0E4] transition-colors line-clamp-2">
+                                {blog.title}
+                              </h4>
+                              <span className="text-[11px] text-slate-400 font-mono">
+                                {blog.publishedDate}
+                              </span>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : null;
+              })()}
 
               <div className="pt-2 border-t border-white/[0.08] flex items-center justify-between">
                 <span className="text-[11px] text-slate-400">

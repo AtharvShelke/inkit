@@ -96,20 +96,20 @@ export function IndustriesExplorer() {
   return (
     <section 
       id="industries"
-      className="relative border-t border-white/10 pt-8 sm:pt-10 max-w-7xl mx-auto"
+      className="relative border-t border-slate-200 pt-8 sm:pt-10 max-w-7xl mx-auto"
       aria-label="Target Enterprise Industries"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <div className="mb-2">
-            <Eyebrow variant="dark" icon={<Building2 className="w-3.5 h-3.5 text-[#22A9A2]" />}>
+            <Eyebrow variant="light" icon={<Building2 className="w-3.5 h-3.5 text-[#22A9A2]" />}>
               Specialized industry domains
             </Eyebrow>
           </div>
-          <MaskLines as="h2" className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-[#F4F7FA]">
+          <MaskLines as="h2" className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-slate-900">
             Architected for Rigorous Sector Demands
           </MaskLines>
-          <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-[62ch]">
+          <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-[62ch]">
             Each sector faces unique regulatory compliance, asset density, and uptime constraints. Select a domain to review specialized clean core architectures.
           </p>
         </div>
@@ -117,7 +117,7 @@ export function IndustriesExplorer() {
         <InkButton
           href="/services"
           variant="outline"
-          className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-white/10 text-xs font-semibold text-slate-200 hover:text-white transition-all shadow-xs shrink-0 cursor-pointer hover:border-[#22A9A2]/50 hover:bg-[#22A9A2]/10"
+          className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:text-slate-900 transition-all shadow-xs shrink-0 cursor-pointer hover:border-[#22A9A2]/50 hover:bg-[#22A9A2]/10"
         >
           <span>Explore all services</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -138,29 +138,29 @@ export function IndustriesExplorer() {
                 onMouseEnter={() => setActiveId(ind.id)}
                 className={`w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center justify-between cursor-pointer relative overflow-hidden group ${
                   isSelected
-                    ? 'bg-white/[0.06] border-[#22A9A2] text-white shadow-xs'
-                    : 'bg-white/[0.02] border-white/5 hover:border-white/15 hover:bg-white/[0.04]'
+                    ? 'bg-white border-[#22A9A2] text-slate-900 shadow-sm'
+                    : 'bg-white/70 border-slate-200 hover:border-slate-300 hover:bg-white'
                 }`}
               >
                 <div className="flex items-center gap-2.5 relative z-10">
                   <div className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
-                    isSelected ? 'bg-[#22A9A2] text-[#050B17] font-bold' : 'bg-white/[0.05] text-[#54F0E4]'
+                    isSelected ? 'bg-[#22A9A2] text-white font-bold' : 'bg-[#22A9A2]/10 text-[#00857b]'
                   }`}>
                     <IndIcon className="w-3.5 h-3.5" />
                   </div>
                   <div>
                     <h3 className={`font-display text-xs sm:text-sm font-bold transition-colors ${
-                      isSelected ? 'text-white' : 'text-slate-200 group-hover:text-white'
+                      isSelected ? 'text-slate-900' : 'text-slate-800 group-hover:text-slate-900'
                     }`}>
                       {ind.name}
                     </h3>
-                    <span className="text-xs text-slate-400 font-sans block">
+                    <span className="text-xs text-slate-500 font-sans block">
                       Client: {ind.representativeClient.split(',')[0]}
                     </span>
                   </div>
                 </div>
 
-                <div className={`w-2 h-2 rounded-full relative z-10 transition-colors ${isSelected ? 'bg-[#22A9A2] ring-3 ring-[#22A9A2]/30' : 'bg-slate-700'}`} />
+                <div className={`w-2 h-2 rounded-full relative z-10 transition-colors ${isSelected ? 'bg-[#22A9A2] ring-3 ring-[#22A9A2]/30' : 'bg-slate-300'}`} />
               </button>
             );
           })}
@@ -175,47 +175,47 @@ export function IndustriesExplorer() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: MOTION.durations.base, ease: MOTION.easings.expressive }}
-              className="h-full rounded-2xl bg-white/[0.02] border border-white/10 p-5 sm:p-6 flex flex-col justify-between space-y-4 relative overflow-hidden"
+              className="h-full rounded-2xl bg-white border border-slate-200 shadow-xs p-5 sm:p-6 flex flex-col justify-between space-y-4 relative overflow-hidden"
             >
               <div className="space-y-4 relative z-10">
-                <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-[#22A9A2]/15 text-[#54F0E4] flex items-center justify-center border border-[#22A9A2]/30">
+                    <div className="w-8 h-8 rounded-xl bg-[#22A9A2]/10 text-[#00857b] flex items-center justify-center border border-[#22A9A2]/25">
                       <Icon className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="text-xs font-sans text-[#54F0E4] font-semibold block">
+                      <span className="text-xs font-sans text-[#00857b] font-semibold block">
                         Industry architecture profile
                       </span>
-                      <h3 className="font-display text-base sm:text-lg font-bold text-white">
+                      <h3 className="font-display text-base sm:text-lg font-bold text-slate-900">
                         {current.name}
                       </h3>
                     </div>
                   </div>
 
-                  <span className="text-xs font-sans font-medium text-slate-300 px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/10">
+                  <span className="text-xs font-sans font-medium text-slate-600 px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200">
                     Client: {current.representativeClient}
                   </span>
                 </div>
 
                 <div className="space-y-1">
-                  <span className="text-xs font-sans font-semibold tracking-wide text-slate-300">
+                  <span className="text-xs font-sans font-semibold tracking-wide text-slate-700">
                     Core challenge &amp; transformation
                   </span>
-                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-[62ch]">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-[62ch]">
                     {current.challengeSolved}
                   </p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <span className="text-xs font-sans font-semibold tracking-wide text-slate-400 block">
+                  <span className="text-xs font-sans font-semibold tracking-wide text-slate-500 block">
                     Architectural stacks deployed
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {current.architecturePillars.map((pillar, i) => (
                       <span 
                         key={i} 
-                        className="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/10 text-xs font-sans text-[#54F0E4]"
+                        className="px-2.5 py-0.5 rounded-md bg-[#22A9A2]/10 border border-[#22A9A2]/20 text-xs font-sans text-[#00857b] font-medium"
                       >
                         {pillar}
                       </span>
@@ -224,22 +224,22 @@ export function IndustriesExplorer() {
                 </div>
               </div>
 
-              <div className="pt-3.5 border-t border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 relative z-10">
+              <div className="pt-3.5 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 relative z-10">
                 <div>
-                  <span className="text-xs font-sans font-semibold text-[#54F0E4] block">
+                  <span className="text-xs font-sans font-semibold text-[#00857b] block">
                     Quantified domain benchmark
                   </span>
-                  <span className="text-lg sm:text-xl font-bold font-mono text-white">
+                  <span className="text-lg sm:text-xl font-bold font-mono text-slate-900">
                     {current.kpi.metric}
                   </span>
-                  <span className="text-xs text-slate-300 block">
+                  <span className="text-xs text-slate-600 block">
                     {current.kpi.label}
                   </span>
                 </div>
 
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#22A9A2] hover:bg-[#12B8AD] text-[#050B17] text-xs font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#22A9A2] hover:bg-[#1C8F89] text-white text-xs font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
                 >
                   <span>Explore capabilities</span>
                   <ArrowRight className="w-3.5 h-3.5" />

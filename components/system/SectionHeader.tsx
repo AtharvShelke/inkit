@@ -18,17 +18,17 @@ export function SectionHeader({
 }) {
   return (
     <div
-      className={`flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/[0.08] pb-4 ${className}`}
+      className={`flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4 ${className}`}
     >
       <div className="space-y-1.5 max-w-2xl">
-        <Eyebrow variant="dark" icon={eyebrowIcon}>
+        <Eyebrow variant="light" icon={eyebrowIcon}>
           {eyebrow}
         </Eyebrow>
-        <h2 className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight">
+        <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
           {title}
         </h2>
         {description && (
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{description}</p>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{description}</p>
         )}
       </div>
       {action && <div className="shrink-0">{action}</div>}

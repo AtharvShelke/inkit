@@ -23,6 +23,7 @@ import { scrollDirector } from '@/components/experience/ScrollDirector';
 export function Footer() {
   const pathname = usePathname();
   const hideFooter = Boolean(pathname?.startsWith('/admin') || pathname?.startsWith('/docs'));
+  const isLight = pathname !== '/';
 
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [siteEmail, setSiteEmail] = useState('info@inkitsolutions.com.au');
@@ -114,14 +115,23 @@ export function Footer() {
       data-id="enterprise-footer"
       role="contentinfo"
       aria-label="Site Footer"
-      className="relative z-30 w-full overflow-hidden text-slate-300 text-xs border-t border-white/10 bg-[#050B17]/85 backdrop-blur-2xl"
+      className={`relative z-30 w-full overflow-hidden text-xs border-t backdrop-blur-2xl ${
+        isLight
+          ? 'text-slate-600 border-slate-200 bg-[#f8f7f4]'
+          : 'text-slate-300 border-white/10 bg-[#050B17]/85'
+      }`}
       style={{
-        backgroundColor: 'rgba(5, 11, 23, 0.85)',
+        backgroundColor: isLight ? '#f8f7f4' : 'rgba(5, 11, 23, 0.85)',
       }}
     >
       {/* Apple-inspired specular top edge highlights */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#22A9A2]/60 to-transparent pointer-events-none" aria-hidden="true" />
-      <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" aria-hidden="true" />
+      <div
+        className={`absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent to-transparent pointer-events-none ${
+          isLight ? 'via-slate-300/50' : 'via-white/25'
+        }`}
+        aria-hidden="true"
+      />
       {/* Ambient radial teal glow horizon */}
       <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-full max-w-4xl h-56 bg-[radial-gradient(ellipse_at_top,_rgba(34,169,162,0.14),_transparent_70%)] pointer-events-none -z-10" aria-hidden="true" />
 
@@ -148,10 +158,10 @@ export function Footer() {
               text="Imprint your future"
               size="display-l"
               as="h2"
-              className="text-white mb-6 font-display"
+              className={`${isLight ? 'text-slate-900' : 'text-white'} mb-6 font-display`}
             />
 
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mb-8 font-sans font-normal">
+            <p className={`${isLight ? 'text-slate-600' : 'text-slate-300'} text-sm sm:text-base leading-relaxed max-w-2xl mb-8 font-sans font-normal`}>
               We are a global IT consulting company that specialises in cutting-edge cloud and
               enterprise applications with a primary focus on SAP solutions.
             </p>
@@ -160,7 +170,7 @@ export function Footer() {
               href="/contact-us"
               onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
               onMouseLeave={() => scrollDirector.setCursor('', false)}
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#22A9A2] hover:bg-[#1C8F89] text-white font-sans text-sm font-semibold shadow-[0_4px_24px_rgba(34,169,162,0.35)] hover:shadow-[0_6px_32px_rgba(34,169,162,0.5)] active:scale-[0.98] transition-all duration-300 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#22A9A2] hover:bg-[#1C8F89] text-white font-sans text-sm font-semibold shadow-[0_4px_24px_rgba(34,169,162,0.35)] hover:shadow-[0_6px_32px_rgba(34,169,162,0.5)] active:scale-[0.98] transition-all duration-300 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2]"
             >
               <span>Get in touch</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -176,16 +186,16 @@ export function Footer() {
                 aria-hidden="true"
               />
 
-              <h3 className="text-white font-bold text-base sm:text-lg mb-2 font-display relative z-10">
+              <h3 className={`${isLight ? 'text-slate-900' : 'text-white'} font-bold text-base sm:text-lg mb-2 font-display relative z-10`}>
                 Subscribe To Our Newsletter
               </h3>
-              <p className="text-slate-400 text-xs mb-5 font-sans relative z-10 leading-relaxed">
+              <p className={`${isLight ? 'text-slate-600' : 'text-slate-400'} text-xs mb-5 font-sans relative z-10 leading-relaxed`}>
                 Stay ahead with enterprise SAP architecture insights, AI innovations, and direct advisory
                 perspectives.
               </p>
 
               <form onSubmit={handleNewsletterSubmit} className="space-y-3 relative z-10">
-                <label htmlFor="footer-newsletter-email" className="block text-xs font-medium text-slate-300">
+                <label htmlFor="footer-newsletter-email" className={`block text-xs font-medium ${isLight ? 'text-slate-700' : 'text-slate-300'}`}>
                   Email address
                 </label>
 
@@ -213,7 +223,11 @@ export function Footer() {
                     placeholder="Email address"
                     required
                     aria-describedby={feedback ? 'footer-newsletter-feedback' : undefined}
-                    className="flex-1 px-4 py-3 rounded-xl bg-white/[0.04] backdrop-blur-md border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-[#22A9A2] focus:bg-white/[0.08] focus:ring-2 focus:ring-[#22A9A2]/30 text-xs font-sans shadow-[inset_0_1px_3px_rgba(0,0,0,0.3)] transition-all duration-200"
+                    className={`flex-1 px-4 py-3 rounded-xl border text-xs font-sans transition-all duration-200 focus:outline-none focus:border-[#22A9A2] focus:ring-2 focus:ring-[#22A9A2]/30 ${
+                      isLight
+                        ? 'bg-white border-slate-200 text-slate-900 placeholder-slate-400 shadow-xs'
+                        : 'bg-white/[0.04] backdrop-blur-md border-white/15 text-white placeholder-slate-400 focus:bg-white/[0.08] shadow-[inset_0_1px_3px_rgba(0,0,0,0.3)]'
+                    }`}
                   />
 
                   <button
@@ -240,18 +254,22 @@ export function Footer() {
                     role="status"
                     aria-live="polite"
                     className={`text-xs mt-1.5 font-sans ${
-                      status === 'success' ? 'text-teal-300' : 'text-rose-400'
+                      status === 'success'
+                        ? isLight ? 'text-[#00857b]' : 'text-teal-300'
+                        : isLight ? 'text-rose-600' : 'text-rose-400'
                     }`}
                   >
                     {feedback}
                   </div>
                 )}
 
-                <p className="text-xs text-slate-400 font-sans">
+                <p className={`text-xs font-sans ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
                   By subscribing, you agree to our{' '}
                   <Link
                     href="/privacy-policy"
-                    className="text-slate-300 hover:text-teal-300 underline underline-offset-2 transition-colors"
+                    className={`underline underline-offset-2 transition-colors ${
+                      isLight ? 'text-slate-700 hover:text-[#00857b]' : 'text-slate-300 hover:text-teal-300'
+                    }`}
                   >
                     Privacy Policy
                   </Link>
@@ -273,7 +291,11 @@ export function Footer() {
               aria-label="SAP Gold Partner Profile (External)"
               onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
               onMouseLeave={() => scrollDirector.setCursor('', false)}
-              className="group p-2 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-white/20 hover:bg-white/[0.05] transition-all duration-300 hover:scale-[1.03] flex items-center gap-3"
+              className={`group p-2 rounded-xl border transition-all duration-300 hover:scale-[1.03] flex items-center gap-3 ${
+                isLight
+                  ? 'bg-white border-slate-200 hover:border-[#22A9A2]/40'
+                  : 'bg-white/[0.02] border-white/[0.05] hover:border-white/20 hover:bg-white/[0.05]'
+              }`}
             >
               <Image
                 src="/brand/sap-gold-logo.png"
@@ -290,7 +312,11 @@ export function Footer() {
               aria-label="Oracle Partner PeopleSoft CoE Services"
               onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
               onMouseLeave={() => scrollDirector.setCursor('', false)}
-              className="group p-2 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-white/20 hover:bg-white/[0.05] transition-all duration-300 hover:scale-[1.03] flex items-center gap-3"
+              className={`group p-2 rounded-xl border transition-all duration-300 hover:scale-[1.03] flex items-center gap-3 ${
+                isLight
+                  ? 'bg-white border-slate-200 hover:border-[#22A9A2]/40'
+                  : 'bg-white/[0.02] border-white/[0.05] hover:border-white/20 hover:bg-white/[0.05]'
+              }`}
             >
               <Image
                 src="/brand/oracle-partner-logo.png"
@@ -309,7 +335,11 @@ export function Footer() {
               aria-label="ISO 27001 Certification Registry (External)"
               onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
               onMouseLeave={() => scrollDirector.setCursor('', false)}
-              className="group p-2 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-white/20 hover:bg-white/[0.05] transition-all duration-300 hover:scale-[1.03] flex items-center gap-3"
+              className={`group p-2 rounded-xl border transition-all duration-300 hover:scale-[1.03] flex items-center gap-3 ${
+                isLight
+                  ? 'bg-white border-slate-200 hover:border-[#22A9A2]/40'
+                  : 'bg-white/[0.02] border-white/[0.05] hover:border-white/20 hover:bg-white/[0.05]'
+              }`}
             >
               <Image
                 src="/brand/iso-27001-badge.svg"
@@ -321,7 +351,7 @@ export function Footer() {
             </a>
           </div>
 
-          <div className="text-slate-400 text-xs font-sans tracking-wide">
+          <div className={`${isLight ? 'text-slate-500' : 'text-slate-400'} text-xs font-sans tracking-wide`}>
             Global Enterprise Applications &amp; Cloud Systems Integration
           </div>
         </div>
@@ -331,14 +361,16 @@ export function Footer() {
           {/* Column 1: Services (lg:col-span-6) — 2 Sub-columns on Desktop, Accordion on Mobile */}
           <div className="lg:col-span-6">
             <div className="flex items-center justify-between mb-4">
-              <h4 className="text-white font-bold text-xs uppercase tracking-wider font-display">
+              <h4 className={`${isLight ? 'text-slate-900' : 'text-white'} font-bold text-xs uppercase tracking-wider font-display`}>
                 Services
               </h4>
               {/* Mobile Accordion Toggle */}
               <button
                 type="button"
                 onClick={() => setServicesOpenMobile(!servicesOpenMobile)}
-                className="md:hidden flex items-center gap-1 text-slate-400 hover:text-white transition-colors text-xs"
+                className={`md:hidden flex items-center gap-1 transition-colors text-xs ${
+                  isLight ? 'text-slate-500 hover:text-slate-900' : 'text-slate-400 hover:text-white'
+                }`}
                 aria-expanded={servicesOpenMobile}
                 aria-label="Toggle services list"
               >
@@ -352,20 +384,24 @@ export function Footer() {
             </div>
 
             {/* Top Core Service Links in Apple-style Frosted Glass Pills */}
-            <div className="flex flex-wrap items-center gap-3 mb-5 pb-4 border-b border-white/[0.08]">
+            <div className={`flex flex-wrap items-center gap-3 mb-5 pb-4 border-b ${isLight ? 'border-slate-200' : 'border-white/[0.08]'}`}>
               <Link
                 href="/services"
-                className="px-3 py-1.5 rounded-full apple-glass-btn text-[#22A9A2] hover:text-[#54F0E4] font-semibold text-xs inline-flex items-center gap-1.5 group transition-all"
+                className={`px-3 py-1.5 rounded-full apple-glass-btn font-semibold text-xs inline-flex items-center gap-1.5 group transition-all ${
+                  isLight ? 'text-[#00857b] hover:text-[#006e65]' : 'text-[#22A9A2] hover:text-[#54F0E4]'
+                }`}
               >
                 <span>All services</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
-              <span className="text-white/20" aria-hidden="true">
+              <span className={isLight ? 'text-slate-300' : 'text-white/20'} aria-hidden="true">
                 |
               </span>
               <Link
                 href="/services/premium-packaged-solutions"
-                className="px-3 py-1.5 rounded-full apple-glass-btn text-slate-300 hover:text-white text-xs transition-all"
+                className={`px-3 py-1.5 rounded-full apple-glass-btn text-xs transition-all ${
+                  isLight ? 'text-slate-700 hover:text-slate-900' : 'text-slate-300 hover:text-white'
+                }`}
               >
                 Premium packaged solutions
               </Link>
@@ -379,7 +415,7 @@ export function Footer() {
             >
               {CAPABILITY_FAMILIES.map((family) => (
                 <div key={family.id} className="space-y-2">
-                  <span className="text-white/90 font-medium text-xs block pb-1 border-b border-white/[0.07]">
+                  <span className={`font-medium text-xs block pb-1 border-b ${isLight ? 'text-slate-900 border-slate-200' : 'text-white/90 border-white/[0.07]'}`}>
                     {family.name}
                   </span>
                   <ul className="space-y-1.5">
@@ -387,7 +423,9 @@ export function Footer() {
                       <li key={srv.name}>
                         <Link
                           href={srv.href}
-                          className="text-slate-400 hover:text-[#54F0E4] hover:translate-x-1 text-[13px] leading-snug transition-all duration-200 line-clamp-1 block py-0.5"
+                          className={`hover:translate-x-1 text-[13px] leading-snug transition-all duration-200 line-clamp-1 block py-0.5 ${
+                            isLight ? 'text-slate-600 hover:text-[#00857b]' : 'text-slate-400 hover:text-[#54F0E4]'
+                          }`}
                         >
                           {srv.name}
                         </Link>
@@ -401,55 +439,55 @@ export function Footer() {
 
           {/* Column 2: Company (lg:col-span-2) */}
           <div className="lg:col-span-2">
-            <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-4 font-display">
+            <h4 className={`${isLight ? 'text-slate-900' : 'text-white'} font-bold text-xs uppercase tracking-wider mb-4 font-display`}>
               Company
             </h4>
             <ul className="space-y-2.5">
               <li>
-                <Link href="/our-story" className="text-slate-400 hover:text-white hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5">
+                <Link href="/our-story" className={`${isLight ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white'} hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5`}>
                   Our story
                 </Link>
               </li>
               <li>
-                <Link href="/products" className="text-slate-400 hover:text-white hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5">
+                <Link href="/products" className={`${isLight ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white'} hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5`}>
                   Products
                 </Link>
               </li>
               <li>
-                <Link href="/case-study" className="text-slate-400 hover:text-white hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5">
+                <Link href="/case-study" className={`${isLight ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white'} hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5`}>
                   Case Studies
                 </Link>
               </li>
               <li>
-                <Link href="/gallery" className="text-slate-400 hover:text-white hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5">
+                <Link href="/gallery" className={`${isLight ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white'} hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5`}>
                   Gallery
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="text-slate-400 hover:text-white hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5">
+                <Link href="/blog" className={`${isLight ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white'} hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5`}>
                   Insights &amp; Blog
                 </Link>
               </li>
               <li>
-                <Link href="/life-at-inkit" className="text-slate-400 hover:text-white hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5">
+                <Link href="/life-at-inkit" className={`${isLight ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white'} hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5`}>
                   Life at INKIT
                 </Link>
               </li>
               <li>
-                <Link href="/gcc" className="text-slate-400 hover:text-white hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5">
+                <Link href="/gcc" className={`${isLight ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white'} hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5`}>
                   Centre of Excellence
                 </Link>
               </li>
               <li>
                 <Link
                   href="/careers"
-                  className="group text-slate-400 hover:text-white hover:translate-x-0.5 text-xs inline-flex items-center gap-1.5 transition-all duration-200 py-0.5"
+                  className={`group ${isLight ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white'} hover:translate-x-0.5 text-xs inline-flex items-center gap-1.5 transition-all duration-200 py-0.5`}
                 >
                   <span>Careers</span>
                 </Link>
               </li>
               <li>
-                <Link href="/contact-us" className="text-slate-400 hover:text-white hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5">
+                <Link href="/contact-us" className={`${isLight ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white'} hover:translate-x-0.5 text-xs transition-all duration-200 block py-0.5`}>
                   Contact
                 </Link>
               </li>
@@ -458,24 +496,32 @@ export function Footer() {
 
           {/* Column 3: Offices (lg:col-span-3) — Apple Frosted Glass Contact Modules */}
           <div className="lg:col-span-3">
-            <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-4 font-display">
+            <h4 className={`${isLight ? 'text-slate-900' : 'text-white'} font-bold text-xs uppercase tracking-wider mb-4 font-display`}>
               Offices
             </h4>
             <div className="space-y-3 font-sans">
-              <div className="p-3 rounded-xl bg-white/[0.025] backdrop-blur-md border border-white/[0.07] hover:border-[#22A9A2]/40 hover:bg-white/[0.045] transition-all duration-200">
-                <span className="text-white/80 font-medium block text-xs mb-1">Headquarters</span>
-                <div className="flex items-start gap-2 text-slate-400 text-xs leading-relaxed">
+              <div className={`p-3 rounded-xl border transition-all duration-200 ${
+                isLight
+                  ? 'bg-white border-slate-200 hover:border-[#22A9A2]/40'
+                  : 'bg-white/[0.025] backdrop-blur-md border-white/[0.07] hover:border-[#22A9A2]/40 hover:bg-white/[0.045]'
+              }`}>
+                <span className={`${isLight ? 'text-slate-900' : 'text-white/80'} font-medium block text-xs mb-1`}>Headquarters</span>
+                <div className={`flex items-start gap-2 text-xs leading-relaxed ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
                   <MapPin className="w-4 h-4 text-[#22A9A2] shrink-0 mt-0.5" />
                   <span>Suite 119, 370 St Kilda Road, Melbourne, VIC – 3004</span>
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-white/[0.025] backdrop-blur-md border border-white/[0.07] hover:border-[#22A9A2]/40 hover:bg-white/[0.045] transition-all duration-200 flex items-center justify-between gap-2 text-slate-300 text-xs">
+              <div className={`p-3 rounded-xl border transition-all duration-200 flex items-center justify-between gap-2 text-xs ${
+                isLight
+                  ? 'bg-white border-slate-200 hover:border-[#22A9A2]/40 text-slate-700'
+                  : 'bg-white/[0.025] backdrop-blur-md border-white/[0.07] hover:border-[#22A9A2]/40 hover:bg-white/[0.045] text-slate-300'
+              }`}>
                 <div className="flex items-center gap-2 truncate">
                   <Phone className="w-4 h-4 text-[#22A9A2] shrink-0" />
                   <a
                     href="tel:+61423297917"
-                    className="hover:text-white transition-colors truncate"
+                    className={`${isLight ? 'hover:text-slate-900' : 'hover:text-white'} transition-colors truncate`}
                     aria-label="Call INK IT Solutions"
                   >
                     04 23297917
@@ -484,19 +530,25 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={() => copyToClipboard('04 23297917', 'Phone number')}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 active:scale-90 transition-all ml-1 shrink-0 cursor-pointer"
+                  className={`p-1.5 rounded-lg active:scale-90 transition-all ml-1 shrink-0 cursor-pointer ${
+                    isLight ? 'text-slate-400 hover:text-slate-900 hover:bg-slate-100' : 'text-slate-400 hover:text-white hover:bg-white/10'
+                  }`}
                   aria-label="Copy phone number"
                 >
                   <Copy className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              <div className="p-3 rounded-xl bg-white/[0.025] backdrop-blur-md border border-white/[0.07] hover:border-[#22A9A2]/40 hover:bg-white/[0.045] transition-all duration-200 flex items-center justify-between gap-2 text-slate-300 text-xs">
+              <div className={`p-3 rounded-xl border transition-all duration-200 flex items-center justify-between gap-2 text-xs ${
+                isLight
+                  ? 'bg-white border-slate-200 hover:border-[#22A9A2]/40 text-slate-700'
+                  : 'bg-white/[0.025] backdrop-blur-md border-white/[0.07] hover:border-[#22A9A2]/40 hover:bg-white/[0.045] text-slate-300'
+              }`}>
                 <div className="flex items-center gap-2 truncate">
                   <Mail className="w-4 h-4 text-[#22A9A2] shrink-0" />
                   <a
                     href={`mailto:${siteEmail}`}
-                    className="hover:text-white transition-colors truncate"
+                    className={`${isLight ? 'hover:text-slate-900' : 'hover:text-white'} transition-colors truncate`}
                     aria-label="Email INK IT Solutions"
                   >
                     {siteEmail}
@@ -505,18 +557,26 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={() => copyToClipboard(siteEmail, 'Email address')}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 active:scale-90 transition-all ml-1 shrink-0 cursor-pointer"
+                  className={`p-1.5 rounded-lg active:scale-90 transition-all ml-1 shrink-0 cursor-pointer ${
+                    isLight ? 'text-slate-400 hover:text-slate-900 hover:bg-slate-100' : 'text-slate-400 hover:text-white hover:bg-white/10'
+                  }`}
                   aria-label="Copy email address"
                 >
                   <Copy className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              <div className="p-3 rounded-xl bg-white/[0.025] backdrop-blur-md border border-white/[0.07] hover:border-[#22A9A2]/40 hover:bg-white/[0.045] transition-all duration-200">
-                <span className="text-white/80 font-medium block text-xs mb-1.5">Global Locations</span>
+              <div className={`p-3 rounded-xl border transition-all duration-200 ${
+                isLight
+                  ? 'bg-white border-slate-200 hover:border-[#22A9A2]/40'
+                  : 'bg-white/[0.025] backdrop-blur-md border-white/[0.07] hover:border-[#22A9A2]/40 hover:bg-white/[0.045]'
+              }`}>
+                <span className={`${isLight ? 'text-slate-900' : 'text-white/80'} font-medium block text-xs mb-1.5`}>Global Locations</span>
                 <Link
                   href="/contact-us#offices"
-                  className="text-slate-400 hover:text-[#54F0E4] text-xs leading-relaxed transition-colors block"
+                  className={`text-xs leading-relaxed transition-colors block ${
+                    isLight ? 'text-slate-600 hover:text-[#00857b]' : 'text-slate-400 hover:text-[#54F0E4]'
+                  }`}
                 >
                   Melbourne HQ · Adelaide · USA · Malaysia · UAE · KSA · India
                 </Link>
@@ -526,7 +586,7 @@ export function Footer() {
 
           {/* Column 4: Follow (lg:col-span-1) — 44x44px Centered Apple Glass Icon Buttons */}
           <div className="lg:col-span-1">
-            <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-4 font-display">
+            <h4 className={`${isLight ? 'text-slate-900' : 'text-white'} font-bold text-xs uppercase tracking-wider mb-4 font-display`}>
               Follow
             </h4>
             <div className="flex lg:flex-col gap-2.5">
@@ -538,7 +598,9 @@ export function Footer() {
                 aria-label="Follow Ink IT Solutions on LinkedIn"
                 onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
                 onMouseLeave={() => scrollDirector.setCursor('', false)}
-                className="btn w-11 h-11 p-0 rounded-xl apple-glass-btn !inline-flex items-center justify-center text-slate-300 hover:text-[#22A9A2] transition-all duration-200"
+                className={`btn w-11 h-11 p-0 rounded-xl apple-glass-btn !inline-flex items-center justify-center transition-all duration-200 ${
+                  isLight ? 'text-slate-600 hover:text-[#22A9A2]' : 'text-slate-300 hover:text-[#22A9A2]'
+                }`}
                 style={{ display: 'inline-flex' }}
               >
                 <svg className="w-5 h-5 fill-current shrink-0 block" width="20" height="20" viewBox="0 0 24 24">
@@ -554,7 +616,9 @@ export function Footer() {
                 aria-label="Follow Ink IT Solutions on Instagram"
                 onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
                 onMouseLeave={() => scrollDirector.setCursor('', false)}
-                className="btn w-11 h-11 p-0 rounded-xl apple-glass-btn !inline-flex items-center justify-center text-slate-300 hover:text-[#22A9A2] transition-all duration-200"
+                className={`btn w-11 h-11 p-0 rounded-xl apple-glass-btn !inline-flex items-center justify-center transition-all duration-200 ${
+                  isLight ? 'text-slate-600 hover:text-[#22A9A2]' : 'text-slate-300 hover:text-[#22A9A2]'
+                }`}
                 style={{ display: 'inline-flex' }}
               >
                 <svg className="w-5 h-5 fill-current shrink-0 block" width="20" height="20" viewBox="0 0 24 24">
@@ -570,7 +634,9 @@ export function Footer() {
                 aria-label="Follow Ink IT Solutions on YouTube"
                 onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
                 onMouseLeave={() => scrollDirector.setCursor('', false)}
-                className="btn w-11 h-11 p-0 rounded-xl apple-glass-btn !inline-flex items-center justify-center text-slate-300 hover:text-[#22A9A2] transition-all duration-200"
+                className={`btn w-11 h-11 p-0 rounded-xl apple-glass-btn !inline-flex items-center justify-center transition-all duration-200 ${
+                  isLight ? 'text-slate-600 hover:text-[#22A9A2]' : 'text-slate-300 hover:text-[#22A9A2]'
+                }`}
                 style={{ display: 'inline-flex' }}
               >
                 <svg className="w-5 h-5 fill-current shrink-0 block" width="20" height="20" viewBox="0 0 24 24">
@@ -586,7 +652,9 @@ export function Footer() {
                 aria-label="Follow Ink IT Solutions on Facebook"
                 onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
                 onMouseLeave={() => scrollDirector.setCursor('', false)}
-                className="btn w-11 h-11 p-0 rounded-xl apple-glass-btn !inline-flex items-center justify-center text-slate-300 hover:text-[#22A9A2] transition-all duration-200"
+                className={`btn w-11 h-11 p-0 rounded-xl apple-glass-btn !inline-flex items-center justify-center transition-all duration-200 ${
+                  isLight ? 'text-slate-600 hover:text-[#22A9A2]' : 'text-slate-300 hover:text-[#22A9A2]'
+                }`}
                 style={{ display: 'inline-flex' }}
               >
                 <svg className="w-5 h-5 fill-current shrink-0 block" width="20" height="20" viewBox="0 0 24 24">
@@ -598,22 +666,24 @@ export function Footer() {
         </div>
 
         {/* 4. Bottom Bar (Apple Glass Separation) */}
-        <div className="border-t border-white/[0.08] py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-sans">
+        <div className={`border-t py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans ${
+          isLight ? 'border-slate-200 text-slate-500' : 'border-white/[0.08] text-slate-400'
+        }`}>
           <div>
             © 2026 INK IT SOLUTIONS. All Rights Reserved.
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            <Link href="/privacy-policy" className="hover:text-white transition-colors">
+            <Link href="/privacy-policy" className={`${isLight ? 'hover:text-slate-900' : 'hover:text-white'} transition-colors`}>
               Privacy Policy
             </Link>
-            <span aria-hidden="true" className="text-white/20">
+            <span aria-hidden="true" className={isLight ? 'text-slate-300' : 'text-white/20'}>
               ·
             </span>
-            <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
+            <Link href="/terms-and-conditions" className={`${isLight ? 'hover:text-slate-900' : 'hover:text-white'} transition-colors`}>
               Terms &amp; Conditions
             </Link>
-            <span aria-hidden="true" className="text-white/20">
+            <span aria-hidden="true" className={isLight ? 'text-slate-300' : 'text-white/20'}>
               ·
             </span>
             <a
@@ -623,18 +693,20 @@ export function Footer() {
               aria-label="SAP Partner Profile (External)"
               onMouseEnter={() => scrollDirector.setCursor('OPEN', true)}
               onMouseLeave={() => scrollDirector.setCursor('', false)}
-              className="hover:text-teal-300 inline-flex items-center gap-1 transition-colors"
+              className={`${isLight ? 'hover:text-[#00857b]' : 'hover:text-teal-300'} inline-flex items-center gap-1 transition-colors`}
             >
               <span>SAP Partner Profile</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
-            <span aria-hidden="true" className="text-white/20">
+            <span aria-hidden="true" className={isLight ? 'text-slate-300' : 'text-white/20'}>
               ·
             </span>
             <button
               type="button"
               onClick={scrollToTop}
-              className="apple-glass-btn px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white inline-flex items-center gap-1.5 transition-all duration-200 cursor-pointer text-xs font-medium"
+              className={`apple-glass-btn px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 transition-all duration-200 cursor-pointer text-xs font-medium ${
+                isLight ? 'text-slate-700 hover:text-slate-900' : 'text-slate-300 hover:text-white'
+              }`}
               aria-label="Back to top"
             >
               <span>Back to top</span>

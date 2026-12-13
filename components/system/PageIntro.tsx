@@ -33,23 +33,23 @@ export function PageIntro({
   const isCentered = align === 'center' && !aside;
 
   return (
-    <header className="relative z-10 border-b border-white/[0.08] pb-7 sm:pb-8 space-y-4">
+    <header className="relative z-10 border-b border-slate-200 pb-7 sm:pb-8 space-y-4">
       {breadcrumbs && breadcrumbs.length > 0 && (
         <nav
           aria-label="Breadcrumb"
-          className={`flex flex-wrap items-center gap-2 text-xs text-slate-400 ${
+          className={`flex flex-wrap items-center gap-2 text-xs text-slate-500 ${
             isCentered ? 'justify-center' : ''
           }`}
         >
           {breadcrumbs.map((bc, idx) => (
             <React.Fragment key={idx}>
-              {idx > 0 && <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />}
+              {idx > 0 && <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />}
               {bc.href ? (
-                <Link href={bc.href} className="hover:text-white transition-colors">
+                <Link href={bc.href} className="hover:text-slate-900 transition-colors">
                   {bc.label}
                 </Link>
               ) : (
-                <span className="text-[#54F0E4] font-medium truncate max-w-xs">{bc.label}</span>
+                <span className="text-[#00857b] font-medium truncate max-w-xs">{bc.label}</span>
               )}
             </React.Fragment>
           ))}
@@ -67,7 +67,7 @@ export function PageIntro({
       >
         <div className={aside ? 'lg:col-span-7 xl:col-span-8 space-y-3' : 'space-y-3'}>
           <Eyebrow
-            variant="dark"
+            variant="light"
             icon={eyebrowIcon}
             className={isCentered ? 'justify-center' : ''}
           >
@@ -76,13 +76,13 @@ export function PageIntro({
 
           <MaskLines
             as="h1"
-            className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-[1.15]"
+            className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.15]"
           >
             {title}
           </MaskLines>
 
           <p
-            className={`text-xs sm:text-sm text-slate-300 leading-relaxed font-normal ${
+            className={`text-xs sm:text-sm text-slate-600 leading-relaxed font-normal ${
               isCentered ? 'max-w-2xl mx-auto' : 'max-w-2xl'
             }`}
           >
