@@ -95,6 +95,15 @@
   --safe-top: calc(var(--hdr-h) + 12px);
   --safe-bottom: 74px;
   --safe-x: clamp(24px, 4.2vw, 80px);
+
+  /* Product Page v2 Type Scale */
+  --product-type-hero: clamp(3.5rem, 16vw, 12rem);
+  --product-type-thesis: clamp(2rem, 3.6vw, 3.375rem);
+  --product-type-section: clamp(1.75rem, 2.5vw, 2.5rem);
+  --product-type-subhead: clamp(1.25rem, 1.5vw, 1.5rem);
+  --product-type-body: clamp(1rem, 0.25vw + 0.95rem, 1.125rem);
+  --product-type-data: 0.875rem;
+  --product-type-caption: 0.75rem;
 }
 
 @theme inline {

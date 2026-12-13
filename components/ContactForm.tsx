@@ -55,6 +55,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
   const paramMode = searchParams.get('mode');
   const paramService = searchParams.get('service') || searchParams.get('solution') || '';
   const paramCaseStudy = searchParams.get('caseStudy') || '';
+  const paramTask = searchParams.get('task') || '';
 
   const [mode, setMode] = useState<'enquiry' | 'consultation'>(
     paramMode === 'consultation' || defaultMode === 'consultation'
@@ -64,11 +65,21 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
 
   // Shared & Enquiry fields -> POST /api/contact
+  const normalizedParamService =
+    paramService.toLowerCase() === 'sapblox' || paramService.toLowerCase() === 'chatink'
+      ? 'ChatInk AI / SAPBlox'
+      : paramService
+        ? formatSlugLabel(paramService)
+        : '';
   const [serviceOfInterest, setServiceOfInterest] = useState(
-    defaultService || (paramService ? formatSlugLabel(paramService) : '')
+    defaultService || normalizedParamService
   );
   const [message, setMessage] = useState(
-    paramCaseStudy ? `Interested in discussing scope related to case study: ${formatSlugLabel(paramCaseStudy)}.` : ''
+    paramTask
+      ? paramTask
+      : paramCaseStudy
+        ? `Interested in discussing scope related to case study: ${formatSlugLabel(paramCaseStudy)}.`
+        : ''
   );
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -79,7 +90,7 @@ function ContactFormInner({ defaultService, defaultMode }: ContactFormProps) {
   const [jobTitle, setJobTitle] = useState('');
   const [preferredDate, setPreferredDate] = useState('');
   const [timezone, setTimezone] = useState(TIMEZONE_OPTIONS[0]);
-  const [notes, setNotes] = useState('');
+  const [notes, setNotes] = useState(paramTask);
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
