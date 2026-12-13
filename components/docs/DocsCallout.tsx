@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Info, Sparkles, AlertTriangle, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Info, AlertTriangle, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 export type CalloutType = 'note' | 'tip' | 'warning' | 'important';
 
@@ -29,7 +29,7 @@ export function DocsCallout({
       iconColor: 'text-[#0071E3] dark:text-[#38BDF8]',
     },
     tip: {
-      icon: Sparkles,
+      icon: CheckCircle2,
       defaultTitle: 'Tip & Best Practice',
       borderClass: 'border-l-4 border-l-[#16A34A] dark:border-l-[#4ADE80]',
       bgClass: 'bg-[var(--docs-callout-tip-bg)]',

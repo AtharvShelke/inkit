@@ -116,49 +116,43 @@ export default function LifeAtInkitPage() {
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 space-y-10 sm:space-y-12">
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 relative z-10">
+        <div className="max-w-3xl space-y-3 relative z-10 border-b border-slate-200 pb-8">
           <div>
             <Eyebrow variant="light" icon={<Users className="w-3.5 h-3.5 text-[#22A9A2]" />}>
-              People, Culture &amp; Shared Victories
+              People, Culture &amp; Milestones
             </Eyebrow>
           </div>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
             Life at INK IT Solutions
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
-            From seamless customer go-lives to annual company celebrations and continuous technical mastery, discover what powers our global community of enterprise architects.
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-2xl">
+            From customer go-lives to annual company off-sites and technical workshops, see how our teams collaborate across Australia, Asia-Pacific, and India.
           </p>
         </div>
 
-        {/* Culture Pillars Banner */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 relative z-10">
-          <div className="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-2">
-            <div className="w-8 h-8 rounded-lg bg-[#22A9A2]/10 border border-[#22A9A2]/25 flex items-center justify-center text-[#00857b]">
-              <Sparkles className="w-4 h-4" />
-            </div>
+        {/* Culture Pillars — Numbered Editorial Row */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+          <div className="pt-4 border-t-2 border-slate-200 space-y-1.5">
+            <div className="text-xs font-mono font-semibold text-[#00857b]">01</div>
             <h3 className="text-sm sm:text-base font-bold text-slate-900">Innovation with Discipline</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-normal">
-              We empower our consultants to push architectural boundaries while maintaining strict Clean Core standards and engineering rigor.
+              Consultants build BTP extensions and cloud integrations while maintaining Clean Core standards and engineering rigor.
             </p>
           </div>
 
-          <div className="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-2">
-            <div className="w-8 h-8 rounded-lg bg-[#22A9A2]/10 border border-[#22A9A2]/25 flex items-center justify-center text-[#00857b]">
-              <Globe className="w-4 h-4" />
-            </div>
+          <div className="pt-4 border-t-2 border-slate-200 space-y-1.5">
+            <div className="text-xs font-mono font-semibold text-[#00857b]">02</div>
             <h3 className="text-sm sm:text-base font-bold text-slate-900">Global Collaboration</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-normal">
-              Seamless synergy between on-site client teams across Melbourne, Sydney, and Adelaide, and our world-class Global Capability Centers in APAC.
+              Direct coordination between on-site client teams in Melbourne, Sydney, and Adelaide, and our Global Capability Centers in APAC.
             </p>
           </div>
 
-          <div className="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-2">
-            <div className="w-8 h-8 rounded-lg bg-[#22A9A2]/10 border border-[#22A9A2]/25 flex items-center justify-center text-[#00857b]">
-              <Heart className="w-4 h-4" />
-            </div>
+          <div className="pt-4 border-t-2 border-slate-200 space-y-1.5">
+            <div className="text-xs font-mono font-semibold text-[#00857b]">03</div>
             <h3 className="text-sm sm:text-base font-bold text-slate-900">Authentic Recognition</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-normal">
-              Every major enterprise milestone and individual technical achievement is honored and recognized openly across our entire international organization.
+              Project milestones and individual technical contributions are recognized openly across our international teams.
             </p>
           </div>
         </div>

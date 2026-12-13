@@ -19,7 +19,7 @@ export const gccData = {
     { value: '2+ Years', label: 'Structured Mentorship Program' },
     { value: '3 Countries', label: 'Global Cross-Rotation' },
     { value: '100%', label: 'Hands-on Production ERP Exposure' },
-    { value: '92%', label: 'Retention Rate Post-Graduation' }
+    { value: 'SAP & Cloud', label: 'Core Engineering Focus' }
   ],
   programs: [
     {
@@ -62,7 +62,7 @@ export const gccData = {
       id: 'discoverr-ai-incubation',
       title: 'Discoverr.AI Incubation Program',
       subtitle: 'Fostering Enterprise AI Startups and Innovative Product IP',
-      description: 'The Discoverr.AI Incubation Center empowers student innovators, researchers, and technical founders to build commercial-grade enterprise AI applications backed by INK IT Solutions’ capital, infrastructure, and enterprise client network.',
+      description: 'The Discoverr.AI Incubation Center supports student innovators, researchers, and technical founders in building commercial-grade enterprise AI applications backed by INK IT Solutions’ capital, infrastructure, and enterprise client network.',
       duration: '12 Months Structured Incubation',
       targetAudience: 'Third-year, final-year, and postgraduate technologists with ambitious enterprise AI ideas.',
       locations: ['Melbourne Hub', 'Bengaluru Innovation Lab', 'Hybrid Global'],

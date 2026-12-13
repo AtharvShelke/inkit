@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Command, Pause, Play, Sparkles } from "lucide-react";
+import { Command, Pause, Play } from "lucide-react";
 import { MOTION_TOKENS, useReducedMotionPref } from "@/lib/motion";
 
 type ItemStatus = "queued" | "running" | "done";
@@ -292,7 +292,7 @@ export function HeroLinearDemo() {
       {/* Spotlight-style Command Strip */}
       <div className="relative z-10 flex items-center justify-between gap-2.5 border-b border-white/[0.06] bg-white/[0.025] px-4 py-2">
         <div className="flex min-w-0 items-center gap-2">
-          <Sparkles className="h-3.5 w-3.5 shrink-0 text-sky-300" />
+          <Command className="h-3.5 w-3.5 shrink-0 text-[#22A9A2]" />
           <AnimatePresence mode="wait">
             <motion.span
               key={activeTask.id}
@@ -484,8 +484,8 @@ export function HeroLinearDemo() {
             }}
             className={`h-full rounded-full transition-colors duration-300 ${
               isDone
-                ? "bg-gradient-to-r from-sky-300 via-cyan-300 to-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.45)]"
-                : "bg-gradient-to-r from-sky-400 to-cyan-300 shadow-[0_0_8px_rgba(56,189,248,0.4)]"
+                ? "bg-[#22A9A2]"
+                : "bg-[#22A9A2]/85"
             }`}
           />
         </div>

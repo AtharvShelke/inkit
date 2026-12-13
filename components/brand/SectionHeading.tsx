@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { Eyebrow } from './Eyebrow';
-import { MaskLines } from '@/components/motion';
 
 export interface SectionHeadingProps {
   eyebrow?: string;
@@ -42,10 +41,10 @@ export function SectionHeading({
           </div>
         )}
 
-        <MaskLines as="h2" className="text-2xl sm:text-4xl lg:text-5xl font-display font-extrabold text-[#F4F7FA] tracking-tight leading-tight text-balance">
+        <h2 className="text-2xl sm:text-4xl lg:text-5xl font-display font-extrabold text-[#F4F7FA] tracking-tight leading-tight text-balance">
           {title}{' '}
           {highlight && <span className="text-[#22A9A2] font-extrabold">{highlight}</span>}
-        </MaskLines>
+        </h2>
 
         {description && (
           <p className="text-sm sm:text-base text-slate-300/80 font-sans leading-relaxed max-w-[62ch]">

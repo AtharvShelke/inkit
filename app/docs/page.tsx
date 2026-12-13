@@ -110,10 +110,10 @@ export default function DocsHomePage() {
           <div className="p-5 sm:p-6 rounded-2xl border border-[var(--docs-border)] bg-[var(--docs-surface)] hover:border-[var(--docs-accent)] hover:shadow-md transition-all flex flex-col justify-between group">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-500/20">
+                <div className="w-10 h-10 rounded-xl bg-teal-500/10 text-[var(--docs-accent)] flex items-center justify-center border border-teal-500/20">
                   <Database className="w-5 h-5" />
                 </div>
-                <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+                <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20">
                   BTP Side-by-Side
                 </span>
               </div>
@@ -133,15 +133,15 @@ export default function DocsHomePage() {
 
               <div className="space-y-1.5 pt-2 text-xs text-[var(--docs-text-secondary)]">
                 <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--docs-accent)]" />
                   <span>SHA-256 Merkle State Consensus Engine</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--docs-accent)]" />
                   <span>Multi-ERP Sync (S/4HANA, ECC 6.0, Ariba)</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--docs-accent)]" />
                   <span>Zero Modifications to SAP Core System</span>
                 </div>
               </div>
@@ -169,7 +169,7 @@ export default function DocsHomePage() {
 
       {/* Enterprise Architecture Principles Callout */}
       <DocsCallout type="tip" title="Clean Core Architectural Standard">
-        All INKIT software products are built on <strong>SAP Business Technology Platform (BTP)</strong> and adhere strictly to SAP’s official Clean Core extensibility guidelines. No proprietary ABAP modifications are made to standard ERP or HCM core tables, ensuring seamless bi-annual cloud upgrades.
+        All INKIT software products are built on <strong>SAP Business Technology Platform (BTP)</strong> and adhere strictly to SAP’s official Clean Core extensibility guidelines. No proprietary ABAP modifications are made to standard ERP or HCM core tables, so bi-annual cloud upgrades proceed without core conflicts.
       </DocsCallout>
 
       {/* Developer API Preview Section */}

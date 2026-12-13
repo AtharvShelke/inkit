@@ -41,7 +41,7 @@ export const CAREER_BENEFITS = [
   },
   {
     title: 'Work-Life Equilibrium',
-    description: 'Empowered hybrid and flexible work models tailored to deliver high-impact client outcomes without burnout.',
+    description: 'Hybrid and flexible work models structured around predictable client delivery without burnout.',
     icon: 'Smile',
   },
 ];

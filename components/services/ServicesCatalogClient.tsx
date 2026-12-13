@@ -47,10 +47,17 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
     return ['all', ...Array.from(set)];
   }, [initialServices]);
 
+  const serviceMatchesFamily = (s: ServiceDTO, famId: string) => {
+    if (famId === 'all') return true;
+    if (s.familyId === famId) return true;
+    const fam = CAPABILITY_FAMILIES.find((f) => f.id === famId);
+    return fam ? fam.services.some((fs) => fs.href.endsWith(`/${s.slug}`)) : false;
+  };
+
   const filteredServices = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return initialServices.filter((s) => {
-      const famMatch = selectedFamily === 'all' || s.familyId === selectedFamily;
+      const famMatch = serviceMatchesFamily(s, selectedFamily);
       const vendorMatch = selectedVendor === 'all' || s.vendor === selectedVendor;
       const indMatch =
         selectedIndustry === 'all' ||
@@ -116,7 +123,7 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
           </button>
 
           {CAPABILITY_FAMILIES.map((fam) => {
-            const count = initialServices.filter((s) => s.familyId === fam.id).length;
+            const count = initialServices.filter((s) => serviceMatchesFamily(s, fam.id)).length;
             const isSelected = selectedFamily === fam.id;
             return (
               <button

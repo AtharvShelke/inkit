@@ -8,7 +8,6 @@ import {
   ExternalLink,
   Layers,
   Lock,
-  Sparkles,
 } from 'lucide-react';
 import { productsData } from '@/data/products';
 import { AtmosphericBackground, FingerprintRidgeArt, SpatialDivider } from '@/components/brand';
@@ -49,8 +48,8 @@ export default function ProductsPage() {
                 href="/services/premium-packaged-solutions"
                 className="inline-flex items-center gap-2 h-9 px-4 rounded-full bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 transition-all"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#00857b]" />
                 <span>Packaged Solutions</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#00857b]" />
               </Link>
             </>
           }
@@ -79,14 +78,14 @@ export default function ProductsPage() {
                   {chatink.description}
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                    <div className="text-xs font-mono text-amber-700 font-semibold">PROBLEM SOLVED</div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-3 border-t border-slate-200">
+                  <div className="space-y-1">
+                    <div className="text-xs font-mono text-[#00857b] font-semibold">PROBLEM SOLVED</div>
                     <p className="text-xs text-slate-600 leading-relaxed">
                       Eliminates repetitive HR helpdesk queues for leave balances, payslips, and manager approvals.
                     </p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                  <div className="space-y-1">
                     <div className="text-xs font-mono text-[#00857b] font-semibold">INTEGRATIONS</div>
                     <p className="text-xs text-slate-600 leading-relaxed">
                       SAP SuccessFactors EC, SAP BTP, Microsoft Teams, Slack, and enterprise OAuth2 SSO.
@@ -122,8 +121,8 @@ export default function ProductsPage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 space-y-4">
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div className="lg:col-span-5 space-y-5 lg:border-l lg:border-slate-200 lg:pl-6">
+                <div className="space-y-3">
                   <div className="text-xs font-mono uppercase tracking-wider text-[#00857b] font-semibold">
                     Two-Way Conversational Flow
                   </div>
@@ -172,7 +171,7 @@ export default function ProductsPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
               <div className="lg:col-span-7 space-y-4">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 font-semibold">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/25 text-[#00857b] font-semibold">
                     <Lock className="w-3.5 h-3.5" />
                     {sapblox.badge}
                   </span>
@@ -206,7 +205,7 @@ export default function ProductsPage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div className="lg:col-span-5 lg:border-l lg:border-slate-200 lg:pl-6 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#00857b] font-semibold">
                   <Database className="w-3.5 h-3.5" />
                   <span>Master Data Verification Scope</span>

@@ -79,11 +79,11 @@ export function FingerprintRidgeArt({ containerTrigger }: { containerTrigger?: R
       className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0"
       aria-hidden="true"
     >
-      {/* Soft ambient radial spatial teal glow */}
+      {/* Subtle ambient radial spatial teal background */}
       <div
         ref={glowRef}
         suppressHydrationWarning
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] lg:w-[900px] h-[700px] lg:h-[900px] rounded-full opacity-20 pointer-events-none blur-3xl will-change-transform"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] lg:w-[900px] h-[700px] lg:h-[900px] rounded-full opacity-15 pointer-events-none will-change-transform"
         style={{
           backgroundImage: 'radial-gradient(circle, rgba(34, 169, 162, 0.25) 0%, rgba(9, 20, 38, 0.12) 50%, transparent 75%)',
         }}

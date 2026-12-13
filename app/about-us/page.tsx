@@ -18,7 +18,7 @@ export const metadata = {
 const CORE_PRINCIPLES = [
   {
     title: 'Clean Core Discipline',
-    desc: 'Zero unnecessary modifications to the ERP core. Extensions live side-by-side on SAP BTP so cloud upgrades stay seamless.',
+    desc: 'Zero unnecessary modifications to the ERP core. Extensions live side-by-side on SAP BTP so cloud upgrades run without core conflicts.',
   },
   {
     title: 'Agile Time-to-Value',
@@ -37,12 +37,12 @@ export default function AboutUsPage() {
 
       <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 space-y-10 sm:space-y-12">
         <PageIntro
-          align="center"
+          align="left"
           breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
           eyebrow="Founded in Melbourne, Australia · 2014"
           eyebrowIcon={<Building2 className="w-3.5 h-3.5 text-[#22A9A2]" />}
-          title="Engineering Precision and Real Enterprise Impact"
-          description="We are a global IT consulting partner specialising in SAP S/4HANA, SuccessFactors, CX, PeopleSoft, and BTP—founded on the principle that enterprise technology should bring tangible operational clarity."
+          title="SAP, PeopleSoft & Enterprise Cloud Engineering Since 2014"
+          description="We are a global IT consulting partner specialising in SAP S/4HANA, SuccessFactors, CX, PeopleSoft, and BTP. Enterprise technology should bring operational clarity, not maintenance debt."
         />
 
         {/* Animated Verified Company Metrics */}
@@ -63,7 +63,7 @@ export default function AboutUsPage() {
               className="border-b-0 pb-0"
             />
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Enterprise software often creates complexity and friction. At INK IT Solutions, our mission is to reverse that dynamic—delivering clean-core modular architectures that eliminate technical debt and create intuitive experiences for end customers and employees alike.
+              Enterprise software often creates complexity and friction. At INK IT Solutions, our mission is to reverse that dynamic by delivering clean-core modular architectures that eliminate technical debt for end customers and employees alike.
             </p>
             <div className="pt-2 flex flex-wrap gap-3 text-xs">
               <Link href="/services" className="font-semibold text-[#00857b] hover:underline">

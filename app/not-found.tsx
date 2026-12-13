@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Sparkles, Home, Workflow, PhoneCall } from 'lucide-react';
+import { Home, Workflow, PhoneCall } from 'lucide-react';
 
 export const metadata = {
   title: '404 - Page Not Found | Ink IT Solutions',
@@ -9,11 +9,8 @@ export const metadata = {
 export default function NotFound() {
   return (
     <div className="relative min-h-[80dvh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-20 overflow-hidden bg-[#fcfbf9] text-[#18181b]">
-      <div className="ambient-glow-teal top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-25" />
-
       <div className="relative z-10 max-w-xl mx-auto text-center space-y-6">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00a397]/10 border border-[#00a397]/20 text-[#00a397] text-xs font-mono font-semibold">
-          <Sparkles className="w-3.5 h-3.5" />
           <span>SYSTEM_STATUS: 404_NODE_NOT_FOUND</span>
         </div>
 

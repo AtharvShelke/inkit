@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ShieldCheck, Sparkles, Workflow } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Workflow } from 'lucide-react';
 import {
   AtmosphericBackground,
   Eyebrow,
@@ -82,8 +82,8 @@ export default function ServicesPage() {
                   href="/services/premium-packaged-solutions"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#22A9A2] hover:bg-[#1C8F89] text-white text-xs font-semibold shadow-xs transition-all"
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
                   <span>Explore Packaged Accelerators</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
                   href="/contact-us?mode=consultation"

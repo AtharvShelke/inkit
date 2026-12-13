@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { 
   Users, 
-  Sparkles, 
+  Cpu, 
   GraduationCap, 
   Rocket, 
   CheckCircle2, 
@@ -96,7 +96,7 @@ export default function GCCPage() {
         {/* 3. TWO GCC PILLARS / PROGRAMS — Expansive 2-Column Grid */}
         <div className="relative z-10 space-y-6">
           <div className="max-w-2xl space-y-1.5">
-            <Eyebrow variant="light" icon={<Sparkles className="w-3.5 h-3.5 text-[#22A9A2]" />}>
+            <Eyebrow variant="light" icon={<Cpu className="w-3.5 h-3.5 text-[#22A9A2]" />}>
               Flagship Programs
             </Eyebrow>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">
@@ -228,7 +228,6 @@ export default function GCCPage() {
         <div id="apply" className="relative z-10 p-5 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-xs max-w-2xl mx-auto space-y-5">
           <div className="text-center space-y-1.5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/25 text-[#00857b] text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5 text-[#22A9A2]" />
               <span>Fast-Track Selection Portal</span>
             </div>
             <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">

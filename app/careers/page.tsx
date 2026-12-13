@@ -6,7 +6,6 @@ import {
   Briefcase,
   MapPin,
   Clock,
-  Sparkles,
   Search,
   Filter,
   CheckCircle2,
@@ -274,15 +273,8 @@ export default function CareersPage() {
 
   return (
     <div className="min-h-screen bg-[#fcfbf9] text-[#18181b] font-sans selection:bg-[#22A9A2] selection:text-white pt-24 pb-20">
-      {/* Background Ambience */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-gradient-to-b from-[#22A9A2]/10 via-teal-500/5 to-transparent blur-3xl opacity-70" />
-        <div className="absolute top-[40%] -right-40 w-[600px] h-[500px] bg-teal-500/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 -left-40 w-[600px] h-[500px] bg-emerald-500/5 rounded-full blur-3xl" />
-      </div>
-
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Breadcrumbs / Category Badge */}
+        {/* Header Breadcrumbs */}
         <div className="flex items-center gap-2 mb-6">
           <Link
             href="/"
@@ -292,55 +284,38 @@ export default function CareersPage() {
           </Link>
           <span className="text-slate-400 text-xs">/</span>
           <span className="text-xs uppercase tracking-wider text-[#00857b] font-semibold">
-            Careers & Culture
+            Careers &amp; Culture
           </span>
         </div>
 
         {/* Hero Section */}
-        <div className="mb-14 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/25 text-[#00857b] text-xs font-semibold uppercase tracking-wider mb-5">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Join 300+ Enterprise Consultants Worldwide</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 max-w-4xl leading-[1.1] mb-6">
-            Shape the Future of{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00857b] via-[#22A9A2] to-emerald-600">
-              Clean Core Enterprise Cloud
-            </span>
+        <div className="mb-12 sm:mb-16 border-b border-slate-200 pb-10">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 max-w-4xl leading-[1.08] mb-5">
+            SAP S/4HANA, BTP &amp; PeopleSoft{' '}
+            <span className="text-[#00857b]">Engineering Careers</span>
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
-            At INK IT Solutions, we architect mission-critical transformations for ASX 200 and Fortune 500
-            enterprises. We engineer decoupled, high-resilience architectures on SAP S/4HANA, BTP, Joule AI,
-            and Oracle/PeopleSoft platforms across Australia, Asia-Pacific, India, and the Middle East.
+            At INK IT Solutions, we architect enterprise implementations for ASX 200 and Fortune 500
+            organisations. Work on clean-core SAP S/4HANA, BTP, Joule AI, and Oracle/PeopleSoft
+            systems across Australia, Asia-Pacific, India, and the Middle East.
           </p>
         </div>
 
-        {/* Value Proposition Grid (4 Pillars) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
-          {CAREER_BENEFITS.map((benefit, idx) => {
-            const iconsMap: Record<string, any> = {
-              Layers,
-              Globe,
-              Award,
-              Smile,
-            };
-            const Icon = iconsMap[benefit.icon] || Briefcase;
-
-            return (
-              <div
-                key={idx}
-                className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#22A9A2]/50 hover:shadow-md transition-all group"
-              >
-                <div className="w-10 h-10 rounded-xl bg-[#22A9A2]/10 border border-[#22A9A2]/25 flex items-center justify-center text-[#00857b] mb-4 group-hover:scale-105 group-hover:bg-[#22A9A2] group-hover:text-white transition-all">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <h3 className="font-bold text-slate-900 text-base mb-1.5">{benefit.title}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{benefit.description}</p>
+        {/* Value Proposition List (4 Pillars, clean numbered grid without icon boxes) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+          {CAREER_BENEFITS.map((benefit, idx) => (
+            <div
+              key={idx}
+              className="pt-4 border-t-2 border-slate-200 hover:border-[#22A9A2] transition-colors"
+            >
+              <div className="text-xs font-mono font-semibold text-[#00857b] mb-2">
+                0{idx + 1}
               </div>
-            );
-          })}
+              <h3 className="font-bold text-slate-900 text-base mb-1.5">{benefit.title}</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">{benefit.description}</p>
+            </div>
+          ))}
         </div>
 
         {/* Section Heading & Filter Bar */}

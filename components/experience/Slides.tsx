@@ -2791,7 +2791,6 @@ export function Slides({ initialData }: { initialData?: HomepagePayload }) {
           <div className="lg:col-span-5 flex flex-col justify-between space-y-2.5 p-3.5 sm:p-4 rounded-2xl border border-white/10 linear-surface-elevated">
             <div className="space-y-1.5">
               <div className="chapter-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full linear-pill border-[#22A9A2]/30 text-[#65DCD0] text-[11px] font-semibold tracking-[0.14em] uppercase">
-                <Sparkles className="w-3.5 h-3.5 text-[#54F0E4]" />
                 <span>Verified Enterprise Proof</span>
               </div>
               <SplitTitle text="The Inside Scoop" size="display-l" />

@@ -34,9 +34,9 @@ export const productsData: ProductItem[] = [
     description: 'SAP’s partner profile lists ChatInk as a two-way conversational AI app for SAP SuccessFactors.',
     heroMetrics: [
       { value: '1 in 3', label: 'Candidates Respond Within 60 Seconds' },
-      { value: '45%', label: 'Reduction in Interview No-Shows' },
-      { value: '3.8x', label: 'Faster Time-to-Hire Velocity' },
-      { value: '100%', label: 'Bi-Directional SuccessFactors Sync' },
+      { value: '2-Way', label: 'Bi-Directional SuccessFactors Sync' },
+      { value: 'SAP BTP', label: 'Side-by-Side Clean Core Extension' },
+      { value: 'SAP Store', label: 'Verified Partner Solution' },
     ],
     keyPillars: [
       {
@@ -103,8 +103,8 @@ export const productsData: ProductItem[] = [
     description: 'SAPBlox provides a plug-and-play connector between SAP S/4HANA, SAP BTP, and enterprise blockchain ledgers (Hyperledger, Ethereum Enterprise), providing an immutable single source of truth without requiring massive custom infrastructure investment.',
     heroMetrics: [
       { value: 'Zero', label: 'Capital Infrastructure Investment Required' },
-      { value: '100%', label: 'Immutable Audit Trail Verification' },
-      { value: '4 Weeks', label: 'Standard Implementation Turnaround' },
+      { value: 'Immutable', label: 'Audit Trail Verification' },
+      { value: 'SAP BTP', label: 'Side-by-Side ERP Connector' },
       { value: 'Multi-ERP', label: 'Disparate System Synchronization' },
     ],
     keyPillars: [

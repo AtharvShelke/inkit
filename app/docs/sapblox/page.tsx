@@ -144,7 +144,7 @@ export default function SapBloxOverviewPage() {
             </div>
             <h3 className="text-sm font-bold text-[var(--docs-text)]">Zero Core Modification</h3>
             <p className="text-xs text-[var(--docs-text-secondary)] leading-relaxed">
-              Built as an SAP BTP side-by-side extension. Operates seamlessly on SAP S/4HANA Cloud, On-Premise, and SAP ECC 6.0 without touching the standard ERP schema.
+              Built as an SAP BTP side-by-side extension. Operates on SAP S/4HANA Cloud, On-Premise, and SAP ECC 6.0 without touching the standard ERP schema.
             </p>
           </div>
         </div>

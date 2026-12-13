@@ -61,7 +61,7 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
 
       <div className="relative z-10 flex items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#00857b] font-semibold">
-          <Sparkles className="w-3.5 h-3.5 text-[#22A9A2]" />
+          <Layers className="w-3.5 h-3.5 text-[#22A9A2]" />
           <span>ARCHITECTURE SNAPSHOT</span>
         </span>
         <span className="font-mono text-xs text-slate-500" data-numeric="true">
@@ -182,16 +182,15 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {product.keyPillars.map((pillar) => {
-              const Icon = PILLAR_ICONS[pillar.icon] ?? Layers;
+            {product.keyPillars.map((pillar, idx) => {
               return (
                 <article
                   key={pillar.title}
-                  className="rounded-2xl bg-white border border-slate-200 shadow-xs p-6 flex flex-col justify-between gap-5 hover:border-[#22A9A2]/50 transition-colors"
+                  className="rounded-xl bg-white border border-slate-200 p-6 flex flex-col justify-between gap-5 hover:border-[#22A9A2]/50 transition-colors"
                 >
-                  <div className="space-y-3">
-                    <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#22A9A2]/10 border border-[#22A9A2]/25 text-[#00857b]">
-                      <Icon className="w-5 h-5" />
+                  <div className="space-y-2.5">
+                    <div className="text-xs font-mono font-semibold text-[#00857b]">
+                      0{idx + 1}
                     </div>
                     <h3 className="font-display text-lg font-bold text-slate-900 tracking-tight">
                       {pillar.title}

@@ -162,8 +162,8 @@ export function Footer() {
             />
 
             <p className={`${isLight ? 'text-slate-600' : 'text-slate-300'} text-sm sm:text-base leading-relaxed max-w-2xl mb-8 font-sans font-normal`}>
-              We are a global IT consulting company that specialises in cutting-edge cloud and
-              enterprise applications with a primary focus on SAP solutions.
+              We are a global IT consulting company specialising in cloud and
+              enterprise applications, with a primary focus on SAP solutions.
             </p>
 
             <Link
