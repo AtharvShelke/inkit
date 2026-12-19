@@ -6,9 +6,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
-import { Menu, X, ArrowRight, ArrowUpRight, ChevronDown, Search, ChevronRight } from 'lucide-react';
+import { Menu, X, ArrowRight, ArrowUpRight, Search, ChevronRight } from 'lucide-react';
 import { openCommandPalette } from '../CommandPalette';
-import { MOTION, getReducedMotion } from '@/lib/motion';
+import { getReducedMotion } from '@/lib/motion';
 
 interface NavSubItem {
   label: string;
@@ -76,12 +76,40 @@ const NAV_ITEMS: NavItem[] = [
 export function Header() {
   const pathname = usePathname() || '/';
   const hideChrome = pathname.startsWith('/admin') || pathname.startsWith('/docs');
-  const isLight = true;
+  const isHome = pathname === '/';
+  const [navTheme, setNavTheme] = useState<'dark' | 'light'>(isHome ? 'dark' : 'light');
+  const isLight = !isHome || navTheme === 'light';
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
+  const closeTimeoutRef = useRef<number | null>(null);
   const navRef = useRef<HTMLElement>(null);
+
+  const openMenu = (label: string) => {
+    if (closeTimeoutRef.current) {
+      window.clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setActiveDropdown(label);
+  };
+
+  const scheduleCloseMenu = () => {
+    if (closeTimeoutRef.current) {
+      window.clearTimeout(closeTimeoutRef.current);
+    }
+    closeTimeoutRef.current = window.setTimeout(() => {
+      setActiveDropdown(null);
+      closeTimeoutRef.current = null;
+    }, 150);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (closeTimeoutRef.current) {
+        window.clearTimeout(closeTimeoutRef.current);
+      }
+    };
+  }, []);
   const mounted = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -119,17 +147,34 @@ export function Header() {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const hamburgerBtnRef = useRef<HTMLButtonElement>(null);
 
-  // Track scroll position to handle condensed state (>80px or past Ch1)
+  // Track scroll position to handle condensed state and dark-to-light inversion on `/`
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY || document.documentElement.scrollTop;
-      setIsCondensed(scrollY > 80);
+      setIsCondensed(scrollY > 40);
+
+      if (!isHome) {
+        setNavTheme('light');
+        return;
+      }
+
+      const handoff = document.getElementById('handoff-sheet');
+      if (handoff) {
+        const top = handoff.getBoundingClientRect().top;
+        setNavTheme(top <= 84 ? 'light' : 'dark');
+      } else {
+        setNavTheme(scrollY > window.innerHeight * 0.72 ? 'light' : 'dark');
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, [isHome]);
 
   // Magnetic hover pull for Contact pill
   const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -214,342 +259,307 @@ export function Header() {
 
   return (
     <>
-      {/* Header Scrim: subtle gradient 0->80px with masked backdrop blur */}
-      <div
-        className="header-scrim pointer-events-none fixed top-0 left-0 right-0 h-[80px] z-35"
-        style={{
-          background: isLight
-            ? 'linear-gradient(to bottom, rgba(252, 251, 249, 0.85) 0%, rgba(252, 251, 249, 0) 100%)'
-            : 'linear-gradient(to bottom, rgba(5, 11, 23, 0.72) 0%, rgba(5, 11, 23, 0) 100%)',
-          backdropFilter: isCondensed ? 'blur(16px)' : 'blur(8px)',
-          WebkitMaskImage: 'linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0))',
-          maskImage: 'linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0))',
-        }}
-        aria-hidden="true"
-      />
+      {/* Subtle top edge scrim only on dark transparent hero */}
+      {!isLight && (
+        <div
+          className="header-scrim pointer-events-none fixed top-0 left-0 right-0 h-[72px] z-35 transition-opacity duration-300"
+          style={{
+            background:
+              'linear-gradient(to bottom, rgba(4, 11, 18, 0.56) 0%, rgba(4, 11, 18, 0) 100%)',
+            opacity: isCondensed ? 0 : 1,
+          }}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Soft page backdrop blur when full-width dropdown sheet is open */}
+      <AnimatePresence>
+        {activeDropdown && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22, ease: [0.28, 0.11, 0.32, 1] }}
+            onClick={() => setActiveDropdown(null)}
+            className="hidden xl:block fixed inset-0 z-30 backdrop-blur-[12px] bg-black/15 pointer-events-auto"
+            aria-hidden="true"
+          />
+        )}
+      </AnimatePresence>
 
       <header
-        className={`enterprise-header site-header main-header fixed top-0 left-0 right-0 z-40 w-full h-[64px] flex items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-10 pointer-events-auto transition-all duration-300 ease-out ${
+        data-nav-theme={isLight ? 'light' : 'dark'}
+        data-condensed={isCondensed ? 'true' : 'false'}
+        data-open={activeDropdown ? 'true' : 'false'}
+        onMouseLeave={scheduleCloseMenu}
+        className={`enterprise-header apple-header site-header main-header fixed top-0 left-0 right-0 z-40 w-full h-[48px] flex items-center justify-center pointer-events-auto transition-colors duration-300 ${
           isLight
-            ? 'bg-[#fcfbf9]/90 backdrop-blur-2xl backdrop-saturate-150 border-b border-slate-200/80 shadow-[0_4px_20px_rgba(15,23,42,0.04)]'
-            : isCondensed
-              ? 'bg-[#050B17]/80 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_8px_32px_rgba(0,0,0,0.36)]'
-              : 'bg-transparent border-b border-transparent'
+            ? 'bg-[rgba(251,251,253,0.82)] border-b border-[rgba(0,0,0,0.08)]'
+            : activeDropdown || isCondensed
+              ? 'bg-[rgba(8,14,20,0.78)] border-b border-[rgba(255,255,255,0.1)]'
+              : 'bg-[rgba(4,11,18,0.28)] border-b border-transparent'
         }`}
       >
-        {/* Left: Official Ink IT Logo */}
-        <Link
-          href="/"
-          className={`flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] focus-visible:ring-offset-2 rounded-lg p-1 -m-1 transition-opacity duration-200 opacity-95 hover:opacity-100 ${
-            isLight ? 'focus-visible:ring-offset-[#fcfbf9]' : 'focus-visible:ring-offset-[#050B17]'
-          }`}
-          aria-label="Ink IT Solutions Homepage"
-        >
-          <Image
-            src={isLight ? '/brand/logo.svg' : '/brand/logo-white.svg'}
-            alt="Ink IT Solutions"
-            width={140}
-            height={32}
-            priority
-            unoptimized
-            className="w-auto h-7 sm:h-7.5 object-contain transition-transform duration-200 group-hover:scale-[1.01]"
-          />
-        </Link>
-
-        {/* Centre Nav (Desktop >=1024px: Sleek Floating Glass Capsule Dock with Dropdowns matching V2 IA) */}
-        <nav
-          ref={navRef}
-          aria-label="Main Navigation"
-          onMouseLeave={() => setHoveredNav(null)}
-          className={`hidden xl:flex items-center gap-0.5 xl:gap-1 p-1 rounded-full backdrop-blur-xl transition-all duration-300 ${
-            isLight
-              ? 'bg-slate-900/[0.04] hover:bg-slate-900/[0.06] border border-slate-900/[0.08] shadow-[0_2px_10px_rgba(15,23,42,0.04)]'
-              : 'bg-white/[0.035] hover:bg-white/[0.05] border border-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_2px_10px_rgba(0,0,0,0.25)]'
-          }`}
-        >
-          {NAV_ITEMS.map((item) => {
-            const isHighlighted =
-              hoveredNav === item.label || activeDropdown === item.label;
-
-            if (item.href) {
-              const active =
-                pathname === item.href || pathname.startsWith(`${item.href}/`);
-              return (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onMouseEnter={() => setHoveredNav(item.label)}
-                  className={`relative px-3.5 py-1.5 rounded-full text-[13px] font-medium tracking-tight transition-colors duration-200 flex items-center ${
-                    isLight
-                      ? active || isHighlighted
-                        ? 'text-slate-900'
-                        : 'text-slate-600 hover:text-slate-900'
-                      : active || isHighlighted
-                        ? 'text-white'
-                        : 'text-white/75 hover:text-white'
-                  }`}
-                >
-                  {(isHighlighted || (active && !hoveredNav && !activeDropdown)) && (
-                    <motion.span
-                      layoutId="inkit-nav-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className={`pointer-events-none absolute inset-0 -z-10 rounded-full ${
-                        isLight
-                          ? 'border border-slate-900/[0.08] bg-white shadow-xs'
-                          : 'border border-white/[0.12] bg-white/[0.10] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]'
-                      }`}
-                    />
-                  )}
-                  <span>{item.label}</span>
-                </Link>
-              );
-            }
-
-            const isOpen = activeDropdown === item.label;
-            const isOfferings = item.label === 'Services';
-            const hasActiveSub = item.items?.some(
-              (sub) => pathname === sub.href || pathname.startsWith(`${sub.href}/`)
-            );
-
-            return (
-              <div
-                key={item.label}
-                className="relative"
-                onMouseEnter={() => {
-                  setHoveredNav(item.label);
-                }}
-                onMouseLeave={() => {
-                  if (!navRef.current?.contains(document.activeElement)) setActiveDropdown(null);
-                }}
-              >
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() =>
-                    setActiveDropdown((prev) =>
-                      prev === item.label ? null : item.label
-                    )
-                  }
-                  className={`relative inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[13px] font-medium tracking-tight transition-colors duration-200 cursor-pointer ${
-                    isLight
-                      ? isOpen || isHighlighted || hasActiveSub
-                        ? 'text-slate-900'
-                        : 'text-slate-600 hover:text-slate-900'
-                      : isOpen || isHighlighted || hasActiveSub
-                        ? 'text-white'
-                        : 'text-white/75 hover:text-white'
-                  }`}
-                >
-                  {(isHighlighted || (hasActiveSub && !hoveredNav && !activeDropdown)) && (
-                    <motion.span
-                      layoutId="inkit-nav-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className={`pointer-events-none absolute inset-0 -z-10 rounded-full ${
-                        isLight
-                          ? 'border border-slate-900/[0.08] bg-white shadow-xs'
-                          : 'border border-white/[0.12] bg-white/[0.10] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]'
-                      }`}
-                    />
-                  )}
-                  <span>{item.label}</span>
-                  <ChevronDown
-                    className={`h-3 w-3 text-slate-400 transition-transform duration-200 ${
-                      isOpen ? (isLight ? 'rotate-180 text-[#00857b]' : 'rotate-180 text-[#54F0E4]') : ''
-                    }`}
-                  />
-                </button>
-
-                <AnimatePresence>
-                  {isOpen && item.items && (
-                    <motion.div
-                      initial={
-                        reducedMotion
-                          ? false
-                          : { opacity: 0, y: 6, scale: 0.98 }
-                      }
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={
-                        reducedMotion
-                          ? undefined
-                          : { opacity: 0, y: 4, scale: 0.98 }
-                      }
-                      transition={{ duration: 0.18, ease: MOTION.easings.smooth }}
-                      className={`absolute left-0 top-full pt-2.5 z-50 ${
-                        isOfferings ? 'w-[650px] enterprise-mega-menu' : 'w-64'
-                      }`}
-                    >
-                      <div
-                        className={`relative overflow-hidden rounded-2xl p-2 backdrop-blur-2xl ${
-                          isLight
-                            ? 'border border-slate-200 bg-white/95 shadow-[0_20px_48px_-12px_rgba(15,23,42,0.14)]'
-                            : 'border border-white/[0.12] bg-[#07101E]/95 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.14)]'
-                        }`}
-                      >
-                        <div
-                          aria-hidden="true"
-                          className={`pointer-events-none absolute inset-x-5 top-0 h-[1px] bg-gradient-to-r from-transparent to-transparent ${
-                            isLight ? 'via-[#22A9A2]/40' : 'via-[#54F0E4]/40'
-                          }`}
-                        />
-                        <div
-                          className={
-                            isOfferings
-                              ? 'grid grid-cols-2 gap-1'
-                              : 'flex flex-col gap-0.5'
-                          }
-                        >
-                          {item.items.map((sub) => {
-                            const subActive = pathname === sub.href;
-                            return (
-                              <Link
-                                key={sub.label}
-                                href={sub.href}
-                                onClick={() => setActiveDropdown(null)}
-                                className={`group flex items-center justify-between rounded-xl px-3 py-2 text-[12.5px] tracking-tight transition-all duration-150 ${
-                                  isLight
-                                    ? subActive
-                                      ? 'bg-[#22A9A2]/10 font-medium text-[#00857b]'
-                                      : 'text-slate-700 hover:bg-slate-100/80 hover:text-slate-900'
-                                    : subActive
-                                      ? 'bg-white/[0.1] font-medium text-white'
-                                      : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
-                                }`}
-                              >
-                                <span>{sub.label}</span>
-                                <ArrowUpRight
-                                  className={`h-3 w-3 shrink-0 opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-90 ${
-                                    isLight ? 'text-[#00857b]' : 'text-[#54F0E4]'
-                                  }`}
-                                />
-                              </Link>
-                            );
-                          })}
-                        </div>
-
-                        {isOfferings && (
-                          <div
-                            className={`mt-2 pt-1.5 flex items-center justify-between gap-2 border-t ${
-                              isLight ? 'border-slate-200/80' : 'border-white/[0.08]'
-                            }`}
-                          >
-                            <Link
-                              href="/services"
-                              onClick={() => setActiveDropdown(null)}
-                              className={`group flex-1 flex items-center justify-between rounded-xl px-3 py-2 text-[12px] font-medium tracking-tight transition-all duration-150 ${
-                                isLight
-                                  ? pathname === '/services'
-                                    ? 'bg-[#22A9A2]/15 text-[#00857b]'
-                                    : 'text-[#00857b] hover:bg-[#22A9A2]/10 hover:text-[#006e65]'
-                                  : 'text-[#65DCD0] hover:bg-[#22A9A2]/10 hover:text-white'
-                              }`}
-                            >
-                              <span>Explore more services</span>
-                              <ArrowUpRight className="h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                            </Link>
-                          </div>
-                        )}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
-        </nav>
-
-        {/* Right Side: SAP Gold Badge + Spotlight Search (⌘K) + Apple-grade Contact CTA */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* SAP Gold Partner badge */}
-          <a
-            href="https://partnerfinder.sap.com/profile/0001722919"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="SAP Gold Partner Profile (opens in new tab)"
-            className={`hidden xl:flex items-center gap-2 px-2.5 py-1 rounded-full transition-all duration-200 group border ${
-              isLight
-                ? 'bg-slate-900/[0.03] hover:bg-slate-900/[0.06] border-slate-900/[0.08] hover:border-slate-900/15'
-                : 'bg-white/[0.03] hover:bg-white/[0.06] border-white/[0.08] hover:border-white/15'
-            }`}
+        <div className="w-full max-w-[1160px] h-full px-5 sm:px-6 flex items-center justify-between gap-6">
+          {/* Left: Brand Logo */}
+          <Link
+            href="/"
+            className="flex items-center shrink-0 opacity-90 hover:opacity-100 transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-sm"
+            aria-label="Ink IT Solutions Homepage"
           >
             <Image
-              src="/brand/sap-gold-logo.png"
-              alt="SAP Gold Partner"
-              width={56}
-              height={22}
-              className="h-4 w-auto object-contain brightness-105 group-hover:scale-105 transition-transform duration-200"
+              src={isLight ? '/brand/logo.svg' : '/brand/logo-white.svg'}
+              alt="Ink IT Solutions"
+              width={118}
+              height={24}
+              priority
+              unoptimized
+              className="w-auto h-[22px] object-contain"
             />
-            <span
-              className={`text-[11px] font-medium tracking-tight hidden 2xl:inline ${
-                isLight
-                  ? 'text-amber-700 group-hover:text-amber-900'
-                  : 'text-amber-200/80 group-hover:text-amber-100'
-              }`}
-            >
-              Gold Partner
-            </span>
-          </a>
-
-          {/* Search Trigger (⌘K Spotlight) */}
-          <button
-            onClick={openCommandPalette}
-            className={`flex items-center gap-2 h-8 px-3 rounded-full transition-all duration-200 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] border ${
-              isLight
-                ? 'bg-slate-900/[0.04] hover:bg-slate-900/[0.08] border-slate-900/[0.08] hover:border-slate-900/15 text-slate-600 hover:text-slate-900'
-                : 'bg-white/[0.035] hover:bg-white/[0.07] border-white/[0.08] hover:border-white/15 text-white/70 hover:text-white'
-            }`}
-            aria-label="Open command palette (Ctrl+K)"
-            title="Search (⌘K / Ctrl+K)"
-          >
-            <Search
-              className={`w-3.5 h-3.5 transition-colors ${
-                isLight ? 'text-slate-500 group-hover:text-slate-800' : 'text-white/50 group-hover:text-white/80'
-              }`}
-            />
-            <span
-              className={`text-[12px] font-medium hidden md:inline ${
-                isLight ? 'text-slate-600 group-hover:text-slate-900' : 'text-white/60 group-hover:text-white/90'
-              }`}
-            >
-              Search
-            </span>
-            <kbd
-              className={`hidden sm:inline-flex items-center text-[10px] px-1.5 py-0.5 rounded font-mono border ${
-                isLight
-                  ? 'bg-white text-slate-500 border-slate-200 group-hover:text-slate-700'
-                  : 'bg-white/[0.07] text-white/50 border-white/[0.08] group-hover:text-white/75'
-              }`}
-            >
-              ⌘K
-            </kbd>
-          </button>
-
-          {/* Apple-grade Precision Contact CTA */}
-          <Link
-            ref={contactBtnRef}
-            href="/contact-us?mode=consultation"
-            data-cursor="EXPLORE"
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            className="magnetic-cta hidden sm:inline-flex items-center gap-1.5 h-8 px-4 sm:px-4.5 rounded-full bg-gradient-to-b from-[#22A9A2] to-[#1C8D87] hover:from-[#27BCB4] hover:to-[#209B95] text-white text-[12px] font-medium tracking-normal border border-[#42D9CC]/35 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28),0_1px_3px_rgba(0,0,0,0.2)] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.38),0_2px_8px_rgba(0,0,0,0.25)] active:scale-[0.97] transition-all duration-150 cursor-pointer group"
-          >
-            <span>Start a Conversation</span>
-            <ArrowRight className="w-3.5 h-3.5 text-white/80 group-hover:text-white group-hover:translate-x-0.5 transition-all duration-150" />
           </Link>
 
-          {/* Mobile Hamburger Button (<1024px) */}
-          <button
-            ref={hamburgerBtnRef}
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className={`xl:hidden w-8.5 h-8.5 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-full border transition-colors ${
-              isLight
-                ? 'text-slate-700 hover:text-slate-900 bg-slate-900/[0.04] hover:bg-slate-900/[0.08] border-slate-900/[0.08]'
-                : 'text-white/85 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border-white/[0.08]'
-            }`}
-            aria-label={mobileOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
-            aria-expanded={mobileOpen}
+          {/* Center: Serene Apple-style single-row links (NO pill container) */}
+          <nav
+            ref={navRef}
+            aria-label="Main Navigation"
+            className="hidden xl:flex items-center justify-center gap-7"
           >
-            {mobileOpen ? <X className="w-4.5 h-4.5" /> : <Menu className="w-4.5 h-4.5" />}
-          </button>
+            {NAV_ITEMS.map((item) => {
+              if (item.href) {
+                const active =
+                  pathname === item.href || pathname.startsWith(`${item.href}/`);
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onMouseEnter={() => {
+                      if (closeTimeoutRef.current) {
+                        window.clearTimeout(closeTimeoutRef.current);
+                        closeTimeoutRef.current = null;
+                      }
+                      setActiveDropdown(null);
+                    }}
+                    className={`text-[12px] leading-none tracking-[-0.01em] whitespace-nowrap transition-opacity duration-200 py-2 ${
+                      isLight
+                        ? active
+                          ? 'text-[#1d1d1f] font-medium opacity-100'
+                          : 'text-[#1d1d1f] font-normal opacity-75 hover:opacity-100'
+                        : active
+                          ? 'text-white font-medium opacity-100'
+                          : 'text-[#f5f5f7] font-normal opacity-78 hover:opacity-100'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              }
+
+              const isOpen = activeDropdown === item.label;
+              const isOfferings = item.label === 'Services';
+              const hasActiveSub = item.items?.some(
+                (sub) => pathname === sub.href || pathname.startsWith(`${sub.href}/`)
+              );
+
+              return (
+                <div
+                  key={item.label}
+                  className="h-full flex items-center"
+                  onMouseEnter={() => openMenu(item.label)}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() =>
+                      setActiveDropdown((prev) =>
+                        prev === item.label ? null : item.label
+                      )
+                    }
+                    className={`inline-flex items-center gap-1 text-[12px] leading-none tracking-[-0.01em] whitespace-nowrap cursor-pointer transition-opacity duration-200 py-2 ${
+                      isLight
+                        ? isOpen || hasActiveSub
+                          ? 'text-[#1d1d1f] font-medium opacity-100'
+                          : 'text-[#1d1d1f] font-normal opacity-75 hover:opacity-100'
+                        : isOpen || hasActiveSub
+                          ? 'text-white font-medium opacity-100'
+                          : 'text-[#f5f5f7] font-normal opacity-78 hover:opacity-100'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                  </button>
+
+                  {/* Full-width Apple-style dropdown curtain */}
+                  <AnimatePresence>
+                    {isOpen && item.items && (
+                      <motion.div
+                        initial={reducedMotion ? false : { opacity: 0, y: -8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
+                        transition={{ duration: 0.24, ease: [0.28, 0.11, 0.32, 1] }}
+                        onMouseEnter={() => openMenu(item.label)}
+                        onMouseLeave={scheduleCloseMenu}
+                        className={`apple-curtain fixed left-0 right-0 top-[48px] z-50 border-b ${
+                          isLight
+                            ? 'bg-[#fbfbfd]/95 border-[rgba(0,0,0,0.08)] text-[#1d1d1f]'
+                            : 'bg-[#0b1117]/95 border-[rgba(255,255,255,0.1)] text-[#f5f5f7]'
+                        }`}
+                      >
+                        <div className="w-full max-w-[1160px] mx-auto px-6 py-9 grid grid-cols-12 gap-8">
+                          <div className="col-span-7">
+                            <span
+                              className={`block text-[11px] font-medium tracking-[0.02em] mb-4 ${
+                                isLight ? 'text-[#6e6e73]' : 'text-[#86868b]'
+                              }`}
+                            >
+                              Explore {item.label}
+                            </span>
+                            <div
+                              className={
+                                isOfferings
+                                  ? 'grid grid-cols-2 gap-x-8 gap-y-2.5'
+                                  : 'flex flex-col gap-2.5'
+                              }
+                            >
+                              {item.items.map((sub, subIdx) => {
+                                const subActive = pathname === sub.href;
+                                return (
+                                  <motion.div
+                                    key={sub.label}
+                                    initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{
+                                      duration: 0.24,
+                                      delay: reducedMotion ? 0 : subIdx * 0.02,
+                                      ease: [0.28, 0.11, 0.32, 1],
+                                    }}
+                                  >
+                                    <Link
+                                      href={sub.href}
+                                      onClick={() => setActiveDropdown(null)}
+                                      className={`group inline-flex items-center gap-1.5 tracking-[-0.02em] transition-opacity duration-150 ${
+                                        isOfferings ? 'text-[17px] font-semibold leading-snug' : 'text-[22px] font-semibold leading-tight'
+                                      } ${
+                                        isLight
+                                          ? subActive
+                                            ? 'text-[#08766e]'
+                                            : 'text-[#1d1d1f] hover:opacity-65'
+                                          : subActive
+                                            ? 'text-[#65dcd0]'
+                                            : 'text-[#f5f5f7] hover:opacity-70'
+                                      }`}
+                                    >
+                                      <span>{sub.label}</span>
+                                    </Link>
+                                  </motion.div>
+                                );
+                              })}
+                            </div>
+                          </div>
+
+                          <div
+                            className={`col-span-5 pl-8 border-l flex flex-col justify-between ${
+                              isLight ? 'border-[rgba(0,0,0,0.08)]' : 'border-[rgba(255,255,255,0.1)]'
+                            }`}
+                          >
+                            <div>
+                              <span
+                                className={`block text-[11px] font-medium tracking-[0.02em] mb-3 ${
+                                  isLight ? 'text-[#6e6e73]' : 'text-[#86868b]'
+                                }`}
+                              >
+                                Quick Links
+                              </span>
+                              <div className="flex flex-col gap-2">
+                                <Link
+                                  href="/services"
+                                  onClick={() => setActiveDropdown(null)}
+                                  className={`text-[13px] font-medium hover:underline underline-offset-4 ${
+                                    isLight ? 'text-[#1d1d1f]' : 'text-[#f5f5f7]'
+                                  }`}
+                                >
+                                  All enterprise services
+                                </Link>
+                                <Link
+                                  href="/case-study"
+                                  onClick={() => setActiveDropdown(null)}
+                                  className={`text-[13px] font-medium hover:underline underline-offset-4 ${
+                                    isLight ? 'text-[#1d1d1f]' : 'text-[#f5f5f7]'
+                                  }`}
+                                >
+                                  Client case studies
+                                </Link>
+                                <Link
+                                  href="/contact-us?mode=consultation"
+                                  onClick={() => setActiveDropdown(null)}
+                                  className={`text-[13px] font-medium hover:underline underline-offset-4 ${
+                                    isLight ? 'text-[#08766e]' : 'text-[#65dcd0]'
+                                  }`}
+                                >
+                                  Talk to an architect
+                                </Link>
+                              </div>
+                            </div>
+
+                            <p
+                              className={`text-[12px] leading-relaxed max-w-[34ch] mt-6 ${
+                                isLight ? 'text-[#6e6e73]' : 'text-[#86868b]'
+                              }`}
+                            >
+                              SAP Gold &amp; Oracle Enterprise Partner helping organisations build resilient clean-core systems since 2014.
+                            </p>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </nav>
+
+          {/* Right: Bare Apple-style Search Icon + Quiet Compact Contact Link */}
+          <div className="flex items-center gap-4 shrink-0">
+            <button
+              onClick={openCommandPalette}
+              className={`inline-flex items-center justify-center w-7 h-7 cursor-pointer transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-full ${
+                isLight
+                  ? 'text-[#1d1d1f] opacity-75 hover:opacity-100'
+                  : 'text-[#f5f5f7] opacity-78 hover:opacity-100'
+              }`}
+              aria-label="Search (⌘K / Ctrl+K)"
+              title="Search (⌘K)"
+            >
+              <Search className="w-[14px] h-[14px] stroke-[1.75]" />
+            </button>
+
+            <Link
+              ref={contactBtnRef}
+              href="/contact-us?mode=consultation"
+              onMouseMove={handleMouseMove}
+              onMouseLeave={handleMouseLeave}
+              className={`apple-cta hidden sm:inline-flex items-center h-[26px] px-3.5 rounded-full text-[11.5px] font-medium leading-none tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                isLight
+                  ? 'bg-[#1d1d1f] text-white hover:bg-[#08766e]'
+                  : 'bg-[#f5f5f7] text-[#1d1d1f] hover:bg-white'
+              }`}
+            >
+              Contact
+            </Link>
+
+            {/* Mobile Hamburger Button (<1280px) */}
+            <button
+              ref={hamburgerBtnRef}
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className={`xl:hidden w-8 h-8 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-full transition-opacity ${
+                isLight
+                  ? 'text-[#1d1d1f] opacity-80 hover:opacity-100'
+                  : 'text-[#f5f5f7] opacity-85 hover:opacity-100'
+              }`}
+              aria-label={mobileOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X className="w-[18px] h-[18px] stroke-[1.75]" /> : <Menu className="w-[18px] h-[18px] stroke-[1.75]" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Drawer (Apple iOS Modal Sheet Style, WCAG 2.2 AA Focus Trap, Portaled to document.body) */}

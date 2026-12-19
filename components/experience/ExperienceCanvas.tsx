@@ -95,6 +95,22 @@ function DynamicLights() {
   );
 }
 
+function SceneReadyBeacon() {
+  const framesRef = useRef(0);
+  const firedRef = useRef(false);
+
+  useFrame(() => {
+    if (firedRef.current) return;
+    framesRef.current += 1;
+    if (framesRef.current >= 2) {
+      firedRef.current = true;
+      window.dispatchEvent(new CustomEvent('inkit-planet-ready'));
+    }
+  });
+
+  return null;
+}
+
 export function ExperienceCanvas({ active = true }: { active?: boolean }) {
   const [dpr, setDpr] = useState<number>(() => {
     if (typeof window === 'undefined') return 1;
@@ -175,6 +191,7 @@ export function ExperienceCanvas({ active = true }: { active?: boolean }) {
       <DynamicLights />
 
       {/* Scene Components */}
+      <SceneReadyBeacon />
       <SpaceController />
       <DeepSpace />
       <SceneRoot />

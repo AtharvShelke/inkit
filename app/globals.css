@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./executive-home.css";
 
 :root {
   /* Deep Space v5.4 Palette Tokens (PROMPT.md §1) */
@@ -176,15 +177,18 @@ html {
   background-color: #050B17;
   color: #F4F7FA;
   color-scheme: dark;
-  max-width: 100vw;
+  width: 100%;
+  max-width: 100%;
   overflow-x: clip;
+  scrollbar-gutter: auto;
 }
 
 body {
   background-color: var(--background, #050B17);
   color: var(--foreground, #F4F7FA);
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  max-width: 100vw;
+  width: 100%;
+  max-width: 100%;
   overflow-x: clip;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -1403,8 +1407,8 @@ html[data-chrome="ready"] .custom-cursor {
   --enterprise-heading: clamp(2rem, 4.1vw, 3.8rem);
   --enterprise-radius: 5px;
 }
-html { scroll-padding-top: 88px; scrollbar-width: auto; }
-html::-webkit-scrollbar, body::-webkit-scrollbar { display: initial; width: initial; height: initial; }
+html { scroll-padding-top: 88px; scrollbar-width: none; -ms-overflow-style: none; scrollbar-gutter: auto; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none; width: 0; height: 0; background: transparent; }
 html[data-theme="light"] {
   --background: var(--enterprise-paper);
   --foreground: var(--enterprise-ink);

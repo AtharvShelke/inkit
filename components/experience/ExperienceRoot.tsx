@@ -52,7 +52,7 @@ function HeroScene() {
   }, [supported, visible]);
 
   return (
-    <div ref={ref} className="enterprise-webgl">
+    <div ref={ref} className="exec-hero__webgl enterprise-webgl">
       {supported && <ExperienceCanvas active={visible} />}
       {supported && visible && <SatelliteProxies onSelect={(id) => window.dispatchEvent(new CustomEvent('inkit-select-capability', { detail: id }))} />}
     </div>

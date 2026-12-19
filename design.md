@@ -1,41 +1,122 @@
-# INK IT Solutions — Enterprise design specification
+# INK IT Solutions — Design Specification ("Dark Entry, Light Executive")
 
-## Positioning and narrative
-INK connects enterprise applications, people, processes and intelligence. The visual identity is architectural, confident and approachable. The official teal fingerprint is the signature: connected concentric paths, precise intersections and a distinctive sense of depth. The home narrative moves from identity to trust, capabilities, innovation, industries, outcomes, global delivery and conversation.
+## 1. Purpose & The 30-Second Executive Test
 
-## Audit and strategy
-The existing App Router integrates a PostgreSQL/Prisma CMS with live-content JSON fallbacks. The homepage uses a 12.4-screen fixed stage; its fingerprint planet, service satellites and camera system are valuable brand assets. The fixed text chapters and loader delay content discovery, while dark surfaces, small text, repeated glass capsules, nested cards and varied accent hues dilute the identity. Retain the engine, move reading and discovery into the document flow, and limit expensive rendering to the cinematic environment. Inner routes already contain service search, industry selection, article filtering, product exploration, forms and authentic imagery; preserve these interactions and restructure their presentation. Docs are reading-first; admin and API routes remain operational with existing data, auth, RBAC and integrations.
+Ink IT Solutions (`inkitsolutions.com.au`) is a Melbourne-headquartered SAP and Oracle enterprise consultancy founded in 2014. Every design, copy, and motion decision must pass the board-level buyer test:
 
-## Tokens and typography
-- Brand teal: #22A9A2. Accessible action teal: #08766E. Ink: #102323. Paper: #F7F8F5. White: #FFFFFF. Secondary: #455753. Rule: #D7DEDA. Cinematic: #071413 with white and pale teal content. The existing deep-space tokens remain scoped to 3D and product scenes.
-- Space Grotesk display with IBM Plex Sans body. Use 400–700 for display and body; JetBrains Mono is reserved for technical values. Hero: clamp(3rem, 7vw, 7rem); page title: clamp(2.5rem, 5vw, 5rem); section title: clamp(2rem, 4vw, 3.6rem); body 16–20px; labels 12–14px. Use tight display tracking and generous body leading.
-- Semantic tokens define paper, text, muted text, rule, action, section rhythm and maximum width; component tokens derive from these. Layout width 1440px and gutters clamp(20px, 5vw, 88px). Section rhythm 64–144px. Use a 12-column desktop grid, two-column tablet layouts where appropriate, and single-column mobile flows.
+- **5 seconds:** A sophisticated, established enterprise technology partner (dark cinematic hero with luminous fingerprint core, crisp headline, zero clutter).
+- **15 seconds:** Verified SAP Gold and Oracle depth, delivery scale (`300` consultants, `30+` packaged solutions, `45` POCs, `50+` clients), ISO/IEC 27001 certification, and named enterprise clients.
+- **30 seconds:** Concrete business outcomes (Abunayyan Group, Al Tasnim, Emirati Airline) and a frictionless next step (`Start a Conversation`).
+- **Tone:** Confident, plain business language, outcome-first. Calm authority over spectacle.
 
-## Components and navigation
-The header uses a solid light surface, brand lockup, spacious plain navigation, a grouped services menu, industries, products and company discovery, search and a prominent contact action. Mobile uses an independent accessible drawer. Dropdowns expose real links, support Escape, visible focus and touch. Buttons use compact rectangular forms, 44px minimum touch size and meaningful arrow cues. Lists, editorial rows and full-bleed photography take precedence over card collections. Use rules and surface changes sparingly. The footer consolidates navigation, email/social, legal and newsletter functionality.
+> **Content integrity rule:** All facts, metrics, client names, testimonials, case studies, office locations, and partner credentials come from `data/cms/`, `data/live/`, `data/`, or PostgreSQL via Prisma. No invented metrics or placeholder copy.
 
-## Section directions
-- Home hero: cinematic fingerprint planet and satellites on charcoal, left-aligned editorial message, inquiry and capabilities links, immediately visible copy. Static orbit art supplies an equivalent visual on mobile, reduced-motion or unsupported WebGL.
-- Proof: white typography-led trust band with real partner badges, static client marks and company history.
-- Ecosystem: selectable service families, a connected network with a text explanation and actual service routes; preserve CMS service discoverability.
-- Innovation and SAP: contrasting split feature, verified SAP AI and enterprise offerings, product and packaged-solution links, process and integration storytelling.
-- Industries: real sector-specific challenges and solutions, interactive discovery and case-study links.
-- Outcomes: editorial case previews with uploaded images where present and published outcomes; client quotes retain attribution.
-- Global: verified office list and selection plus global delivery narrative. Clearly identify headquarters, offices and delivery teams.
-- Company and culture: genuine photos and existing company story, milestones, leadership and job openings. Use editorial text and photography with breathing room.
-- Resources: large featured entry, searchable categories and legible article layout. Keep metadata, real imagery and related reading.
-- Contact: inquiry and consultation forms, office addresses and feedback; prominent accessible labels, errors and privacy links.
-- Product and service detail: large proposition, business problems, real capabilities, architecture, outcomes and a next action. Preserve existing interactive demos, docs links, FAQs and forms.
-- Legal and docs: readable lines, steady typography, static navigation and minimal movement.
+---
 
-## Motion and WebGL
-GSAP and ScrollTrigger support choreography and scroll-linked transforms with scoped context cleanup. Motion handles disclosure and component transitions. Interaction durations 150–250ms; major reveals 400–700ms, ease-out; prefer gentle transforms and opacity. The content exists in normal document flow and is readable by default. First paint is immediate; transitions never hijack scroll. Use the existing dynamically loaded R3F fingerprint planet, SceneRoot, Satellites, DeepSpace, CameraController and ScrollDirector. Pause rendering offscreen and in hidden tabs, cap DPR at 1.5 desktop and 1.25 mobile, no HDRI or postprocessing. Provide a static equivalent, avoid continuous animation for reduced motion, preserve actual link targets and native history.
+## 2. Dual-Theme Token Architecture
 
-## Imagery and accessibility
-Use existing brand, client, article, customer and culture media with meaningful alt text, responsive sizes and reserved aspect ratios. Technical illustrations explain actual technology relationships. Avoid generic stock handshakes, robot images, character art, fake dashboards, generic gradients, random floating shapes, heavy glass, repeated pill headings or unsupported claims. WCAG 2.2 AA target: semantic landmarks, one primary H1, focus visibility, 4.5:1 ordinary text contrast, accessible interactive states, keyboard/touch operation, no essential content solely in canvas, reduced-motion fallbacks.
+Two intentionally separated theme palettes share one brand accent (`#22A9A2` decorative / `#08766E` accessible action on light). Every text/background pairing meets **WCAG 2.2 AA** minimum (`>= 4.5:1` for body text, `>= 3:1` for large display text).
 
-## Performance and SEO
-Use server rendering and CMS fallbacks for business content; client components only for state, effects or interactive visuals. Keep existing routes and metadata, preserve canonical URLs and crawlable links. Lazy-load expensive imagery and graphics, reserve dimensions and dispose resources. Target LCP ≤2.5s, INP ≤200ms and CLS ≤0.1. Measure on production build; field metrics need real traffic. Check 360, 390, 768, 1024, 1440 and 1920px for overflow, text legibility, hit targets, navigation and forms.
+### 2.1 Dark Hero & Bookend Palette (`--exec-dark-*`)
+Used **exclusively** for the Hero, the AI Innovation accent band if desired, and the closing CTA + Footer bookend. Never scatter random dark cards inside light sections.
 
-## Acceptance
-Build and typecheck, lint new work, run applicable regression and accessibility tests. Verify route content, filters, menu and mobile disclosure, reduced motion, form validation, CMS-backed data and visual composition. Report measurements and any inherited failures separately. No fabricated content or changes to business APIs.
+| Token | Value | Role / Contrast Note |
+| :--- | :--- | :--- |
+| `--exec-dark-void` | `#040B12` | Deepest hero base (navy-near-black with subtle green tint) |
+| `--exec-dark-surface` | `#071418` | Elevated dark bookend surface (CTA / Footer) |
+| `--exec-dark-surface-2` | `#0C1F24` | Subtle recessed input / secondary panel inside dark bands |
+| `--exec-dark-ink` | `#F4F7FA` | Primary display/body text (~17.6:1 on void) |
+| `--exec-dark-muted` | `#B8C9C6` | Secondary copy (~10.9:1 on void) |
+| `--exec-dark-subtle` | `#8EA6A2` | Labels / metadata (~7.2:1 on void) |
+| `--exec-dark-rule` | `rgba(184, 201, 198, 0.16)` | 1px hairline dividers on dark |
+| `--exec-dark-accent-text` | `#65DCD0` | Luminous teal accent on dark (~11.4:1 on void) |
+
+### 2.2 Light Executive Palette (`--exec-light-*`)
+Used for all primary reading, proof, outcomes, capability, product, methodology, industry, globe, and insights sections.
+
+| Token | Value | Role / Contrast Note |
+| :--- | :--- | :--- |
+| `--exec-light-paper` | `#F7F8FA` | Primary warm-cool editorial paper canvas |
+| `--exec-light-surface` | `#FFFFFF` | Elevated crisp card / panel surface |
+| `--exec-light-tint` | `#EFF3F2` | Subtle alternating section wash |
+| `--exec-light-ink` | `#0B1924` | Deep ink-navy headline & primary text (~16.9:1 on paper) |
+| `--exec-light-body` | `#334155` | Body prose (~9.3:1 on paper) |
+| `--exec-light-muted` | `#52606D` | Labels, eyebrows, metadata (~5.9:1 on paper) |
+| `--exec-light-rule` | `rgba(11, 25, 36, 0.10)` | 1px architectural hairline borders |
+| `--exec-light-rule-strong` | `rgba(11, 25, 36, 0.18)` | Active border / button outline |
+| `--exec-accent` | `#22A9A2` | Official Ink IT fingerprint mark & decorative rules |
+| `--exec-accent-action` | `#08766E` | Accessible primary teal fill/text on light (~5.4:1 on white) |
+| `--exec-accent-action-hover` | `#065E57` | Hover/active state (~7.4:1 on white) |
+| `--exec-accent-soft` | `rgba(34, 169, 162, 0.09)` | Subtle active highlight wash |
+
+### 2.3 Elevation & Surface Craft
+- `--exec-shadow-sm`: `0 1px 2px rgba(11, 25, 36, 0.04), 0 4px 12px rgba(11, 25, 36, 0.03)`
+- `--exec-shadow-md`: `0 8px 24px -8px rgba(11, 25, 36, 0.08), 0 1px 3px rgba(11, 25, 36, 0.04)`
+- `--exec-shadow-sheet`: `0 -24px 64px rgba(4, 11, 18, 0.36), 0 -1px 0 rgba(255, 255, 255, 0.65)` (rising dark-to-light sheet edge)
+- Hairline `1px` borders, restrained radii (`4px` controls, `8px` panels, `28px`–`40px` top corners on the rising handoff sheet). No nested cards inside cards. No multicolor gradients.
+- Subtle CSS-only paper grain overlay (`opacity: 0.025`, `pointer-events: none`) on light paper bands.
+
+---
+
+## 3. Fluid Typography & Layout Grid
+
+- **Display Grotesk:** `Space Grotesk` (`--font-display`, weights `500–700`, tight tracking `-0.035em` to `-0.025em`)
+- **Body Sans:** `IBM Plex Sans` (`--font-sans`, weights `400–600`, `17–18px` desktop, `16px` mobile minimum, `60–72ch` measure)
+- **Mono Labels:** `JetBrains Mono` (`--font-mono`, `12px` floor, `tabular-nums` for real counters, metrics, indices, and dates)
+
+| Role | Fluid Scale | Line Height | Tracking |
+| :--- | :--- | :--- | :--- |
+| Hero Display (`H1`) | `clamp(2.75rem, 5.6vw, 5.25rem)` | `1.02` | `-0.04em` |
+| Section Headline (`H2`) | `clamp(2rem, 3.6vw, 3.25rem)` | `1.08` | `-0.03em` |
+| Metric Figure | `clamp(2.5rem, 4.4vw, 4rem)` | `1.0` | `-0.045em` |
+| Card Title (`H3`) | `clamp(1.25rem, 1.8vw, 1.625rem)` | `1.2` | `-0.02em` |
+| Body Large | `clamp(1.0625rem, 1.2vw, 1.1875rem)` | `1.6` | `-0.005em` |
+| Body Base | `clamp(1rem, 1.05vw, 1.0625rem)` | `1.62` | `0` |
+| Eyebrow / Meta | `0.75rem` (`12px` minimum) | `1.2` | `0.08em` uppercase |
+
+- **Container:** Max width `1360px`, gutters `clamp(20px, 4.5vw, 64px)`.
+- **Grid:** 12-column desktop, 2-column tablet, 1-column mobile.
+- **Section Rhythm:** `clamp(72px, 10vw, 140px)` vertical padding (`72–96px` mobile, `120–148px` desktop).
+- **Hierarchy Rule:** Every section follows **eyebrow → headline (~10 words max) → supporting sentence (~25 words max) → content → one clear link/CTA**. Scannable in 3 passes: headline, metrics, detail. Nothing essential is hidden behind hover-only interactions.
+
+---
+
+## 4. Executive Homepage Reading Path (12 Sections)
+
+1. **Dark Cinematic Hero (`#hero`)** — Full-bleed `#040B12` void with luminous 3D fingerprint planet (`ExperienceCanvas` + `HeroOrbitFallback` for mobile/reduced-motion), subtle dust & sparse stars. Headline: *"Engineering the future of enterprise."* One-sentence value line, primary CTA `Start a Conversation`, secondary `Explore solutions`, and verified partner badges (SAP Gold Partner, Oracle Partner, ISO/IEC 27001) directly beneath.
+2. **Dark-to-Light Handoff Sheet + Proof Strip (`#trust`)** — Curved white/paper sheet rises over the receding hero planet with subtle shadow and gradient horizon. Displays the 4 verified counters (`300` Consultants, `30+` Packaged Solutions, `45` POCs, `50+` Clients) and full-color enterprise client logos.
+3. **Outcomes (`#proof`)** — *"Real challenges. Proven outcomes."* Named case studies first: **Abunayyan Group**, **Al Tasnim**, and **Emirati Airline**. Each card leads with the business outcome/metric, then client name, then challenge summary. Paired with one featured executive testimonial beside the stack.
+4. **Company Story (`#about`)** — *"Built for the complexity of real business."* Concise 2–3 sentence editorial narrative (founded Melbourne 2014, SAP and Oracle specialists) with a quiet milestone strip and link to `/our-story`.
+5. **Connected Enterprise (`#what-we-do`)** — *"Every part of your enterprise. In sync."* Interactive diagram connecting core business capabilities with business-language labels first and SAP/Oracle product names second, synced to real `/services/[slug]` routes.
+6. **AI & Products (`#solutions`)** — *"Make AI part of the way you work."* **ChatInk** and **SAPBlox** as flagship dual editorial panels, with packaged accelerators in a clean secondary row beneath.
+7. **Delivery & Methodology (`#methodology`)** — *"From strategy to sustained value."* 4 differentiators first (*Around the Clock Support*, *Swift Implementation*, *ROI Driven Strategy*, *Customer Driven Focus*), followed by the 7-stage SAP Activate horizontal timeline (*Discover, Prepare, Explore, Realize, Deploy, Run, Innovate*).
+8. **Industries (`#industries`)** — Selectable list with an accessible detail panel covering Higher Education & Research, Heavy Transport & Manufacturing, Healthcare & Hospital Networks, Aviation, Aerospace & Travel, and Utilities, Water & Infrastructure.
+9. **Client Voices (`#voices`)** — Accessible testimonial carousel with keyboard arrows, dot indicators, and live attribution from `data/testimonials.ts`.
+10. **Global Presence (`#global-presence`)** — *"Local understanding. Global expertise."* Melbourne HQ & verified global delivery offices interactive explorer.
+11. **Insights (`#insights`)** — Three crisp editorial article cards linked to `/blog/[slug]`.
+12. **Final CTA Bookend (`#consultation`) & Footer** — Dark `#071418` closing band: *"Let's build what comes next."* with `Start a Conversation`, followed by the structured dark footer (newsletter, directories, legal).
+
+---
+
+## 5. Motion Language & Handoff Spec
+
+- **One easing language:** `expo.out` (`cubic-bezier(0.16, 1, 0.3, 1)`) for arrivals & settles; `power3.inOut` (`cubic-bezier(0.65, 0, 0.35, 1)`) for layout transitions & state swaps.
+- **Three duration tiers:** `micro` `0.18s`, `base` `0.4s`, `deliberate` `0.7s` (hero display `0.85s`).
+- **Shared staggers:** `text` `0.04s`, `cards` `0.07s`, `logos` `0.025s`.
+- **The Dark-to-Light Handoff (GSAP ScrollTrigger scrub):**
+  - As `#hero` exits the viewport (`top top` → `bottom top`), the hero visual layer gently scales down (`1 → 0.94`), translates down slightly (`0 → 10%`), and softens in opacity (`1 → 0.35`).
+  - Simultaneously, `#handoff-sheet` rises smoothly with rounded top corners (`border-radius: 36px 36px 0 0` flattening subtly toward `0px` as it locks in), casting an upward ambient shadow (`--exec-shadow-sheet`) across the horizon.
+  - **Header Theme Inversion:** On `/`, `<header>` starts **light-on-dark** (`data-nav-theme="dark"`) with transparent backdrop and white wordmark. Once scroll passes the handoff threshold (top edge of `#handoff-sheet` crosses `72px`), it smoothly transitions to **dark-on-light** (`data-nav-theme="light"`) with frosted paper background (`#F7F8FA/92`), dark ink wordmark, hairline bottom rule, and accessible teal CTA. On all inner routes, `<header>` remains light executive.
+- **Intro Loader:** Clean, minimal, non-blocking curtain (`min 0.9s` fast settle on repeat visits, or percentage counter on first paint) — always respects `prefers-reduced-motion` by skipping immediately.
+- **Card Spotlight Hover:** Subtle radial pointer-tracked border sheen (`opacity` + `--mx/--my` CSS variables) on light cards without heavy box-shadows.
+- **Magnetic Primary CTAs:** Subtle `<= 5px` pointer pull on desktop only.
+- **Reduced Motion:** Complete fallback under `@media (prefers-reduced-motion: reduce)` — zero scroll hijacking, instant reveals, static SVG orbit hero fallback.
+
+---
+
+## 6. Performance, Responsive & Accessibility Standards
+
+- **WebGL:** Dynamically imported (`ssr: false`), DPR capped at `1.5` desktop / `1.25` mobile, paused via `IntersectionObserver` when offscreen, procedural lighting only (no HDRI downloads or active postprocessing), zero banned mascot/character assets.
+- **Scroll:** Native document flow preserved for SEO & instant reading; smooth scroll via Lenis on inner routes (disabled on `/`, `/docs/*`, and reduced-motion per `AGENTS.md` contract).
+- **Responsive Breakpoints Verified:** `360`, `390`, `768`, `1024`, `1280`, `1440`, `1920`, `2560`. On mobile: simplified SVG hero visual, horizontally scrollable/stacked methodology timeline, sticky bottom `Start a Conversation` bar on small viewports, `dvh` units, safe-area insets, zero horizontal overflow.
+- **Accessibility:** Semantic `<header>`, `<nav>`, `<main>`, `<section>`, `<footer>` landmarks, single `<h1>`, skip link, keyboard focus rings (`2px solid #08766E`), `aria-hidden="true"` on decorative 3D/patterns, `>= 44px` touch targets, no essential info gated by hover.
