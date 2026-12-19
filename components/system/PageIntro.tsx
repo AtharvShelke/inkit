@@ -33,7 +33,7 @@ export function PageIntro({
   const isCentered = align === 'center' && !aside;
 
   return (
-    <header className="relative z-10 border-b border-slate-200 pb-7 sm:pb-8 space-y-4">
+    <header className="enterprise-page-intro relative z-10 border-b border-slate-200 pb-12 sm:pb-16 space-y-5">
       {breadcrumbs && breadcrumbs.length > 0 && (
         <nav
           aria-label="Breadcrumb"
@@ -61,8 +61,8 @@ export function PageIntro({
           aside
             ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-center'
             : isCentered
-              ? 'text-center max-w-3xl mx-auto space-y-3'
-              : 'max-w-3xl space-y-3'
+              ? 'max-w-4xl space-y-5'
+              : 'max-w-4xl space-y-5'
         }
       >
         <div className={aside ? 'lg:col-span-7 xl:col-span-8 space-y-3' : 'space-y-3'}>
@@ -76,13 +76,13 @@ export function PageIntro({
 
           <MaskLines
             as="h1"
-            className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.15]"
+            className="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold text-slate-900 tracking-tight leading-[1.15]"
           >
             {title}
           </MaskLines>
 
           <p
-            className={`text-xs sm:text-sm text-slate-600 leading-relaxed font-normal ${
+            className={`text-base sm:text-lg text-slate-600 leading-relaxed font-normal ${
               isCentered ? 'max-w-2xl mx-auto' : 'max-w-2xl'
             }`}
           >

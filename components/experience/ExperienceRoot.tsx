@@ -1,113 +1,64 @@
 'use client';
 
-import React, { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { scrollDirector } from './ScrollDirector';
-import { GridOverlay } from './GridOverlay';
-import { CinematicContainer } from './CinematicContainer';
-import { Cursor } from './Cursor';
+import { experienceLifecycle } from './ExperienceLifecycle';
 import { ExperienceFallback } from './ExperienceFallback';
-import { Noise3DDebug } from './space/Noise3DDebug';
-import { ConstellationsDebugOverlay } from './space/Constellations';
 import type { HomepagePayload } from '@/lib/cms-types';
 
-// Lazy-load the WebGL canvas with ssr: false, but eagerly preload on client during intro
-const ExperienceCanvas = dynamic(
-  () => import('./ExperienceCanvas').then((mod) => mod.ExperienceCanvas),
-  { ssr: false }
-);
+const ExperienceCanvas = dynamic(() => import('./ExperienceCanvas').then((module) => module.ExperienceCanvas), { ssr: false });
 
-if (typeof window !== 'undefined') {
-  import('./ExperienceCanvas');
-}
+const SatelliteProxies = dynamic(() => import('./Satellites').then((module) => module.SatelliteDomProxies), { ssr: false });
 
-function subscribeReducedMotion(callback: () => void) {
-  if (typeof window === 'undefined') return () => {};
-  const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
-  mql.addEventListener('change', callback);
-  return () => mql.removeEventListener('change', callback);
-}
+function HeroScene() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [supported, setSupported] = useState(false);
+  const [visible, setVisible] = useState(false);
 
-function getReducedMotionSnapshot(): boolean {
-  if (typeof window === 'undefined') return false;
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+    const check = () => {
+      if (!query.matches) {
+        setSupported(false);
+        return;
+      }
+      try {
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('webgl2');
+        setSupported(Boolean(context));
+        context?.getExtension('WEBGL_lose_context')?.loseContext();
+      } catch {
+        setSupported(false);
+      }
+    };
+    check();
+    query.addEventListener('change', check);
+    return () => query.removeEventListener('change', check);
+  }, []);
 
-function checkWebGLSupport(): boolean {
-  if (typeof window === 'undefined') return true;
-  try {
-    const canvas = document.createElement('canvas');
-    return !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
-  } catch {
-    return false;
-  }
+  useEffect(() => {
+    if (!ref.current) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!supported || !visible) return;
+    experienceLifecycle.skipToInteractive();
+    scrollDirector.init();
+    return () => scrollDirector.destroy();
+  }, [supported, visible]);
+
+  return (
+    <div ref={ref} className="enterprise-webgl">
+      {supported && <ExperienceCanvas active={visible} />}
+      {supported && visible && <SatelliteProxies onSelect={(id) => window.dispatchEvent(new CustomEvent('inkit-select-capability', { detail: id }))} />}
+    </div>
+  );
 }
 
 export function ExperienceRoot({ initialData }: { initialData?: HomepagePayload }) {
-  const mounted = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false
-  );
-
-  const reducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotionSnapshot,
-    () => false
-  );
-
-  const webglSupported = useSyncExternalStore(
-    () => () => {},
-    checkWebGLSupport,
-    () => true
-  );
-
-  useEffect(() => {
-    if (!reducedMotion && webglSupported) {
-      scrollDirector.init();
-    }
-    return () => {
-      scrollDirector.destroy();
-    };
-  }, [reducedMotion, webglSupported]);
-
-  if (mounted && (reducedMotion || !webglSupported)) {
-    return <ExperienceFallback initialData={initialData} />;
-  }
-
-  return (
-    <div className="relative w-full bg-black">
-      {/* Fixed WebGL Canvas — Sits at fixed inset-0 z-1 throughout entire page */}
-      {mounted && <ExperienceCanvas />}
-
-      {/* Dual-Ring Custom Cursor */}
-      <Cursor />
-
-      {/* Constellations Debug HUD (?debug=constellations) */}
-      <ConstellationsDebugOverlay />
-
-      {/* Noise3D GPU Volume Debug Overlay (?debug=noise3d) */}
-      {mounted && typeof window !== 'undefined' && window.location.search.includes('debug=noise3d') && (
-        <Noise3DDebug />
-      )}
-
-      {/* 1240vh Spatial Stage ((11.4 + 1) * 100vh = 12.4 * 100vh) */}
-      <div
-        id="imprint-experience"
-        className="relative w-full"
-        style={{
-          height: '1240vh',
-          minHeight: '1240vh',
-          backgroundColor: 'transparent',
-          overflowX: 'hidden',
-        }}
-      >
-        {/* z: 5 Grid Overlay (Hairlines, Drifting Dots, Stories Progress) */}
-        <GridOverlay />
-
-        {/* z: 10 Cinematic Overlay (Header + Chapter Slides) */}
-        <CinematicContainer initialData={initialData} />
-      </div>
-    </div>
-  );
+  return <ExperienceFallback initialData={initialData} heroScene={<HeroScene />} />;
 }

@@ -11,6 +11,7 @@ import { getSiteConfig } from '@/lib/content';
 export const instant = false;
 
 export const metadata = {
+  alternates: { canonical: "/contact-us" },
   title: 'Contact & Consultation | INK IT Solutions',
   description:
     'Connect with INK IT Solutions enterprise SAP, PeopleSoft, and BTP architects across Melbourne, Adelaide, USA, UAE, KSA, and India delivery centers.',
@@ -22,7 +23,7 @@ async function ContactDetailsSidebar() {
 
   return (
     <div className="space-y-4">
-      <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
+      <div className="p-5 sm:p-6 rounded-md bg-white border border-slate-200 space-y-4">
         <div>
           <span className="text-xs uppercase tracking-wider text-[#00857b] font-semibold block mb-1">
             Global Headquarters
@@ -100,7 +101,7 @@ async function ContactDetailsSidebar() {
         </div>
       </div>
 
-      <div className="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-1.5">
+      <div className="p-4 sm:p-5 rounded-md bg-white border border-slate-200 space-y-1.5">
         <div className="flex items-center gap-2 text-[#00857b] font-semibold text-xs">
           <ShieldCheck className="w-4 h-4 text-[#22A9A2]" />
           <span>Enterprise SLA Commitment</span>
@@ -118,9 +119,9 @@ export default function ContactUsPage() {
     <div className="relative min-h-screen bg-[#fcfbf9] text-[#18181b] overflow-x-hidden">
       <AtmosphericBackground variant="default" intensity="medium" />
 
-      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-14 space-y-10">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 space-y-16">
         {/* Hero */}
-        <section className="text-center max-w-3xl mx-auto space-y-3">
+        <section className="enterprise-page-intro max-w-5xl space-y-5">
           <Eyebrow
             className="justify-center"
             variant="light"
@@ -130,11 +131,11 @@ export default function ContactUsPage() {
           </Eyebrow>
           <MaskLines
             as="h1"
-            className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.15]"
+            className="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold text-slate-900 tracking-tight leading-[1.15]"
           >
-            Connect With INK IT Solutions
+            Let’s build what comes next.
           </MaskLines>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal max-w-3xl">
             Whether scoping an SAP S/4HANA Clean Core migration, evaluating ChatINK on SAP Store, or planning an AI automation roadmap, our Managing Enterprise Architects are ready to assist.
           </p>
         </section>
@@ -159,13 +160,13 @@ export default function ContactUsPage() {
         <SpatialDivider />
 
         {/* Restored Interactive Global Offices Directory & Hub Map */}
-        <section>
+        <section id="offices">
           <GlobalOfficesMap />
         </section>
 
         {/* Restored 3D CtaConvergence + Parallax Blobs Consultation Section */}
         <ConsultationSection />
-      </main>
+      </div>
     </div>
   );
 }

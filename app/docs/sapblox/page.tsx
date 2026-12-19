@@ -20,6 +20,7 @@ import {
 } from '@/components/docs';
 
 export const metadata = {
+  alternates: { canonical: "/docs/sapblox" },
   title: 'SAPBlox Documentation | Cryptographic Ledger for SAP S/4HANA',
   description: 'Decentralized blockchain connector and immutable master data ledger for SAP S/4HANA, validating vendor bank accounts and supply chain provenance.',
 };

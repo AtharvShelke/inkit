@@ -533,7 +533,7 @@ export function Satellites() {
 }
 
 // Focusable DOM Proxies positioned from satelliteScreenPos (§E7)
-export function SatelliteDomProxies() {
+export function SatelliteDomProxies({ onSelect }: { onSelect?: (familyId: string) => void } = {}) {
   const proxyRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
@@ -559,6 +559,10 @@ export function SatelliteDomProxies() {
   }, []);
 
   const handleClick = (idx: number) => {
+    if (onSelect) {
+      onSelect(CAPABILITY_FAMILIES[idx].id);
+      return;
+    }
     const target = 0.28 + (idx + 0.5) * ((0.58 - 0.28) / 4);
     scrollDirector.scrollToPosition(target);
   };
@@ -572,7 +576,7 @@ export function SatelliteDomProxies() {
   };
 
   return (
-    <div className="satellite-dom-proxies fixed inset-0 pointer-events-none z-20" aria-label="3D Capability Satellites">
+    <div className="satellite-dom-proxies fixed inset-0 pointer-events-none z-20" role="group" aria-label="3D Capability Satellites">
       {CAPABILITY_FAMILIES.map((fam, idx) => (
         <button
           key={fam.id}

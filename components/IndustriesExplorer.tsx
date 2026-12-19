@@ -12,10 +12,12 @@ import {
   ArrowRight,
   LucideIcon
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { MOTION } from '@/lib/motion';
 import { MaskLines, InkButton } from '@/components/motion';
 import { Eyebrow } from '@/components/brand';
+import { caseStudiesData } from '@/data/case-studies';
+import Image from 'next/image';
 
 interface IndustryItem {
   id: string;
@@ -92,6 +94,15 @@ export function IndustriesExplorer() {
 
   const current = INDUSTRIES.find((i) => i.id === activeId) || INDUSTRIES[0];
   const Icon = current.icon;
+  const reducedMotion = useReducedMotion();
+  const studySlugs: Record<string, string> = {
+    'higher-ed': 'sunshine-coast-university-case-study',
+    manufacturing: 'maxitrans-case-study',
+    healthcare: 'mediclinic-case-study',
+    aviation: 'transforming-emirati-airline',
+    energy: 'abunayyan-group-case-study',
+  };
+  const study = caseStudiesData.find((item) => item.slug === studySlugs[current.id]);
 
   return (
     <section 
@@ -106,8 +117,8 @@ export function IndustriesExplorer() {
               Specialized industry domains
             </Eyebrow>
           </div>
-          <MaskLines as="h2" className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-slate-900">
-            Architected for Rigorous Sector Demands
+          <MaskLines as="h2" className="font-display text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-slate-900">
+            Enterprise transformation across industries.
           </MaskLines>
           <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-[62ch]">
             Each sector faces unique regulatory compliance, asset density, and uptime constraints. Select a domain to review specialized clean core architectures.
@@ -135,8 +146,8 @@ export function IndustriesExplorer() {
               <button
                 key={ind.id}
                 onClick={() => setActiveId(ind.id)}
-                onMouseEnter={() => setActiveId(ind.id)}
-                className={`w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center justify-between cursor-pointer relative overflow-hidden group ${
+                aria-pressed={isSelected}
+                className={`w-full text-left p-4 rounded-sm border transition-all duration-200 flex items-center justify-between cursor-pointer relative overflow-hidden group ${
                   isSelected
                     ? 'bg-white border-[#22A9A2] text-slate-900 shadow-sm'
                     : 'bg-white/70 border-slate-200 hover:border-slate-300 hover:bg-white'
@@ -168,16 +179,17 @@ export function IndustriesExplorer() {
 
         {/* Focused Industry Expanded Detail Panel */}
         <div className="lg:col-span-8">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={current.id}
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: MOTION.durations.base, ease: MOTION.easings.expressive }}
-              className="h-full rounded-2xl bg-white border border-slate-200 shadow-xs p-5 sm:p-6 flex flex-col justify-between space-y-4 relative overflow-hidden"
+              initial={reducedMotion ? false : { opacity: 0.75, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reducedMotion ? undefined : { opacity: 0.75 }}
+              transition={{ duration: reducedMotion ? 0 : MOTION.durations.base, ease: MOTION.easings.expressive }}
+              className="h-full rounded-sm bg-white border border-slate-200 p-5 sm:p-8 flex flex-col justify-between space-y-4 relative overflow-hidden"
             >
               <div className="space-y-4 relative z-10">
+                {study?.thumbnailImage && <div className="relative aspect-[16/7] overflow-hidden"><Image src={study.thumbnailImage} alt="" fill sizes="(max-width: 1023px) 100vw, 55vw" className="object-cover" /></div>}
                 <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-xl bg-[#22A9A2]/10 text-[#00857b] flex items-center justify-center border border-[#22A9A2]/25">
@@ -203,7 +215,7 @@ export function IndustriesExplorer() {
                     Core challenge &amp; transformation
                   </span>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-[62ch]">
-                    {current.challengeSolved}
+                    {study?.challenge || current.challengeSolved}
                   </p>
                 </div>
 
@@ -226,22 +238,15 @@ export function IndustriesExplorer() {
 
               <div className="pt-3.5 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 relative z-10">
                 <div>
-                  <span className="text-xs font-sans font-semibold text-[#00857b] block">
-                    Quantified domain benchmark
-                  </span>
-                  <span className="text-lg sm:text-xl font-bold font-mono text-slate-900">
-                    {current.kpi.metric}
-                  </span>
-                  <span className="text-xs text-slate-600 block">
-                    {current.kpi.label}
-                  </span>
+                  <span className="text-xs font-semibold text-[#08766e] block">Published client outcome</span>
+                  <p className="text-sm text-slate-800 max-w-lg">{study?.outcomes?.[0] || study?.summary}</p>
                 </div>
 
                 <Link
-                  href="/services"
+                  href={study ? `/case-study/${study.slug}` : "/services"}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#22A9A2] hover:bg-[#1C8F89] text-white text-xs font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
                 >
-                  <span>Explore capabilities</span>
+                  <span>{study ? "Read case study" : "Explore capabilities"}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>

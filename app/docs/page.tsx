@@ -16,6 +16,7 @@ import {
 import { DocsCallout, DocsCodeBlock } from '@/components/docs';
 
 export const metadata = {
+  alternates: { canonical: "/docs" },
   title: 'INKIT Product Documentation | ChatInk & SAPBlox',
   description: 'Official technical documentation, architecture blueprints, and developer API reference for INKIT enterprise cloud products: ChatInk and SAPBlox.',
 };

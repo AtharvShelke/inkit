@@ -4,6 +4,7 @@ import { Database, Code2, Terminal, ArrowRight, ShieldCheck, Lock } from 'lucide
 import { DocsCallout, DocsCodeBlock, DocsPrevNext } from '@/components/docs';
 
 export const metadata = {
+  alternates: { canonical: "/docs/sapblox/api-reference" },
   title: 'SAPBlox Ledger RPC & REST API Reference | INKIT Documentation',
   description: 'Complete API reference for SAPBlox: record verification, cryptographic receipt queries, and ABAP BTP invocation wrappers.',
 };

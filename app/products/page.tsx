@@ -15,6 +15,7 @@ import { ConsultationSection } from '@/components/ConsultationSection';
 import { MetricStrip, PageIntro, SectionHeader } from '@/components/system';
 
 export const metadata = {
+  alternates: { canonical: "/products" },
   title: 'Enterprise Products & Accelerators | ChatInk & SAPBlox | INK IT Solutions',
   description:
     'Explore ChatInk conversational AI for SAP SuccessFactors, SAPBlox cryptographic master-data ledger for S/4HANA, and SAP-qualified partner packages.',
@@ -28,7 +29,7 @@ export default function ProductsPage() {
     <div className="relative min-h-screen bg-[#fcfbf9] text-[#18181b] overflow-x-hidden">
       <AtmosphericBackground variant="default" intensity="medium" />
 
-      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 space-y-10">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 space-y-16">
         <PageIntro
           breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Products' }]}
           eyebrow="Proprietary SAP BTP Products"
@@ -57,7 +58,7 @@ export default function ProductsPage() {
 
         {/* Product 1: ChatInk — Asymmetric Split + Architecture Workflow */}
         {chatink && (
-          <section className="relative overflow-hidden p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-6">
+          <section className="relative overflow-hidden p-6 sm:p-8 rounded-md bg-white border border-slate-200 space-y-6">
             <FingerprintRidgeArt />
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
@@ -167,7 +168,7 @@ export default function ProductsPage() {
 
         {/* Product 2: SAPBlox — Cryptographic Master Data Ledger */}
         {sapblox && (
-          <section className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-6">
+          <section className="p-6 sm:p-8 rounded-md bg-white border border-slate-200 space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
               <div className="lg:col-span-7 space-y-4">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -291,7 +292,7 @@ export default function ProductsPage() {
         </section>
 
         <ConsultationSection />
-      </main>
+      </div>
     </div>
   );
 }

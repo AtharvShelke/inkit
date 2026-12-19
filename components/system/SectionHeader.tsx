@@ -24,11 +24,11 @@ export function SectionHeader({
         <Eyebrow variant="light" icon={eyebrowIcon}>
           {eyebrow}
         </Eyebrow>
-        <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+        <h2 className="font-display text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
           {title}
         </h2>
         {description && (
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{description}</p>
+          <p className="text-base text-slate-600 leading-relaxed">{description}</p>
         )}
       </div>
       {action && <div className="shrink-0">{action}</div>}

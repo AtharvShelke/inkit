@@ -2,12 +2,13 @@
 
 import { useState } from 'react';
 import { Clock } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { companyMilestones } from '@/data/company';
 import { Eyebrow } from '@/components/brand/Eyebrow';
 import { MOTION } from '@/lib/motion';
 
 export function MilestoneTimeline() {
+  const reducedMotion = useReducedMotion();
   const [selectedTag, setSelectedTag] = useState<string>('all');
   const [expandedYear, setExpandedYear] = useState<string>(companyMilestones[companyMilestones.length - 1].year);
 
@@ -38,6 +39,7 @@ export function MilestoneTimeline() {
         {tags.map((tag) => (
           <button
             key={tag}
+            aria-pressed={selectedTag === tag}
             onClick={() => setSelectedTag(tag)}
             className={`px-3 py-1 rounded-lg text-xs font-medium tracking-normal transition-all cursor-pointer ${
               selectedTag === tag
@@ -52,19 +54,28 @@ export function MilestoneTimeline() {
 
       {/* Interactive Path Pipeline */}
       <div className="relative border-l border-[#22A9A2]/30 ml-4 md:ml-24 space-y-4 pl-5 md:pl-8">
-        <AnimatePresence>
+        <AnimatePresence initial={false}>
           {filtered.map((m, idx) => {
             const isCurrent = expandedYear === m.year;
             return (
               <motion.div 
                 key={m.year + idx}
                 layout
-                initial={{ opacity: 0, x: -8 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -8 }}
-                transition={{ duration: MOTION.durations.base, ease: MOTION.easings.smooth }}
+                initial={reducedMotion ? false : { x: -8 }}
+                animate={{ x: 0 }}
+                exit={reducedMotion ? undefined : { x: -8 }}
+                transition={{ duration: reducedMotion ? 0 : MOTION.durations.base, ease: MOTION.easings.smooth }}
                 className="relative group cursor-pointer"
+                role="button"
+                tabIndex={0}
+                aria-pressed={isCurrent}
                 onClick={() => setExpandedYear(m.year)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setExpandedYear(m.year);
+                  }
+                }}
               >
                 {/* Year Badge on Left Rail */}
                 <div className="absolute -left-[29px] md:-left-[70px] top-4 flex items-center gap-2">

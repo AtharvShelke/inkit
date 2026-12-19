@@ -95,7 +95,7 @@ function DynamicLights() {
   );
 }
 
-export function ExperienceCanvas() {
+export function ExperienceCanvas({ active = true }: { active?: boolean }) {
   const [dpr, setDpr] = useState<number>(() => {
     if (typeof window === 'undefined') return 1;
     const maxDpr = window.innerWidth < 1024 ? 1.25 : 1.5;
@@ -134,7 +134,7 @@ export function ExperienceCanvas() {
       tabIndex={-1}
       gl={{
         antialias: true,
-        preserveDrawingBuffer: true,
+        preserveDrawingBuffer: false,
         alpha: false,
         powerPreference: 'high-performance',
         outputColorSpace: THREE.SRGBColorSpace,
@@ -143,7 +143,7 @@ export function ExperienceCanvas() {
       }}
       dpr={dpr}
       shadows={{ type: THREE.PCFShadowMap }}
-      frameloop={tabVisible ? 'always' : 'never'}
+      frameloop={tabVisible && active ? 'always' : 'never'}
       camera={{
         fov: 38,
         near: 0.5, // C5: camera.near = 0.5

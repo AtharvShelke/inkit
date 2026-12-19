@@ -35,12 +35,12 @@ export const STAGE_CONFIGS: StageConfig[] = [
   {
     chapterIndex: 0,
     name: 'Hero',
-    cx: 0.26,
+    cx: 0.74,
     cy: 0.54,
-    diam: 0.62,
+    diam: 0.57,
     yawDeg: 0,
     pitchDeg: 0,
-    textZone: [0.52, 0.94],
+    textZone: [0.06, 0.46],
     sceneDim: 1.0,
   },
   // Chapter 2: Welcome (About)

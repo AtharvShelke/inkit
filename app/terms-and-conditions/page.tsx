@@ -3,6 +3,7 @@ import { ChevronRight, Scale } from 'lucide-react';
 import { AtmosphericBackground } from '@/components/brand';
 
 export const metadata = {
+  alternates: { canonical: "/terms-and-conditions" },
   title: 'Terms & Conditions of Business | Ink IT Solutions',
   description: 'Official Terms of Business and Engagement for INK IT Solutions Pty Ltd consulting, digital transformation, and SAP integration services.',
 };
@@ -96,7 +97,7 @@ export default function TermsAndConditionsPage() {
 
           <section className="space-y-3 pt-2">
             <h2 className="text-sm sm:text-base font-bold text-slate-900">9. Corporate Legal Inquiries</h2>
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs text-xs sm:text-sm space-y-1 text-slate-600">
+            <div className="p-5 rounded-md bg-white border border-slate-200 text-xs sm:text-sm space-y-1 text-slate-600">
               <p className="text-slate-900 font-semibold">Legal Counsel — INK IT Solutions Pty Ltd</p>
               <p>Suite 119, 370 St Kilda Road, Melbourne, VIC – 3004, Australia</p>
               <p>Email: <a href="mailto:info@inkitsolutions.com.au" className="text-[#00857b] hover:underline underline-offset-2 transition-colors font-medium">info@inkitsolutions.com.au</a></p>

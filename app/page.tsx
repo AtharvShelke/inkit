@@ -5,6 +5,11 @@ import { getHomepageData } from '@/lib/content';
 
 export const instant = false;
 
+export const metadata = {
+  title: 'INK IT Solutions | Enterprise SAP, Cloud & AI Transformation',
+  alternates: { canonical: '/' },
+};
+
 async function ExperienceLoader() {
   const initialData = await getHomepageData();
   return <ExperienceRoot initialData={initialData} />;

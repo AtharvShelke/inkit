@@ -4,6 +4,7 @@ import { Code2, Terminal, Send, ArrowRight, Webhook, Database } from 'lucide-rea
 import { DocsCallout, DocsCodeBlock, DocsPrevNext } from '@/components/docs';
 
 export const metadata = {
+  alternates: { canonical: "/docs/chatink/api-reference" },
   title: 'ChatInk REST API & Webhooks Reference | INKIT Documentation',
   description: 'Complete API reference for ChatInk: message dispatch, inbound candidate webhook payloads, and chat transcript retrieval.',
 };

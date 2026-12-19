@@ -1,486 +1,167 @@
 'use client';
 
-import React from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Clock, Zap, TrendingUp, Users2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ArrowDown } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { HeroOrbitFallback } from '@/components/brand/HeroOrbitFallback';
 import { CAPABILITY_FAMILIES } from '@/data/capabilityFamilies';
-import { TESTIMONIALS } from '@/data/testimonials';
-import { ExternalLink } from 'lucide-react';
-import { CLIENTS_ROW_1, CLIENTS_ROW_2 } from '@/data/clients';
 import { ACCREDITATIONS, VENDOR_STATUS_NOTE } from '@/data/accreditations';
-import { SpatialDivider } from '@/components/brand/SpatialDivider';
-import { ConsultationSection } from '@/components/ConsultationSection';
-import { MetricStrip } from '@/components/system/MetricStrip';
-import type { HomepagePayload } from '@/lib/cms-types';
+import { CLIENTS_ROW_1, CLIENTS_ROW_2 } from '@/data/clients';
+import { PACKAGED_SOLUTIONS } from '@/data/packagedSolutions';
+import { productsData } from '@/data/products';
+import { TESTIMONIALS } from '@/data/testimonials';
+import siteConfig from '@/data/cms/site-config.json';
+import { GlobalOfficesMap } from '@/components/GlobalOfficesMap';
+import { IndustriesExplorer } from '@/components/IndustriesExplorer';
+import type { HomepagePayload, ServiceDTO } from '@/lib/cms-types';
+import type { ReactNode } from 'react';
 
-export function ExperienceFallback({ initialData }: { initialData?: HomepagePayload }) {
-  const testimonials =
-    initialData?.testimonials && initialData.testimonials.length > 0
-      ? initialData.testimonials
-      : TESTIMONIALS;
-  const caseStudies = initialData?.caseStudies || [];
-  const blogPosts = initialData?.blogPosts || [];
-  const activateStages = initialData?.sapActivateStages || [];
+function Action({ href, children, secondary = false }: { href: string; children: ReactNode; secondary?: boolean }) {
+  return <Link href={href} className={secondary ? 'enterprise-action secondary' : 'enterprise-action'}>{children}<ArrowUpRight size={18} aria-hidden="true" /></Link>;
+}
+
+function ContentImage({ src, sizes }: { src: string; sizes: string }) {
+  if (src.startsWith('/')) return <Image src={src} alt="" fill sizes={sizes} />;
+  // Uploaded CMS assets can use an external media origin.
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt="" width={640} height={360} loading="lazy" />;
+}
+
+function CapabilityExplorer({ services }: { services: ServiceDTO[] }) {
+  const [selected, setSelected] = useState(CAPABILITY_FAMILIES[0].id);
+  const reduced = useReducedMotion();
+  useEffect(() => {
+    const selectFamily = (event: Event) => {
+      const familyId = (event as CustomEvent<string>).detail;
+      if (CAPABILITY_FAMILIES.some((item) => item.id === familyId)) {
+        setSelected(familyId);
+        document.getElementById('what-we-do')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
+        document.getElementById('what-we-do')?.focus({ preventScroll: true });
+      }
+    };
+    window.addEventListener('inkit-select-capability', selectFamily);
+    return () => window.removeEventListener('inkit-select-capability', selectFamily);
+  }, [reduced]);
+  const family = CAPABILITY_FAMILIES.find((item) => item.id === selected) || CAPABILITY_FAMILIES[0];
+  const liveServices = services.filter((service) => service.familyId === selected);
+  const items = liveServices.length
+    ? liveServices.map((service) => ({ name: service.title, description: service.shortDescription, href: '/services/' + service.slug }))
+    : family.services;
   return (
-    <div
-      id="experience-fallback"
-      className="experience-fallback reduced-motion-fallback min-h-screen bg-black text-[#F4F7FA] px-5 sm:px-12 lg:px-20 py-8 space-y-24"
-    >
-      {/* Header is rendered globally in root layout (§Phase 1.4) */}
-
-      {/* Chapter 1 Hero Fallback */}
-      <section className="min-h-[75vh] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border-b border-white/10 pb-16">
-        <div className="lg:col-span-6 w-full h-[360px] sm:h-[480px]">
-          <HeroOrbitFallback />
+    <div className="enterprise-ecosystem">
+      <div className="ecosystem-network" aria-label="Select a connected capability">
+        <div className="ecosystem-core">
+          <Image src="/brand/ink-fingerprint-mark.svg" alt="" width={68} height={68} />
+          <span>Connected<br />enterprise</span>
         </div>
-        <div className="lg:col-span-6 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full linear-pill border-[#22A9A2]/30 text-[#65DCD0] text-xs font-semibold tracking-wider uppercase">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2]" />
-            <span>SAP Gold Partner · Clean-Core &amp; Enterprise AI</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
-            Enterprise SAP &amp; Cloud Transformation
-          </h1>
-          <p className="text-sm sm:text-base text-[#CBD5E1] font-light leading-relaxed max-w-xl">
-            We help global enterprises modernize SAP S/4HANA, SuccessFactors, CX, PeopleSoft, and BTP—faster, upgrade-safe, and backed by ISO/IEC 27001 governance.
-          </p>
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full specular-primary-btn text-[#04201E] font-bold text-sm tracking-wide"
-            >
-              <span>Explore capabilities</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/contact-us?mode=consultation"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full specular-glass-btn text-white font-medium text-sm tracking-wide"
-            >
-              <span>Book consultation</span>
-            </Link>
-          </div>
-          <div className="pt-4 border-t border-white/10 space-y-3">
-            <div className="flex flex-wrap items-center gap-1.5 text-xs">
-              <span className="text-slate-400 mr-1">Jump to:</span>
-              <a
-                href="#about"
-                className="px-2.5 py-1 rounded-full bg-white/[0.04] hover:bg-[#22A9A2]/15 border border-white/10 text-slate-200 hover:text-[#65DCD0] transition-colors"
-              >
-                Who we are
-              </a>
-              <a
-                href="#what-we-do"
-                className="px-2.5 py-1 rounded-full bg-white/[0.04] hover:bg-[#22A9A2]/15 border border-white/10 text-slate-200 hover:text-[#65DCD0] transition-colors"
-              >
-                What we do
-              </a>
-              <a
-                href="#solutions"
-                className="px-2.5 py-1 rounded-full bg-white/[0.04] hover:bg-[#22A9A2]/15 border border-white/10 text-slate-200 hover:text-[#65DCD0] transition-colors"
-              >
-                Products
-              </a>
-              <a
-                href="#proof"
-                className="px-2.5 py-1 rounded-full bg-white/[0.04] hover:bg-[#22A9A2]/15 border border-white/10 text-slate-200 hover:text-[#65DCD0] transition-colors"
-              >
-                Proof &amp; results
-              </a>
-            </div>
-            <div className="flex flex-wrap items-center gap-6 text-xs text-slate-400">
-              <span>SAP Gold Partner</span>
-              <span>·</span>
-              <span>ISO 27001</span>
-              <span>·</span>
-              <span>Oracle Partner</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Chapter 2 Welcome & Verified Business Metrics */}
-      <section id="about" className="scroll-mt-24 space-y-6 max-w-5xl border-b border-white/10 pb-16">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] text-xs font-semibold tracking-wider uppercase">
-          <span>Founded in Melbourne · Est. 2014</span>
-        </div>
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-          <span className="text-[#21C9BE]">INK IT </span>SOLUTIONS
-        </h2>
-        <p className="text-sm sm:text-base font-medium text-[#65DCD0] tracking-tight">
-          We don’t just implement software — we architect clean-core enterprise foundations that scale.
-        </p>
-        <p className="text-sm sm:text-base text-[#CBD5E1] font-light leading-relaxed max-w-3xl">
-          Founded in Melbourne in 2014, we are an SAP Gold Partner, SAP PCOE Partner, Oracle Partner, and ISO/IEC 27001:2022 certified consultancy delivering SAP, PeopleSoft, and cloud platforms across APAC, MEA, and the US.
-        </p>
-        <MetricStrip
-          theme="dark"
-          items={[
-            { value: '300+', label: 'Consultants Worldwide' },
-            { value: '50+', label: 'Enterprise Clients' },
-            { value: '30+', label: 'Packaged Solutions' },
-            { value: '45+', label: 'Delivered PoCs' },
-          ]}
-        />
-        <div className="pt-2">
-          <Link
-            href="/our-story"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#21C9BE] hover:underline"
-          >
-            <span>Read our story</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </section>
-
-      {/* Chapter 3 Capabilities */}
-      <section id="what-we-do" className="scroll-mt-24 space-y-12 border-b border-white/10 pb-16">
-        <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] text-xs font-semibold tracking-wider uppercase">
-            <span>Enterprise Capabilities</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white">Discover What We Do</h2>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {CAPABILITY_FAMILIES.map((fam) => (
-            <div key={fam.id} className="p-6 rounded-3xl bg-white/[0.04] border border-white/10 space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="w-3 h-3 rounded-full" style={{ backgroundColor: fam.color }} />
-                <h3 className="text-xl font-bold text-white">{fam.name}</h3>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {fam.services.map((svc) => (
-                  <Link
-                    key={svc.name}
-                    href={svc.href}
-                    className="p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/8 transition-colors block"
-                  >
-                    <div className="text-xs font-semibold text-white">{svc.name}</div>
-                    <div className="text-[12px] text-slate-400 font-light mt-1">{svc.description}</div>
-                  </Link>
-                ))}
-              </div>
-            </div>
+        <div className="ecosystem-lines" aria-hidden="true" />
+        {CAPABILITY_FAMILIES.map((item) => (
+          <button key={item.id} type="button" aria-pressed={selected === item.id} onClick={() => setSelected(item.id)}>
+            <span>{item.name}</span><ArrowRight size={16} aria-hidden="true" />
+          </button>
+        ))}
+      </div>
+      <motion.div key={selected} className="ecosystem-detail" initial={reduced ? false : { opacity: 0.7, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+        <h3>{family.name}</h3>
+        <p>Explore the technologies and services that connect this part of your enterprise.</p>
+        <ul>
+          {items.map((item) => (
+            <li key={item.name}><Link href={item.href}><span><strong>{item.name}</strong><small>{item.description}</small></span><ArrowUpRight size={16} aria-hidden="true" /></Link></li>
           ))}
+        </ul>
+        <Link className="enterprise-text-link" href="/services">View full service catalogue <ArrowRight size={16} /></Link>
+      </motion.div>
+    </div>
+  );
+}
+
+export function ExperienceFallback({ initialData, heroScene }: { initialData?: HomepagePayload; heroScene?: ReactNode }) {
+  const testimonials = initialData?.testimonials?.length ? initialData.testimonials : TESTIMONIALS;
+  const cases = initialData?.caseStudies || [];
+  const posts = initialData?.blogPosts || [];
+  return (
+    <div id="imprint-experience" className="enterprise-home">
+      <section id="hero" className="enterprise-hero" aria-labelledby="home-title">
+        <div className="enterprise-hero-art">
+          <div className="enterprise-static-orbit"><HeroOrbitFallback /></div>
+          {heroScene}
+        </div>
+        <div className="enterprise-shell hero-content">
+          <div className="hero-copy">
+            <p className="enterprise-kicker">Enterprise technology · Global delivery</p>
+            <h1 id="home-title">Engineering the<br className="hidden lg:block" /> future of <em>enterprise.</em></h1>
+            <p className="hero-description">Transform complex business challenges into intelligent, connected digital solutions with SAP, cloud, enterprise applications and AI.</p>
+            <div className="enterprise-actions">
+              <Action href="/contact-us?mode=consultation">Let’s talk</Action>
+              <Action href="/services" secondary>Explore solutions</Action>
+            </div>
+          </div>
+          <a className="enterprise-scroll" href="#trust"><ArrowDown size={18} /> Discover INK</a>
         </div>
       </section>
 
-      {/* Chapter 4 Premium Packaged Solutions */}
-      <section id="solutions" className="scroll-mt-24 space-y-6 max-w-4xl border-b border-white/10 pb-16">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/30 text-[#65DCD0] text-xs font-semibold tracking-wider uppercase">
-          <span>Special Services</span>
-        </div>
-        <h2 className="text-3xl sm:text-5xl font-extrabold text-white">PREMIUM PACKAGED SOLUTIONS</h2>
-        <p className="text-base text-[#CBD5E1] font-light leading-relaxed">
-          Our packaged solutions are certified, innovative solutions which not only allow customers to have a simple, cost effective answer to their problem but also helps them collaborate effectively with their respective employees and clients.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-          {[
-            {
-              name: 'HR Imprint',
-              badge: '14-Week SAP Package',
-              desc: 'SAP-qualified partner-packaged solution for SuccessFactors Employee Central & payroll transformation.',
-              href: '/services/premium-packaged-solutions/hr-imprint',
-            },
-            {
-              name: 'PeopleSoft Test Framework',
-              badge: 'PeopleSoft Accelerator',
-              desc: 'Automated PTF regression suites and pre-configured tools for rapid PUM updates and low TCO.',
-              href: '/services/premium-packaged-solutions/peoplesoft-test-framework',
-            },
-            {
-              name: 'ChatINK AI',
-              badge: 'SAP Store Certified',
-              desc: 'Bi-directional SAP BTP conversational gateway connecting SuccessFactors & ERP to WhatsApp/Teams.',
-              href: '/products/chatink',
-            },
-            {
-              name: 'SAPBlox',
-              badge: 'Enterprise Ledger IP',
-              desc: 'Tamper-proof distributed audit ledger and multi-party workflow verification built on SAP BTP.',
-              href: '/products/sapblox',
-            },
-          ].map((p) => (
-            <Link
-              key={p.name}
-              href={p.href}
-              className="p-4 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#22A9A2]/40 transition-colors space-y-1.5 block"
-            >
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#65DCD0]">
-                {p.badge}
-              </span>
-              <h3 className="text-sm font-bold text-white">{p.name}</h3>
-              <p className="text-xs text-slate-300 font-light leading-relaxed">{p.desc}</p>
-            </Link>
-          ))}
-        </div>
-        <div>
-          <Link
-            href="/services/premium-packaged-solutions"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#22A9A2] text-[#050B17] font-bold text-xs uppercase tracking-wider"
-          >
-            <span>View all</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </section>
-
-      {/* Chapter 5 Why Choose Us */}
-      <section className="space-y-8 border-b border-white/10 pb-16">
-        <div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white">Why Choose Us?</h2>
-          <p className="text-sm sm:text-base text-slate-300 font-light mt-1">Experience unparalleled quality and commitment</p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/8 space-y-2">
-            <Clock className="w-5 h-5 text-[#65DCD0]" />
-            <h4 className="text-base font-bold text-white">Around the Clock Support</h4>
-            <p className="text-xs text-slate-400 font-light leading-relaxed">Continuous technical and functional operational support to safeguard critical enterprise processes.</p>
-          </div>
-          <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/8 space-y-2">
-            <Zap className="w-5 h-5 text-[#38BDF8]" />
-            <h4 className="text-base font-bold text-white">Swift Implementation</h4>
-            <p className="text-xs text-slate-400 font-light leading-relaxed">Agile implementation methodologies and pre-configured accelerators to ensure rapid time-to-value.</p>
-          </div>
-          <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/8 space-y-2">
-            <TrendingUp className="w-5 h-5 text-[#FFB547]" />
-            <h4 className="text-base font-bold text-white">ROI Driven Strategy</h4>
-            <p className="text-xs text-slate-400 font-light leading-relaxed">Measurable business outcomes focused on total cost of ownership reduction and operational efficiency.</p>
-          </div>
-          <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/8 space-y-2">
-            <Users2 className="w-5 h-5 text-[#9B6BFF]" />
-            <h4 className="text-base font-bold text-white">Customer Driven Focus</h4>
-            <p className="text-xs text-slate-400 font-light leading-relaxed">Dedicated collaborative consulting culture embedding our experts directly into client transformation teams.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Chapter 6 Proof (Stats + Testimonials) */}
-      <section id="proof" className="scroll-mt-24 space-y-12 border-b border-white/10 pb-16">
-        <div className="space-y-1">
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white">Proof</h2>
-          <p className="text-sm text-slate-400 italic">we deliver proof of value solutions</p>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/8">
-            <div data-numeric className="text-4xl font-extrabold font-mono text-[#65DCD0]">300</div>
-            <div className="text-xs text-slate-300 font-medium mt-1">Consultants</div>
-          </div>
-          <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/8">
-            <div data-numeric className="text-4xl font-extrabold font-mono text-[#65DCD0]">30+</div>
-            <div className="text-xs text-slate-300 font-medium mt-1">Packaged Solutions</div>
-          </div>
-          <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/8">
-            <div data-numeric className="text-4xl font-extrabold font-mono text-[#65DCD0]">45</div>
-            <div className="text-xs text-slate-300 font-medium mt-1">POCs</div>
-          </div>
-          <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/8">
-            <div data-numeric className="text-4xl font-extrabold font-mono text-[#65DCD0]">50+</div>
-            <div className="text-xs text-slate-300 font-medium mt-1">Clients</div>
-          </div>
-        </div>
-
-        <div className="space-y-6 pt-6">
-          <h3 className="text-2xl font-bold text-white">The Inside Scoop</h3>
-          <p className="text-sm text-slate-400 italic">Hear it from our clients</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {testimonials.map((t) => (
-              <div key={t.id} className="p-6 rounded-2xl bg-white/[0.04] border border-white/8 space-y-3">
-                <h4 className="text-base font-bold text-[#65DCD0]">{t.quoteTitle}</h4>
-                <p className="text-xs text-slate-300 font-light leading-relaxed">“{t.quote}”</p>
-                <div className="pt-2 border-t border-white/10 flex items-center justify-between">
-                  <div>
-                    <span className="text-sm font-bold text-white block">{t.client}</span>
-                    <span className="text-xs text-slate-400">{t.role}</span>
-                  </div>
-                  {t.logoSrc && (
-                    <div className="w-16 h-8 relative shrink-0">
-                      <Image src={t.logoSrc} alt={t.client} fill className="object-contain" />
-                    </div>
-                  )}
-                </div>
-              </div>
+      <section id="trust" className="enterprise-proof-band">
+        <div className="enterprise-shell">
+          <div className="enterprise-trust-head"><p className="enterprise-kicker">Trusted enterprise delivery</p><Link className="enterprise-text-link" href="/about-us">About INK <ArrowRight size={16} /></Link></div>
+          <div className="enterprise-partners">
+            {ACCREDITATIONS.map((item) => (
+              <a key={item.id} href={item.destinationUrl} target="_blank" rel="noreferrer">
+                <Image src={item.badgeSrc} alt={item.badgeAlt} width={item.badgeWidth} height={item.badgeHeight} />
+                <span>{item.factLine}</span>
+              </a>
             ))}
           </div>
+          <p className="enterprise-vendor-note">{VENDOR_STATUS_NOTE.text}</p>
         </div>
       </section>
 
-      {/* Chapter 7: Our clients Fallback */}
-      <section className="space-y-6 border-b border-white/10 pb-16">
-        <h2 className="text-3xl sm:text-5xl font-extrabold text-white">Our clients</h2>
-        <p className="text-base sm:text-lg text-[#CBD5E1] font-light leading-relaxed max-w-xl">
-          Trusted by enterprise leaders across Australia, New Zealand, and global markets.
-        </p>
-        <div className="flex flex-wrap gap-3 sm:gap-4 pt-2">
-          {[...CLIENTS_ROW_1, ...CLIENTS_ROW_2].map((c) => (
-            <div
-              key={c.id}
-              className={`flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] shadow-[0_4px_16px_rgba(0,0,0,0.4)] ${
-                c.logoSrc ? 'w-16 h-16 sm:w-20 sm:h-20 aspect-square' : 'h-16 sm:h-20 px-5 sm:px-6'
-              }`}
-              title={c.name}
-            >
-              {c.logoSrc ? (
-                <div className="relative w-full h-full rounded-full overflow-hidden flex items-center justify-center p-1 sm:p-1.5">
-                  <Image
-                    src={c.logoSrc}
-                    alt={c.name}
-                    width={96}
-                    height={96}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-              ) : (
-                <span className="font-semibold text-xs sm:text-sm text-white whitespace-nowrap">{c.name}</span>
-              )}
-            </div>
-          ))}
+      <section id="about" className="enterprise-section enterprise-shell">
+        <div className="enterprise-split">
+          <div><p className="enterprise-kicker">Imprint your future</p><h2>Built for the complexity of real business.</h2></div>
+          <div className="enterprise-copy"><p>Founded in Melbourne in 2014, INK IT Solutions specialises in cloud and enterprise applications, with a focus on SAP and Oracle. We bring business and technology expertise together across the transformation lifecycle.</p><Link className="enterprise-text-link" href="/our-story">Discover our story <ArrowRight size={18} /></Link></div>
+        </div>
+        <div className="enterprise-metrics">{siteConfig.verifiedStats.map((stat) => <div key={stat.label}><strong>{stat.value}{stat.suffix}</strong><span>{stat.label}</span></div>)}</div>
+        <h3 className="enterprise-kicker">Working with enterprise leaders</h3>
+        <div className="enterprise-client-logos">{[...CLIENTS_ROW_1, ...CLIENTS_ROW_2].map((client) => <div key={client.id}>{client.logoSrc ? <Image src={client.logoSrc} alt={client.name} width={128} height={64} /> : <span>{client.name}</span>}</div>)}</div>
+      </section>
+
+      <section id="what-we-do" tabIndex={-1} className="enterprise-section enterprise-ecosystem-section">
+        <div className="enterprise-shell">
+          <div className="enterprise-split"><div><p className="enterprise-kicker">Connected capabilities</p><h2>Every part of your enterprise. In sync.</h2></div><div className="enterprise-copy"><p>From core operations to customer experiences, connect the applications, data and processes that move your business forward.</p></div></div>
+          <CapabilityExplorer services={initialData?.services || []} />
         </div>
       </section>
 
-      {/* Chapter 8: Partners & accreditations Fallback */}
-      <section className="space-y-6 border-b border-white/10 pb-16">
-        <h2 className="text-3xl sm:text-5xl font-extrabold text-white">Partners &amp; accreditations</h2>
-        <p className="text-base sm:text-lg text-[#CBD5E1] font-light leading-relaxed max-w-xl">
-          Certified enterprise delivery standards governed by global software leaders and accredited auditing bodies.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
-          {ACCREDITATIONS.map((item) => (
-            <div key={item.id} className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col justify-between space-y-4">
-              <div className="space-y-3">
-                <div className="h-8 flex items-center">
-                  <Image
-                    src={item.badgeSrc}
-                    alt={item.badgeAlt}
-                    width={item.badgeWidth}
-                    height={item.badgeHeight}
-                    className="max-h-7 w-auto object-contain"
-                  />
-                </div>
-                <h3 className="text-base font-bold text-white">{item.title}</h3>
-                <p className="text-xs text-slate-300 font-light leading-relaxed">{item.factLine}</p>
-              </div>
-              <div className="pt-3 border-t border-white/10 mt-auto">
-                <a
-                  href={item.destinationUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#21C9BE] hover:underline"
-                >
-                  <span>View</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="pt-2 flex items-center gap-2 text-xs text-slate-400">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#22A9A2]" />
-          <span>{VENDOR_STATUS_NOTE.text}</span>
+      <section id="solutions" className="enterprise-innovation">
+        <div className="enterprise-shell enterprise-section">
+          <div className="enterprise-split"><div><p className="enterprise-kicker">Intelligence in action</p><h2>Make AI part of the way you work.</h2></div><div className="enterprise-copy"><p>Explore SAP Business AI and Joule alongside INK’s own conversational technology. Embed intelligence within enterprise workflows and connect information with the people who use it.</p><Action href="/services/sap-joule-service">Explore SAP Joule</Action></div></div>
+          <div className="enterprise-product-list">
+            {productsData.map((product) => <Link key={product.id} href={'/products/' + product.id}><div><p className="enterprise-kicker">{product.badge}</p><h3>{product.name}</h3><p>{product.tagline}</p></div><ArrowUpRight size={28} /></Link>)}
+          </div>
+          <div className="enterprise-package-list">{PACKAGED_SOLUTIONS.map((pkg) => <Link key={pkg.slug} href={'/services/' + pkg.relatedServiceSlug}><span>{pkg.name}</span><ArrowUpRight size={17} /></Link>)}</div>
         </div>
       </section>
 
-      {/* Chapter 9: Consultation CTA Fallback */}
-      {/* SAP Activate Methodology & Published Case Studies / Insights */}
-      {(activateStages.length > 0 || caseStudies.length > 0 || blogPosts.length > 0) && (
-        <section className="space-y-10 pb-8">
-          <SpatialDivider theme="dark" />
-          {activateStages.length > 0 && (
-            <div className="space-y-4">
-              <div className="space-y-1">
-                <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#54F0E4]">
-                  Delivery Governance
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                  SAP Activate Transformation Methodology
-                </h2>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {activateStages.map((st) => (
-                  <div
-                    key={st.step}
-                    className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2"
-                  >
-                    <div className="text-xs font-mono text-[#54F0E4]">
-                      0{st.step} • {st.phase}
-                    </div>
-                    <h3 className="text-sm font-bold text-white">{st.headline}</h3>
-                    <p className="text-xs text-slate-300 leading-relaxed">{st.description}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+      <section className="enterprise-section enterprise-shell enterprise-delivery">
+        <div className="enterprise-split"><div><p className="enterprise-kicker">How we deliver</p><h2>From strategy to sustained value.</h2></div><div className="enterprise-copy"><p>Work with specialists who connect enterprise architecture, implementation and ongoing support.</p><Link href="/services" className="enterprise-text-link">Explore our services <ArrowRight size={18} /></Link></div></div>
+        <div className="enterprise-delivery-principles">{siteConfig.whyChooseUs.map((item) => <div key={item.title}><h3>{item.title}</h3><p>{item.detail}</p></div>)}</div>
+        {initialData?.sapActivateStages?.length ? <div className="enterprise-delivery-process"><h3>SAP Activate delivery methodology</h3><ol>{initialData.sapActivateStages.map((stage) => <li key={stage.step}><strong>{stage.phase}</strong><p>{stage.description}</p></li>)}</ol></div> : null}
+      </section>
+      <section className="enterprise-section enterprise-shell"><IndustriesExplorer /></section>
 
-          {caseStudies.length > 0 && (
-            <div className="space-y-4">
-              <div className="flex items-center justify-between gap-4">
-                <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                  Featured Case Studies
-                </h2>
-                <Link href="/case-study" className="text-xs font-semibold text-[#54F0E4] hover:underline">
-                  View all case studies →
-                </Link>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {caseStudies.slice(0, 3).map((cs) => (
-                  <Link
-                    key={cs.id}
-                    href={`/case-study/${cs.slug}`}
-                    className="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-[#22A9A2]/50 transition-all space-y-2 block"
-                  >
-                    <div className="text-xs font-semibold text-[#65DCD0]">
-                      {[cs.client, cs.industry].filter(Boolean).join(' • ') || 'Enterprise Case Study'}
-                    </div>
-                    <h3 className="text-sm font-bold text-white">{cs.title}</h3>
-                    {cs.results?.[0] && (
-                      <div className="text-xs font-mono text-slate-300">
-                        {cs.results[0].metric} {cs.results[0].label}
-                      </div>
-                    )}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
+      <section id="proof" className="enterprise-section enterprise-shell enterprise-outcomes">
+        <div className="enterprise-split"><div><p className="enterprise-kicker">Client transformations</p><h2>Real challenges.<br />Proven outcomes.</h2></div><div className="enterprise-copy"><p>See how INK helps enterprise customers solve critical problems and sustain long-term transformation.</p><Action href="/case-study" secondary>All case studies</Action></div></div>
+        <div className="enterprise-case-list">{cases.slice(0, 3).map((study) => <Link key={study.id} href={'/case-study/' + study.slug} className="enterprise-case"><div className="enterprise-case-image">{(study.thumbnailImage || study.mainImage) ? <ContentImage src={study.thumbnailImage || study.mainImage || ""} sizes="(max-width: 700px) 100vw, 40vw" /> : <Image src="/brand/ink-fingerprint-mark.svg" alt="" width={100} height={100} />}</div><div><p className="enterprise-kicker">{study.industry || study.category}</p><h3>{study.title}</h3>{study.outcome && <p className="enterprise-case-outcome">{study.outcome}</p>}<span className="enterprise-text-link">Read case study <ArrowUpRight size={17} /></span></div></Link>)}</div>
+        <div className="enterprise-quotes">{testimonials.map((item) => <figure key={item.id}><blockquote>“{item.quote}”</blockquote><figcaption><strong>{item.client}</strong><span>{item.role}</span></figcaption></figure>)}</div>
+      </section>
 
-          {blogPosts.length > 0 && (
-            <div className="space-y-4">
-              <div className="flex items-center justify-between gap-4">
-                <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                  Latest Insights &amp; Press Releases
-                </h2>
-                <Link href="/blog" className="text-xs font-semibold text-[#54F0E4] hover:underline">
-                  Visit Insights Hub →
-                </Link>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {blogPosts.slice(0, 3).map((post) => (
-                  <Link
-                    key={post.id}
-                    href={`/blog/${post.slug}`}
-                    className="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-[#22A9A2]/50 transition-all space-y-2 block"
-                  >
-                    <div className="text-xs font-mono text-[#65DCD0]">
-                      {post.categoryName || 'Insights'}
-                    </div>
-                    <h3 className="text-sm font-bold text-white">{post.title}</h3>
-                    {post.excerpt && (
-                      <p className="text-xs text-slate-300 line-clamp-2">{post.excerpt}</p>
-                    )}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-        </section>
-      )}
+      <section id="global-presence" className="enterprise-section enterprise-ecosystem-section"><div className="enterprise-shell"><div className="enterprise-split"><div><p className="enterprise-kicker">Global presence</p><h2>Local understanding. Global expertise.</h2></div><div className="enterprise-copy"><p>Our Melbourne headquarters and international delivery teams support transformation across regions.</p><Link className="enterprise-text-link" href="/gcc">Explore global delivery <ArrowRight size={18} /></Link></div></div><GlobalOfficesMap /></div></section>
 
-      {/* Chapter 8 Restored Consultation Section */}
-      <ConsultationSection />
+      {posts.length > 0 && <section className="enterprise-section enterprise-shell"><div className="enterprise-split"><div><p className="enterprise-kicker">Insights</p><h2>Ideas shaping enterprise technology.</h2></div><div className="enterprise-copy"><Action href="/blog" secondary>Explore insights</Action></div></div><div className="enterprise-insights">{posts.slice(0, 3).map((post) => <Link key={post.id} href={'/blog/' + post.slug}>{post.thumbnailImage && <div className="enterprise-insight-image"><ContentImage src={post.thumbnailImage} sizes="(max-width: 700px) 100vw, 33vw" /></div>}<p className="enterprise-kicker">{post.categoryName || 'Insights'}</p><h3>{post.title}</h3><span className="enterprise-text-link">Read article <ArrowUpRight size={16} /></span></Link>)}</div></section>}
+
+      <section id="consultation" className="enterprise-section enterprise-close"><div className="enterprise-shell enterprise-split"><div><p className="enterprise-kicker">Start a conversation</p><h2>Let’s build what comes next.</h2></div><div className="enterprise-copy"><p>Talk with our enterprise specialists about your business priorities, transformation roadmap and technology landscape.</p><Action href="/contact-us?mode=consultation">Book a consultation</Action></div></div></section>
     </div>
   );
 }

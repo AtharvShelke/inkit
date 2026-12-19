@@ -10,6 +10,7 @@ import { AtmosphericBackground, SpatialDivider } from '@/components/brand';
 import { MetricStrip, PageIntro, SectionHeader } from '@/components/system';
 
 export const metadata = {
+  alternates: { canonical: "/about-us" },
   title: 'Our Story & Global Enterprise Vision | Ink IT Solutions',
   description:
     'Founded in Melbourne in 2014, INK IT Solutions is an SAP Gold Partner with delivery teams across Australia, India, the Middle East, the United States, Malaysia, and Singapore.',
@@ -35,7 +36,7 @@ export default function AboutUsPage() {
     <div className="relative min-h-screen bg-[#fcfbf9] text-[#18181b] overflow-x-hidden">
       <AtmosphericBackground variant="subtle" intensity="medium" />
 
-      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 space-y-10 sm:space-y-12">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 space-y-16 sm:space-y-12">
         <PageIntro
           align="left"
           breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
@@ -75,7 +76,7 @@ export default function AboutUsPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 divide-y divide-slate-200 rounded-2xl bg-white border border-slate-200 shadow-xs px-5 sm:px-6">
+          <div className="lg:col-span-7 divide-y divide-slate-200 rounded-md bg-white border border-slate-200 px-5 sm:px-6">
             {CORE_PRINCIPLES.map((item, idx) => (
               <div key={idx} className="py-4 sm:py-5 flex items-start gap-3.5">
                 <CheckCircle2 className="w-4 h-4 text-[#22A9A2] shrink-0 mt-0.5" />
@@ -144,7 +145,7 @@ export default function AboutUsPage() {
         </section>
 
         <ConsultationSection />
-      </main>
+      </div>
     </div>
   );
 }

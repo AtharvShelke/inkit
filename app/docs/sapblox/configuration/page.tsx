@@ -4,6 +4,7 @@ import { Settings, ShieldCheck, Sliders, Database, ArrowRight, Layers } from 'lu
 import { DocsCallout, DocsCodeBlock, DocsPrevNext } from '@/components/docs';
 
 export const metadata = {
+  alternates: { canonical: "/docs/sapblox/configuration" },
   title: 'SAPBlox Multi-ERP Governance & Validation Rules | INKIT Documentation',
   description: 'Configure multi-signature approval rules, vendor bank fraud prevention policies, and cross-ERP synchronization in SAPBlox.',
 };

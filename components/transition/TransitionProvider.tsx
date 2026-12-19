@@ -53,14 +53,12 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
   // On route change, cleanly reset scroll and refresh ScrollTrigger
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
       const win = window as unknown as {
         lenis?: {
           scrollTo: (target: number, opts: { immediate: boolean }) => void;
           start: () => void;
         };
       };
-      win.lenis?.scrollTo(0, { immediate: true });
       win.lenis?.start();
       ScrollTrigger.refresh();
     }

@@ -7,7 +7,6 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X, ArrowRight, ArrowUpRight, ChevronDown, Search, ChevronRight } from 'lucide-react';
-import { scrollDirector } from './ScrollDirector';
 import { openCommandPalette } from '../CommandPalette';
 import { MOTION, getReducedMotion } from '@/lib/motion';
 
@@ -24,7 +23,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   {
-    label: 'Our offerings',
+    label: 'Services',
     items: [
       { label: 'ERP and Finance', href: '/services/sap-s-4-hana' },
       { label: 'People and HR', href: '/services/successfactors' },
@@ -39,7 +38,7 @@ const NAV_ITEMS: NavItem[] = [
     ],
   },
   {
-    label: 'Media',
+    label: 'Insights',
     items: [
       { label: 'Life at INK IT', href: '/life-at-inkit' },
       { label: 'Gallery', href: '/gallery' },
@@ -48,17 +47,19 @@ const NAV_ITEMS: NavItem[] = [
     ],
   },
   {
-    label: 'Our story',
+    label: 'Company',
     items: [
       { label: 'About us', href: '/about-us' },
       { label: 'Our story', href: '/our-story' },
     ],
   },
   {
-    label: 'CoE',
+    label: 'Products',
     items: [
-      { label: 'GCC', href: '/gcc' },
+      { label: 'Global Capability Centre', href: '/gcc' },
       { label: 'Products & IP', href: '/products' },
+      { label: 'ChatInk', href: '/products/chatink' },
+      { label: 'SAPBlox', href: '/products/sapblox' },
       { label: 'Documentation', href: '/docs' },
     ],
   },
@@ -67,15 +68,15 @@ const NAV_ITEMS: NavItem[] = [
     href: '/careers',
   },
   {
-    label: 'Contact',
-    href: '/contact-us',
+    label: 'Industries',
+    href: '/services#industries',
   },
 ];
 
 export function Header() {
   const pathname = usePathname() || '/';
   const hideChrome = pathname.startsWith('/admin') || pathname.startsWith('/docs');
-  const isLight = pathname !== '/';
+  const isLight = true;
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -129,18 +130,6 @@ export function Header() {
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  // On homepage, track scrollDirector to condense after Ch1 (~0.08 scroll)
-  useEffect(() => {
-    if (pathname !== '/') return;
-
-    const unsubscribe = scrollDirector.subscribe((state) => {
-      const scroll = state.currentScroll;
-      setIsCondensed(scroll > 0.08);
-    });
-
-    return () => unsubscribe();
-  }, [pathname]);
 
   // Magnetic hover pull for Contact pill
   const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -203,7 +192,10 @@ export function Header() {
   useEffect(() => {
     if (!activeDropdown) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveDropdown(null);
+      if (e.key === 'Escape') {
+        navRef.current?.querySelector<HTMLElement>('button[aria-expanded="true"]')?.focus();
+        setActiveDropdown(null);
+      }
     };
     const onPointerDown = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
@@ -237,7 +229,7 @@ export function Header() {
       />
 
       <header
-        className={`site-header main-header fixed top-0 left-0 right-0 z-40 w-full h-[64px] flex items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-10 pointer-events-auto transition-all duration-300 ease-out ${
+        className={`enterprise-header site-header main-header fixed top-0 left-0 right-0 z-40 w-full h-[64px] flex items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-10 pointer-events-auto transition-all duration-300 ease-out ${
           isLight
             ? 'bg-[#fcfbf9]/90 backdrop-blur-2xl backdrop-saturate-150 border-b border-slate-200/80 shadow-[0_4px_20px_rgba(15,23,42,0.04)]'
             : isCondensed
@@ -269,7 +261,7 @@ export function Header() {
           ref={navRef}
           aria-label="Main Navigation"
           onMouseLeave={() => setHoveredNav(null)}
-          className={`hidden lg:flex items-center gap-0.5 xl:gap-1 p-1 rounded-full backdrop-blur-xl transition-all duration-300 ${
+          className={`hidden xl:flex items-center gap-0.5 xl:gap-1 p-1 rounded-full backdrop-blur-xl transition-all duration-300 ${
             isLight
               ? 'bg-slate-900/[0.04] hover:bg-slate-900/[0.06] border border-slate-900/[0.08] shadow-[0_2px_10px_rgba(15,23,42,0.04)]'
               : 'bg-white/[0.035] hover:bg-white/[0.05] border border-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_2px_10px_rgba(0,0,0,0.25)]'
@@ -314,7 +306,7 @@ export function Header() {
             }
 
             const isOpen = activeDropdown === item.label;
-            const isOfferings = item.label === 'Our offerings';
+            const isOfferings = item.label === 'Services';
             const hasActiveSub = item.items?.some(
               (sub) => pathname === sub.href || pathname.startsWith(`${sub.href}/`)
             );
@@ -325,9 +317,10 @@ export function Header() {
                 className="relative"
                 onMouseEnter={() => {
                   setHoveredNav(item.label);
-                  setActiveDropdown(item.label);
                 }}
-                onMouseLeave={() => setActiveDropdown(null)}
+                onMouseLeave={() => {
+                  if (!navRef.current?.contains(document.activeElement)) setActiveDropdown(null);
+                }}
               >
                 <button
                   type="button"
@@ -382,7 +375,7 @@ export function Header() {
                       }
                       transition={{ duration: 0.18, ease: MOTION.easings.smooth }}
                       className={`absolute left-0 top-full pt-2.5 z-50 ${
-                        isOfferings ? 'w-[440px]' : 'w-56'
+                        isOfferings ? 'w-[650px] enterprise-mega-menu' : 'w-64'
                       }`}
                     >
                       <div
@@ -422,7 +415,7 @@ export function Header() {
                                       : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
                                 }`}
                               >
-                                <span className="truncate">{sub.label}</span>
+                                <span>{sub.label}</span>
                                 <ArrowUpRight
                                   className={`h-3 w-3 shrink-0 opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-90 ${
                                     isLight ? 'text-[#00857b]' : 'text-[#54F0E4]'
@@ -547,7 +540,7 @@ export function Header() {
           <button
             ref={hamburgerBtnRef}
             onClick={() => setMobileOpen(!mobileOpen)}
-            className={`lg:hidden w-8.5 h-8.5 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-full border transition-colors ${
+            className={`xl:hidden w-8.5 h-8.5 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-full border transition-colors ${
               isLight
                 ? 'text-slate-700 hover:text-slate-900 bg-slate-900/[0.04] hover:bg-slate-900/[0.08] border-slate-900/[0.08]'
                 : 'text-white/85 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border-white/[0.08]'
@@ -567,7 +560,7 @@ export function Header() {
               role="dialog"
               aria-modal="true"
               aria-label="Navigation Menu"
-              className={`fixed inset-0 z-[9999] backdrop-blur-3xl p-6 sm:p-8 flex flex-col justify-between lg:hidden animate-in fade-in duration-200 pointer-events-auto ${
+              className={`fixed inset-0 z-[9999] backdrop-blur-3xl p-6 sm:p-8 flex flex-col justify-between xl:hidden animate-in fade-in duration-200 pointer-events-auto ${
                 isLight ? 'bg-[#fcfbf9]/98 text-slate-900' : 'bg-[#050B17]/96 text-[#F4F7FA]'
               }`}
             >
@@ -654,7 +647,7 @@ export function Header() {
                               </Link>
                             </li>
                           ))}
-                          {item.label === 'Our offerings' && (
+                          {item.label === 'Services' && (
                             <li className="pt-1">
                               <Link
                                 href="/services"
@@ -755,7 +748,7 @@ export function Header() {
         <div
           role="region"
           aria-label="Site announcement"
-          className={`fixed top-[68px] left-1/2 -translate-x-1/2 z-30 max-w-2xl w-[calc(100%-2rem)] px-3.5 py-2 rounded-full backdrop-blur-xl shadow-lg flex items-center justify-between gap-3 text-xs pointer-events-auto border ${
+          className={`enterprise-announcement fixed top-[68px] left-1/2 -translate-x-1/2 z-30 max-w-2xl w-[calc(100%-2rem)] px-3.5 py-2 rounded-full backdrop-blur-xl shadow-lg flex items-center justify-between gap-3 text-xs pointer-events-auto border ${
             isLight
               ? 'bg-white/95 border-[#22A9A2]/30 text-slate-700'
               : 'bg-[#081426]/92 border-[#22A9A2]/35 text-slate-200'

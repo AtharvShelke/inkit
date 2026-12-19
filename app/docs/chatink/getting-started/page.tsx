@@ -9,6 +9,7 @@ import {
 } from '@/components/docs';
 
 export const metadata = {
+  alternates: { canonical: "/docs/chatink/getting-started" },
   title: 'ChatInk Setup & Quick Start Guide | INKIT Documentation',
   description: 'Step-by-step guide to provisioning ChatInk on SAP BTP Cloud Foundry and configuring SuccessFactors OData destinations.',
 };

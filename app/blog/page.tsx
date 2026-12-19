@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   Award,
@@ -52,6 +52,7 @@ function isPressOrAward(post: BlogRecord): boolean {
 }
 
 export default function BlogIndexPage() {
+  const reducedMotion = useReducedMotion();
   const [posts, setPosts] = useState<BlogRecord[]>([]);
   const [categories, setCategories] = useState<CategoryRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -123,9 +124,9 @@ export default function BlogIndexPage() {
     <div className="relative min-h-screen bg-[#fcfbf9] text-[#18181b] overflow-x-hidden">
       <AtmosphericBackground variant="subtle" intensity="medium" />
 
-      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-14 space-y-10">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 space-y-16">
         {/* Header */}
-        <section className="text-center max-w-3xl mx-auto space-y-3">
+        <section className="enterprise-page-intro max-w-5xl space-y-5">
           <Eyebrow
             className="justify-center"
             variant="light"
@@ -135,7 +136,7 @@ export default function BlogIndexPage() {
           </Eyebrow>
           <MaskLines
             as="h1"
-            className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.15]"
+            className="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold text-slate-900 tracking-tight leading-[1.15]"
           >
             Enterprise Perspectives &amp; Awards
           </MaskLines>
@@ -216,7 +217,7 @@ export default function BlogIndexPage() {
           )}
 
         {/* Filter Bar */}
-        <section className="p-3 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-xs flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+        <section className="p-3 sm:p-4 rounded-md bg-white border border-slate-200 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
           <div className="flex flex-wrap items-center gap-3">
             <div className="inline-flex p-0.5 rounded-lg bg-slate-100 border border-slate-200">
               {(
@@ -325,7 +326,7 @@ export default function BlogIndexPage() {
         ) : (
           <motion.div
             layout
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10"
           >
             <AnimatePresence mode="popLayout">
               {filtered.map((post) => {
@@ -333,16 +334,16 @@ export default function BlogIndexPage() {
                 return (
                   <motion.article
                     layout
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: MOTION.durations.base, ease: MOTION.easings.smooth }}
+                    initial={reducedMotion ? false : { y: 12 }}
+                    animate={{ y: 0 }}
+                    exit={reducedMotion ? undefined : { scale: 0.96 }}
+                    transition={{ duration: reducedMotion ? 0 : MOTION.durations.base, ease: MOTION.easings.smooth }}
                     key={post.id}
-                    className="p-4 rounded-xl bg-white border border-slate-200 hover:border-[#22A9A2]/60 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group overflow-hidden"
+                    className="pt-4 border-t border-slate-200 hover:border-[#22A9A2]/60 transition-all duration-300 flex flex-col justify-between group overflow-hidden"
                   >
                     <div className="space-y-3">
                       {img && (
-                        <div className="relative aspect-[16/9] w-full rounded-lg overflow-hidden bg-slate-100">
+                        <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={img}
@@ -413,7 +414,7 @@ export default function BlogIndexPage() {
 
         <SpatialDivider />
         <ConsultationSection />
-      </main>
+      </div>
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   Activity,
   ArrowRight,
@@ -32,11 +32,12 @@ const INDUSTRIES = [
 ];
 
 export function ServicesCatalogClient({ initialServices }: { initialServices: ServiceDTO[] }) {
+  const reducedMotion = useReducedMotion();
   const [selectedFamily, setSelectedFamily] = useState<string>('all');
   const [selectedVendor, setSelectedVendor] = useState<string>('all');
   const [selectedIndustry, setSelectedIndustry] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [viewMode, setViewMode] = useState<'grid' | 'console'>('grid');
+  const [viewMode, setViewMode] = useState<'grid' | 'console'>('console');
   const [activeServiceSlug, setActiveServiceSlug] = useState<string>(initialServices[0]?.slug || '');
 
   const vendors = useMemo(() => {
@@ -98,7 +99,7 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
   return (
     <div className="space-y-8">
       {/* Unified Command Console & Filter Matrix */}
-      <div className="relative z-10 p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-xs space-y-3.5">
+      <div className="relative z-10 p-3.5 sm:p-4 rounded-md bg-white border border-slate-200 space-y-3.5">
         {/* Row 1: Capability Family Tabs */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
           <button
@@ -272,7 +273,7 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
 
       {/* Empty State */}
       {filteredServices.length === 0 ? (
-        <div className="p-10 rounded-2xl bg-white border border-slate-200 text-center space-y-3">
+        <div className="p-10 rounded-md bg-white border border-slate-200 text-center space-y-3">
           <Layers className="w-8 h-8 text-[#22A9A2] mx-auto" />
           <h3 className="text-base font-bold text-slate-900">No matching service capabilities</h3>
           <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
@@ -298,12 +299,12 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
               return (
                 <motion.div
                   layout
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: MOTION.durations.base, ease: MOTION.easings.smooth }}
+                  initial={reducedMotion ? false : { y: 12 }}
+                  animate={{ y: 0 }}
+                  exit={reducedMotion ? undefined : { scale: 0.96 }}
+                  transition={{ duration: reducedMotion ? 0 : MOTION.durations.base, ease: MOTION.easings.smooth }}
                   key={service.slug}
-                  className={`p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#22A9A2]/60 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group relative overflow-hidden ${
+                  className={`p-5 sm:p-6 rounded-md bg-white border border-slate-200 hover:border-[#22A9A2]/60 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group relative overflow-hidden ${
                     isFeatured ? 'lg:col-span-2 bg-gradient-to-br from-[#22A9A2]/[0.04] to-white' : ''
                   }`}
                 >
@@ -443,10 +444,10 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
             <div className="lg:col-span-7 xl:col-span-8">
               <motion.div
                 key={activeService.slug}
-                initial={{ opacity: 0, x: 10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.25 }}
-                className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-6"
+                initial={reducedMotion ? false : { x: 10 }}
+                animate={{ x: 0 }}
+                transition={{ duration: reducedMotion ? 0 : 0.25 }}
+                className="p-6 sm:p-8 rounded-md bg-white border border-slate-200 shadow-sm space-y-6"
               >
                 <div className="space-y-2 border-b border-slate-200 pb-5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -524,7 +525,7 @@ export function ServicesCatalogClient({ initialServices }: { initialServices: Se
                 <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center gap-3">
                   <Link
                     href={`/services/${activeService.slug}`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#22A9A2] hover:bg-[#1C8F89] text-white text-xs font-semibold"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[var(--enterprise-action)] hover:bg-[#075c54] text-white text-xs font-semibold"
                   >
                     <span>Open Full Service Blueprint</span>
                     <ArrowRight className="w-3.5 h-3.5" />

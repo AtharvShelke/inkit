@@ -10,9 +10,7 @@ import { CommandPalette } from '@/components/CommandPalette';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { PageTransition } from '@/components/PageTransition';
 import { SceneProvider } from '@/components/motion/SceneContext';
-import { CustomCursor } from '@/components/motion/CustomCursor';
 import { TransitionProvider } from '@/components/transition';
-import { IntroController } from '@/components/experience/IntroController';
 import { SceneCanvasRoot } from '@/components/three/SceneCanvasRoot';
 import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 
@@ -91,40 +89,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-chrome="pending"
+      data-chrome="ready"
+      data-theme="light"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable} antialiased`}
+      className={`ink-intro-bypassed ${spaceGrotesk.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable} antialiased`}
     >
-      <head>
-        {/* Critical synchronous pre-hydration intro bypass & chrome ready check (§Phase 1.2) */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var force=window.location.search.indexOf('intro=1')!==-1||window.location.search.indexOf('forceIntro')!==-1;var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;var sc=window.__SCREENSHOT==='1'||window.location.search.indexOf('intro=0')!==-1||window.location.search.indexOf('screenshot=1')!==-1;var isSubpage=typeof window!=='undefined'&&window.location&&window.location.pathname!=='/';document.documentElement.setAttribute('data-theme',isSubpage?'light':'dark');if(!force&&(isSubpage||r||sc)){document.documentElement.classList.add('ink-intro-bypassed');document.documentElement.setAttribute('data-chrome','ready');}else{document.documentElement.setAttribute('data-chrome','pending');}}catch(e){document.documentElement.setAttribute('data-chrome','ready');}})();`,
-          }}
-        />
-        {/* Eagerly ensure Plus Jakarta Sans 800 display font is requested (§B1) */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `if(typeof document!=='undefined'&&document.fonts&&document.fonts.load){document.fonts.load('800 64px "Plus Jakarta Sans"').catch(function(){});}`,
-          }}
-        />
-        <noscript>
-          <style>{`
-            #ink-initial-curtain, #intro-controller { display: none !important; }
-            html[data-chrome="pending"] .site-header,
-            html[data-chrome="pending"] .header-scrim,
-            html[data-chrome="pending"] .chapter-rail,
-            html[data-chrome="pending"] .chapter-counter,
-            html[data-chrome="pending"] .grid-lines,
-            html[data-chrome="pending"] .grid-horizontal-line,
-            html[data-chrome="pending"] .scroll-cue {
-              opacity: 1 !important;
-              transform: none !important;
-              pointer-events: auto !important;
-            }
-          `}</style>
-        </noscript>
-      </head>
       <body
         suppressHydrationWarning
         className="min-h-screen bg-[var(--background)] text-[var(--foreground)] flex flex-col font-sans relative"
@@ -137,14 +106,11 @@ export default function RootLayout({
           Skip to main content
         </a>
 
-        {/* Phase D Intro Loader (Server HTML, >= 2.5s timing contract, zero flash) */}
-        <IntroController />
 
         <Suspense fallback={null}>
           <SceneProvider>
             <TransitionProvider>
               <SmoothScroll />
-              <CustomCursor />
               <ScrollProgress />
               <CommandPalette />
               <Header />

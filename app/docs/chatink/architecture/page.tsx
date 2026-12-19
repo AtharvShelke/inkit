@@ -9,6 +9,7 @@ import {
 } from '@/components/docs';
 
 export const metadata = {
+  alternates: { canonical: "/docs/chatink/architecture" },
   title: 'ChatInk Architecture & Security | INKIT Documentation',
   description: 'Technical architecture deep-dive: SAP BTP Event Mesh, OAuth 2.0 SAML Bearer authentication, and ISO 27001 data isolation.',
 };

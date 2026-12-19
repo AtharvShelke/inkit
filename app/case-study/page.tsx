@@ -147,9 +147,9 @@ export default function CaseStudiesPage() {
     <div className="relative min-h-screen bg-[#fcfbf9] text-[#18181b] overflow-x-hidden">
       <AtmosphericBackground variant="default" intensity="medium" />
 
-      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-14 space-y-10">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 space-y-16">
         {/* 1. HERO HEADER */}
-        <section className="text-center max-w-3xl mx-auto space-y-3">
+        <section className="enterprise-page-intro max-w-5xl space-y-5">
           <Eyebrow
             className="justify-center"
             variant="light"
@@ -159,7 +159,7 @@ export default function CaseStudiesPage() {
           </Eyebrow>
           <MaskLines
             as="h1"
-            className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.15]"
+            className="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold text-slate-900 tracking-tight leading-[1.15]"
           >
             Outcomes We Deliver
           </MaskLines>
@@ -173,7 +173,7 @@ export default function CaseStudiesPage() {
 
         {/* 3. CASE STUDIES FILTER & ARCHIVE */}
         <section className="space-y-6">
-          <div className="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-xs flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+          <div className="p-3.5 sm:p-4 rounded-md bg-white border border-slate-200 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
             <div className="flex flex-wrap items-center gap-2">
               {categories.map((cat) => (
                 <button
@@ -406,7 +406,7 @@ export default function CaseStudiesPage() {
             {TESTIMONIALS.slice(0, 2).map((t) => (
               <div
                 key={t.id}
-                className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs space-y-2"
+                className="p-4 rounded-md bg-white border border-slate-200 space-y-2"
               >
                 <div className="flex items-center gap-2 text-xs font-mono text-[#00857b]">
                   <Quote className="w-3.5 h-3.5" />
@@ -423,7 +423,7 @@ export default function CaseStudiesPage() {
 
         {/* 5. RESTORED 3D CTA CONVERGENCE + FLOATING BLOBS CONSULTATION */}
         <ConsultationSection />
-      </main>
+      </div>
     </div>
   );
 }

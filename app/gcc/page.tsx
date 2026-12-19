@@ -62,10 +62,10 @@ export default function GCCPage() {
       <AtmosphericBackground variant="subtle" />
 
       {/* Main Expansive Container */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 space-y-10 sm:space-y-12">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 space-y-14 sm:space-y-12">
         
         {/* 1. HERO HEADER */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 relative z-10">
+        <div className="enterprise-page-intro max-w-5xl space-y-5 relative z-10">
           <div>
             <Eyebrow variant="light" icon={<Users className="w-3.5 h-3.5 text-[#22A9A2]" />}>
               International Talent Acceleration · Australia · Malaysia · India
@@ -202,7 +202,7 @@ export default function GCCPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            <div className="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+            <div className="p-4 sm:p-5 rounded-md bg-white border border-slate-200 space-y-2.5">
               <Quote className="w-4 h-4 text-[#22A9A2]" />
               <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal italic">
                 &ldquo;The YTP curriculum gave me hands-on project exposure to SAP S/4HANA migrations from day one. Working with senior architects in Melbourne while collaborating with teams in Bengaluru accelerated my career by years.&rdquo;
@@ -212,7 +212,7 @@ export default function GCCPage() {
               </div>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+            <div className="p-4 sm:p-5 rounded-md bg-white border border-slate-200 space-y-2.5">
               <Quote className="w-4 h-4 text-[#22A9A2]" />
               <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal italic">
                 &ldquo;Discoverr.AI incubator enabled our team to build and test generative AI copilot prototypes against live SAP testbeds. The mentorship and real client scenarios were invaluable.&rdquo;
@@ -225,7 +225,7 @@ export default function GCCPage() {
         </div>
 
         {/* 5. APPLICATION FORM */}
-        <div id="apply" className="relative z-10 p-5 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-xs max-w-2xl mx-auto space-y-5">
+        <div id="apply" className="relative z-10 p-5 sm:p-8 rounded-md bg-white border border-slate-200 max-w-2xl mx-auto space-y-5">
           <div className="text-center space-y-1.5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22A9A2]/10 border border-[#22A9A2]/25 text-[#00857b] text-xs font-semibold">
               <span>Fast-Track Selection Portal</span>

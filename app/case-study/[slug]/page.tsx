@@ -42,6 +42,7 @@ export async function generateMetadata({
     return { title: 'Case Study Not Found | INK IT Solutions' };
   }
   return {
+    alternates: { canonical: `/case-study/${slug}` },
     title: study.metaTitle || `${study.title} | INK IT Case Study`,
     description:
       study.metaDescription ||
@@ -109,7 +110,7 @@ export default async function CaseStudyDetailPage({
     <div className="relative min-h-screen bg-[#fcfbf9] text-[#18181b] overflow-x-hidden">
       <AtmosphericBackground variant="glow-right" intensity="medium" />
 
-      <main className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 space-y-10">
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 space-y-14">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
@@ -232,7 +233,7 @@ export default async function CaseStudyDetailPage({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           <div className="lg:col-span-8 space-y-6">
             {study.clientOverview && (
-              <section className="p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+              <section className="p-5 rounded-md bg-white border border-slate-200 space-y-2.5">
                 <h2 className="text-sm sm:text-base font-bold text-slate-900">
                   Client &amp; Business Overview
                 </h2>
@@ -241,7 +242,7 @@ export default async function CaseStudyDetailPage({
             )}
 
             {study.challenges && (
-              <section className="p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+              <section className="p-5 rounded-md bg-white border border-slate-200 space-y-2.5">
                 <div className="flex items-center gap-2 text-sm sm:text-base font-bold text-slate-900">
                   <AlertCircle className="w-4 h-4 text-amber-500 shrink-0" />
                   <h2>The Business Challenges</h2>
@@ -251,7 +252,7 @@ export default async function CaseStudyDetailPage({
             )}
 
             {study.solution && (
-              <section className="relative overflow-hidden p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+              <section className="relative overflow-hidden p-5 rounded-md bg-white border border-slate-200 space-y-2.5">
                 <FingerprintRidgeArt />
                 <div className="relative z-10 flex items-center gap-2 text-sm sm:text-base font-bold text-slate-900">
                   <Lightbulb className="w-4 h-4 text-[#22A9A2] shrink-0" />
@@ -276,7 +277,7 @@ export default async function CaseStudyDetailPage({
 
           <aside className="lg:col-span-4 space-y-5">
             {modulesList.length > 0 && (
-              <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-3">
+              <div className="p-5 rounded-md bg-white border border-slate-200 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#00857b]">
                   <Layers className="w-3.5 h-3.5" />
                   <span>Modules Deployed</span>
@@ -295,7 +296,7 @@ export default async function CaseStudyDetailPage({
             )}
 
             {study.technologies && study.technologies.length > 0 && (
-              <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-3">
+              <div className="p-5 rounded-md bg-white border border-slate-200 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#00857b]">
                   <Cpu className="w-3.5 h-3.5" />
                   <span>Technologies Integrated</span>
@@ -314,7 +315,7 @@ export default async function CaseStudyDetailPage({
             )}
 
             {relatedServices.length > 0 && (
-              <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-3">
+              <div className="p-5 rounded-md bg-white border border-slate-200 space-y-3">
                 <div className="text-xs font-mono uppercase tracking-wider text-[#00857b]">
                   Related INK IT Capabilities
                 </div>
@@ -356,7 +357,7 @@ export default async function CaseStudyDetailPage({
 
         <SpatialDivider />
         <ConsultationSection />
-      </main>
+      </div>
     </div>
   );
 }

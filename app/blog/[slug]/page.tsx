@@ -36,6 +36,7 @@ export async function generateMetadata({
     return { title: 'Article Not Found | INK IT Solutions' };
   }
   return {
+    alternates: { canonical: `/blog/${slug}` },
     title: post.metaTitle || `${post.title} | INK IT Insights`,
     description:
       post.metaDescription || post.excerpt || 'Enterprise SAP insights from INK IT Solutions.',
@@ -76,7 +77,7 @@ export default async function BlogDetailPage({
       <AtmosphericBackground variant="subtle" intensity="medium" />
       <ReadingProgressBar />
 
-      <main className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 space-y-10">
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 space-y-14">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
@@ -186,7 +187,7 @@ export default async function BlogDetailPage({
 
           <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
             {relatedServices.length > 0 && (
-              <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-3">
+              <div className="p-5 rounded-md bg-white border border-slate-200 space-y-3">
                 <div className="text-xs font-mono uppercase tracking-wider text-[#00857b]">
                   Related INK IT Capabilities
                 </div>
@@ -246,7 +247,7 @@ export default async function BlogDetailPage({
 
         <SpatialDivider />
         <ConsultationSection />
-      </main>
+      </div>
     </div>
   );
 }

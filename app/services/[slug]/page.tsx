@@ -41,6 +41,7 @@ export async function generateMetadata({
     return { title: 'Service Not Found | INK IT Solutions' };
   }
   return {
+    alternates: { canonical: `/services/${slug}` },
     title: service.seoTitle || `${service.title} | INK IT Solutions`,
     description: service.seoDescription || service.shortDescription,
   };
@@ -93,7 +94,7 @@ export default async function ServiceDetailPage({
     <div className="relative min-h-screen bg-[#fcfbf9] text-[#18181b] overflow-x-hidden">
       <AtmosphericBackground variant="glow-left" intensity="medium" />
 
-      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-14 space-y-10">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 space-y-16">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
@@ -119,7 +120,7 @@ export default async function ServiceDetailPage({
 
             <MaskLines
               as="h1"
-              className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.14]"
+              className="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold text-slate-900 tracking-tight leading-[1.14]"
             >
               {service.title}
             </MaskLines>
@@ -212,7 +213,7 @@ export default async function ServiceDetailPage({
 
             {/* Challenges vs Benefits */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-3">
+              <div className="p-5 rounded-md bg-white border border-slate-200 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700">
                   <AlertTriangle className="w-3.5 h-3.5" />
                   <span>Challenges Addressed</span>
@@ -227,7 +228,7 @@ export default async function ServiceDetailPage({
                 </ul>
               </div>
 
-              <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-3">
+              <div className="p-5 rounded-md bg-white border border-slate-200 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#00857b]">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Architectural Advantages</span>
@@ -246,7 +247,7 @@ export default async function ServiceDetailPage({
             {/* Engineering Architecture Modules with Atmospheric Fingerprint Backdrop */}
             <div
               id="architecture"
-              className="relative overflow-hidden p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4"
+              className="relative overflow-hidden p-5 sm:p-6 rounded-md bg-white border border-slate-200 space-y-4"
             >
               <FingerprintRidgeArt />
               <div className="relative z-10 space-y-1">
@@ -285,7 +286,7 @@ export default async function ServiceDetailPage({
             </div>
 
             {/* Target Sectors & Technology Fabric */}
-            <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-4">
+            <div className="p-5 rounded-md bg-white border border-slate-200 space-y-4">
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-xs font-semibold text-slate-900 uppercase tracking-wider">
                   <Building2 className="w-3.5 h-3.5 text-[#22A9A2]" />
@@ -365,7 +366,7 @@ export default async function ServiceDetailPage({
               </div>
             ) : (
               spotlightTestimonial && (
-                <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+                <div className="p-5 rounded-md bg-white border border-slate-200 space-y-2.5">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#00857b]">
                     <Quote className="w-3.5 h-3.5" />
                     <span>{spotlightTestimonial.client}</span>
@@ -410,7 +411,7 @@ export default async function ServiceDetailPage({
         )}
 
         <ConsultationSection serviceSlug={service.slug} />
-      </main>
+      </div>
     </div>
   );
 }

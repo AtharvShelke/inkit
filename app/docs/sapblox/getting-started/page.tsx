@@ -9,6 +9,7 @@ import {
 } from '@/components/docs';
 
 export const metadata = {
+  alternates: { canonical: "/docs/sapblox/getting-started" },
   title: 'SAPBlox Installation & ABAP Connector Guide | INKIT Documentation',
   description: 'Guide to importing the SAPBlox ABAP transport, setting up SAP BTP Integration Suite destinations, and pairing with ledger nodes.',
 };

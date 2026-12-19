@@ -22,6 +22,7 @@ import {
 import { productsData } from '@/data/products';
 
 export const metadata = {
+  alternates: { canonical: "/docs/chatink" },
   title: 'ChatInk Documentation | Overview & Capabilities',
   description: 'Two-way conversational AI for SAP SuccessFactors: real-time SMS engagement, automated interview scheduling, and instant leave approvals.',
 };

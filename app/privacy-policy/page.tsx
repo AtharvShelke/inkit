@@ -3,6 +3,7 @@ import { ShieldCheck, ChevronRight } from 'lucide-react';
 import { AtmosphericBackground } from '@/components/brand';
 
 export const metadata = {
+  alternates: { canonical: "/privacy-policy" },
   title: 'Privacy Policy | Ink IT Solutions',
   description: 'INK IT Solutions Privacy Policy complying with the Privacy Act 1988 (Cth) and the Australian Privacy Principles (APPs).',
 };
@@ -100,7 +101,7 @@ export default function PrivacyPolicyPage() {
             <p>
               For any queries regarding this policy, to request access to your records, or to lodge a privacy inquiry, please reach out to:
             </p>
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs text-xs sm:text-sm space-y-1 text-slate-600">
+            <div className="p-5 rounded-md bg-white border border-slate-200 text-xs sm:text-sm space-y-1 text-slate-600">
               <p className="font-semibold text-slate-900">Privacy Officer — INK IT Solutions Pty Ltd</p>
               <p>Suite 119, 370 St Kilda Road, Melbourne, VIC – 3004, Australia</p>
               <p>Email: <a href="mailto:privacy@inkitsolutions.com.au" className="text-[#00857b] hover:underline transition-colors">privacy@inkitsolutions.com.au</a></p>

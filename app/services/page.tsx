@@ -19,6 +19,7 @@ import { ACCREDITATIONS } from '@/data/accreditations';
 export const instant = false;
 
 export const metadata = {
+  alternates: { canonical: "/services" },
   title: 'Services & Architecture Matrix | INK IT Solutions',
   description:
     'Architecting resilient, clean-core SAP ecosystems, hyper-personalized commerce, PeopleSoft platforms, and enterprise AI designed for operational velocity.',
@@ -34,7 +35,7 @@ export default function ServicesPage() {
     <div className="relative min-h-screen bg-[#fcfbf9] text-[#18181b] overflow-x-hidden">
       <AtmosphericBackground variant="default" intensity="medium" />
 
-      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-14 space-y-10">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 space-y-16">
         {/* Architectural Panoramic Hero with Orbital Visual Accent */}
         <section className="relative z-10 border-b border-slate-200 pb-8 sm:pb-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -45,7 +46,7 @@ export default function ServicesPage() {
 
               <MaskLines
                 as="h1"
-                className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.12]"
+                className="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold text-slate-900 tracking-tight leading-[1.12]"
               >
                 Services &amp; Architecture Matrix
               </MaskLines>
@@ -103,7 +104,7 @@ export default function ServicesPage() {
             {CAPABILITY_FAMILIES.map((fam) => (
               <div
                 key={fam.id}
-                className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs space-y-1"
+                className="p-4 rounded-md bg-white border border-slate-200 space-y-1"
               >
                 <div className="text-xs font-mono text-[#00857b] font-semibold">
                   {fam.services.length} Capabilities
@@ -140,7 +141,7 @@ export default function ServicesPage() {
         <SpatialDivider />
 
         {/* SAP Activate Governance Band with Fingerprint Ridge Art Depth */}
-        <section className="relative overflow-hidden p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-6">
+        <section className="relative overflow-hidden p-6 sm:p-8 rounded-md bg-white border border-slate-200 space-y-6">
           <FingerprintRidgeArt />
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
             <div>
@@ -186,7 +187,7 @@ export default function ServicesPage() {
 
         {/* Restored 3D CtaConvergence + Parallax Blobs Consultation Section */}
         <ConsultationSection />
-      </main>
+      </div>
     </div>
   );
 }

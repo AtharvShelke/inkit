@@ -4,6 +4,7 @@ import { Settings, Sliders, Workflow, MessageSquare, ArrowRight } from 'lucide-r
 import { DocsCallout, DocsCodeBlock, DocsPrevNext } from '@/components/docs';
 
 export const metadata = {
+  alternates: { canonical: "/docs/chatink/configuration" },
   title: 'ChatInk Configuration & Lifecycle Workflows | INKIT Documentation',
   description: 'Configure automated status triggers, multi-channel fallback rules, and natural language intent thresholds in ChatInk.',
 };

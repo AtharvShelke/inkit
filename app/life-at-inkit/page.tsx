@@ -113,7 +113,7 @@ export default function LifeAtInkitPage() {
     <div className="relative min-h-screen bg-[#fcfbf9] text-[#18181b] overflow-x-hidden">
       <AtmosphericBackground variant="subtle" />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 space-y-10 sm:space-y-12">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 space-y-14 sm:space-y-12">
         
         {/* Header */}
         <div className="max-w-3xl space-y-3 relative z-10 border-b border-slate-200 pb-8">
@@ -158,7 +158,7 @@ export default function LifeAtInkitPage() {
         </div>
 
         {/* Filter Bar */}
-        <div className="relative z-10 flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-slate-200 shadow-xs overflow-x-auto scrollbar-none">
+        <div className="relative z-10 flex items-center justify-between gap-3 p-3 rounded-md bg-white border border-slate-200 overflow-x-auto scrollbar-none">
           <div className="flex items-center gap-1.5">
             {eventTypes.map((type) => (
               <button

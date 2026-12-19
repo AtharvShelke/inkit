@@ -56,7 +56,7 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
   );
 
   const heroAside = (
-    <div className="relative overflow-hidden rounded-2xl bg-white border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+    <div className="relative overflow-hidden rounded-md bg-white border border-slate-200 p-5 sm:p-6 space-y-4">
       <FingerprintRidgeArt />
 
       <div className="relative z-10 flex items-center justify-between gap-2 border-b border-slate-200 pb-3">
@@ -108,7 +108,7 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
     <div className="relative min-h-screen bg-[#fcfbf9] text-[#18181b] overflow-x-hidden">
       <AtmosphericBackground variant="default" intensity="medium" />
 
-      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 space-y-12">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 space-y-16">
         {/* 1. Hero Intro + Architecture Snapshot */}
         <PageIntro
           breadcrumbs={[
@@ -282,7 +282,7 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
           heading={`Deploy ${product.name} in Your SAP Landscape`}
           description={`Meet with our Senior Enterprise Architects to review ${product.name} integration patterns, SAP BTP prerequisites, and rollout timelines.`}
         />
-      </main>
+      </div>
     </div>
   );
 }

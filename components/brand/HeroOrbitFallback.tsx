@@ -8,6 +8,7 @@ export function HeroOrbitFallback() {
   return (
     <div
       className="relative w-full h-full flex items-center justify-center lg:justify-start lg:pl-[10%] xl:pl-[14%] select-none"
+      role="group"
       aria-label="Interactive Ink IT Fingerprint Planet & Services Satellites (Static Fallback)"
     >
       <svg
@@ -93,8 +94,8 @@ export function HeroOrbitFallback() {
 
           const ex = rx * Math.cos(angle);
           const ey = ry * Math.sin(angle);
-          const x = ex * Math.cos(tiltRad) - ey * Math.sin(tiltRad);
-          const y = ex * Math.sin(tiltRad) + ey * Math.cos(tiltRad);
+          const x = Number((ex * Math.cos(tiltRad) - ey * Math.sin(tiltRad)).toFixed(2));
+          const y = Number((ex * Math.sin(tiltRad) + ey * Math.cos(tiltRad)).toFixed(2));
 
           return (
             <g key={sat.slug} className="group cursor-pointer">

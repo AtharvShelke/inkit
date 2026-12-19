@@ -9,6 +9,7 @@ import {
 } from '@/components/docs';
 
 export const metadata = {
+  alternates: { canonical: "/docs/sapblox/architecture" },
   title: 'SAPBlox Architecture & Cryptographic Consensus | INKIT Documentation',
   description: 'Deep-dive into SAPBlox consensus engine: SHA-256 Merkle trees, Raft/PBFT validator networks, and HSM hardware security.',
 };

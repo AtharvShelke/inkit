@@ -205,9 +205,9 @@ export default function GalleryPage() {
     <div className="relative min-h-screen bg-[#fcfbf9] text-[#18181b] overflow-x-hidden">
       <AtmosphericBackground variant="subtle" intensity="medium" />
 
-      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-14 space-y-10">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 space-y-16">
         {/* Header */}
-        <section className="text-center max-w-3xl mx-auto space-y-3">
+        <section className="enterprise-page-intro max-w-5xl space-y-5">
           <Eyebrow
             className="justify-center"
             variant="light"
@@ -217,7 +217,7 @@ export default function GalleryPage() {
           </Eyebrow>
           <MaskLines
             as="h1"
-            className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.15]"
+            className="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold text-slate-900 tracking-tight leading-[1.15]"
           >
             Life, Culture &amp; Milestones
           </MaskLines>
@@ -227,7 +227,7 @@ export default function GalleryPage() {
         </section>
 
         {/* Controls Bar */}
-        <section className="p-3 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-xs space-y-3">
+        <section className="p-3 sm:p-4 rounded-md bg-white border border-slate-200 space-y-3">
           <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
               <div
@@ -499,7 +499,7 @@ export default function GalleryPage() {
 
         <SpatialDivider />
         <ConsultationSection />
-      </main>
+      </div>
 
       {/* Restored Full-Featured Modal Lightbox with Thumbnail Strip */}
       {lightboxIdx !== null && lightboxItems[lightboxIdx] && (
