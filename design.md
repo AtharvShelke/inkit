@@ -98,19 +98,50 @@ Used for all primary reading, proof, outcomes, capability, product, methodology,
 
 ---
 
-## 5. Motion Language & Handoff Spec
+## 5. Motion Design System & Scroll Storytelling Spec
 
-- **One easing language:** `expo.out` (`cubic-bezier(0.16, 1, 0.3, 1)`) for arrivals & settles; `power3.inOut` (`cubic-bezier(0.65, 0, 0.35, 1)`) for layout transitions & state swaps.
-- **Three duration tiers:** `micro` `0.18s`, `base` `0.4s`, `deliberate` `0.7s` (hero display `0.85s`).
-- **Shared staggers:** `text` `0.04s`, `cards` `0.07s`, `logos` `0.025s`.
-- **The Dark-to-Light Handoff (GSAP ScrollTrigger scrub):**
-  - As `#hero` exits the viewport (`top top` → `bottom top`), the hero visual layer gently scales down (`1 → 0.94`), translates down slightly (`0 → 10%`), and softens in opacity (`1 → 0.35`).
-  - Simultaneously, `#handoff-sheet` rises smoothly with rounded top corners (`border-radius: 36px 36px 0 0` flattening subtly toward `0px` as it locks in), casting an upward ambient shadow (`--exec-shadow-sheet`) across the horizon.
-  - **Header Theme Inversion:** On `/`, `<header>` starts **light-on-dark** (`data-nav-theme="dark"`) with transparent backdrop and white wordmark. Once scroll passes the handoff threshold (top edge of `#handoff-sheet` crosses `72px`), it smoothly transitions to **dark-on-light** (`data-nav-theme="light"`) with frosted paper background (`#F7F8FA/92`), dark ink wordmark, hairline bottom rule, and accessible teal CTA. On all inner routes, `<header>` remains light executive.
-- **Intro Loader:** Clean, minimal, non-blocking curtain (`min 0.9s` fast settle on repeat visits, or percentage counter on first paint) — always respects `prefers-reduced-motion` by skipping immediately.
-- **Card Spotlight Hover:** Subtle radial pointer-tracked border sheen (`opacity` + `--mx/--my` CSS variables) on light cards without heavy box-shadows.
-- **Magnetic Primary CTAs:** Subtle `<= 5px` pointer pull on desktop only.
-- **Reduced Motion:** Complete fallback under `@media (prefers-reduced-motion: reduce)` — zero scroll hijacking, instant reveals, static SVG orbit hero fallback.
+Scrolling acts as the reader’s control over a calm, editorial presentation. Every animation is categorized, intentional, and tied to narrative meaning—never decoration.
+
+### 5.1 Motion Taxonomy (7 Categories)
+| Category | Purpose | Primary Mechanism | Example on `/` |
+| :--- | :--- | :--- | :--- |
+| **Entrance** | Introduce hero and initial fold elements cleanly | GSAP timeline / masked clip | Hero headline lines (`MaskedLineReveal`), dock fade |
+| **Continuous Scroll-Linked** | Tie visual progression directly to scroll position (`scrub`) | Motion `useScroll` / GSAP `ScrollTrigger` | Hero recede, `#handoff-sheet` radius flatten, `ScrollRule`, parallax media |
+| **Text Emphasis** | Illuminate meaning, conclusions, and key phrases | `useScroll` + SVG `pathLength` + CSS clip | `ScrollHighlightText` with keyword wash, `DrawnUnderline`, `FocusText`, `KineticHeadline` |
+| **Visual Storytelling** | Synchronize visuals, counters, and diagrams with narrative | Scroll-pinned sticky tracks + SVG draw | `CapabilityMatrix`, `ActivateStepper`, `IndustriesExplorer`, `AnimatedStat` |
+| **Section Transitions** | Keep neighboring bands feeling continuous | `ScrollRule` dividers + horizon sheet + dark/light flips | Dark `#hero` → light `#handoff-sheet` → dark `#solutions` → dark `#consultation` |
+| **Microinteractions** | Tactile feedback on pointer and keyboard focus | CSS transitions / Motion `layoutId` | Card spotlight sheen (`--mx/--my`), active tab rails, button lift |
+| **Exit** | Clear outgoing states gracefully without visual snaps | `AnimatePresence` / GSAP scrub | Hero copy lift/fade on exit, carousel & stage crossfades |
+
+### 5.2 Shared Timing, Easing & Stagger Rules
+- **One easing language:** `expo.out` (`[0.16, 1, 0.3, 1]`) for arrivals & settles; `power3.inOut` (`[0.65, 0, 0.35, 1]`) for layout transitions & state swaps; linear (`ease: 'none'`) for scroll-scrubbed timelines.
+- **Duration tiers:** `micro` `0.18s`, `base` `0.35s`, `deliberate` `0.65s`, `hero` `0.8s`.
+- **Stagger intervals:** `text` `0.04s`, `cards` `0.06s`, `logos` `0.02s`.
+- **Movement distances:** Restraint first—`12–24px` vertical settles, `10–20px` horizontal shifts, `0.94–1.08` max scale deltas, zero bouncy or elastic overshoots.
+- **Scroll thresholds:** Viewport reveals trigger at `start: 'top 88%'` (`once: true`); continuous text illumination spans `['start 88%', 'end 52%']`; line/underline SVG draws span `['start 85%', 'end 55%']`.
+
+### 5.3 Library Ownership (Zero Competing Animations)
+- **GSAP + ScrollTrigger:** Hero entrance & exit scrub, `#handoff-sheet` radius scrub, AI band grid parallax, closing watermark rotation, and batch section/grid reveals.
+- **Motion (`motion/react`):** Scroll-linked typography (`ScrollHighlightText`, `FocusText`, `KineticHeadline`), SVG path drawing (`DrawnUnderline`, `ScrollRule`, `EditorialBracket`), image clip/parallax (`ClipParallaxImage`), pinned section progress, `layoutId` active rails, and `AnimatePresence` transitions.
+- **CSS:** Pointer-tracked radial border spotlight (`--mx/--my`), marquee loops, lightweight link underlines, and hover elevation.
+- Never attach both GSAP and Motion transforms to the same DOM element.
+
+### 5.4 The Dark-to-Light Handoff & Header Inversion
+- As `#hero` exits the viewport (`top top` → `bottom top`), the hero visual layer gently scales down (`1 → 0.92`), translates down (`0 → 10%`), and softens in opacity (`1 → 0.28`), while the headline lifts gently out of frame.
+- Simultaneously, `#handoff-sheet` flattens its top corners (`28px → 0px`) as it locks into the viewport, casting an upward ambient shadow (`--exec-shadow-sheet`) across the horizon.
+- **Header Theme Inversion:** On `/`, `<header>` starts **light-on-dark** (`data-nav-theme="dark"`) and transitions cleanly to **dark-on-light** (`data-nav-theme="light"`) once `#handoff-sheet` crosses `72px`. Inner routes remain light executive.
+
+### 5.5 Scroll-Driven Typography & Editorial Annotations
+- **Masked Line Reveals:** Headlines emerge upward through `overflow: hidden` clipping masks instead of floating fades.
+- **Progressive Text Illumination:** Editorial paragraphs (e.g., `#about` manifesto, featured executive quote) illuminate word-by-word from muted (`0.26`) to full ink (`1.0`) synchronized to scroll progress, with optional inline **keyword highlights** (soft teal wash) and **accent color shifts**.
+- **Animated SVG Underlines & Brackets:** Hand-tuned hairline SVG strokes draw progressively underneath pivotal phrases (*enterprise.*, *clean-core transformation*, *what comes next.*).
+- **Focus Sharpening & Kinetic Scaling:** Selected section headlines settle from subtle blur/offset into sharp focus (`filter: blur(4px) → blur(0px)` only on short display lines, GPU-safe) and the closing CTA converges gently in scale/tracking as the reader arrives.
+- **Contextual Strikethrough Replacement:** Used sparingly (at most once on the page) to show the shift from fragmented legacy silos to unified clean-core architecture.
+
+### 5.6 Reduced Motion & Performance Guarantees
+- **60 FPS Budget:** Animate `transform`, `opacity`, `clip-path`, and SVG `pathLength` only; zero layout-thrashing properties (`width`, `height`, `top`, `left`).
+- **Complete Fallback:** Under `@media (prefers-reduced-motion: reduce)` or `useReducedMotion()`, all scrub timelines, blur filters, marquees, and pinned tracks resolve immediately to final, readable states. No content may remain stuck at `opacity: 0`.
+- **No Scroll Hijacking:** Native document scrolling remains intact; pinned tracks are restricted to desktop (`min-width: 1024px`) for the three multi-item showcases (`CapabilityMatrix`, `ActivateStepper`, `IndustriesExplorer`).
 
 ---
 

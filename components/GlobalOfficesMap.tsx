@@ -148,10 +148,20 @@ export function GlobalOfficesMap() {
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {(selectedOffice.focus || ['Enterprise Delivery', 'Systems Integration']).map((f: string, i: number) => (
-                      <div key={i} className="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 transition-all hover:border-[#22A9A2]/40 hover:bg-white">
+                      <motion.div
+                        key={`${selectedOffice.id}-${f}`}
+                        initial={reducedMotion ? false : { opacity: 0, x: 8 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{
+                          duration: 0.28,
+                          delay: reducedMotion ? 0 : i * 0.05,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        className="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 transition-all hover:border-[#22A9A2]/40 hover:bg-white"
+                      >
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
                         <span>{f}</span>
-                      </div>
+                      </motion.div>
                     ))}
                   </div>
                 </div>

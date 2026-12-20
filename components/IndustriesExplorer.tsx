@@ -324,9 +324,13 @@ export function IndustriesExplorer() {
                     {study?.thumbnailImage && (
                       <motion.div
                         key={`img-${current.id}`}
-                        initial={reducedMotion ? false : { scale: 1.07 }}
-                        animate={{ scale: 1 }}
-                        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                        initial={
+                          reducedMotion
+                            ? false
+                            : { scale: 1.09, clipPath: 'inset(0% 0% 100% 0%)' }
+                        }
+                        animate={{ scale: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
+                        transition={{ duration: 0.62, ease: [0.16, 1, 0.3, 1] }}
                         className="absolute inset-0"
                       >
                         <Image

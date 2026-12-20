@@ -22,9 +22,17 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ExecutiveLoader } from '@/components/experience/ExecutiveLoader';
 import {
+  ClipParallaxMedia,
+  DrawnUnderline,
+  EditorialQuoteBar,
+  FocusText,
+  KineticHeadline,
+  MaskedHeading,
   ScrollHighlightText,
   ScrollProgressBar,
+  ScrollRule,
   SectionScrollNav,
+  StrikethroughSwap,
   type ChapterItem,
 } from '@/components/experience/ScrollInteractions';
 import { GlobalOfficesMap } from '@/components/GlobalOfficesMap';
@@ -282,9 +290,9 @@ function CapabilityMatrix({ services }: { services: ServiceDTO[] }) {
           <div className="exec-head exec-cap-head">
             <div className="exec-head__left">
               <p className="exec-eyebrow">Connected enterprise · Scroll to explore</p>
-              <h2 id="ecosystem-title" className="exec-h2">
+              <FocusText id="ecosystem-title" className="exec-h2">
                 Every part of your enterprise. In sync.
-              </h2>
+              </FocusText>
             </div>
             <div className="exec-head__right">
               <p className="exec-lead">
@@ -772,8 +780,9 @@ function VoicesCarousel({
         </div>
       )}
 
-      <div className="exec-carousel__body">
-        <AnimatePresence mode="wait" custom={direction}>
+        <div className="exec-carousel__body" style={{ position: 'relative', paddingLeft: 20 }}>
+          <EditorialQuoteBar tone="light" />
+          <AnimatePresence mode="wait" custom={direction}>
           <motion.figure
             key={active.id}
             custom={direction}
@@ -863,13 +872,17 @@ export function ExperienceFallback({
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || !rootRef.current) return;
 
+    const mm = gsap.matchMedia();
+
     const ctx = gsap.context(() => {
-      // Hero choreographed entrance
+      // ───────────────────────────────────────────────────────────────
+      // 1. HERO — Layered Entrance + 4-Layer Scroll-Scrubbed Exit
+      // ───────────────────────────────────────────────────────────────
       gsap.from('.exec-hero__stagger', {
         y: 22,
         opacity: 0,
         duration: 0.72,
-        stagger: 0.08,
+        stagger: 0.075,
         ease: 'expo.out',
         clearProps: 'transform,opacity',
         delay: 0.08,
@@ -877,96 +890,449 @@ export function ExperienceFallback({
 
       if (heroRef.current && heroBackdropRef.current) {
         gsap.to(heroBackdropRef.current, {
-          scale: 0.92,
-          yPercent: 10,
-          opacity: 0.28,
+          scale: 0.91,
+          yPercent: 12,
+          opacity: 0.22,
           ease: 'none',
           scrollTrigger: {
             trigger: heroRef.current,
             start: 'top top',
             end: 'bottom top',
-            scrub: true,
+            scrub: 0.4,
           },
         });
       }
 
       if (heroRef.current) {
+        const heroGrid = heroRef.current.querySelector('.exec-hero__grid-lines');
         const heroCopy = heroRef.current.querySelector('.exec-hero__copy');
-        if (heroCopy) {
-          gsap.to(heroCopy, {
-            y: -36,
-            opacity: 0.22,
+        const heroDock = heroRef.current.querySelector('.exec-hero__dock');
+
+        if (heroGrid) {
+          gsap.to(heroGrid, {
+            yPercent: 18,
+            opacity: 0.15,
             ease: 'none',
             scrollTrigger: {
               trigger: heroRef.current,
               start: 'top top',
-              end: '85% top',
-              scrub: true,
+              end: 'bottom top',
+              scrub: 0.4,
+            },
+          });
+        }
+
+        if (heroCopy) {
+          gsap.to(heroCopy, {
+            y: -44,
+            opacity: 0.16,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: 'top top',
+              end: '82% top',
+              scrub: 0.35,
+            },
+          });
+        }
+
+        if (heroDock) {
+          gsap.to(heroDock, {
+            y: -18,
+            opacity: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: '10% top',
+              end: '65% top',
+              scrub: 0.35,
             },
           });
         }
       }
 
+      // Rising dark-to-light handoff sheet edge flatten
       if (sheetRef.current && heroRef.current) {
         gsap.fromTo(
           sheetRef.current,
-          { borderTopLeftRadius: 28, borderTopRightRadius: 28 },
+          { borderTopLeftRadius: 32, borderTopRightRadius: 32 },
           {
             borderTopLeftRadius: 0,
             borderTopRightRadius: 0,
             ease: 'none',
             scrollTrigger: {
               trigger: heroRef.current,
-              start: '72% top',
+              start: '68% top',
               end: 'bottom top',
-              scrub: true,
+              scrub: 0.35,
             },
           }
         );
       }
 
-      // Subtle scroll-linked parallax on AI band grid background
-      const aiGrid = rootRef.current?.querySelector('.exec-ai-band__grid-bg');
+      // ───────────────────────────────────────────────────────────────
+      // 2. TRUST — Scroll-Driven Dual-Row Marquee Counter-Drift (GPU)
+      // ───────────────────────────────────────────────────────────────
+      const trustBand = rootRef.current?.querySelector('#trust');
+      const marqueeRows = rootRef.current?.querySelectorAll<HTMLElement>('.exec-marquee__row-parallax');
+      if (trustBand && marqueeRows && marqueeRows.length >= 2) {
+        gsap.fromTo(
+          marqueeRows[0],
+          { x: 0 },
+          {
+            x: -44,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: trustBand,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.6,
+            },
+          }
+        );
+        gsap.fromTo(
+          marqueeRows[1],
+          { x: -44 },
+          {
+            x: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: trustBand,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+
+      // ───────────────────────────────────────────────────────────────
+      // 3. OUTCOMES — Directional Row Choreo + Quote Counter-Parallax
+      // ───────────────────────────────────────────────────────────────
+      const proofBand = rootRef.current?.querySelector('#proof');
+      if (proofBand) {
+        const caseRows = proofBand.querySelectorAll<HTMLElement>('.exec-case-row');
+        if (caseRows.length) {
+          gsap.fromTo(
+            caseRows,
+            { x: -18, y: 12, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.62,
+              stagger: 0.1,
+              ease: 'expo.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: proofBand,
+                start: 'top 78%',
+                once: true,
+              },
+            }
+          );
+        }
+
+        mm.add('(min-width: 1024px)', () => {
+          const quoteCard = proofBand.querySelector('.exec-featured-quote');
+          if (quoteCard) {
+            gsap.fromTo(
+              quoteCard,
+              { y: 26 },
+              {
+                y: -18,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: proofBand,
+                  start: 'top bottom',
+                  end: 'bottom top',
+                  scrub: 0.5,
+                },
+              }
+            );
+          }
+        });
+      }
+
+      // ───────────────────────────────────────────────────────────────
+      // 4. STORY — Sequential Milestone Bar & Fact Reveal
+      // ───────────────────────────────────────────────────────────────
+      const storyBand = rootRef.current?.querySelector('#about');
+      if (storyBand) {
+        const facts = storyBand.querySelectorAll<HTMLElement>('.exec-story__fact');
+        if (facts.length) {
+          gsap.fromTo(
+            facts,
+            { y: 16, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.55,
+              stagger: 0.09,
+              ease: 'expo.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.exec-story__facts',
+                start: 'top 86%',
+                once: true,
+              },
+            }
+          );
+        }
+      }
+
+      // ───────────────────────────────────────────────────────────────
+      // 6. AI & IP — Grid Parallax + Card Counter-Parallax & Arrival
+      // ───────────────────────────────────────────────────────────────
       const aiBand = rootRef.current?.querySelector('#solutions');
-      if (aiGrid && aiBand) {
+      const aiGrid = rootRef.current?.querySelector('.exec-ai-band__grid-bg');
+      if (aiBand) {
+        if (aiGrid) {
+          gsap.fromTo(
+            aiGrid,
+            { yPercent: -8, scale: 1.04 },
+            {
+              yPercent: 8,
+              scale: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: aiBand,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.45,
+              },
+            }
+          );
+        }
+
+        const aiCards = aiBand.querySelectorAll<HTMLElement>('.exec-ai-card');
+        if (aiCards.length) {
+          gsap.fromTo(
+            aiCards,
+            { clipPath: 'inset(0% 0% 10% 0% round 10px)', opacity: 0 },
+            {
+              clipPath: 'inset(0% 0% 0% 0% round 10px)',
+              opacity: 1,
+              duration: 0.72,
+              stagger: 0.12,
+              ease: 'expo.out',
+              clearProps: 'clipPath,opacity',
+              scrollTrigger: {
+                trigger: '.exec-ai-products',
+                start: 'top 84%',
+                once: true,
+              },
+            }
+          );
+
+          // Desktop editorial offset scrub between flagship product cards
+          mm.add('(min-width: 1024px)', () => {
+            if (aiCards[0] && aiCards[1]) {
+              gsap.fromTo(
+                aiCards[0],
+                { y: 12 },
+                {
+                  y: -12,
+                  ease: 'none',
+                  scrollTrigger: {
+                    trigger: '.exec-ai-products',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 0.5,
+                  },
+                }
+              );
+              gsap.fromTo(
+                aiCards[1],
+                { y: -8 },
+                {
+                  y: 16,
+                  ease: 'none',
+                  scrollTrigger: {
+                    trigger: '.exec-ai-products',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 0.5,
+                  },
+                }
+              );
+            }
+          });
+        }
+      }
+
+      // ───────────────────────────────────────────────────────────────
+      // 7. METHODOLOGY — Sequential Scroll-Scrubbed Pillar Rules
+      // ───────────────────────────────────────────────────────────────
+      const diffGrid = rootRef.current?.querySelector('.exec-diff-grid');
+      if (diffGrid) {
+        const rules = diffGrid.querySelectorAll<HTMLElement>('.exec-diff-card__rule');
+        if (rules.length) {
+          gsap.set(rules, { scaleX: 0 });
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: diffGrid,
+              start: 'top 84%',
+              end: 'bottom 58%',
+              scrub: 0.45,
+            },
+          });
+          rules.forEach((rule, idx) => {
+            tl.to(
+              rule,
+              {
+                scaleX: 1,
+                duration: 0.32,
+                ease: 'none',
+              },
+              idx * 0.22
+            );
+          });
+        }
+      }
+
+      // ───────────────────────────────────────────────────────────────
+      // 9. CLIENT VOICES — Focus Stage Scale & Lift Settle
+      // ───────────────────────────────────────────────────────────────
+      const voicesBox = rootRef.current?.querySelector('.exec-voices__box');
+      if (voicesBox) {
         gsap.fromTo(
-          aiGrid,
-          { yPercent: -6 },
+          voicesBox,
+          { scale: 0.965, y: 24, opacity: 0.55 },
           {
-            yPercent: 6,
+            scale: 1,
+            y: 0,
+            opacity: 1,
             ease: 'none',
             scrollTrigger: {
-              trigger: aiBand,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
+              trigger: voicesBox,
+              start: 'top 92%',
+              end: 'top 56%',
+              scrub: 0.45,
             },
           }
         );
       }
 
-      // Scroll-linked gentle rotation on closing CTA watermark
-      const watermark = rootRef.current?.querySelector('.exec-close__watermark');
+      // ───────────────────────────────────────────────────────────────
+      // 11. INSIGHTS — Desktop Staggered Depth Across 3-Column Strip
+      // ───────────────────────────────────────────────────────────────
+      mm.add('(min-width: 1024px)', () => {
+        const insightsGrid = rootRef.current?.querySelector('.exec-insights-grid');
+        if (!insightsGrid) return;
+        const cards = insightsGrid.querySelectorAll<HTMLElement>('.exec-insight-item');
+        if (cards.length >= 3) {
+          gsap.fromTo(
+            cards[0],
+            { y: 18 },
+            {
+              y: -10,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: insightsGrid,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.5,
+              },
+            }
+          );
+          gsap.fromTo(
+            cards[1],
+            { y: -6 },
+            {
+              y: 12,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: insightsGrid,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.5,
+              },
+            }
+          );
+          gsap.fromTo(
+            cards[2],
+            { y: 22 },
+            {
+              y: -14,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: insightsGrid,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.5,
+              },
+            }
+          );
+        }
+      });
+
+      // ───────────────────────────────────────────────────────────────
+      // 12. CLOSING BOOKEND — Backdrop Drift, Watermark & CTA Rise
+      // ───────────────────────────────────────────────────────────────
       const closeBand = rootRef.current?.querySelector('#consultation');
-      if (watermark && closeBand) {
-        gsap.fromTo(
-          watermark,
-          { rotation: -8, y: 24 },
-          {
-            rotation: 8,
-            y: -20,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: closeBand,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
-            },
-          }
-        );
+      const watermark = rootRef.current?.querySelector('.exec-close__watermark');
+      const closeGridBg = rootRef.current?.querySelector('.exec-close__grid-bg');
+      const closeRight = rootRef.current?.querySelector('.exec-close__right');
+
+      if (closeBand) {
+        if (watermark) {
+          gsap.fromTo(
+            watermark,
+            { rotation: -12, scale: 0.92, y: 28 },
+            {
+              rotation: 10,
+              scale: 1.04,
+              y: -24,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: closeBand,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.5,
+              },
+            }
+          );
+        }
+
+        if (closeGridBg) {
+          gsap.fromTo(
+            closeGridBg,
+            { yPercent: -8 },
+            {
+              yPercent: 8,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: closeBand,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.5,
+              },
+            }
+          );
+        }
+
+        if (closeRight) {
+          gsap.fromTo(
+            closeRight,
+            { y: 22, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.68,
+              ease: 'expo.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: closeBand,
+                start: 'top 78%',
+                once: true,
+              },
+            }
+          );
+        }
       }
 
-      // Generic section header & block reveals
+      // Generic section header & block reveals (fallback for simple elements)
       gsap.utils.toArray<HTMLElement>('.exec-reveal').forEach((el) => {
         gsap.fromTo(
           el,
@@ -986,8 +1352,11 @@ export function ExperienceFallback({
         );
       });
 
-      // Staggered group reveals for grids and lists
+      // Staggered group reveals for remaining grids (metrics, packages, insights, diff cards)
       gsap.utils.toArray<HTMLElement>('.exec-stagger-group').forEach((group) => {
+        if (group.classList.contains('exec-outcomes-bento') || group.classList.contains('exec-ai-products') || group.classList.contains('exec-story__facts')) {
+          return;
+        }
         const items = group.querySelectorAll<HTMLElement>('.exec-stagger-item');
         if (!items.length) return;
         gsap.fromTo(
@@ -996,8 +1365,8 @@ export function ExperienceFallback({
           {
             y: 0,
             opacity: 1,
-            duration: 0.52,
-            stagger: 0.055,
+            duration: 0.54,
+            stagger: 0.06,
             ease: 'expo.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
@@ -1010,7 +1379,10 @@ export function ExperienceFallback({
       });
     }, rootRef);
 
-    return () => ctx.revert();
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
   }, []);
 
   useEffect(() => {
@@ -1041,10 +1413,22 @@ export function ExperienceFallback({
             <p className="exec-eyebrow exec-eyebrow--dark exec-hero__stagger">
               SAP Gold &amp; Oracle Enterprise Partner · Est. 2014
             </p>
-            <h1 id="home-title" className="exec-hero__title exec-hero__stagger">
-              Engineering the<br />
-              future of <em>enterprise.</em>
-            </h1>
+            <MaskedHeading
+              as="h1"
+              id="home-title"
+              mode="mount"
+              delay={0.08}
+              className="exec-hero__title"
+              lines={[
+                'Engineering the',
+                <>
+                  future of{' '}
+                  <DrawnUnderline mode="mount" tone="dark" delay={0.55}>
+                    <em>enterprise.</em>
+                  </DrawnUnderline>
+                </>,
+              ]}
+            />
             <p className="exec-hero__desc exec-hero__stagger">
               We partner with multinational leaders to modernise SAP, Oracle, cloud, and AI
               foundations—turning complex operations into measurable outcomes.
@@ -1095,6 +1479,7 @@ export function ExperienceFallback({
         {/* COMPACT PROOF STRIP: Metrics + Logos in one glance */}
         <section id="trust" className="exec-proof" aria-label="Scale and enterprise clients">
           <div className="exec-shell">
+            <ScrollRule tone="light" label="01 · Scale &amp; reach" />
             <div className="exec-proof__metrics exec-stagger-group">
               {siteConfig.verifiedStats.map((stat) => (
                 <div key={stat.label} className="exec-stagger-item">
@@ -1120,32 +1505,36 @@ export function ExperienceFallback({
               </div>
 
               <div className="exec-marquee" aria-label="Enterprise client logos">
-                <div className="exec-marquee__track exec-marquee__track--fwd">
-                  {[...allClients.slice(0, Math.ceil(allClients.length / 2)), ...allClients.slice(0, Math.ceil(allClients.length / 2))].map((client, idx) => (
-                    <div key={`r1-${client.id}-${idx}`} className="exec-marquee__item" title={client.name}>
-                      <Image
-                        src={client.logoSrc || ''}
-                        alt={client.name}
-                        width={120}
-                        height={44}
-                      />
-                      <span className="exec-marquee__name">{client.name}</span>
-                    </div>
-                  ))}
+                <div className="exec-marquee__row-parallax">
+                  <div className="exec-marquee__track exec-marquee__track--fwd">
+                    {[...allClients.slice(0, Math.ceil(allClients.length / 2)), ...allClients.slice(0, Math.ceil(allClients.length / 2))].map((client, idx) => (
+                      <div key={`r1-${client.id}-${idx}`} className="exec-marquee__item" title={client.name}>
+                        <Image
+                          src={client.logoSrc || ''}
+                          alt={client.name}
+                          width={120}
+                          height={44}
+                        />
+                        <span className="exec-marquee__name">{client.name}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
-                <div className="exec-marquee__track exec-marquee__track--rev">
-                  {[...allClients.slice(Math.ceil(allClients.length / 2)), ...allClients.slice(Math.ceil(allClients.length / 2))].map((client, idx) => (
-                    <div key={`r2-${client.id}-${idx}`} className="exec-marquee__item" title={client.name}>
-                      <Image
-                        src={client.logoSrc || ''}
-                        alt={client.name}
-                        width={120}
-                        height={44}
-                      />
-                      <span className="exec-marquee__name">{client.name}</span>
-                    </div>
-                  ))}
+                <div className="exec-marquee__row-parallax">
+                  <div className="exec-marquee__track exec-marquee__track--rev">
+                    {[...allClients.slice(Math.ceil(allClients.length / 2)), ...allClients.slice(Math.ceil(allClients.length / 2))].map((client, idx) => (
+                      <div key={`r2-${client.id}-${idx}`} className="exec-marquee__item" title={client.name}>
+                        <Image
+                          src={client.logoSrc || ''}
+                          alt={client.name}
+                          width={120}
+                          height={44}
+                        />
+                        <span className="exec-marquee__name">{client.name}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -1155,12 +1544,13 @@ export function ExperienceFallback({
         {/* 3. OUTCOMES — Single-viewport 2-column Bento (3 compact stories + quote) */}
         <section id="proof" className="exec-section" aria-labelledby="outcomes-title">
           <div className="exec-shell">
-            <div className="exec-head exec-reveal">
+            <ScrollRule tone="light" label="02 · Client outcomes" />
+            <div className="exec-head">
               <div className="exec-head__left">
                 <p className="exec-eyebrow">Client outcomes</p>
-                <h2 id="outcomes-title" className="exec-h2">
+                <FocusText id="outcomes-title" className="exec-h2">
                   Real challenges. Proven outcomes.
-                </h2>
+                </FocusText>
               </div>
               <div className="exec-head__right">
                 <p className="exec-lead">
@@ -1181,7 +1571,7 @@ export function ExperienceFallback({
                     className="exec-card exec-case-row exec-stagger-item"
                     onMouseMove={handleSpotlightMove}
                   >
-                    <div className="exec-case-row__media">
+                    <ClipParallaxMedia className="exec-case-row__media" parallaxAmount={8}>
                       {study.image ? (
                         <ContentImage
                           src={study.image}
@@ -1201,7 +1591,7 @@ export function ExperienceFallback({
                       <span className="exec-case-row__idx" data-numeric="true">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
-                    </div>
+                    </ClipParallaxMedia>
 
                     <div className="exec-case-row__body">
                       <div className="exec-case-row__meta">
@@ -1220,9 +1610,17 @@ export function ExperienceFallback({
 
               {featuredQuote && (
                 <figure className="exec-featured-quote exec-stagger-item">
+                  <EditorialQuoteBar tone="dark" />
                   <div>
                     <p className="exec-eyebrow exec-eyebrow--dark">Executive perspective</p>
-                    <blockquote>“{stripHtml(featuredQuote.quote)}”</blockquote>
+                    <blockquote>
+                      <ScrollHighlightText
+                        tone="dark"
+                        text={`“${stripHtml(featuredQuote.quote)}”`}
+                        keywords={['strategic', 'partner', 'outcomes', 'delivery', 'support', 'seamless', 'team']}
+                        offset={['start 90%', 'end 58%']}
+                      />
+                    </blockquote>
                   </div>
                   <figcaption>
                     <strong>{stripHtml(featuredQuote.client)}</strong>
@@ -1237,12 +1635,19 @@ export function ExperienceFallback({
         {/* 4. COMPANY STORY — Compact horizontal manifesto */}
         <section id="about" className="exec-section exec-story" aria-labelledby="story-title">
           <div className="exec-shell">
-            <div className="exec-story__grid exec-reveal">
+            <ScrollRule tone="light" label="03 · Our story" />
+            <div className="exec-story__grid">
               <div>
                 <p className="exec-eyebrow">Who we are</p>
-                <h2 id="story-title" className="exec-h2">
-                  Built for the complexity of real business.
-                </h2>
+                <MaskedHeading
+                  id="story-title"
+                  className="exec-h2"
+                  lines={['Built for the complexity', 'of real business.']}
+                />
+                <StrikethroughSwap
+                  legacy="Fragmented legacy silos"
+                  modern="Unified clean core"
+                />
                 <Link href="/our-story" className="exec-text-link exec-text-link--compact" style={{ marginTop: 14 }}>
                   Discover our story <ArrowRight size={15} aria-hidden="true" />
                 </Link>
@@ -1251,6 +1656,8 @@ export function ExperienceFallback({
               <div>
                 <ScrollHighlightText
                   className="exec-story__statement"
+                  tone="light"
+                  keywords={['Melbourne', '2014', 'SAP', 'Oracle', 'resilient', 'clean-core', 'transformation']}
                   text="Founded in Melbourne in 2014, INK IT Solutions specialises in cloud and enterprise applications with deep expertise in SAP and Oracle. Our consultants embed alongside business and IT leaders to deliver resilient, clean-core transformation."
                 />
                 <div className="exec-story__facts exec-stagger-group">
@@ -1274,6 +1681,9 @@ export function ExperienceFallback({
 
         {/* 5. CONNECTED ENTERPRISE — Scroll-pinned editorial split showcase */}
         <section id="what-we-do" className="exec-section" aria-labelledby="ecosystem-title">
+          <div className="exec-shell">
+            <ScrollRule tone="light" label="04 · Capabilities" />
+          </div>
           <CapabilityMatrix services={initialData?.services || []} />
         </section>
 
@@ -1281,12 +1691,23 @@ export function ExperienceFallback({
         <section id="solutions" className="exec-section exec-ai-band" aria-labelledby="ai-title">
           <div className="exec-ai-band__grid-bg" aria-hidden="true" />
           <div className="exec-shell" style={{ position: 'relative', zIndex: 2 }}>
-            <div className="exec-head exec-reveal">
+            <ScrollRule tone="dark" label="05 · AI &amp; IP" />
+            <div className="exec-head">
               <div className="exec-head__left">
                 <p className="exec-eyebrow exec-eyebrow--dark">Enterprise AI &amp; IP</p>
-                <h2 id="ai-title" className="exec-h2 exec-h2--dark">
-                  Make AI part of the way you work.
-                </h2>
+                <MaskedHeading
+                  id="ai-title"
+                  className="exec-h2 exec-h2--dark"
+                  lines={[
+                    'Make AI part of',
+                    <>
+                      the{' '}
+                      <DrawnUnderline mode="scroll" tone="dark">
+                        way you work.
+                      </DrawnUnderline>
+                    </>,
+                  ]}
+                />
               </div>
               <div className="exec-head__right">
                 <p className="exec-lead exec-lead--dark">
@@ -1358,12 +1779,13 @@ export function ExperienceFallback({
         {/* 7. HOW WE DELIVER — Compact 4-pillar strip + 7-stage stepper */}
         <section id="methodology" className="exec-section" aria-labelledby="delivery-title">
           <div className="exec-shell">
-            <div className="exec-head exec-reveal">
+            <ScrollRule tone="light" label="06 · Delivery" />
+            <div className="exec-head">
               <div className="exec-head__left">
                 <p className="exec-eyebrow">How we deliver</p>
-                <h2 id="delivery-title" className="exec-h2">
+                <FocusText id="delivery-title" className="exec-h2">
                   From strategy to sustained value.
-                </h2>
+                </FocusText>
               </div>
               <div className="exec-head__right">
                 <p className="exec-lead">
@@ -1381,6 +1803,7 @@ export function ExperienceFallback({
                   <span className="exec-diff-card__num" data-numeric="true">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
+                  <span className="exec-diff-card__rule" aria-hidden="true" />
                   <h3>{item.title}</h3>
                   <p>{stripHtml(item.detail)}</p>
                 </div>
@@ -1397,27 +1820,32 @@ export function ExperienceFallback({
 
         {/* 8. INDUSTRIES */}
         <section id="industries" className="exec-section exec-compact-band">
-          <div className="exec-shell exec-reveal">
+          <div className="exec-shell">
+            <ScrollRule tone="light" label="07 · Industries" />
             <IndustriesExplorer />
           </div>
         </section>
 
         {/* 9. CLIENT VOICES — Compact horizontal carousel */}
         <section id="voices" className="exec-section exec-voices" aria-labelledby="voices-title">
-          <div className="exec-shell exec-reveal">
+          <div className="exec-shell">
+            <ScrollRule tone="light" label="08 · Client voices" />
             <VoicesCarousel items={carouselQuotes} />
           </div>
         </section>
 
         {/* 10. GLOBAL PRESENCE */}
         <section id="global-presence" className="exec-section exec-compact-band" aria-labelledby="global-title">
-          <div className="exec-shell exec-reveal">
+          <div className="exec-shell">
+            <ScrollRule tone="light" label="09 · Global reach" />
             <div className="exec-head">
               <div className="exec-head__left">
                 <p className="exec-eyebrow">Global presence</p>
-                <h2 id="global-title" className="exec-h2">
-                  Local understanding. Global expertise.
-                </h2>
+                <MaskedHeading
+                  id="global-title"
+                  className="exec-h2"
+                  lines={['Local understanding.', 'Global expertise.']}
+                />
               </div>
               <div className="exec-head__right">
                 <p className="exec-lead">
@@ -1440,12 +1868,13 @@ export function ExperienceFallback({
             aria-labelledby="insights-title"
           >
             <div className="exec-shell">
-              <div className="exec-head exec-reveal">
+              <ScrollRule tone="light" label="10 · Insights" />
+              <div className="exec-head">
                 <div className="exec-head__left">
                   <p className="exec-eyebrow">Insights</p>
-                  <h2 id="insights-title" className="exec-h2">
+                  <FocusText id="insights-title" className="exec-h2">
                     Ideas shaping enterprise technology.
-                  </h2>
+                  </FocusText>
                 </div>
                 <div className="exec-head__right">
                   <Link href="/blog" className="exec-btn exec-btn--secondary-light exec-btn--sm">
@@ -1462,13 +1891,13 @@ export function ExperienceFallback({
                     className="exec-insight-item exec-stagger-item"
                   >
                     {post.thumbnailImage && (
-                      <div className="exec-insight-item__media">
+                      <ClipParallaxMedia className="exec-insight-item__media" parallaxAmount={10}>
                         <ContentImage
                           src={post.thumbnailImage}
                           alt={stripHtml(post.title)}
                           sizes="(max-width: 767px) 100vw, 33vw"
                         />
-                      </div>
+                      </ClipParallaxMedia>
                     )}
                     <div className="exec-insight-item__body">
                       <span className="exec-insight-item__cat">
@@ -1493,12 +1922,16 @@ export function ExperienceFallback({
             <Image src="/brand/ink-fingerprint-mark.svg" alt="" width={280} height={280} />
           </div>
           <div className="exec-shell" style={{ position: 'relative', zIndex: 2 }}>
-            <div className="exec-close__grid exec-reveal">
+            <ScrollRule tone="dark" label="11 · Next step" />
+            <div className="exec-close__grid">
               <div>
                 <p className="exec-eyebrow exec-eyebrow--dark">Start a conversation</p>
-                <h2 id="close-title" className="exec-close__title">
-                  Let’s build what comes next.
-                </h2>
+                <KineticHeadline id="close-title" className="exec-close__title">
+                  Let’s build{' '}
+                  <DrawnUnderline mode="scroll" tone="dark">
+                    what comes next.
+                  </DrawnUnderline>
+                </KineticHeadline>
               </div>
               <div className="exec-close__right">
                 <p className="exec-lead exec-lead--dark">
