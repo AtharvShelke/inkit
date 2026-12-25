@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
+import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 
 export interface ChapterItem {
   id: string;
@@ -138,16 +138,18 @@ function HighlightWord({
 
   if (isKeyword) {
     return (
-      <span className={`exec-hl-keyword exec-hl-keyword--${tone}`}>
-        <motion.span
-          className="exec-hl-keyword__bg"
-          style={{ scaleX: highlightScale }}
-          aria-hidden="true"
-        />
-        <motion.span className="exec-hl-word exec-hl-word--accent" style={{ opacity }}>
-          {word}
-        </motion.span>{' '}
-      </span>
+      <>
+        <span className={`exec-hl-keyword exec-hl-keyword--${tone}`}>
+          <motion.span
+            className="exec-hl-keyword__bg"
+            style={{ scaleX: highlightScale }}
+            aria-hidden="true"
+          />
+          <motion.span className="exec-hl-word exec-hl-word--accent" style={{ opacity }}>
+            {word}
+          </motion.span>
+        </span>{' '}
+      </>
     );
   }
 
@@ -298,36 +300,25 @@ export function MaskedHeading({
   mode?: 'mount' | 'inView';
   delay?: number;
 }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.1 });
   const reduced = useReducedMotion();
+  const visible = mode === 'mount' || inView;
 
   return (
-    <Tag id={id} className={className}>
+    <Tag ref={ref} id={id} className={className}>
       {lines.map((line, i) => (
         <span key={i} className="exec-mask-line">
           {reduced ? (
             <span className="exec-mask-line__inner">{line}</span>
-          ) : mode === 'mount' ? (
-            <motion.span
-              className="exec-mask-line__inner"
-              initial={{ y: '108%', opacity: 0.01 }}
-              animate={{ y: '0%', opacity: 1 }}
-              transition={{
-                duration: 0.72,
-                delay: delay + i * 0.09,
-                ease: EASE_OUT_EXPO,
-              }}
-            >
-              {line}
-            </motion.span>
           ) : (
             <motion.span
               className="exec-mask-line__inner"
               initial={{ y: '108%', opacity: 0.01 }}
-              whileInView={{ y: '0%', opacity: 1 }}
-              viewport={{ once: true, amount: 'some' }}
+              animate={visible ? { y: '0%', opacity: 1 } : { y: '108%', opacity: 0.01 }}
               transition={{
-                duration: 0.62,
-                delay: delay + i * 0.075,
+                duration: mode === 'mount' ? 0.72 : 0.62,
+                delay: delay + i * (mode === 'mount' ? 0.09 : 0.075),
                 ease: EASE_OUT_EXPO,
               }}
             >

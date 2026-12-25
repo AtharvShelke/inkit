@@ -20,7 +20,8 @@ import {
   SpatialDivider,
 } from '@/components/brand';
 import { ConsultationSection } from '@/components/ConsultationSection';
-import { MetricStrip, PageIntro, SectionHeader } from '@/components/system';
+import { PageIntro, SectionHeader } from '@/components/system';
+import { MetricChart, ProgressiveDisclosure } from '@/components/visuals';
 import { ProductInteractiveExperience } from './ProductInteractiveExperience';
 
 interface ProductDetailPageProps {
@@ -159,8 +160,13 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
           }
         />
 
-        {/* 2. Verified Key Metrics */}
-        <MetricStrip items={product.heroMetrics} />
+        {/* 2. Verified Key Metrics with animated proportional bars */}
+        <MetricChart
+          items={product.heroMetrics.map((m) => ({
+            metric: m.value,
+            label: m.label,
+          }))}
+        />
 
         <SpatialDivider />
 
@@ -175,8 +181,6 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
         {/* 4. Core Capabilities */}
         <section aria-labelledby="capabilities-heading" className="space-y-6">
           <SectionHeader
-            eyebrow="Core Capabilities"
-            eyebrowIcon={<Cpu className="w-3.5 h-3.5 text-[#22A9A2]" />}
             title={`How ${product.name} Extends Your SAP Core`}
             description={product.summary}
           />
@@ -219,18 +223,20 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
 
         <SpatialDivider />
 
-        {/* 5. Technical Specifications */}
+        {/* 5. Technical Specifications (Progressive Disclosure for detailed matrix) */}
         <section aria-labelledby="specs-heading" className="space-y-6">
           <SectionHeader
-            eyebrow="Enterprise Readiness"
-            eyebrowIcon={<ShieldCheck className="w-3.5 h-3.5 text-[#22A9A2]" />}
             title="Technical Specifications"
             description="Verified platform compatibility, security standards, and SAP BTP integration specifications."
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-4 space-y-3">
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <ProgressiveDisclosure
+            eyebrow={`Verified ${product.verifiedAt}`}
+            title={`View full ${product.name} technical specification matrix`}
+            defaultOpen={false}
+          >
+            <div className="space-y-5 pt-2">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
                 Specifications and reported figures are sourced from the{' '}
                 <a
                   href={product.sourceUrl}
@@ -245,20 +251,16 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
                   {product.verifiedAt}
                 </span>
                 .
+                {product.technicalSpecs.length > verifiedSpecs.length && (
+                  <> Unverified latency figures are omitted pending client verification.</>
+                )}
               </p>
-              {product.technicalSpecs.length > verifiedSpecs.length && (
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  Unverified latency figures are omitted pending client verification.
-                </p>
-              )}
-            </div>
 
-            <div className="lg:col-span-8">
               <dl className="border-t border-slate-200 divide-y divide-slate-200">
                 {verifiedSpecs.map((spec) => (
                   <div
                     key={spec.label}
-                    className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 py-4 items-baseline"
+                    className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 py-3.5 items-baseline"
                   >
                     <dt className="sm:col-span-4 font-mono text-xs text-slate-500 uppercase tracking-wider">
                       {spec.label}
@@ -273,7 +275,7 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
                 ))}
               </dl>
             </div>
-          </div>
+          </ProgressiveDisclosure>
         </section>
 
         {/* 6. Consultation CTA */}

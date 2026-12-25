@@ -16,6 +16,7 @@ import {
 import { gccData } from '@/data/gcc';
 import { AtmosphericBackground } from '@/components/brand';
 import { Eyebrow } from '@/components/brand/Eyebrow';
+import { ProgressiveDisclosure } from '@/components/visuals';
 
 export default function GCCPage() {
   const [formData, setFormData] = useState({
@@ -96,9 +97,6 @@ export default function GCCPage() {
         {/* 3. TWO GCC PILLARS / PROGRAMS — Expansive 2-Column Grid */}
         <div className="relative z-10 space-y-6">
           <div className="max-w-2xl space-y-1.5">
-            <Eyebrow variant="light" icon={<Cpu className="w-3.5 h-3.5 text-[#22A9A2]" />}>
-              Flagship Programs
-            </Eyebrow>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">
               Curated Pathways for Future Enterprise Leaders
             </h2>
@@ -139,35 +137,36 @@ export default function GCCPage() {
                     {prog.description}
                   </p>
 
-                  {/* Pillars */}
-                  <div className="space-y-2 pt-2 border-t border-slate-200">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 block">
-                      Program Pillars
-                    </span>
-                    <div className="space-y-2">
-                      {prog.pillars.map((p, i) => (
-                        <div key={i} className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-0.5">
-                          <h4 className="text-xs sm:text-sm font-bold text-slate-900">{p.title}</h4>
-                          <p className="text-xs text-slate-600 leading-relaxed font-normal">{p.desc}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                  {/* Pillars — Progressive Disclosure for scannability */}
+                  <ProgressiveDisclosure
+                    title="Program Pillars & Curriculum Highlights"
+                    defaultOpen={false}
+                  >
+                    <div className="space-y-4 pt-1">
+                      <div className="space-y-2.5">
+                        {prog.pillars.map((p, i) => (
+                          <div key={i} className="space-y-0.5 pb-2 border-b border-slate-100 last:border-0">
+                            <h4 className="text-xs sm:text-sm font-bold text-slate-900">{p.title}</h4>
+                            <p className="text-xs text-slate-600 leading-relaxed font-normal">{p.desc}</p>
+                          </div>
+                        ))}
+                      </div>
 
-                  {/* Curriculum */}
-                  <div className="space-y-2 pt-1">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 block">
-                      Curriculum Highlights
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {prog.curriculum.map((c, i) => (
-                        <div key={i} className="flex items-center gap-2 text-xs text-slate-700">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
-                          <span>{c}</span>
+                      <div className="space-y-2 pt-2 border-t border-slate-200">
+                        <span className="text-xs font-mono uppercase tracking-wider text-[#08766E] font-semibold block">
+                          Curriculum Highlights
+                        </span>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {prog.curriculum.map((c, i) => (
+                            <div key={i} className="flex items-center gap-2 text-xs text-slate-700">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#22A9A2] shrink-0" />
+                              <span>{c}</span>
+                            </div>
+                          ))}
                         </div>
-                      ))}
+                      </div>
                     </div>
-                  </div>
+                  </ProgressiveDisclosure>
                 </div>
 
                 <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
@@ -190,9 +189,6 @@ export default function GCCPage() {
         {/* 4. OUTCOMES & PARTICIPANT FEEDBACK — 2 Wide Columns */}
         <div className="space-y-5 relative z-10 border-t border-slate-200 pt-8 sm:pt-10">
           <div className="max-w-2xl space-y-1.5">
-            <Eyebrow variant="light" icon={<Award className="w-3.5 h-3.5 text-[#22A9A2]" />}>
-              Competency Impact
-            </Eyebrow>
             <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
               Nurturing Tomorrow’s Cloud Architects
             </h3>

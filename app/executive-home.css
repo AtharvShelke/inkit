@@ -62,8 +62,8 @@
 }
 
 .apple-header[data-nav-theme="light"] {
-  background: rgba(251, 251, 253, 0.82) !important;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+  background: rgba(251, 251, 253, 0.8) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
 }
 
 .apple-header > div > nav {
@@ -158,25 +158,14 @@
 }
 
 .exec-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  display: inline-block;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--exec-accent-action);
   margin-bottom: 8px;
-}
-
-.exec-eyebrow::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
-  background: currentColor;
-  flex-shrink: 0;
 }
 
 .exec-eyebrow--dark {
@@ -791,7 +780,33 @@
   font-weight: 600;
   line-height: 1.25;
   color: var(--exec-light-ink);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+.exec-case-row__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-bottom: 6px;
+}
+
+.exec-case-row__metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--exec-accent-soft);
+  border: 1px solid rgba(34, 169, 162, 0.22);
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--exec-light-body);
+}
+
+.exec-case-row__metric strong {
+  font-family: var(--font-mono), monospace;
+  font-weight: 700;
+  color: var(--exec-accent-action);
 }
 
 .exec-case-row__body p {
@@ -1314,11 +1329,54 @@
 }
 
 .exec-activate {
+  position: relative;
+  z-index: 1;
   background: var(--exec-light-surface);
   border: 1px solid var(--exec-light-rule);
   border-radius: 8px;
   padding: 20px 22px;
   box-shadow: var(--exec-shadow-sm);
+  overflow: hidden;
+}
+
+.exec-activate__detail {
+  position: relative;
+  overflow: hidden;
+}
+
+.exec-activate__detail-watermark {
+  position: absolute;
+  right: -8px;
+  bottom: -18px;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: rgba(11, 25, 36, 0.04);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 0;
+}
+
+.exec-activate__watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.exec-activate__watermark img {
+  width: min(58vw, 560px);
+  height: min(58vw, 560px);
+  object-fit: contain;
+  opacity: 0.1;
 }
 
 .exec-activate__bar {
@@ -1989,16 +2047,6 @@
 }
 
 /* Active section eyebrow highlight on scroll */
-section[data-in-view="true"] .exec-eyebrow::before {
-  box-shadow: 0 0 0 4px rgba(34, 169, 162, 0.2);
-  transform: scale(1.18);
-  transition: transform 0.35s var(--exec-ease), box-shadow 0.35s var(--exec-ease);
-}
-
-.exec-eyebrow::before {
-  transition: transform 0.35s var(--exec-ease), box-shadow 0.35s var(--exec-ease);
-}
-
 /* Hero scroll cue bounce + partner hover lift */
 @keyframes exec-scroll-bounce {
   0%, 100% {
@@ -2775,6 +2823,8 @@ section[data-in-view="true"] .exec-eyebrow::before {
 }
 
 .exec-activate__spotlight {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 24px 32px;
@@ -2891,7 +2941,7 @@ section[data-in-view="true"] .exec-eyebrow::before {
   position: relative;
   display: inline-block;
   padding-inline: 0.16em;
-  margin-inline: -0.08em;
+  margin-inline: 0.04em;
   border-radius: 3px;
   vertical-align: baseline;
 }
@@ -2962,7 +3012,7 @@ section[data-in-view="true"] .exec-eyebrow::before {
 
 /* Editorial Strikethrough → Replacement */
 .exec-strike-swap {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
@@ -2971,6 +3021,7 @@ section[data-in-view="true"] .exec-eyebrow::before {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   margin-top: 14px;
+  margin-bottom: 6px;
   padding-top: 12px;
   border-top: 1px dashed var(--exec-light-rule-strong);
 }

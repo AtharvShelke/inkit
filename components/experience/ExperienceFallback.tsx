@@ -37,6 +37,11 @@ import {
 } from '@/components/experience/ScrollInteractions';
 import { GlobalOfficesMap } from '@/components/GlobalOfficesMap';
 import { IndustriesExplorer } from '@/components/IndustriesExplorer';
+import {
+  conciseCaseHeadline,
+  conciseExcerpt,
+  extractVerifiedMetrics,
+} from '@/components/visuals/domainVisuals';
 import { ACCREDITATIONS } from '@/data/accreditations';
 import { CAPABILITY_FAMILIES } from '@/data/capabilityFamilies';
 import { caseStudiesData } from '@/data/case-studies';
@@ -142,14 +147,16 @@ function AnimatedStat({
   progress: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [display, setDisplay] = useState(value);
+  const [display, setDisplay] = useState(0);
   const [barReady, setBarReady] = useState(false);
   const reduced = useReducedMotion();
 
   useEffect(() => {
     if (reduced || !ref.current) return;
+
     const node = ref.current;
     let animated = false;
+    let tween: gsap.core.Tween | null = null;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -157,29 +164,36 @@ function AnimatedStat({
           animated = true;
           setBarReady(true);
           const obj = { val: 0 };
-          gsap.to(obj, {
+          tween = gsap.to(obj, {
             val: value,
-            duration: 1.1,
-            ease: 'expo.out',
+            duration: 2.2,
+            ease: 'power2.out',
             onUpdate: () => setDisplay(Math.round(obj.val)),
             onComplete: () => setDisplay(value),
           });
           observer.disconnect();
         }
       },
-      { threshold: 0.3 }
+      {
+        threshold: 0.6,
+        rootMargin: '0px 0px -22% 0px',
+      }
     );
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      tween?.kill();
+    };
   }, [value, reduced]);
 
   const scale = reduced || barReady ? Math.max(0.15, Math.min(1, progress / 100)) : 0;
+  const shown = reduced ? value : display;
 
   return (
     <div ref={ref} className="exec-metric">
       <div className="exec-metric__head">
         <strong className="exec-metric__num" data-numeric="true">
-          {display}
+          {shown}
           {suffix && <em>{suffix}</em>}
         </strong>
         <span className="exec-metric__label">{label}</span>
@@ -289,7 +303,6 @@ function CapabilityMatrix({ services }: { services: ServiceDTO[] }) {
         <div className="exec-shell">
           <div className="exec-head exec-cap-head">
             <div className="exec-head__left">
-              <p className="exec-eyebrow">Connected enterprise · Scroll to explore</p>
               <FocusText id="ecosystem-title" className="exec-h2">
                 Every part of your enterprise. In sync.
               </FocusText>
@@ -534,11 +547,21 @@ function ActivateStepper({
       className={`exec-activate-scroll${isDesktop ? ' is-pinned' : ''}`}
     >
       <div className="exec-activate-sticky">
+        {/* Subtle brand fingerprint watermark behind the pinned framework */}
+        <div className="exec-activate__watermark" aria-hidden="true">
+          <Image
+            src="/brand/ink-fingerprint-mark.svg"
+            alt=""
+            width={640}
+            height={640}
+          />
+        </div>
+
         <div className="exec-activate">
           <div className="exec-activate__bar">
             <div className="exec-activate__title">
               <span className="exec-eyebrow" style={{ marginBottom: 0 }}>
-                SAP Activate · Scroll to advance
+                SAP Activate
               </span>
               <h3>7-stage delivery framework</h3>
             </div>
@@ -631,6 +654,9 @@ function ActivateStepper({
           </div>
 
           <div className="exec-activate__detail" role="tabpanel">
+            <span className="exec-activate__detail-watermark" aria-hidden="true">
+              {stripHtml(active.phase)}
+            </span>
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={active.step}
@@ -829,38 +855,48 @@ export function ExperienceFallback({
       const fromLive = liveCases.find((c) => c.slug === slug);
       const fromStatic = caseStudiesData.find((c) => c.slug === slug);
       if (fromLive) {
+        const outcomeText = stripHtml(fromLive.outcome || fromStatic?.outcomes?.join(' ') || '');
+        const metrics = extractVerifiedMetrics(outcomeText);
         return {
           id: fromLive.id,
           slug: fromLive.slug,
           client: stripHtml(fromLive.client || fromLive.title),
           industry: stripHtml(fromLive.industry || fromLive.category || 'Enterprise'),
-          headline: stripHtml(fromLive.outcome || fromLive.title),
-          challenge: stripHtml(fromStatic?.challenge || fromLive.clientOverview || ''),
+          headline: conciseCaseHeadline(stripHtml(fromLive.title), outcomeText),
+          metrics,
+          challenge: conciseExcerpt(stripHtml(fromStatic?.challenge || fromLive.clientOverview || ''), 130),
           image: fromLive.thumbnailImage || fromLive.mainImage || null,
         };
       }
       if (!fromStatic) return null;
+      const outcomeText = stripHtml(fromStatic.outcomes?.join(' ') || '');
+      const metrics = extractVerifiedMetrics(outcomeText);
       return {
         id: fromStatic.slug,
         slug: fromStatic.slug,
         client: stripHtml(fromStatic.client),
         industry: stripHtml(fromStatic.industry),
-        headline: stripHtml(fromStatic.outcomes?.[0] || fromStatic.title),
-        challenge: stripHtml(fromStatic.challenge || fromStatic.summary),
+        headline: conciseCaseHeadline(stripHtml(fromStatic.title), outcomeText),
+        metrics,
+        challenge: conciseExcerpt(stripHtml(fromStatic.challenge || fromStatic.summary), 130),
         image: fromStatic.thumbnailImage || fromStatic.mainImage || null,
       };
     }).filter((item): item is NonNullable<typeof item> => item !== null);
 
     if (merged.length > 0) return merged;
-    return caseStudiesData.slice(0, 3).map((item) => ({
-      id: item.slug,
-      slug: item.slug,
-      client: stripHtml(item.client),
-      industry: stripHtml(item.industry),
-      headline: stripHtml(item.outcomes?.[0] || item.title),
-      challenge: stripHtml(item.challenge || item.summary),
-      image: item.thumbnailImage || item.mainImage || null,
-    }));
+    return caseStudiesData.slice(0, 3).map((item) => {
+      const outcomeText = stripHtml(item.outcomes?.join(' ') || '');
+      return {
+        id: item.slug,
+        slug: item.slug,
+        client: stripHtml(item.client),
+        industry: stripHtml(item.industry),
+        headline: conciseCaseHeadline(stripHtml(item.title), outcomeText),
+        metrics: extractVerifiedMetrics(outcomeText),
+        challenge: conciseExcerpt(stripHtml(item.challenge || item.summary), 130),
+        image: item.thumbnailImage || item.mainImage || null,
+      };
+    });
   }, [initialData?.caseStudies]);
 
   const posts = initialData?.blogPosts || [];
@@ -1497,7 +1533,7 @@ export function ExperienceFallback({
             <div className="exec-clients-marquee-wrap">
               <div className="exec-clients-marquee-head">
                 <p className="exec-eyebrow" style={{ marginBottom: 0 }}>
-                  Trusted globally by enterprise leaders
+                  Selected clients
                 </p>
                 <Link href="/about-us" className="exec-text-link exec-text-link--compact">
                   About INK IT <ArrowRight size={14} aria-hidden="true" />
@@ -1547,7 +1583,6 @@ export function ExperienceFallback({
             <ScrollRule tone="light" label="02 · Client outcomes" />
             <div className="exec-head">
               <div className="exec-head__left">
-                <p className="exec-eyebrow">Client outcomes</p>
                 <FocusText id="outcomes-title" className="exec-h2">
                   Real challenges. Proven outcomes.
                 </FocusText>
@@ -1600,6 +1635,16 @@ export function ExperienceFallback({
                         <span>{study.industry}</span>
                       </div>
                       <h3>{study.headline}</h3>
+                      {study.metrics && study.metrics.length > 0 && (
+                        <div className="exec-case-row__metrics">
+                          {study.metrics.map((m, mi) => (
+                            <span key={mi} className="exec-case-row__metric" data-numeric="true">
+                              <strong>{m.value}</strong>
+                              <span>{m.label}</span>
+                            </span>
+                          ))}
+                        </div>
+                      )}
                       {study.challenge && <p>{study.challenge}</p>}
                     </div>
 
@@ -1612,7 +1657,6 @@ export function ExperienceFallback({
                 <figure className="exec-featured-quote exec-stagger-item">
                   <EditorialQuoteBar tone="dark" />
                   <div>
-                    <p className="exec-eyebrow exec-eyebrow--dark">Executive perspective</p>
                     <blockquote>
                       <ScrollHighlightText
                         tone="dark"
@@ -1638,7 +1682,6 @@ export function ExperienceFallback({
             <ScrollRule tone="light" label="03 · Our story" />
             <div className="exec-story__grid">
               <div>
-                <p className="exec-eyebrow">Who we are</p>
                 <MaskedHeading
                   id="story-title"
                   className="exec-h2"
@@ -1694,7 +1737,6 @@ export function ExperienceFallback({
             <ScrollRule tone="dark" label="05 · AI &amp; IP" />
             <div className="exec-head">
               <div className="exec-head__left">
-                <p className="exec-eyebrow exec-eyebrow--dark">Enterprise AI &amp; IP</p>
                 <MaskedHeading
                   id="ai-title"
                   className="exec-h2 exec-h2--dark"
@@ -1782,7 +1824,6 @@ export function ExperienceFallback({
             <ScrollRule tone="light" label="06 · Delivery" />
             <div className="exec-head">
               <div className="exec-head__left">
-                <p className="exec-eyebrow">How we deliver</p>
                 <FocusText id="delivery-title" className="exec-h2">
                   From strategy to sustained value.
                 </FocusText>
@@ -1840,7 +1881,6 @@ export function ExperienceFallback({
             <ScrollRule tone="light" label="09 · Global reach" />
             <div className="exec-head">
               <div className="exec-head__left">
-                <p className="exec-eyebrow">Global presence</p>
                 <MaskedHeading
                   id="global-title"
                   className="exec-h2"
@@ -1871,7 +1911,6 @@ export function ExperienceFallback({
               <ScrollRule tone="light" label="10 · Insights" />
               <div className="exec-head">
                 <div className="exec-head__left">
-                  <p className="exec-eyebrow">Insights</p>
                   <FocusText id="insights-title" className="exec-h2">
                     Ideas shaping enterprise technology.
                   </FocusText>
@@ -1925,7 +1964,6 @@ export function ExperienceFallback({
             <ScrollRule tone="dark" label="11 · Next step" />
             <div className="exec-close__grid">
               <div>
-                <p className="exec-eyebrow exec-eyebrow--dark">Start a conversation</p>
                 <KineticHeadline id="close-title" className="exec-close__title">
                   Let’s build{' '}
                   <DrawnUnderline mode="scroll" tone="dark">

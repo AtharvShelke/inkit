@@ -11,7 +11,7 @@ export interface BreadcrumbItem {
 
 export interface PageIntroProps {
   breadcrumbs?: BreadcrumbItem[];
-  eyebrow: string;
+  eyebrow?: string;
   eyebrowIcon?: React.ReactNode;
   title: string;
   description: string;
@@ -66,13 +66,15 @@ export function PageIntro({
         }
       >
         <div className={aside ? 'lg:col-span-7 xl:col-span-8 space-y-3' : 'space-y-3'}>
-          <Eyebrow
-            variant="light"
-            icon={eyebrowIcon}
-            className={isCentered ? 'justify-center' : ''}
-          >
-            {eyebrow}
-          </Eyebrow>
+          {eyebrow && (
+            <Eyebrow
+              variant="light"
+              icon={eyebrowIcon}
+              className={isCentered ? 'justify-center' : ''}
+            >
+              {eyebrow}
+            </Eyebrow>
+          )}
 
           <MaskLines
             as="h1"

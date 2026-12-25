@@ -24,6 +24,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   {
     label: 'Services',
+    href: '/services',
     items: [
       { label: 'ERP and Finance', href: '/services/sap-s-4-hana' },
       { label: 'People and HR', href: '/services/successfactors' },
@@ -55,6 +56,7 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     label: 'Products',
+    href: '/products',
     items: [
       { label: 'Global Capability Centre', href: '/gcc' },
       { label: 'Products & IP', href: '/products' },
@@ -262,7 +264,7 @@ export function Header() {
       {/* Subtle top edge scrim only on dark transparent hero */}
       {!isLight && (
         <div
-          className="header-scrim pointer-events-none fixed top-0 left-0 right-0 h-[72px] z-35 transition-opacity duration-300"
+          className="header-scrim pointer-events-none fixed top-0 left-0 right-0 h-[88px] z-35 transition-opacity duration-300"
           style={{
             background:
               'linear-gradient(to bottom, rgba(4, 11, 18, 0.56) 0%, rgba(4, 11, 18, 0) 100%)',
@@ -292,15 +294,15 @@ export function Header() {
         data-condensed={isCondensed ? 'true' : 'false'}
         data-open={activeDropdown ? 'true' : 'false'}
         onMouseLeave={scheduleCloseMenu}
-        className={`enterprise-header apple-header site-header main-header fixed top-0 left-0 right-0 z-40 w-full h-[48px] flex items-center justify-center pointer-events-auto transition-colors duration-300 ${
+        className={`enterprise-header apple-header site-header main-header fixed top-0 left-0 right-0 z-40 w-full h-[52px] flex items-center justify-center pointer-events-auto transition-colors duration-300 ${
           isLight
-            ? 'bg-[rgba(251,251,253,0.82)] border-b border-[rgba(0,0,0,0.08)]'
+            ? 'bg-[rgba(251,251,253,0.8)] border-b border-[rgba(0,0,0,0.06)]'
             : activeDropdown || isCondensed
-              ? 'bg-[rgba(8,14,20,0.78)] border-b border-[rgba(255,255,255,0.1)]'
-              : 'bg-[rgba(4,11,18,0.28)] border-b border-transparent'
+              ? 'bg-[rgba(12,16,20,0.72)] border-b border-[rgba(255,255,255,0.08)]'
+              : 'bg-[rgba(4,11,18,0.22)] border-b border-transparent'
         }`}
       >
-        <div className="w-full max-w-[1160px] h-full px-5 sm:px-6 flex items-center justify-between gap-6">
+        <div className="w-full max-w-[1080px] h-full px-5 sm:px-6 flex items-center justify-between gap-6">
           {/* Left: Brand Logo */}
           <Link
             href="/"
@@ -310,22 +312,22 @@ export function Header() {
             <Image
               src={isLight ? '/brand/logo.svg' : '/brand/logo-white.svg'}
               alt="Ink IT Solutions"
-              width={118}
-              height={24}
+              width={132}
+              height={26}
               priority
               unoptimized
-              className="w-auto h-[22px] object-contain"
+              className="w-auto h-[23px] object-contain"
             />
           </Link>
 
-          {/* Center: Serene Apple-style single-row links (NO pill container) */}
+          {/* Center: Apple-like single-row links */}
           <nav
             ref={navRef}
             aria-label="Main Navigation"
-            className="hidden xl:flex items-center justify-center gap-7"
+            className="hidden xl:flex items-center justify-center gap-9"
           >
             {NAV_ITEMS.map((item) => {
-              if (item.href) {
+              if (item.href && !item.items) {
                 const active =
                   pathname === item.href || pathname.startsWith(`${item.href}/`);
                 return (
@@ -339,14 +341,14 @@ export function Header() {
                       }
                       setActiveDropdown(null);
                     }}
-                    className={`text-[12px] leading-none tracking-[-0.01em] whitespace-nowrap transition-opacity duration-200 py-2 ${
+                    className={`text-[13px] leading-none tracking-[-0.01em] whitespace-nowrap transition-opacity duration-200 py-2 ${
                       isLight
                         ? active
                           ? 'text-[#1d1d1f] font-medium opacity-100'
                           : 'text-[#1d1d1f] font-normal opacity-75 hover:opacity-100'
                         : active
                           ? 'text-white font-medium opacity-100'
-                          : 'text-[#f5f5f7] font-normal opacity-78 hover:opacity-100'
+                          : 'text-[#f5f5f7] font-normal opacity-80 hover:opacity-100'
                     }`}
                   >
                     {item.label}
@@ -356,9 +358,12 @@ export function Header() {
 
               const isOpen = activeDropdown === item.label;
               const isOfferings = item.label === 'Services';
-              const hasActiveSub = item.items?.some(
-                (sub) => pathname === sub.href || pathname.startsWith(`${sub.href}/`)
-              );
+              const hasActiveSub =
+                (item.href &&
+                  (pathname === item.href || pathname.startsWith(`${item.href}/`))) ||
+                item.items?.some(
+                  (sub) => pathname === sub.href || pathname.startsWith(`${sub.href}/`)
+                );
 
               return (
                 <div
@@ -366,28 +371,47 @@ export function Header() {
                   className="h-full flex items-center"
                   onMouseEnter={() => openMenu(item.label)}
                 >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() =>
-                      setActiveDropdown((prev) =>
-                        prev === item.label ? null : item.label
-                      )
-                    }
-                    className={`inline-flex items-center gap-1 text-[12px] leading-none tracking-[-0.01em] whitespace-nowrap cursor-pointer transition-opacity duration-200 py-2 ${
-                      isLight
-                        ? isOpen || hasActiveSub
-                          ? 'text-[#1d1d1f] font-medium opacity-100'
-                          : 'text-[#1d1d1f] font-normal opacity-75 hover:opacity-100'
-                        : isOpen || hasActiveSub
-                          ? 'text-white font-medium opacity-100'
-                          : 'text-[#f5f5f7] font-normal opacity-78 hover:opacity-100'
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                  </button>
+                  {item.href ? (
+                    <Link
+                      href={item.href}
+                      onClick={() => setActiveDropdown(null)}
+                      aria-expanded={isOpen}
+                      className={`inline-flex items-center gap-1 text-[13px] leading-none tracking-[-0.01em] whitespace-nowrap cursor-pointer transition-opacity duration-200 py-2 ${
+                        isLight
+                          ? isOpen || hasActiveSub
+                            ? 'text-[#1d1d1f] font-medium opacity-100'
+                            : 'text-[#1d1d1f] font-normal opacity-75 hover:opacity-100'
+                          : isOpen || hasActiveSub
+                            ? 'text-white font-medium opacity-100'
+                            : 'text-[#f5f5f7] font-normal opacity-80 hover:opacity-100'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() =>
+                        setActiveDropdown((prev) =>
+                          prev === item.label ? null : item.label
+                        )
+                      }
+                      className={`inline-flex items-center gap-1 text-[13px] leading-none tracking-[-0.01em] whitespace-nowrap cursor-pointer transition-opacity duration-200 py-2 ${
+                        isLight
+                          ? isOpen || hasActiveSub
+                            ? 'text-[#1d1d1f] font-medium opacity-100'
+                            : 'text-[#1d1d1f] font-normal opacity-75 hover:opacity-100'
+                          : isOpen || hasActiveSub
+                            ? 'text-white font-medium opacity-100'
+                            : 'text-[#f5f5f7] font-normal opacity-80 hover:opacity-100'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                    </button>
+                  )}
 
-                  {/* Full-width Apple-style dropdown curtain */}
+                  {/* Full-width Apple dropdown curtain */}
                   <AnimatePresence>
                     {isOpen && item.items && (
                       <motion.div
@@ -397,16 +421,16 @@ export function Header() {
                         transition={{ duration: 0.24, ease: [0.28, 0.11, 0.32, 1] }}
                         onMouseEnter={() => openMenu(item.label)}
                         onMouseLeave={scheduleCloseMenu}
-                        className={`apple-curtain fixed left-0 right-0 top-[48px] z-50 border-b ${
+                        className={`apple-curtain fixed left-0 right-0 top-[52px] z-50 border-b ${
                           isLight
                             ? 'bg-[#fbfbfd]/95 border-[rgba(0,0,0,0.08)] text-[#1d1d1f]'
                             : 'bg-[#0b1117]/95 border-[rgba(255,255,255,0.1)] text-[#f5f5f7]'
                         }`}
                       >
-                        <div className="w-full max-w-[1160px] mx-auto px-6 py-9 grid grid-cols-12 gap-8">
+                        <div className="w-full max-w-[1080px] mx-auto px-6 py-10 grid grid-cols-12 gap-8">
                           <div className="col-span-7">
                             <span
-                              className={`block text-[11px] font-medium tracking-[0.02em] mb-4 ${
+                              className={`block text-[12px] font-medium tracking-[0.02em] mb-4 ${
                                 isLight ? 'text-[#6e6e73]' : 'text-[#86868b]'
                               }`}
                             >
@@ -462,17 +486,17 @@ export function Header() {
                           >
                             <div>
                               <span
-                                className={`block text-[11px] font-medium tracking-[0.02em] mb-3 ${
+                                className={`block text-[12px] font-medium tracking-[0.02em] mb-3 ${
                                   isLight ? 'text-[#6e6e73]' : 'text-[#86868b]'
                                 }`}
                               >
                                 Quick Links
                               </span>
-                              <div className="flex flex-col gap-2">
+                              <div className="flex flex-col gap-2.5">
                                 <Link
                                   href="/services"
                                   onClick={() => setActiveDropdown(null)}
-                                  className={`text-[13px] font-medium hover:underline underline-offset-4 ${
+                                  className={`text-[14px] font-medium hover:underline underline-offset-4 ${
                                     isLight ? 'text-[#1d1d1f]' : 'text-[#f5f5f7]'
                                   }`}
                                 >
@@ -481,7 +505,7 @@ export function Header() {
                                 <Link
                                   href="/case-study"
                                   onClick={() => setActiveDropdown(null)}
-                                  className={`text-[13px] font-medium hover:underline underline-offset-4 ${
+                                  className={`text-[14px] font-medium hover:underline underline-offset-4 ${
                                     isLight ? 'text-[#1d1d1f]' : 'text-[#f5f5f7]'
                                   }`}
                                 >
@@ -490,7 +514,7 @@ export function Header() {
                                 <Link
                                   href="/contact-us?mode=consultation"
                                   onClick={() => setActiveDropdown(null)}
-                                  className={`text-[13px] font-medium hover:underline underline-offset-4 ${
+                                  className={`text-[14px] font-medium hover:underline underline-offset-4 ${
                                     isLight ? 'text-[#08766e]' : 'text-[#65dcd0]'
                                   }`}
                                 >
@@ -516,19 +540,19 @@ export function Header() {
             })}
           </nav>
 
-          {/* Right: Bare Apple-style Search Icon + Quiet Compact Contact Link */}
-          <div className="flex items-center gap-4 shrink-0">
+          {/* Right: Bare Apple-style Search Icon + Compact Contact Button */}
+          <div className="flex items-center gap-3 shrink-0">
             <button
               onClick={openCommandPalette}
-              className={`inline-flex items-center justify-center w-7 h-7 cursor-pointer transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-full ${
+              className={`inline-flex items-center justify-center w-8 h-8 cursor-pointer transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-full ${
                 isLight
                   ? 'text-[#1d1d1f] opacity-75 hover:opacity-100'
-                  : 'text-[#f5f5f7] opacity-78 hover:opacity-100'
+                  : 'text-[#f5f5f7] opacity-80 hover:opacity-100'
               }`}
               aria-label="Search (⌘K / Ctrl+K)"
               title="Search (⌘K)"
             >
-              <Search className="w-[14px] h-[14px] stroke-[1.75]" />
+              <Search className="w-[15px] h-[15px] stroke-[1.75]" />
             </button>
 
             <Link
@@ -536,10 +560,10 @@ export function Header() {
               href="/contact-us?mode=consultation"
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
-              className={`apple-cta hidden sm:inline-flex items-center h-[26px] px-3.5 rounded-full text-[11.5px] font-medium leading-none tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+              className={`apple-cta hidden sm:inline-flex items-center h-[30px] px-4 rounded-full text-[12px] font-medium leading-none tracking-[-0.01em] whitespace-nowrap transition-opacity duration-200 cursor-pointer hover:opacity-90 ${
                 isLight
-                  ? 'bg-[#1d1d1f] text-white hover:bg-[#08766e]'
-                  : 'bg-[#f5f5f7] text-[#1d1d1f] hover:bg-white'
+                  ? 'bg-[#1d1d1f] text-white'
+                  : 'bg-[#f5f5f7] text-[#1d1d1f]'
               }`}
             >
               Contact
@@ -549,15 +573,15 @@ export function Header() {
             <button
               ref={hamburgerBtnRef}
               onClick={() => setMobileOpen(!mobileOpen)}
-              className={`xl:hidden w-8 h-8 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-full transition-opacity ${
+              className={`xl:hidden w-9 h-9 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22A9A2] rounded-full transition-opacity ${
                 isLight
-                  ? 'text-[#1d1d1f] opacity-80 hover:opacity-100'
-                  : 'text-[#f5f5f7] opacity-85 hover:opacity-100'
+                  ? 'text-[#1d1d1f] opacity-85 hover:opacity-100'
+                  : 'text-[#f5f5f7] opacity-90 hover:opacity-100'
               }`}
               aria-label={mobileOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X className="w-[18px] h-[18px] stroke-[1.75]" /> : <Menu className="w-[18px] h-[18px] stroke-[1.75]" />}
+              {mobileOpen ? <X className="w-5 h-5 stroke-[1.75]" /> : <Menu className="w-5 h-5 stroke-[1.75]" />}
             </button>
           </div>
         </div>
@@ -615,7 +639,7 @@ export function Header() {
               <nav className="flex-1 py-4 overflow-y-auto grid gap-6 sm:grid-cols-2">
                 {NAV_ITEMS.map((item) => (
                   <div key={item.label} className="space-y-2">
-                    {item.href ? (
+                    {item.href && !item.items ? (
                       <Link
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
@@ -634,9 +658,20 @@ export function Header() {
                       </Link>
                     ) : (
                       <>
-                        <p className={`font-mono text-[10px] uppercase tracking-[0.2em] ${isLight ? 'text-[#00857b]' : 'text-[#65DCD0]'}`}>
-                          {item.label}
-                        </p>
+                        {item.href ? (
+                          <Link
+                            href={item.href}
+                            onClick={() => setMobileOpen(false)}
+                            className={`inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] hover:underline ${isLight ? 'text-[#08766e]' : 'text-[#65DCD0]'}`}
+                          >
+                            <span>{item.label}</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          </Link>
+                        ) : (
+                          <p className={`text-[12px] font-semibold uppercase tracking-[0.08em] ${isLight ? 'text-[#08766e]' : 'text-[#65DCD0]'}`}>
+                            {item.label}
+                          </p>
+                        )}
                         <ul className="space-y-1.5">
                           {item.items?.map((sub) => (
                             <li key={sub.label}>
@@ -742,7 +777,7 @@ export function Header() {
                 <Link
                   href="/contact-us"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-gradient-to-b from-[#22A9A2] to-[#1C8D87] hover:from-[#27BCB4] hover:to-[#209B95] text-white text-sm font-semibold tracking-normal border border-[#42D9CC]/35 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28),0_1px_3px_rgba(0,0,0,0.3)] transition-all duration-150"
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-[#08766E] hover:bg-[#065E57] text-white text-sm font-semibold transition-colors duration-150"
                 >
                   <span>Contact Us</span>
                   <ArrowRight className="w-4 h-4" />
@@ -758,7 +793,7 @@ export function Header() {
         <div
           role="region"
           aria-label="Site announcement"
-          className={`enterprise-announcement fixed top-[68px] left-1/2 -translate-x-1/2 z-30 max-w-2xl w-[calc(100%-2rem)] px-3.5 py-2 rounded-full backdrop-blur-xl shadow-lg flex items-center justify-between gap-3 text-xs pointer-events-auto border ${
+          className={`enterprise-announcement fixed top-[64px] left-1/2 -translate-x-1/2 z-30 max-w-2xl w-[calc(100%-2rem)] px-4 py-2 rounded-full backdrop-blur-xl shadow-lg flex items-center justify-between gap-3 text-xs pointer-events-auto border ${
             isLight
               ? 'bg-white/95 border-[#22A9A2]/30 text-slate-700'
               : 'bg-[#081426]/92 border-[#22A9A2]/35 text-slate-200'

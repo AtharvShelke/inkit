@@ -4,14 +4,13 @@ import { ArrowRight, ShieldCheck, Workflow } from 'lucide-react';
 import {
   AtmosphericBackground,
   Eyebrow,
-  FingerprintRidgeArt,
   SpatialDivider,
 } from '@/components/brand';
-import { HeroOrbitFallback } from '@/components/brand/HeroOrbitFallback';
 import { MaskLines } from '@/components/motion';
 import { IndustriesExplorer } from '@/components/IndustriesExplorer';
 import { ConsultationSection } from '@/components/ConsultationSection';
 import { ServicesCatalogClient } from '@/components/services/ServicesCatalogClient';
+import { ProcessTimeline } from '@/components/visuals';
 import { getAllServicesEnriched, SAP_ACTIVATE_STAGES } from '@/lib/content';
 import { CAPABILITY_FAMILIES } from '@/data/capabilityFamilies';
 import { ACCREDITATIONS } from '@/data/accreditations';
@@ -40,10 +39,6 @@ export default function ServicesPage() {
         <section className="relative z-10 border-b border-slate-200 pb-8 sm:pb-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 xl:col-span-8 space-y-4">
-              <Eyebrow variant="light" icon={<Workflow className="w-3.5 h-3.5 text-[#22A9A2]" />}>
-                Enterprise Engineering &amp; Advisory
-              </Eyebrow>
-
               <MaskLines
                 as="h1"
                 className="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold text-slate-900 tracking-tight leading-[1.12]"
@@ -140,46 +135,36 @@ export default function ServicesPage() {
 
         <SpatialDivider />
 
-        {/* SAP Activate Governance Band with Fingerprint Ridge Art Depth */}
-        <section className="relative overflow-hidden p-6 sm:p-8 rounded-md bg-white border border-slate-200 space-y-6">
-          <FingerprintRidgeArt />
-          <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        {/* SAP Activate Governance Band — Interactive Animated Timeline */}
+        <section className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
             <div>
-              <Eyebrow variant="light">Delivery governance</Eyebrow>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1.5">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B1924] tracking-tight">
                 SAP Activate 7-Stage Execution Methodology
               </h2>
             </div>
             <Link
               href="/case-study"
-              className="text-xs font-semibold text-[#00857b] hover:text-[#006e65] inline-flex items-center gap-1"
+              className="text-xs font-semibold text-[#08766E] hover:text-[#065E57] inline-flex items-center gap-1"
             >
               <span>See Outcomes in Case Studies</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
-            {SAP_ACTIVATE_STAGES.map((stage) => (
-              <div
-                key={stage.step}
-                className="p-3.5 rounded-xl bg-slate-50/90 backdrop-blur-md border border-slate-200 space-y-1.5"
-              >
-                <div className="text-xs font-mono text-[#00857b] font-semibold">0{stage.step}</div>
-                <div className="text-sm font-bold text-slate-900">{stage.phase}</div>
-                <p className="text-xs text-slate-600 leading-snug">{stage.headline}</p>
-              </div>
-            ))}
-          </div>
+          <ProcessTimeline
+            stages={SAP_ACTIVATE_STAGES}
+            heading="Interactive implementation roadmap"
+          />
 
-          <div className="relative z-10 flex flex-wrap items-center gap-3 pt-2 text-xs text-slate-600">
+          <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-slate-600">
             {ACCREDITATIONS.map((acc) => (
               <span
                 key={acc.id}
-                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-200"
+                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200"
               >
                 <span className="w-2 h-2 rounded-full bg-[#22A9A2]" />
-                <strong className="text-slate-900">{acc.title}</strong>
+                <strong className="text-[#0B1924]">{acc.title}</strong>
               </span>
             ))}
           </div>

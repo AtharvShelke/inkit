@@ -40,8 +40,7 @@ export default function AboutUsPage() {
         <PageIntro
           align="left"
           breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
-          eyebrow="Founded in Melbourne, Australia · 2014"
-          eyebrowIcon={<Building2 className="w-3.5 h-3.5 text-[#22A9A2]" />}
+          eyebrow="Melbourne, Australia · Est. 2014"
           title="SAP, PeopleSoft & Enterprise Cloud Engineering Since 2014"
           description="We are a global IT consulting partner specialising in SAP S/4HANA, SuccessFactors, CX, PeopleSoft, and BTP. Enterprise technology should bring operational clarity, not maintenance debt."
         />
@@ -58,8 +57,6 @@ export default function AboutUsPage() {
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           <div className="lg:col-span-5 space-y-3">
             <SectionHeader
-              eyebrow="Guiding Philosophy"
-              eyebrowIcon={<Compass className="w-3.5 h-3.5 text-[#22A9A2]" />}
               title="Built on Rigorous Craftsmanship and Human Empathy"
               className="border-b-0 pb-0"
             />
@@ -101,8 +98,6 @@ export default function AboutUsPage() {
         {/* Accreditations & Partnerships */}
         <section className="space-y-6">
           <SectionHeader
-            eyebrow="Industry Credentials"
-            eyebrowIcon={<Award className="w-3.5 h-3.5 text-[#22A9A2]" />}
             title="Accreditations &amp; Partner Standings"
             description="Independently audited security posture and verified SAP and Oracle consulting credentials."
           />

@@ -9,7 +9,7 @@ export function SectionHeader({
   action,
   className = '',
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   eyebrowIcon?: React.ReactNode;
   title: string;
   description?: string;
@@ -21,9 +21,11 @@ export function SectionHeader({
       className={`flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4 ${className}`}
     >
       <div className="space-y-1.5 max-w-2xl">
-        <Eyebrow variant="light" icon={eyebrowIcon}>
-          {eyebrow}
-        </Eyebrow>
+        {eyebrow && (
+          <Eyebrow variant="light" icon={eyebrowIcon}>
+            {eyebrow}
+          </Eyebrow>
+        )}
         <h2 className="font-display text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
           {title}
         </h2>

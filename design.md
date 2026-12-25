@@ -151,3 +151,56 @@ Scrolling acts as the reader’s control over a calm, editorial presentation. Ev
 - **Scroll:** Native document flow preserved for SEO & instant reading; smooth scroll via Lenis on inner routes (disabled on `/`, `/docs/*`, and reduced-motion per `AGENTS.md` contract).
 - **Responsive Breakpoints Verified:** `360`, `390`, `768`, `1024`, `1280`, `1440`, `1920`, `2560`. On mobile: simplified SVG hero visual, horizontally scrollable/stacked methodology timeline, sticky bottom `Start a Conversation` bar on small viewports, `dvh` units, safe-area insets, zero horizontal overflow.
 - **Accessibility:** Semantic `<header>`, `<nav>`, `<main>`, `<section>`, `<footer>` landmarks, single `<h1>`, skip link, keyboard focus rings (`2px solid #08766E`), `aria-hidden="true"` on decorative 3D/patterns, `>= 44px` touch targets, no essential info gated by hover.
+
+---
+
+## 7. Internal Services & Solutions Information Architecture & Visual Storytelling
+
+Every internal service (`/services`, `/services/[slug]`), product (`/products`, `/products/chatink`, `/products/sapblox`), and program (`/gcc`) page must pass the **5–10 second comprehension test** without losing factual depth.
+
+### 7.1 Four-Tier Information Hierarchy
+| Tier | Purpose | Presentation |
+| :--- | :--- | :--- |
+| **Primary** | Service identity, core value proposition, headline outcomes | Crisp H1, concise tagline (≤2 lines), high-contrast verified KPIs |
+| **Secondary** | Business challenges, proposed transformation, core capabilities, differentiators | Side-by-side `BeforeAfterFlow`, interactive `CapabilityShowcase`, structured schematic visuals |
+| **Tertiary** | Detailed prose, technical specifications, architecture internals, FAQs | `ProgressiveDisclosure` expandable drawers, interactive node inspection in `ArchitectureBlueprint` |
+| **Supporting Evidence** | Named case studies, quantified metrics, certifications, client quotes | Metric-first outcome cards (never raw paragraph dumps in headings), `MetricChart` / verified stat bars |
+
+### 7.2 Visual Communication Format Rules
+- **Challenges vs. Benefits → `BeforeAfterFlow`**: Replace dual bullet lists with an interactive transformation bridge (Legacy Friction → Architectural Shift → Target Outcome) featuring SVG flow lines and hover/click focus.
+- **Core Capabilities → `CapabilityShowcase`**: Replace static 2×2 text card grids with an interactive numbered capability explorer paired with a live category-matched SVG architectural schematic.
+- **Solution Modules → `ArchitectureBlueprint`**: Replace static 3-column boxes with a layered, interactive blueprint diagram where clicking a module highlights its role, connections, and technical tags.
+- **Implementation & Lifecycle → `ProcessTimeline`**: Animate horizontal/vertical phase progression with scroll-triggered SVG connector drawing and interactive phase details (SAP Activate 7-stage lifecycle and program tracks).
+- **Technology & Industries → `EcosystemMap`**: Replace raw tag clouds with a structured hub-and-spoke fabric connecting the core platform to integration pillars, technologies, and target vertical sectors.
+- **Verified Numerical Outcomes → `MetricChart`**: Render animated horizontal bar visualizations and counters **strictly** for verified numerical metrics extracted from CMS/data sources (e.g., `70%`, `30%`, `60%`). Where no numeric percentage exists, display clean qualitative outcome rows — never fabricate numbers.
+- **Executive Prose & FAQs → `ProgressiveDisclosure`**: Long descriptions and FAQs live in accessible, smooth-animated expandable sections so full depth stays intact without bloating the visible canvas.
+
+### 7.3 Category-Adaptive Story Rhythm
+Service detail pages (`/services/[slug]`) adapt their visual schematic geometry and section accent rhythm to their domain (`Customer Experience`, `Enterprise Management`, `People and Workforce`, `Procurement and Supply Chain`, `Data, AI and Integration`) rather than stamping identical repetitive grids.
+
+### 7.4 Content Density & Case Study Rule
+- Case study cards **never** place multi-sentence outcome paragraphs inside `<h3>` headings.
+- Always lead with: **client & discipline eyebrow → concise title (≤12 words) → extracted verified metric pills → 1–2 line summary (clamped)**.
+- All visual animations respect `prefers-reduced-motion`, use GPU-composited properties only (`transform`, `opacity`, `clip-path`, `pathLength`), and leave no element stuck at `opacity: 0`.
+
+---
+
+## 8. Editorial Voice, Eyebrow Restraint & Anti-Template Guidelines
+
+Every word must earn its place. Restrained typography and confident headlines carry more authority than formulaic introductory labels.
+
+### 8.1 When to Omit an Eyebrow Entirely
+- **Omit** when the main heading already communicates the section's subject (`Who we are` above *Built for the complexity of real business*, `How we deliver` above *From strategy to sustained value*, `Insights` above *Ideas shaping enterprise technology*, `Core Capabilities` above *How ChatInk Extends Your SAP Core*).
+- **Omit** decorative dots, pulsing rings, pill wrappers, and generic icons preceding headings.
+- **Never** repeat the same `Eyebrow → Headline → Description → Card Grid` cadence across consecutive sections. Allow sections to open directly with a headline, metric row, editorial statement, or interactive diagram.
+
+### 8.2 When a Contextual Label Is Earned
+Retain a quiet label **only** when it adds concrete, non-redundant metadata the heading does not supply:
+- Origin / partner standing / date (e.g., `SAP Gold & Oracle Partner · Melbourne, 2014`)
+- Service taxonomy / vendor (e.g., `Customer Experience · SAP`)
+- Live pagination or sequence counters (e.g., `01 / 07`, `Stage 03 of 07`)
+- Verification dates on technical specs (e.g., `Verified 2025`)
+
+### 8.3 Brand Voice & Banned Filler
+- **Tone:** Direct, understated, technically grounded, human-written. Name real platforms, outcomes, and locations rather than abstractions.
+- **Avoid:** *"Unlock Potential"*, *"Empowering Innovation"*, *"Seamless Transformation"*, *"Future-Ready Solutions"*, *"What We Do"*, *"Why Choose Us"*, *"Our Approach"*, *"Guiding Philosophy"*, *"Enterprise Readiness"*, *"Built for the Future"*.

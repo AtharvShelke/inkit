@@ -12,7 +12,8 @@ import {
 import { productsData } from '@/data/products';
 import { AtmosphericBackground, FingerprintRidgeArt, SpatialDivider } from '@/components/brand';
 import { ConsultationSection } from '@/components/ConsultationSection';
-import { MetricStrip, PageIntro, SectionHeader } from '@/components/system';
+import { PageIntro, SectionHeader } from '@/components/system';
+import { MetricChart } from '@/components/visuals';
 
 export const metadata = {
   alternates: { canonical: "/products" },
@@ -32,8 +33,7 @@ export default function ProductsPage() {
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 space-y-16">
         <PageIntro
           breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Products' }]}
-          eyebrow="Proprietary SAP BTP Products"
-          eyebrowIcon={<Bot className="w-3.5 h-3.5 text-[#22A9A2]" />}
+          eyebrow="SAP BTP Software"
           title="Enterprise Software Built for SAP Landscapes"
           description="Purpose-built conversational AI and cryptographic master-data governance products engineered on SAP BTP to eliminate manual workflows without modifying your ERP core."
           actions={
@@ -158,8 +158,8 @@ export default function ProductsPage() {
 
             {chatink.heroMetrics && chatink.heroMetrics.length > 0 && (
               <div className="relative z-10">
-                <MetricStrip
-                  items={chatink.heroMetrics.map((m) => ({ value: m.value, label: m.label }))}
+                <MetricChart
+                  items={chatink.heroMetrics.map((m) => ({ metric: m.value, label: m.label }))}
                 />
               </div>
             )}
@@ -229,8 +229,8 @@ export default function ProductsPage() {
             </div>
 
             {sapblox.heroMetrics && sapblox.heroMetrics.length > 0 && (
-              <MetricStrip
-                items={sapblox.heroMetrics.map((m) => ({ value: m.value, label: m.label }))}
+              <MetricChart
+                items={sapblox.heroMetrics.map((m) => ({ metric: m.value, label: m.label }))}
               />
             )}
           </section>
@@ -241,8 +241,6 @@ export default function ProductsPage() {
         {/* Packaged Accelerators Cross-Link */}
         <section className="space-y-6">
           <SectionHeader
-            eyebrow="SAP-Qualified Packages"
-            eyebrowIcon={<Layers className="w-3.5 h-3.5 text-[#22A9A2]" />}
             title="Pre-Configured Transformation Accelerators"
             description="Fixed-scope packaged solutions engineered to reduce rollout risk across workforce payroll and PeopleSoft regression testing."
             action={
